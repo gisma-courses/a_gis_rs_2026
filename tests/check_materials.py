@@ -97,6 +97,7 @@ with zipfile.ZipFile(ROOT/'assets/burgwald_muster_10km.zip') as z:
         if prefix+name not in z.namelist():
             raise SystemExit('Incomplete 10-km teaching project: '+name)
     for name in ('scripts/13_muster_10km.R', 'scripts/14_corine_signaturen.R',
+                 'scripts/15_corine_js_suche.R', 'scripts/muster_funktionen.R',
                  'tools/prepare_muster_10km.py'):
         if z.read(prefix+name) != (ROOT/name).read_bytes():
             raise SystemExit('Stale 10-km project source: '+name)
@@ -126,8 +127,16 @@ with zipfile.ZipFile(ROOT/'assets/burgwald_muster_10km.zip') as z:
         row = next(r for r in by_scene[scene] if (int(r['klasse_a']), int(r['klasse_b'])) == (311, 312))
         if int(row['anzahl_paare']) != count:
             raise SystemExit(f'Scene {scene}: teaching example differs from its data')
+    search = list(csv.DictReader(io.StringIO(z.read(prefix+'output/muster_10km/corine_js_suche.csv').decode())))
+    if len(search) != 100 or int(search[0]['szene_id']) != 18 or int(search[1]['szene_id']) != 8:
+        raise SystemExit('Unexpected CORINE JS reference or nearest scene')
+    for row in search:
+        divergence, distance = float(row['js_divergenz']), float(row['js_distanz'])
+        if not (0 <= distance <= 1+1e-12) or abs(divergence-distance**2) > 1e-12:
+            raise SystemExit('CORINE JS divergence/distance mismatch')
 print('PASS: 10-km project, complete source files, raster support and random sample')
 print('PASS: 100 CORINE signatures, shared class pairs, pair counts and normalization')
+print('PASS: CORINE JS search, reference and divergence/distance convention')
 
 # Run after `quarto render`: check actual output URLs and resource copies.
 if __name__ == '__main__':

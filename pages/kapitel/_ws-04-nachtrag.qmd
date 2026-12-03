@@ -6,7 +6,7 @@
 
 Eine Landschaft lässt sich als Karte betrachten und durch Zahlen beschreiben. Jakub Nowosad führt diesen Übergang in seinen EON-Materialien von Landschaftskennzahlen über informationstheoretische Maße zum Vergleich räumlicher Muster. Hier übertragen wir seine Beispiele auf den Burgwald. Jeder Punkt in den folgenden XY-Plots steht für einen geografisch festgelegten Ausschnitt. Die Zahl am Punkt bezeichnet dieselbe Szene in Karte, Tabelle und Skript. [Nowosad, EON Summer School 2024](https://jakubnowosad.com/eon2024/)
 
-[**RStudio-Projekt mit Daten, Skripten und berechneten Abbildungen**](../../assets/burgwald_muster_10km.zip). Entpacken Sie das ZIP, öffnen Sie `burgwald_muster_10km.Rproj` und führen Sie `01_start.R` aus. Die Ergebnisse stehen bereits unter `output/muster_10km/`. [Skript 13](../../scripts/13_muster_10km.R) berechnet Kennwerte und NDVI-Vergleiche, [Skript 14](../../scripts/14_corine_signaturen.R) die CORINE-Nachbarschaftstabellen und Signaturen.
+[**RStudio-Projekt mit Daten, Skripten und berechneten Abbildungen**](../../assets/burgwald_muster_10km.zip). Entpacken Sie das ZIP, öffnen Sie `burgwald_muster_10km.Rproj` und führen Sie `01_start.R` aus. Die Ergebnisse stehen bereits unter `output/muster_10km/`. [Skript 13](../../scripts/13_muster_10km.R) berechnet Kennwerte und NDVI-Vergleiche, [Skript 14](../../scripts/14_corine_signaturen.R) die CORINE-Nachbarschaftstabellen und Signaturen. [Skript 15](../../scripts/15_corine_js_suche.R) vergleicht sie mit Jensen–Shannon.
 
 #### Untersuchungsraum und Datengrundlage
 
@@ -126,6 +126,39 @@ Die Signatur fasst die Nachbarschaften des gesamten Fensters zusammen. Sie hält
 
 **Nachvollziehen am Datensatz.** Rufen Sie in `corine_signaturen.csv` das Paar 311/312 für Szene 25 und 65 auf und berechnen Sie die beiden Anteile aus den Häufigkeiten. Vergleichen Sie die betroffenen Nachbarschaften in den Rasterausschnitten. Wählen Sie anschließend anhand von `corine_signatur_kontrolle.csv` eine Szene mit H = 0 und bestimmen Sie das einzige besetzte Klassenpaar. Damit ist die Grundlage für den anschließenden Distanzvergleich gelegt.
 
+#### CORINE-Signaturen mit Jensen–Shannon vergleichen
+
+Jetzt vergleichen wir die vollständigen 28 Komponenten. Die erste zufällig gezogene Szene, ID 18, bleibt die Referenz. Jede der übrigen 99 Szenen erhält einen Abstand zu dieser Referenz. Das entspricht Nowosads Mustersuche mit normierten Kookkurrenzvektoren. [Mustersuche mit motif](https://jakubnowosad.com/motif/reference/lsp_to_dist.html)
+
+Für zwei Signaturen $p$ und $q$ bildet $m=(p+q)/2$ ihre gemeinsame Mitte. Die **Jensen–Shannon-Divergenz** misst, wie stark beide Vektoren von dieser Mitte abweichen.
+
+$$
+D_{\mathrm{JS}}(p,q)=\frac{1}{2}\sum_{i:p_i>0}p_i\log_2\frac{p_i}{m_i}
+ +\frac{1}{2}\sum_{i:q_i>0}q_i\log_2\frac{q_i}{m_i}.
+$$
+
+Für die **Jensen–Shannon-Distanz** ziehen wir die Quadratwurzel.
+
+$$
+d_{\mathrm{JS}}(p,q)=\sqrt{D_{\mathrm{JS}}(p,q)}.
+$$
+
+Nowosads `motif` verwendet dafür `philentropy`. Dessen Verfahren `jensen-shannon` liefert die Divergenz. Hier werden beide Größen ausdrücklich unterschieden und als `js_divergenz` und `js_distanz` gespeichert. Ihre Rangfolgen sind gleich, ihre Zahlenwerte unterscheiden sich. [Definition und Unterscheidung](https://drostlab.github.io/philentropy/reference/JSD.html)
+
+Mit gleichen Gewichten und Logarithmen zur Basis 2 liegen beide Größen zwischen 0 und 1. Null bedeutet identische Signaturen. Eins wird erreicht, wenn die beiden Signaturen kein besetztes Klassenpaar gemeinsam haben. Fehlende Klassenpaare dürfen den Anteil null behalten. Die Berechnung verwendet die positiven Anteile in den Summen und benötigt keine künstlich hinzugefügten Häufigkeiten.
+
+[Skript 15](../../scripts/15_corine_js_suche.R) liest die Signaturen aus Skript 14. Die kurze Funktion in [muster_funktionen.R](../../scripts/muster_funktionen.R) setzt die Formel unmittelbar um. Nach dem Startskript kann eine einzelne Distanz so nachgerechnet werden.
+
+```{r}
+p <- signaturmatrix["18", ]
+q <- signaturmatrix["25", ]
+js_distanz(p, q)
+```
+
+`corine_js_suche.csv` enthält die geordnete Suche mit Referenz-ID, Divergenz und Distanz. Die Referenz selbst hat Rang 0. Für die übrigen Szenen werden bei numerisch gleichen Distanzen die IDs aufsteigend geordnet. `corine_js_matrix.csv` enthält zusätzlich die Abstände aller 100 Szenen zueinander. In `corine_js_beitraege.csv` lässt sich für jedes Klassenpaar nachlesen, welchen Beitrag es zur Divergenz gegenüber Szene 18 leistet. Diese Beiträge summieren sich zur Divergenz. Ihre Quadratwurzel ergibt die Distanz.
+
+Ein großer Abstand beschreibt unterschiedliche Landbedeckungsmuster innerhalb der gewählten Fenster. Die CORINE-Karte stammt aus einem einzigen Bezugsjahr. Aus dem Abstand folgt weder ein zeitlicher Veränderungsnachweis noch eine Aussage über Trockenstress.
+
 #### Kontinuierliche Daten als Wertevektoren
 
 Bei Sentinel arbeiten wir mit kontinuierlichen NDVI-Werten. Nowosad zeigt mit `spquery`, wie sich Raster durch Merkmalsvektoren und deren Distanzen vergleichen lassen. Im ursprünglichen Beispiel besteht der Vektor aus Klimawerten. Hier verwenden wir fünf NDVI-Beobachtungen derselben Szene. [Euklidische Suche mit spquery](https://jakubnowosad.com/spquery/reference/spq_search.html)
@@ -162,7 +195,7 @@ Szene 8 ist mit einer Distanz von 0,016 die ähnlichste weitere Szene zur Refere
 
 #### Vom Kennwert zum weiteren Mustervergleich
 
-Bei CORINE liegen jetzt für alle 100 Szenen normierte Nachbarschaftssignaturen vor. Bei Sentinel vergleichen wir die fünf kontinuierlichen Szenenmittel. Die Karten bleiben für die Interpretation erforderlich. Im nächsten Schritt können die CORINE-Signaturen durch ihre paarweisen Distanzen verglichen werden. Dafür sind die gemeinsame Klassenbedeutung, die feste Reihenfolge und die Normierung vorbereitet.
+Bei CORINE vergleichen wir die normierten Nachbarschaftssignaturen mit Jensen–Shannon. Bei Sentinel vergleichen wir die fünf kontinuierlichen Szenenmittel mit der euklidischen Distanz. Beide Suchen verwenden dieselben 1-km²-Fenster und die Referenzszene 18. Sie beschreiben unterschiedliche Eigenschaften des Gebiets. Die Karten bleiben für die Interpretation erforderlich.
 
 Die [Originalübungen mit Lösungen](../../assets/landscape_metrics_2024_original.zip) bleiben als Quellenmaterial der letzten Sitzung verfügbar. [Herkunft des Originalprojekts](../../assets/landscape_metrics_2024_quelle.txt)
 
@@ -260,11 +293,12 @@ Die Mindestabdeckung von 90 % ist eine dokumentierte Arbeitsentscheidung. Im ber
 
 #### 6 · Auswertung erneut ausführen
 
-Öffnen Sie `burgwald_muster_10km.Rproj` in RStudio. Prüfen Sie mit `getwd()`, dass der Projektordner das Arbeitsverzeichnis ist. Führen Sie anschließend `01_start.R` oder die beiden Analyseskripte aus.
+Öffnen Sie `burgwald_muster_10km.Rproj` in RStudio. Prüfen Sie mit `getwd()`, dass der Projektordner das Arbeitsverzeichnis ist. Führen Sie anschließend `01_start.R` oder die Analyseskripte in dieser Reihenfolge aus.
 
 ```r
 source("scripts/13_muster_10km.R")
 source("scripts/14_corine_signaturen.R")
+source("scripts/15_corine_js_suche.R")
 ```
 
 Das Skript umkodiert die CORINE-Klassen anhand der Legendentabelle, berechnet die fünf NDVI-Raster und bildet das gemeinsame Szenengitter. Für jede Szene werden SHDI, AI, H, U, Waldanteil, Datenabdeckung und die fünf NDVI-Mittel gespeichert. Die Zufallsauswahl mit `set.seed(42)` wird vor diesen Vergleichen gezogen.
@@ -272,6 +306,8 @@ Das Skript umkodiert die CORINE-Klassen anhand der Legendentabelle, berechnet di
 Die PCA wird aus den fünf Szenenmittelwerten gebildet. Alle Werte haben dieselbe Einheit. Das Skript zentriert die Spalten und verwendet `scale. = FALSE`. Für die euklidische Suche dient die erste zufällig gezogene Szene, ID 18, als Referenz. Das Skript speichert außerdem die verwendeten R- und Paketversionen in `sessionInfo.txt`.
 
 Skript 14 liest das lokale CORINE-Eingangsraster unabhängig von der Sentinel-Aufbereitung. Es zählt innerhalb derselben 100 Fenster die Vierer-Nachbarschaften mit `comat::get_coma()`. `classes = codes` legt die sieben Klassen für jedes Fenster fest. Daraus erzeugt `get_cove(ordered = FALSE, normalization = "pdf")` jeweils die 28 Komponenten der Signatur. Die CSV-Ausgaben enthalten auch alle Nulleinträge. Die ursprüngliche Tabelle und die normierten Vektoren bleiben dadurch getrennt nachlesbar.
+
+Skript 15 verwendet die gespeicherten Signaturen und berechnet die Jensen–Shannon-Distanz in Basis-R. Die Hilfsfunktionen stehen in `scripts/muster_funktionen.R`. Numerisch gleiche Abstände werden für die Rangfolge auf zwölf Nachkommastellen zusammengefasst. Die gespeicherten Abstände behalten ihre Genauigkeit.
 
 | Datei unter `output/muster_10km/` | Inhalt |
 |---|---|
@@ -283,6 +319,8 @@ Skript 14 liest das lokale CORINE-Eingangsraster unabhängig von der Sentinel-Au
 | `corine_signaturen.csv` | Alle 28 ungeordneten Klassenpaare je Szene mit Anzahl und normiertem Anteil. |
 | `corine_signaturen_breit.csv` | Eine Zeile je Szene, feste Spalten für die 28 Signaturkomponenten. |
 | `corine_signatur_kontrolle.csv` | Paarzahl, Signatursumme, Anteil gleichartiger Paare sowie aus der Tabelle rekonstruierte H- und U-Werte. |
+| `corine_js_suche.csv`, `corine_js_matrix.csv` | Distanz und Divergenz zur Referenz 18 sowie Distanzmatrix aller Szenen. |
+| `corine_js_beitraege.csv` | Beitrag jedes Klassenpaares zur Divergenz gegenüber der Referenz. |
 | `beispielszenen.csv` | Die sechs zufällig gezogenen Beispiele mit ihren Werten. |
 | `pca_szenen.csv`, `pca_ladungen.csv`, `pca_varianz.csv` | Punktkoordinaten, Ladungen und erklärte Varianz. |
 | `aehnlichkeit.csv` | Nach euklidischer Distanz zur Referenz geordnete Szenen. |

@@ -2,6 +2,7 @@
 """Refresh downloadable archives and retained source mirrors from course sources."""
 from pathlib import Path
 import io
+import tempfile
 import zipfile
 from course_sources import read_source
 
@@ -16,6 +17,9 @@ def write_member(z, name, content):
 def refresh(path, replacements):
     """Keep bundled input data; replace source files with current versions."""
     with zipfile.ZipFile(path) as old:
+        if all(name in old.namelist() and old.read(name) == content
+               for name, content in replacements.items()):
+            return
         entries = [(i.filename, old.read(i)) for i in old.infolist()
                    if i.filename not in replacements]
     with zipfile.ZipFile(path, 'w', compression=zipfile.ZIP_DEFLATED) as new:
@@ -72,4 +76,14 @@ with zipfile.ZipFile(buffer, 'w', zipfile.ZIP_DEFLATED) as z:
                'AOI und Zugangsdaten werden nicht mitgeliefert.\n')
 for name in ('sentinel_ws02.zip','sentinel_ws02 (1).zip','sentinel_ws02 (2).zip'):
     (ROOT/'assets'/name).write_bytes(buffer.getvalue())
+# Keep the retained regionalisation handouts aligned with the chapter source.
+# Its existing data and calculated regionalisations remain in the archive.
+from build_block1_project import write_worksheets
+with tempfile.TemporaryDirectory(prefix='burgwald-unterlagen-') as tmp:
+    project = Path(tmp)
+    write_worksheets(project)
+    refresh(ROOT/'assets/burgwald_regionalisierung.zip', {
+        'burgwald_regionalisierung/'+str(p.relative_to(project)): p.read_bytes()
+        for p in (project/'worksheets').rglob('*') if p.is_file()
+    })
 print('Downloadpakete und Quellenkopien aktualisiert.')

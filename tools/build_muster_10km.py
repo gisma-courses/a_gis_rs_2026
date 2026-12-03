@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 NAME = 'burgwald_muster_10km'
 TARGET = ROOT/'assets'/f'{NAME}.zip'
 LIMIT = 100 * 1024**2
+SCRIPTS = ('13_muster_10km.R', '14_corine_signaturen.R', '15_corine_js_suche.R')
 FIGURES = ('gebiet', 'szenen_corine', 'kategorien_xy', 'corine_signatur_weg',
            'corine_signaturen', 'sentinel_profile', 'sentinel_xy', 'sentinel_suche')
 
@@ -22,8 +23,8 @@ def build():
         project = Path(tmp)/NAME
         (project/'scripts').mkdir(parents=True)
         shutil.copytree(ROOT/'data/muster_10km', project/'data/muster_10km')
-        shutil.copy2(ROOT/'scripts/13_muster_10km.R', project/'scripts/13_muster_10km.R')
-        shutil.copy2(ROOT/'scripts/14_corine_signaturen.R', project/'scripts/14_corine_signaturen.R')
+        for name in (*SCRIPTS, 'muster_funktionen.R'):
+            shutil.copy2(ROOT/'scripts'/name, project/'scripts'/name)
         (project/'tools').mkdir()
         shutil.copy2(ROOT/'tools/prepare_muster_10km.py', project/'tools/prepare_muster_10km.py')
         (project/f'{NAME}.Rproj').write_text(
@@ -32,9 +33,7 @@ def build():
         (project/'01_start.R').write_text('''# Projekt über burgwald_muster_10km.Rproj öffnen.
 # Bei fehlenden Paketen einmal ausführen:
 # install.packages(c("terra", "landscapemetrics", "jsonlite", "comat"))
-source("scripts/13_muster_10km.R")
-source("scripts/14_corine_signaturen.R")
-''')
+''' + ''.join(f'source("scripts/{name}")\n' for name in SCRIPTS))
         (project/'README_START_HERE.txt').write_text('''Burgwald · Kategoriale und kontinuierliche Muster
 
 ZIP entpacken und burgwald_muster_10km.Rproj in RStudio öffnen.
@@ -55,6 +54,8 @@ Szenen zufällig aus allen 100 gezogen. Die ausgewählten IDs sind
 18, 25, 49, 65, 74 und 100. Sie gelten für alle Darstellungen.
 Skript 14 führt von den CORINE-Nachbarschaftstabellen zu den normierten
 Signaturen. Klassenpaare und Nullwerte bleiben in allen Szenen gleich geordnet.
+Skript 15 vergleicht die Signaturen mit Jensen-Shannon. Die Distanz ist
+die Quadratwurzel der Divergenz; beide Werte stehen in der Ergebnistabelle.
 
 Methodengrundlage: Jakub Nowosad, EON Summer School 2024.
 https://jakubnowosad.com/eon2024/

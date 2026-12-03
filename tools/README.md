@@ -21,6 +21,13 @@ Kookkurrenzvektoren nach Nowosad. Es hält alle sieben Klassen und 28
 ungeordneten Klassenpaare fest und prüft Paarzahlen, Normalisierung und
 die Übereinstimmung der rekonstruierten H-/U-Werte mit Skript 13.
 
+Skript 15 vergleicht die CORINE-Signaturen mit Jensen–Shannon. Die Funktion
+in `scripts/muster_funktionen.R` verwendet Logarithmen zur Basis 2 und
+gleiche Gewichte. Die Distanz ist die Quadratwurzel der Divergenz.
+`Rscript tests/check_muster_js.R` prüft bekannte Werte, Nullanteile,
+Symmetrie und die Reihenfolge der Signaturkomponenten. Das Projekt
+speichert Referenzsuche, Distanzmatrix und Beiträge der Klassenpaare.
+
 Die Kursnavigation umfasst die Startseite und vier Kapitel unter `pages/kapitel/`.
 Die übernommenen Arbeitsaufträge stehen dort in `_ws-*.qmd` und werden mit
 Quarto-Includes eingebunden. Die bisherigen Seiten unter `pages/ws/` verwenden

@@ -17,7 +17,7 @@ div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
   width: 0.8em;
-  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
   vertical-align: middle;
 }
 /* CSS for syntax highlighting */
@@ -336,11 +336,11 @@ window.Quarto = {
 
 <div class="quarto-title-meta">
 
-    
-  
-    
+
+
+
   </div>
-  
+
 
 
 </header>
@@ -354,7 +354,7 @@ window.Quarto = {
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <p>Eine Landschaft lässt sich als Karte betrachten und durch Zahlen beschreiben. Jakub Nowosad führt diesen Übergang in seinen EON-Materialien von Landschaftskennzahlen über informationstheoretische Maße zum Vergleich räumlicher Muster. Hier übertragen wir seine Beispiele auf den Burgwald. Jeder Punkt in den folgenden XY-Plots steht für einen geografisch festgelegten Ausschnitt. Die Zahl am Punkt bezeichnet dieselbe Szene in Karte, Tabelle und Skript. <a href="https://jakubnowosad.com/eon2024/">Nowosad, EON Summer School 2024</a></p>
-<p><a href="../../assets/burgwald_muster_10km.zip"><strong>RStudio-Projekt mit Daten, Skripten und berechneten Abbildungen</strong></a>. Entpacken Sie das ZIP, öffnen Sie <code>burgwald_muster_10km.Rproj</code> und führen Sie <code>01_start.R</code> aus. Die Ergebnisse stehen bereits unter <code>output/muster_10km/</code>. <a href="../../scripts/13_muster_10km.R">Skript 13</a> berechnet Kennwerte und NDVI-Vergleiche, <a href="../../scripts/14_corine_signaturen.R">Skript 14</a> die CORINE-Nachbarschaftstabellen und Signaturen.</p>
+<p><a href="../../assets/burgwald_muster_10km.zip"><strong>RStudio-Projekt mit Daten, Skripten und berechneten Abbildungen</strong></a>. Entpacken Sie das ZIP, öffnen Sie <code>burgwald_muster_10km.Rproj</code> und führen Sie <code>01_start.R</code> aus. Die Ergebnisse stehen bereits unter <code>output/muster_10km/</code>. <a href="../../scripts/13_muster_10km.R">Skript 13</a> berechnet Kennwerte und NDVI-Vergleiche, <a href="../../scripts/14_corine_signaturen.R">Skript 14</a> die CORINE-Nachbarschaftstabellen und Signaturen. <a href="../../scripts/15_corine_js_suche.R">Skript 15</a> vergleicht sie mit Jensen–Shannon.</p>
 <section id="untersuchungsraum-und-datengrundlage" class="level4">
 <h4 class="anchored" data-anchor-id="untersuchungsraum-und-datengrundlage">Untersuchungsraum und Datengrundlage</h4>
 <p>Der Kontextausschnitt umfasst genau <strong>10 × 10 km</strong> um den bisherigen Burgwald-Ausschnitt. Er ist in 100 gleich große Rasterfenster von <strong>1 × 1 km</strong> unterteilt. Diese Fenster nennen wir im Folgenden Szenen. Eine Szene ist hier eine Auswertungseinheit innerhalb des Untersuchungsraums.</p>
@@ -618,6 +618,29 @@ Abbildung&nbsp;5: Die vollständigen Signaturen der sechs zufällig gezogenen Sz
 <p>Die Signatur fasst die Nachbarschaften des gesamten Fensters zusammen. Sie hält beispielsweise die elf Laubwald–Nadelwald-Kontakte der Szene 25 fest, speichert aber weder deren Lage noch die Zugehörigkeit zu einzelnen Waldflächen. Eine Drehung des Fensters um 90° lässt die hier verwendeten Paarhäufigkeiten unverändert. Flächenformen beeinflussen die Häufigkeiten, lassen sich daraus aber nicht eindeutig rekonstruieren. Unterschiedliche Karten können dieselbe Signatur besitzen. Wir suchen damit Szenen mit ähnlichen Klassen und Nachbarschaften. Ob ein Waldkorridor zusammenhängend verläuft, muss zusätzlich an der Karte untersucht werden. Bei CORINE gilt die Beschreibung für das generalisierte 100-m-Raster.</p>
 <p><strong>Nachvollziehen am Datensatz.</strong> Rufen Sie in <code>corine_signaturen.csv</code> das Paar 311/312 für Szene 25 und 65 auf und berechnen Sie die beiden Anteile aus den Häufigkeiten. Vergleichen Sie die betroffenen Nachbarschaften in den Rasterausschnitten. Wählen Sie anschließend anhand von <code>corine_signatur_kontrolle.csv</code> eine Szene mit H = 0 und bestimmen Sie das einzige besetzte Klassenpaar. Damit ist die Grundlage für den anschließenden Distanzvergleich gelegt.</p>
 </section>
+<section id="corine-signaturen-mit-jensenshannon-vergleichen" class="level4">
+<h4 class="anchored" data-anchor-id="corine-signaturen-mit-jensenshannon-vergleichen">CORINE-Signaturen mit Jensen–Shannon vergleichen</h4>
+<p>Jetzt vergleichen wir die vollständigen 28 Komponenten. Die erste zufällig gezogene Szene, ID 18, bleibt die Referenz. Jede der übrigen 99 Szenen erhält einen Abstand zu dieser Referenz. Das entspricht Nowosads Mustersuche mit normierten Kookkurrenzvektoren. <a href="https://jakubnowosad.com/motif/reference/lsp_to_dist.html">Mustersuche mit motif</a></p>
+<p>Für zwei Signaturen <span class="math inline">\(p\)</span> und <span class="math inline">\(q\)</span> bildet <span class="math inline">\(m=(p+q)/2\)</span> ihre gemeinsame Mitte. Die <strong>Jensen–Shannon-Divergenz</strong> misst, wie stark beide Vektoren von dieser Mitte abweichen.</p>
+<p><span class="math display">\[
+D_{\mathrm{JS}}(p,q)=\frac{1}{2}\sum_{i:p_i&gt;0}p_i\log_2\frac{p_i}{m_i}
++\frac{1}{2}\sum_{i:q_i&gt;0}q_i\log_2\frac{q_i}{m_i}.
+\]</span></p>
+<p>Für die <strong>Jensen–Shannon-Distanz</strong> ziehen wir die Quadratwurzel.</p>
+<p><span class="math display">\[
+d_{\mathrm{JS}}(p,q)=\sqrt{D_{\mathrm{JS}}(p,q)}.
+\]</span></p>
+<p>Nowosads <code>motif</code> verwendet dafür <code>philentropy</code>. Dessen Verfahren <code>jensen-shannon</code> liefert die Divergenz. Hier werden beide Größen ausdrücklich unterschieden und als <code>js_divergenz</code> und <code>js_distanz</code> gespeichert. Ihre Rangfolgen sind gleich, ihre Zahlenwerte unterscheiden sich. <a href="https://drostlab.github.io/philentropy/reference/JSD.html">Definition und Unterscheidung</a></p>
+<p>Mit gleichen Gewichten und Logarithmen zur Basis 2 liegen beide Größen zwischen 0 und 1. Null bedeutet identische Signaturen. Eins wird erreicht, wenn die beiden Signaturen kein besetztes Klassenpaar gemeinsam haben. Fehlende Klassenpaare dürfen den Anteil null behalten. Die Berechnung verwendet die positiven Anteile in den Summen und benötigt keine künstlich hinzugefügten Häufigkeiten.</p>
+<p><a href="../../scripts/15_corine_js_suche.R">Skript 15</a> liest die Signaturen aus Skript 14. Die kurze Funktion in <a href="../../scripts/muster_funktionen.R">muster_funktionen.R</a> setzt die Formel unmittelbar um. Nach dem Startskript kann eine einzelne Distanz so nachgerechnet werden.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> signaturmatrix[<span class="st">"18"</span>, ]</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>q <span class="ot">&lt;-</span> signaturmatrix[<span class="st">"25"</span>, ]</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">js_distanz</span>(p, q)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code>corine_js_suche.csv</code> enthält die geordnete Suche mit Referenz-ID, Divergenz und Distanz. Die Referenz selbst hat Rang 0. Für die übrigen Szenen werden bei numerisch gleichen Distanzen die IDs aufsteigend geordnet. <code>corine_js_matrix.csv</code> enthält zusätzlich die Abstände aller 100 Szenen zueinander. In <code>corine_js_beitraege.csv</code> lässt sich für jedes Klassenpaar nachlesen, welchen Beitrag es zur Divergenz gegenüber Szene 18 leistet. Diese Beiträge summieren sich zur Divergenz. Ihre Quadratwurzel ergibt die Distanz.</p>
+<p>Ein großer Abstand beschreibt unterschiedliche Landbedeckungsmuster innerhalb der gewählten Fenster. Die CORINE-Karte stammt aus einem einzigen Bezugsjahr. Aus dem Abstand folgt weder ein zeitlicher Veränderungsnachweis noch eine Aussage über Trockenstress.</p>
+</section>
 <section id="kontinuierliche-daten-als-wertevektoren" class="level4">
 <h4 class="anchored" data-anchor-id="kontinuierliche-daten-als-wertevektoren">Kontinuierliche Daten als Wertevektoren</h4>
 <p>Bei Sentinel arbeiten wir mit kontinuierlichen NDVI-Werten. Nowosad zeigt mit <code>spquery</code>, wie sich Raster durch Merkmalsvektoren und deren Distanzen vergleichen lassen. Im ursprünglichen Beispiel besteht der Vektor aus Klimawerten. Hier verwenden wir fünf NDVI-Beobachtungen derselben Szene. <a href="https://jakubnowosad.com/spquery/reference/spq_search.html">Euklidische Suche mit spquery</a></p>
@@ -671,7 +694,7 @@ Abbildung&nbsp;8: Euklidische Distanz der fünf NDVI-Mittelwerte zur Szene 18. D
 </section>
 <section id="vom-kennwert-zum-weiteren-mustervergleich" class="level4">
 <h4 class="anchored" data-anchor-id="vom-kennwert-zum-weiteren-mustervergleich">Vom Kennwert zum weiteren Mustervergleich</h4>
-<p>Bei CORINE liegen jetzt für alle 100 Szenen normierte Nachbarschaftssignaturen vor. Bei Sentinel vergleichen wir die fünf kontinuierlichen Szenenmittel. Die Karten bleiben für die Interpretation erforderlich. Im nächsten Schritt können die CORINE-Signaturen durch ihre paarweisen Distanzen verglichen werden. Dafür sind die gemeinsame Klassenbedeutung, die feste Reihenfolge und die Normierung vorbereitet.</p>
+<p>Bei CORINE vergleichen wir die normierten Nachbarschaftssignaturen mit Jensen–Shannon. Bei Sentinel vergleichen wir die fünf kontinuierlichen Szenenmittel mit der euklidischen Distanz. Beide Suchen verwenden dieselben 1-km²-Fenster und die Referenzszene 18. Sie beschreiben unterschiedliche Eigenschaften des Gebiets. Die Karten bleiben für die Interpretation erforderlich.</p>
 <p>Die <a href="../../assets/landscape_metrics_2024_original.zip">Originalübungen mit Lösungen</a> bleiben als Quellenmaterial der letzten Sitzung verfügbar. <a href="../../assets/landscape_metrics_2024_quelle.txt">Herkunft des Originalprojekts</a></p>
 </section>
 </div>
@@ -680,9 +703,9 @@ Abbildung&nbsp;8: Euklidische Distanz der fünf NDVI-Mittelwerte zur Szene 18. D
 <section id="projekt-und-software" class="level4">
 <h4 class="anchored" data-anchor-id="projekt-und-software">1 · Projekt und Software</h4>
 <p>Die Auswertung benötigt R mit <code>terra</code>, <code>landscapemetrics</code>, <code>jsonlite</code> und Nowosads Paket <code>comat</code> für die Kookkurrenztabellen und -vektoren. Die Datenvorbereitung verwendet Python 3 mit den GDAL-Python-Bindings. Beide Schritte beziehen relative Pfade auf den Projektordner.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">"terra"</span>, <span class="st">"landscapemetrics"</span>, <span class="st">"jsonlite"</span>, <span class="st">"comat"</span>))</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">"terra"</span>, <span class="st">"landscapemetrics"</span>, <span class="st">"jsonlite"</span>, <span class="st">"comat"</span>))</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Für die erneute Datenvorbereitung prüfen Sie in der verwendeten Python-Umgebung, ob GDAL verfügbar ist.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-c</span> <span class="st">"from osgeo import gdal; print(gdal.VersionInfo())"</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-c</span> <span class="st">"from osgeo import gdal; print(gdal.VersionInfo())"</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Python mit GDAL steht beispielsweise in einer eingerichteten GIS-Umgebung zur Verfügung. Der Name des Python-Aufrufs kann dort <code>python</code> statt <code>python3</code> lauten. Für die Auswertung aus den bereitgestellten Daten genügt die R-Umgebung.</p>
 </section>
 <section id="corine-ausgangsraster-und-ausschnitt" class="level4">
@@ -760,9 +783,9 @@ Abbildung&nbsp;8: Euklidische Distanz der fünf NDVI-Mittelwerte zur Szene 18. D
 <section id="vorbereitung-aufrufen" class="level4">
 <h4 class="anchored" data-anchor-id="vorbereitung-aufrufen">4 · Vorbereitung aufrufen</h4>
 <p>Öffnen Sie ein Terminal im entpackten Projektordner. Setzen Sie beim folgenden Aufruf den Pfad zu Ihrer vorhandenen CORINE-Originaldatei ein.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> tools/prepare_muster_10km.py <span class="dt">\</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--corine-raster</span> <span class="st">"/Pfad/zum/U2018_CLC2018_V2020_20u1.tif"</span> <span class="dt">\</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--auswahl</span> data/muster_10km/stac_auswahl.json</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> tools/prepare_muster_10km.py <span class="dt">\</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--corine-raster</span> <span class="st">"/Pfad/zum/U2018_CLC2018_V2020_20u1.tif"</span> <span class="dt">\</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--auswahl</span> data/muster_10km/stac_auswahl.json</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Der Ablauf umfasst folgende Verarbeitung.</p>
 <ol type="1">
 <li>CORINE wird unmittelbar aus dem Raster auf die festgelegten Grenzen zugeschnitten und nach UTM 32N übertragen.</li>
@@ -808,12 +831,14 @@ Abbildung&nbsp;8: Euklidische Distanz der fünf NDVI-Mittelwerte zur Szene 18. D
 </section>
 <section id="auswertung-erneut-ausführen" class="level4">
 <h4 class="anchored" data-anchor-id="auswertung-erneut-ausführen">6 · Auswertung erneut ausführen</h4>
-<p>Öffnen Sie <code>burgwald_muster_10km.Rproj</code> in RStudio. Prüfen Sie mit <code>getwd()</code>, dass der Projektordner das Arbeitsverzeichnis ist. Führen Sie anschließend <code>01_start.R</code> oder die beiden Analyseskripte aus.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"scripts/13_muster_10km.R"</span>)</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"scripts/14_corine_signaturen.R"</span>)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Öffnen Sie <code>burgwald_muster_10km.Rproj</code> in RStudio. Prüfen Sie mit <code>getwd()</code>, dass der Projektordner das Arbeitsverzeichnis ist. Führen Sie anschließend <code>01_start.R</code> oder die Analyseskripte in dieser Reihenfolge aus.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"scripts/13_muster_10km.R"</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"scripts/14_corine_signaturen.R"</span>)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"scripts/15_corine_js_suche.R"</span>)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Das Skript umkodiert die CORINE-Klassen anhand der Legendentabelle, berechnet die fünf NDVI-Raster und bildet das gemeinsame Szenengitter. Für jede Szene werden SHDI, AI, H, U, Waldanteil, Datenabdeckung und die fünf NDVI-Mittel gespeichert. Die Zufallsauswahl mit <code>set.seed(42)</code> wird vor diesen Vergleichen gezogen.</p>
 <p>Die PCA wird aus den fünf Szenenmittelwerten gebildet. Alle Werte haben dieselbe Einheit. Das Skript zentriert die Spalten und verwendet <code>scale. = FALSE</code>. Für die euklidische Suche dient die erste zufällig gezogene Szene, ID 18, als Referenz. Das Skript speichert außerdem die verwendeten R- und Paketversionen in <code>sessionInfo.txt</code>.</p>
 <p>Skript 14 liest das lokale CORINE-Eingangsraster unabhängig von der Sentinel-Aufbereitung. Es zählt innerhalb derselben 100 Fenster die Vierer-Nachbarschaften mit <code>comat::get_coma()</code>. <code>classes = codes</code> legt die sieben Klassen für jedes Fenster fest. Daraus erzeugt <code>get_cove(ordered = FALSE, normalization = "pdf")</code> jeweils die 28 Komponenten der Signatur. Die CSV-Ausgaben enthalten auch alle Nulleinträge. Die ursprüngliche Tabelle und die normierten Vektoren bleiben dadurch getrennt nachlesbar.</p>
+<p>Skript 15 verwendet die gespeicherten Signaturen und berechnet die Jensen–Shannon-Distanz in Basis-R. Die Hilfsfunktionen stehen in <code>scripts/muster_funktionen.R</code>. Numerisch gleiche Abstände werden für die Rangfolge auf zwölf Nachkommastellen zusammengefasst. Die gespeicherten Abstände behalten ihre Genauigkeit.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -857,6 +882,14 @@ Abbildung&nbsp;8: Euklidische Distanz der fünf NDVI-Mittelwerte zur Szene 18. D
 <tr class="even">
 <td><code>corine_signatur_kontrolle.csv</code></td>
 <td>Paarzahl, Signatursumme, Anteil gleichartiger Paare sowie aus der Tabelle rekonstruierte H- und U-Werte.</td>
+</tr>
+<tr class="odd">
+<td><code>corine_js_suche.csv</code>, <code>corine_js_matrix.csv</code></td>
+<td>Distanz und Divergenz zur Referenz 18 sowie Distanzmatrix aller Szenen.</td>
+</tr>
+<tr class="even">
+<td><code>corine_js_beitraege.csv</code></td>
+<td>Beitrag jedes Klassenpaares zur Divergenz gegenüber der Referenz.</td>
 </tr>
 <tr class="odd">
 <td><code>beispielszenen.csv</code></td>
@@ -915,7 +948,7 @@ Abbildung&nbsp;8: Euklidische Distanz der fünf NDVI-Mittelwerte zur Szene 18. D
     anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
-        if (clz.startsWith('code-annotation-')) {                     
+        if (clz.startsWith('code-annotation-')) {
           return true;
         }
       }
@@ -935,11 +968,11 @@ Abbildung&nbsp;8: Euklidische Distanz der fünf NDVI-Mittelwerte zur Szene 18. D
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
         button.setAttribute("data-bs-title", "Kopiert");
-        tooltip = new bootstrap.Tooltip(button, 
-          { trigger: "manual", 
+        tooltip = new bootstrap.Tooltip(button,
+          { trigger: "manual",
             customClass: "code-copy-button-tooltip",
             offset: [0, -8]});
-        tooltip.show();    
+        tooltip.show();
       }
       setTimeout(function() {
         if (tooltip) {
@@ -1021,7 +1054,7 @@ Abbildung&nbsp;8: Euklidische Distanz der fünf NDVI-Mittelwerte zur Szene 18. D
       if (onUntriggerFn) {
         config.onUntrigger = onUntriggerFn;
       }
-      window.tippy(el, config); 
+      window.tippy(el, config);
     }
     const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
     for (var i=0; i<noterefs.length; i++) {
@@ -1096,7 +1129,7 @@ Abbildung&nbsp;8: Euklidische Distanz der fünf NDVI-Mittelwerte zur Szene 18. D
       tippyHover(xref, undefined, function(instance) {
         instance.disable();
         let url = xref.getAttribute('href');
-        let hash = undefined; 
+        let hash = undefined;
         if (url.startsWith('#')) {
           hash = url;
         } else {
@@ -1124,7 +1157,7 @@ Abbildung&nbsp;8: Euklidische Distanz der fünf NDVI-Mittelwerte zur Szene 18. D
               if (note !== null) {
                 const html = processXRef(id, note);
                 instance.setContent(html);
-              } 
+              }
             }).finally(() => {
               instance.enable();
               instance.show();
@@ -1148,7 +1181,7 @@ Abbildung&nbsp;8: Euklidische Distanz der fünf NDVI-Mittelwerte zur Szene 18. D
               }
               const html = processXRef(null, note);
               instance.setContent(html);
-            } 
+            }
           }).finally(() => {
             instance.enable();
             instance.show();
@@ -1188,7 +1221,7 @@ Abbildung&nbsp;8: Euklidische Distanz der fünf NDVI-Mittelwerte zur Szene 18. D
               height = bottom - top;
             }
             if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
+              // cook up a div (if necessary) and position it
               let div = window.document.getElementById("code-annotation-line-highlight");
               if (div === null) {
                 div = window.document.createElement("div");

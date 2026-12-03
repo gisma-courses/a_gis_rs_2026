@@ -178,7 +178,8 @@ def write_worksheets(project):
                             'https://gisma-courses.github.io/a_gis_rs_2026/assets/burgwald_muster_10km.zip')
         body = body.replace('../../assets/muster_10km/', 'figures/muster_10km/')
         body = body.replace('../../assets/landscape_metrics_', '../nachtrag/landscape_metrics_')
-        for script in ('13_muster_10km.R', '14_corine_signaturen.R'):
+        for script in ('13_muster_10km.R', '14_corine_signaturen.R', '15_corine_js_suche.R',
+                       '16_corine_zusammensetzung.R', '17_corine_skalen.R', 'muster_funktionen.R'):
             body = body.replace('../../scripts/'+script,
                                 'https://gisma-courses.github.io/a_gis_rs_2026/scripts/'+script)
         body = body.replace('../../scripts/', '../scripts/').replace('```{r}', '```r')
