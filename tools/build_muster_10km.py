@@ -13,9 +13,11 @@ ROOT = Path(__file__).resolve().parents[1]
 NAME = 'burgwald_muster_10km'
 TARGET = ROOT/'assets'/f'{NAME}.zip'
 LIMIT = 100 * 1024**2
-SCRIPTS = ('13_muster_10km.R', '14_corine_signaturen.R', '15_corine_js_suche.R')
+SCRIPTS = ('13_muster_10km.R', '14_corine_signaturen.R', '15_corine_js_suche.R',
+           '16_corine_zusammensetzung.R')
 FIGURES = ('gebiet', 'szenen_corine', 'kategorien_xy', 'corine_signatur_weg',
            'corine_signaturen', 'corine_js_suche', 'corine_js_beispiele',
+           'corine_komposition_xy', 'corine_gleiche_anteile',
            'sentinel_profile', 'sentinel_xy', 'sentinel_suche')
 
 
@@ -57,6 +59,8 @@ Skript 14 führt von den CORINE-Nachbarschaftstabellen zu den normierten
 Signaturen. Klassenpaare und Nullwerte bleiben in allen Szenen gleich geordnet.
 Skript 15 vergleicht die Signaturen mit Jensen-Shannon. Die Distanz ist
 die Quadratwurzel der Divergenz; beide Werte stehen in der Ergebnistabelle.
+Skript 16 stellt die Suche nach Klassenanteilen und Nachbarschaften gegenüber.
+Ein Paar mit identischen Klassenanteilen zeigt die zusätzliche Information.
 
 Methodengrundlage: Jakub Nowosad, EON Summer School 2024.
 https://jakubnowosad.com/eon2024/

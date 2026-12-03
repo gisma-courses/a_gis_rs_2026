@@ -28,6 +28,10 @@ gleiche Gewichte. Die Distanz ist die Quadratwurzel der Divergenz.
 Symmetrie und die Reihenfolge der Signaturkomponenten. Das Projekt
 speichert Referenzsuche, Distanzmatrix und Beiträge der Klassenpaare.
 
+Skript 16 vergleicht die sieben Klassenanteile mit den 28 Paaranteilen.
+Neben den Suchrängen speichert es die Rangkorrelation und das nach einem
+expliziten Kriterium ausgewählte Paar gleicher Klassenanteile (46/48).
+
 Die Kursnavigation umfasst die Startseite und vier Kapitel unter `pages/kapitel/`.
 Die übernommenen Arbeitsaufträge stehen dort in `_ws-*.qmd` und werden mit
 Quarto-Includes eingebunden. Die bisherigen Seiten unter `pages/ws/` verwenden

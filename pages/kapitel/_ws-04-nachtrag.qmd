@@ -181,6 +181,31 @@ Szene 14 enthält Siedlung, Ackerland, Grünland und Mischwald. Das Paar Laubwal
 
 **Die Suche berücksichtigt die Klassenidentität.** Ein Nadelwaldmosaik kann deshalb trotz hoher räumlicher Bündelung weit von einer Laubwaldreferenz entfernt liegen. Für die fachliche Frage müssen wir zusätzlich prüfen, wie viel der Rangfolge bereits durch die Klassenanteile erklärt wird. Der anschließende Vergleich stellt dafür Zusammensetzung und Nachbarschaften gegenüber.
 
+#### Was tragen die Nachbarschaften zusätzlich bei?
+
+Wir rechnen dieselbe Suche zur Referenz 18 mit zwei Beschreibungen. Die **Zusammensetzungssignatur** enthält sieben Klassenanteile, berechnet aus den jeweils 100 Zellen. Die **Nachbarschaftssignatur** enthält die 28 Anteile der Klassenpaare. Beide werden mit derselben Jensen–Shannon-Formel verglichen. Nowosads `motif` führt diese Signaturtypen als `composition` und `cove`. [Signaturtypen](https://jakubnowosad.com/motif/reference/lsp_signature.html)
+
+[Skript 16](../../scripts/16_corine_zusammensetzung.R) berechnet die Zusammensetzung aus `szenen_klassenanteile.csv` und stellt die beiden Suchen gegenüber. Die Werte 0 bis 1 beziehen sich auf unterschiedliche Verteilungen. Ihre Differenz ist deshalb kein isoliertes Maß für die räumliche Konfiguration. Aussagekräftiger sind die Rangfolge und ein Vergleich bei gleichen Klassenanteilen.
+
+![Links die beiden Abstände zur Referenz 18, rechts die zugehörigen Rangfolgen. Die Diagonale rechts markiert gleiche Ränge. Die Nachbarschaftssignatur enthält Klassenidentität und räumliche Kontakte gemeinsam.](../../assets/muster_10km/corine_komposition_xy.png){#fig-muster-komposition fig-pos="H"}
+
+Die Rangkorrelation nach Spearman beträgt **0,9993**. Beide Verfahren finden dieselben fünf nächsten Szenen, lediglich in etwas anderer Reihenfolge. In diesem Ausschnitt und für diese Referenz wird die Suche somit fast vollständig von der Zusammensetzung bestimmt. Daraus folgt keine allgemeine Gleichwertigkeit der beiden Beschreibungen. CORINE ist stark generalisiert, und Szene 18 wird von Laubwald dominiert.
+
+Für einen gezielten Gegenvergleich sucht das Skript unter allen 4.950 Szenenpaaren nach **identischen Klassenanteilen** und wählt darunter das Paar mit der größten verbleibenden Nachbarschaftsdistanz. Das sind Szene 46 und 48. Die Auswahl erfolgt nach dem erklärten Kriterium und ergänzt die sechs zufälligen Beispiele.
+
+![Szene 46 und 48 enthalten jeweils sieben Laubwald- und 93 Nadelwaldzellen. Rechts die Häufigkeiten ihrer drei besetzten Klassenpaare. Die Klassenanteile stimmen überein, die Nachbarschaften unterscheiden sich geringfügig. Die hellgrünen Zellen sind Laubwald, die dunkelgrünen Nadelwald.](../../assets/muster_10km/corine_gleiche_anteile.png){#fig-muster-gleiche-anteile fig-pos="H"}
+
+| Merkmal | Szene 46 | Szene 48 |
+|---|---:|---:|
+| Anteil Laubwald / Nadelwald | 7 % / 93 % | 7 % / 93 % |
+| Laubwald–Laubwald-Paare | 6 | 7 |
+| Laubwald–Nadelwald-Paare | 10 | 8 |
+| Nadelwald–Nadelwald-Paare | 164 | 165 |
+
+Die JS-Distanz der Klassenanteile beträgt hier **0**, die der Nachbarschaften **0,0246**. Auch SHDI und H stimmen überein. U unterscheidet sich mit 0,273 und 0,369. Die Nachbarschaftssignatur erfasst also einen zusätzlichen, hier kleinen Unterschied in der Anordnung. Sie macht daraus keinen großen Landschaftskontrast. Die sieben Laubwaldzellen beschreiben den Anteil innerhalb des Fensters. An seinen Grenzen abgeschnittene Flächen können außerhalb weiterlaufen.
+
+**Auswertung.** Vergleichen Sie in `corine_komposition_vergleich.csv` die beiden Ränge für Szene 25 und 65. Prüfen Sie anschließend am Paar 46/48, welche unterschiedlichen Kontakte trotz gleicher Klassenanteile bestehen. Begründen Sie aus diesen beiden Befunden, ob für die gewählte Referenz bereits die Zusammensetzung genügt oder ob die Nachbarschaftssignatur die Suche wesentlich verändert.
+
 #### Kontinuierliche Daten als Wertevektoren
 
 Bei Sentinel arbeiten wir mit kontinuierlichen NDVI-Werten. Nowosad zeigt mit `spquery`, wie sich Raster durch Merkmalsvektoren und deren Distanzen vergleichen lassen. Im ursprünglichen Beispiel besteht der Vektor aus Klimawerten. Hier verwenden wir fünf NDVI-Beobachtungen derselben Szene. [Euklidische Suche mit spquery](https://jakubnowosad.com/spquery/reference/spq_search.html)
@@ -321,6 +346,7 @@ Die Mindestabdeckung von 90 % ist eine dokumentierte Arbeitsentscheidung. Im ber
 source("scripts/13_muster_10km.R")
 source("scripts/14_corine_signaturen.R")
 source("scripts/15_corine_js_suche.R")
+source("scripts/16_corine_zusammensetzung.R")
 ```
 
 Das Skript umkodiert die CORINE-Klassen anhand der Legendentabelle, berechnet die fünf NDVI-Raster und bildet das gemeinsame Szenengitter. Für jede Szene werden SHDI, AI, H, U, Waldanteil, Datenabdeckung und die fünf NDVI-Mittel gespeichert. Die Zufallsauswahl mit `set.seed(42)` wird vor diesen Vergleichen gezogen.
@@ -344,6 +370,9 @@ Skript 15 verwendet die gespeicherten Signaturen und berechnet die Jensen–Shan
 | `corine_js_suche.csv`, `corine_js_matrix.csv` | Distanz und Divergenz zur Referenz 18 sowie Distanzmatrix aller Szenen. |
 | `corine_js_distanz.tif`, `corine_js_beispiele.csv` | Suchkarte im ursprünglichen Szenengitter und die nach dem Ergebnis ausgewählten Belege. |
 | `corine_js_beitraege.csv` | Beitrag jedes Klassenpaares zur Divergenz gegenüber der Referenz. |
+| `corine_komposition_signaturen.csv` | Sieben Klassenanteile je Szene als eigenständige Signatur. |
+| `corine_komposition_vergleich.csv`, `corine_komposition_befund.csv` | Beide Suchränge, Rangkorrelation und Überschneidung der fünf nächsten Treffer. |
+| `corine_komposition_paar.csv` | Nach dem dokumentierten Kriterium gewähltes Paar mit gleichen Klassenanteilen. |
 | `beispielszenen.csv` | Die sechs zufällig gezogenen Beispiele mit ihren Werten. |
 | `pca_szenen.csv`, `pca_ladungen.csv`, `pca_varianz.csv` | Punktkoordinaten, Ladungen und erklärte Varianz. |
 | `aehnlichkeit.csv` | Nach euklidischer Distanz zur Referenz geordnete Szenen. |

@@ -709,6 +709,66 @@ Abbildung&nbsp;7: Referenz 18, nächster Treffer 8 und Szene 14 mit maximalem Ab
 <p>Szene 14 enthält Siedlung, Ackerland, Grünland und Mischwald. Das Paar Laubwald–Laubwald fehlt dort vollständig. Allein diese Komponente trägt 0,45 zur Divergenz von insgesamt 1 bei. Grünland–Grünland trägt weitere 0,164 bei. Die Datei <code>corine_js_beitraege.csv</code> macht diese Beiträge nachlesbar. Trotz vorhandenen Mischwalds teilt Szene 14 kein besetztes Klassenpaar mit der Referenz. Die Codes gehen als getrennte Kategorien ein. Eine ökologische Nähe verschiedener Waldtypen erhält dabei keine Sondergewichtung.</p>
 <p><strong>Die Suche berücksichtigt die Klassenidentität.</strong> Ein Nadelwaldmosaik kann deshalb trotz hoher räumlicher Bündelung weit von einer Laubwaldreferenz entfernt liegen. Für die fachliche Frage müssen wir zusätzlich prüfen, wie viel der Rangfolge bereits durch die Klassenanteile erklärt wird. Der anschließende Vergleich stellt dafür Zusammensetzung und Nachbarschaften gegenüber.</p>
 </section>
+<section id="was-tragen-die-nachbarschaften-zusätzlich-bei" class="level4">
+<h4 class="anchored" data-anchor-id="was-tragen-die-nachbarschaften-zusätzlich-bei">Was tragen die Nachbarschaften zusätzlich bei?</h4>
+<p>Wir rechnen dieselbe Suche zur Referenz 18 mit zwei Beschreibungen. Die <strong>Zusammensetzungssignatur</strong> enthält sieben Klassenanteile, berechnet aus den jeweils 100 Zellen. Die <strong>Nachbarschaftssignatur</strong> enthält die 28 Anteile der Klassenpaare. Beide werden mit derselben Jensen–Shannon-Formel verglichen. Nowosads <code>motif</code> führt diese Signaturtypen als <code>composition</code> und <code>cove</code>. <a href="https://jakubnowosad.com/motif/reference/lsp_signature.html">Signaturtypen</a></p>
+<p><a href="../../scripts/16_corine_zusammensetzung.R">Skript 16</a> berechnet die Zusammensetzung aus <code>szenen_klassenanteile.csv</code> und stellt die beiden Suchen gegenüber. Die Werte 0 bis 1 beziehen sich auf unterschiedliche Verteilungen. Ihre Differenz ist deshalb kein isoliertes Maß für die räumliche Konfiguration. Aussagekräftiger sind die Rangfolge und ein Vergleich bei gleichen Klassenanteilen.</p>
+<div id="fig-muster-komposition" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-muster-komposition-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../assets/muster_10km/corine_komposition_xy.png" class="img-fluid figure-img" data-fig-pos="H">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-muster-komposition-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Abbildung&nbsp;8: Links die beiden Abstände zur Referenz 18, rechts die zugehörigen Rangfolgen. Die Diagonale rechts markiert gleiche Ränge. Die Nachbarschaftssignatur enthält Klassenidentität und räumliche Kontakte gemeinsam.
+</figcaption>
+</figure>
+</div>
+<p>Die Rangkorrelation nach Spearman beträgt <strong>0,9993</strong>. Beide Verfahren finden dieselben fünf nächsten Szenen, lediglich in etwas anderer Reihenfolge. In diesem Ausschnitt und für diese Referenz wird die Suche somit fast vollständig von der Zusammensetzung bestimmt. Daraus folgt keine allgemeine Gleichwertigkeit der beiden Beschreibungen. CORINE ist stark generalisiert, und Szene 18 wird von Laubwald dominiert.</p>
+<p>Für einen gezielten Gegenvergleich sucht das Skript unter allen 4.950 Szenenpaaren nach <strong>identischen Klassenanteilen</strong> und wählt darunter das Paar mit der größten verbleibenden Nachbarschaftsdistanz. Das sind Szene 46 und 48. Die Auswahl erfolgt nach dem erklärten Kriterium und ergänzt die sechs zufälligen Beispiele.</p>
+<div id="fig-muster-gleiche-anteile" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-muster-gleiche-anteile-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../assets/muster_10km/corine_gleiche_anteile.png" class="img-fluid figure-img" data-fig-pos="H">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-muster-gleiche-anteile-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Abbildung&nbsp;9: Szene 46 und 48 enthalten jeweils sieben Laubwald- und 93 Nadelwaldzellen. Rechts die Häufigkeiten ihrer drei besetzten Klassenpaare. Die Klassenanteile stimmen überein, die Nachbarschaften unterscheiden sich geringfügig. Die hellgrünen Zellen sind Laubwald, die dunkelgrünen Nadelwald.
+</figcaption>
+</figure>
+</div>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Merkmal</th>
+<th style="text-align: right;">Szene 46</th>
+<th style="text-align: right;">Szene 48</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Anteil Laubwald / Nadelwald</td>
+<td style="text-align: right;">7 % / 93 %</td>
+<td style="text-align: right;">7 % / 93 %</td>
+</tr>
+<tr class="even">
+<td>Laubwald–Laubwald-Paare</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr class="odd">
+<td>Laubwald–Nadelwald-Paare</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="even">
+<td>Nadelwald–Nadelwald-Paare</td>
+<td style="text-align: right;">164</td>
+<td style="text-align: right;">165</td>
+</tr>
+</tbody>
+</table>
+<p>Die JS-Distanz der Klassenanteile beträgt hier <strong>0</strong>, die der Nachbarschaften <strong>0,0246</strong>. Auch SHDI und H stimmen überein. U unterscheidet sich mit 0,273 und 0,369. Die Nachbarschaftssignatur erfasst also einen zusätzlichen, hier kleinen Unterschied in der Anordnung. Sie macht daraus keinen großen Landschaftskontrast. Die sieben Laubwaldzellen beschreiben den Anteil innerhalb des Fensters. An seinen Grenzen abgeschnittene Flächen können außerhalb weiterlaufen.</p>
+<p><strong>Auswertung.</strong> Vergleichen Sie in <code>corine_komposition_vergleich.csv</code> die beiden Ränge für Szene 25 und 65. Prüfen Sie anschließend am Paar 46/48, welche unterschiedlichen Kontakte trotz gleicher Klassenanteile bestehen. Begründen Sie aus diesen beiden Befunden, ob für die gewählte Referenz bereits die Zusammensetzung genügt oder ob die Nachbarschaftssignatur die Suche wesentlich verändert.</p>
+</section>
 <section id="kontinuierliche-daten-als-wertevektoren" class="level4">
 <h4 class="anchored" data-anchor-id="kontinuierliche-daten-als-wertevektoren">Kontinuierliche Daten als Wertevektoren</h4>
 <p>Bei Sentinel arbeiten wir mit kontinuierlichen NDVI-Werten. Nowosad zeigt mit <code>spquery</code>, wie sich Raster durch Merkmalsvektoren und deren Distanzen vergleichen lassen. Im ursprünglichen Beispiel besteht der Vektor aus Klimawerten. Hier verwenden wir fünf NDVI-Beobachtungen derselben Szene. <a href="https://jakubnowosad.com/spquery/reference/spq_search.html">Euklidische Suche mit spquery</a></p>
@@ -719,7 +779,7 @@ Abbildung&nbsp;7: Referenz 18, nächster Treffer 8 und Szene 14 mit maximalem Ab
 <img src="../../assets/muster_10km/sentinel_profile.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-muster-profile-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Abbildung&nbsp;8: Die fünf NDVI-Komponenten der sechs Beispielszenen auf einer gemeinsamen Zeitachse. Verbindungslinien erleichtern das Lesen. Zwischen den ausgewählten Aufnahmen liegen weitere, hier unberücksichtigte Beobachtungen.
+Abbildung&nbsp;10: Die fünf NDVI-Komponenten der sechs Beispielszenen auf einer gemeinsamen Zeitachse. Verbindungslinien erleichtern das Lesen. Zwischen den ausgewählten Aufnahmen liegen weitere, hier unberücksichtigte Beobachtungen.
 </figcaption>
 </figure>
 </div>
@@ -727,7 +787,7 @@ Abbildung&nbsp;8: Die fünf NDVI-Komponenten der sechs Beispielszenen auf einer 
 </section>
 <section id="zwei-ansichten-auf-dieselben-kontinuierlichen-daten" class="level4">
 <h4 class="anchored" data-anchor-id="zwei-ansichten-auf-dieselben-kontinuierlichen-daten">Zwei Ansichten auf dieselben kontinuierlichen Daten</h4>
-<p>Links in <a href="#fig-muster-kontinuierlich" class="quarto-xref">Abbildung&nbsp;9</a> werden die beiden ersten Komponenten direkt gegeneinander aufgetragen. Ein Punkt auf der Diagonalen hat denselben mittleren NDVI am 29. Juni 2018 und 2019. Szene 18 liegt fast auf dieser Linie. Szene 100 liegt darüber, mit einem Mittel von 0,68 im Jahr 2018 und 0,73 im Jahr 2019.</p>
+<p>Links in <a href="#fig-muster-kontinuierlich" class="quarto-xref">Abbildung&nbsp;11</a> werden die beiden ersten Komponenten direkt gegeneinander aufgetragen. Ein Punkt auf der Diagonalen hat denselben mittleren NDVI am 29. Juni 2018 und 2019. Szene 18 liegt fast auf dieser Linie. Szene 100 liegt darüber, mit einem Mittel von 0,68 im Jahr 2018 und 0,73 im Jahr 2019.</p>
 <p>Rechts projiziert eine Hauptkomponentenanalyse die fünf Werte auf zwei Achsen. Nowosad verwendet PCA in seinen Materialien zur Verdichtung mehrdimensionaler Daten. Hier wird sie auf die Szenenvektoren übertragen. Die fünf Komponenten besitzen dieselbe Einheit. Das Skript zentriert die Spalten und führt die PCA ohne zusätzliche Standardisierung durch. <a href="https://jakubnowosad.com/eon2024/">PCA in den Kursmaterialien</a></p>
 <div id="fig-muster-kontinuierlich" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -735,7 +795,7 @@ Abbildung&nbsp;8: Die fünf NDVI-Komponenten der sechs Beispielszenen auf einer 
 <img src="../../assets/muster_10km/sentinel_xy.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-muster-kontinuierlich-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Abbildung&nbsp;9: Links der direkte Vergleich zweier NDVI-Komponenten, rechts die PCA der fünf Szenenmittelwerte. Dieselben Szenen-IDs verbinden beide Darstellungen mit den Karten und den Profilen.
+Abbildung&nbsp;11: Links der direkte Vergleich zweier NDVI-Komponenten, rechts die PCA der fünf Szenenmittelwerte. Dieselben Szenen-IDs verbinden beide Darstellungen mit den Karten und den Profilen.
 </figcaption>
 </figure>
 </div>
@@ -754,7 +814,7 @@ d(a,b)=\sqrt{\sum_{t=1}^{5}(a_t-b_t)^2}.
 <img src="../../assets/muster_10km/sentinel_suche.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-muster-suche-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Abbildung&nbsp;10: Euklidische Distanz der fünf NDVI-Mittelwerte zur Szene 18. Die Referenz besitzt Distanz null. Die Farbskala stellt die berechneten Distanzen dar. Die nummerierten Szenen entsprechen der Zufallsauswahl.
+Abbildung&nbsp;12: Euklidische Distanz der fünf NDVI-Mittelwerte zur Szene 18. Die Referenz besitzt Distanz null. Die Farbskala stellt die berechneten Distanzen dar. Die nummerierten Szenen entsprechen der Zufallsauswahl.
 </figcaption>
 </figure>
 </div>
@@ -902,7 +962,8 @@ Abbildung&nbsp;10: Euklidische Distanz der fünf NDVI-Mittelwerte zur Szene 18. 
 <p>Öffnen Sie <code>burgwald_muster_10km.Rproj</code> in RStudio. Prüfen Sie mit <code>getwd()</code>, dass der Projektordner das Arbeitsverzeichnis ist. Führen Sie anschließend <code>01_start.R</code> oder die Analyseskripte in dieser Reihenfolge aus.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"scripts/13_muster_10km.R"</span>)</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"scripts/14_corine_signaturen.R"</span>)</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"scripts/15_corine_js_suche.R"</span>)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"scripts/15_corine_js_suche.R"</span>)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"scripts/16_corine_zusammensetzung.R"</span>)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Das Skript umkodiert die CORINE-Klassen anhand der Legendentabelle, berechnet die fünf NDVI-Raster und bildet das gemeinsame Szenengitter. Für jede Szene werden SHDI, AI, H, U, Waldanteil, Datenabdeckung und die fünf NDVI-Mittel gespeichert. Die Zufallsauswahl mit <code>set.seed(42)</code> wird vor diesen Vergleichen gezogen.</p>
 <p>Die PCA wird aus den fünf Szenenmittelwerten gebildet. Alle Werte haben dieselbe Einheit. Das Skript zentriert die Spalten und verwendet <code>scale. = FALSE</code>. Für die euklidische Suche dient die erste zufällig gezogene Szene, ID 18, als Referenz. Das Skript speichert außerdem die verwendeten R- und Paketversionen in <code>sessionInfo.txt</code>.</p>
 <p>Skript 14 liest das lokale CORINE-Eingangsraster unabhängig von der Sentinel-Aufbereitung. Es zählt innerhalb derselben 100 Fenster die Vierer-Nachbarschaften mit <code>comat::get_coma()</code>. <code>classes = codes</code> legt die sieben Klassen für jedes Fenster fest. Daraus erzeugt <code>get_cove(ordered = FALSE, normalization = "pdf")</code> jeweils die 28 Komponenten der Signatur. Die CSV-Ausgaben enthalten auch alle Nulleinträge. Die ursprüngliche Tabelle und die normierten Vektoren bleiben dadurch getrennt nachlesbar.</p>
@@ -964,18 +1025,30 @@ Abbildung&nbsp;10: Euklidische Distanz der fünf NDVI-Mittelwerte zur Szene 18. 
 <td>Beitrag jedes Klassenpaares zur Divergenz gegenüber der Referenz.</td>
 </tr>
 <tr class="even">
+<td><code>corine_komposition_signaturen.csv</code></td>
+<td>Sieben Klassenanteile je Szene als eigenständige Signatur.</td>
+</tr>
+<tr class="odd">
+<td><code>corine_komposition_vergleich.csv</code>, <code>corine_komposition_befund.csv</code></td>
+<td>Beide Suchränge, Rangkorrelation und Überschneidung der fünf nächsten Treffer.</td>
+</tr>
+<tr class="even">
+<td><code>corine_komposition_paar.csv</code></td>
+<td>Nach dem dokumentierten Kriterium gewähltes Paar mit gleichen Klassenanteilen.</td>
+</tr>
+<tr class="odd">
 <td><code>beispielszenen.csv</code></td>
 <td>Die sechs zufällig gezogenen Beispiele mit ihren Werten.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>pca_szenen.csv</code>, <code>pca_ladungen.csv</code>, <code>pca_varianz.csv</code></td>
 <td>Punktkoordinaten, Ladungen und erklärte Varianz.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>aehnlichkeit.csv</code></td>
 <td>Nach euklidischer Distanz zur Referenz geordnete Szenen.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>*.png</code></td>
 <td>Die im Hauptreiter erläuterten Abbildungen.</td>
 </tr>

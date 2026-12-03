@@ -98,6 +98,7 @@ with zipfile.ZipFile(ROOT/'assets/burgwald_muster_10km.zip') as z:
             raise SystemExit('Incomplete 10-km teaching project: '+name)
     for name in ('scripts/13_muster_10km.R', 'scripts/14_corine_signaturen.R',
                  'scripts/15_corine_js_suche.R', 'scripts/muster_funktionen.R',
+                 'scripts/16_corine_zusammensetzung.R',
                  'tools/prepare_muster_10km.py'):
         if z.read(prefix+name) != (ROOT/name).read_bytes():
             raise SystemExit('Stale 10-km project source: '+name)
@@ -137,6 +138,11 @@ with zipfile.ZipFile(ROOT/'assets/burgwald_muster_10km.zip') as z:
     selected = list(csv.DictReader(io.StringIO(z.read(prefix+'output/muster_10km/corine_js_beispiele.csv').decode())))
     if [int(r['szene_id']) for r in selected] != [18, 8, 14]:
         raise SystemExit('Unexpected reference, nearest scene or smallest maximum-distance scene')
+    pair = list(csv.DictReader(io.StringIO(z.read(prefix+'output/muster_10km/corine_komposition_paar.csv').decode())))[0]
+    if (int(pair['szene_a']), int(pair['szene_b'])) != (46, 48) or float(pair['d_klassen']) != 0:
+        raise SystemExit('Unexpected matched composition pair')
+    if abs(float(pair['d_nachbarschaft']) - 0.0246287205220338) > 1e-12:
+        raise SystemExit('Matched composition pair lost its neighbourhood difference')
 print('PASS: 10-km project, complete source files, raster support and random sample')
 print('PASS: 100 CORINE signatures, shared class pairs, pair counts and normalization')
 print('PASS: CORINE JS search, reference and divergence/distance convention')
