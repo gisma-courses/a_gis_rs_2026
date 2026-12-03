@@ -17,11 +17,11 @@ execute:
 
 ## Gebiet und Klimadaten
 
-Installation: [00_install_packages.R](../../scripts/00_install_packages.R).
+Installation: [00_kurspakete_installieren.R](../../scripts/00_kurspakete_installieren.R).
 
 Legen Sie in QGIS `data/klima_aoi.gpkg` mit einem Polygon in Hessen oder Nordrhein-Westfalen an. Wählen Sie einen zusammenhängenden Ausschnitt mit ungefähr 100 km Kantenlänge. Dieses Gebiet ist größer als die Sentinel-AOI aus Block 1; verwenden Sie eine eigene Datei.
 
-Laden Sie [08_klima_segmentieren.R](../../scripts/08_klima_segmentieren.R) nach `scripts/`. Die Pakete installieren Sie mit `block <- 2` in `00_install_packages.R`. Führen Sie das Skript abschnittsweise aus:
+Laden Sie [block2_09_klima_regionen.R](../../scripts/block2_09_klima_regionen.R) nach `scripts/`. Die Pakete installieren Sie mit `block <- 2` in `00_kurspakete_installieren.R`. Führen Sie das Skript abschnittsweise aus:
 
 1. **Gebiet:** Die AOI wird nach EPSG:25832 transformiert. Das Zielgitter hat 1 km Rasterweite.
 2. **Daten:** `geodata` lädt die zwölf monatlichen Temperaturmittel aus [WorldClim 2.1](https://www.worldclim.org/data/worldclim21.html). Sie gelten für 1970–2000 und sind in Grad Celsius angegeben. Die Bänder werden nach Monatsnummer geordnet, gemeinsam bilinear auf das Zielgitter projiziert und auf die AOI begrenzt. Ausgewertet werden nur Zellen mit zwölf gültigen Werten.

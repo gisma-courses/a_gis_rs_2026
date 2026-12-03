@@ -2,7 +2,7 @@
 
 ### Daten übernehmen
 
-Laden Sie den Datenordner der [EON2026-Materialien zu Machine Learning](https://github.com/earth-observation-network/EON2026/tree/main/block4_machineLearning) und verwenden Sie aus `ML_AOA.qmd` den Abschnitt **Case Study 2: Modelling the Leaf Area Index**. Benötigt werden `trainingsites_LAI.gpkg` sowie `sentinel_uniwald.grd` einschließlich der zugehörigen Rasterdatendatei. Übernehmen Sie die Eingangsdaten in Ihr Projekt. Das Beispiel liegt im Marburger Universitätswald.
+Das [Block-3-Projekt](../../assets/block3_lai.zip) enthält die originalen EON-Eingaben `trainingsites_LAI.gpkg` sowie `sentinel_uniwald.grd` und `sentinel_uniwald.gri` im Ordner `data/`. Öffnen Sie `block3_lai.Rproj`. Die Skripte `block3_01_lai_daten_und_modell.R`, `block3_02_lai_raeumlich_validieren.R` und `block3_03_lai_anwendungsbereich.R` führen die folgenden Arbeitsaufträge aus. Quelle ist [Case Study 2 der EON2026-Materialien](https://github.com/earth-observation-network/EON2026/tree/main/block4_machineLearning). Das Beispiel liegt im Marburger Universitätswald.
 
 Lesen Sie die LAI-Referenzen mit `sf`, den Prädiktorstack mit `terra`. Prüfen Sie CRS, räumliche Überdeckung, Zahl der Referenzen und verfügbare Prädiktorbänder. Halten Sie Mess- und Aufnahmezeitpunkt sowie die Messmethode fest, soweit sie im Quelldatensatz dokumentiert sind. Fehlende Angaben werden als fehlend ausgewiesen.
 

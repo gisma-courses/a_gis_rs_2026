@@ -7,7 +7,7 @@ dir.create(tmp)
 unzip('assets/landscape_metrics_2024_original.zip', exdir = tmp)
 setwd(file.path(tmp, 'eon2024-exercises-main'))
 stopifnot(file.exists('eon2024-exercises.Rproj'))
-source(file.path(repo, 'scripts/07_landschaftsmuster.R'))
+source(file.path(repo, 'scripts/block2_zusatz_landscape_metrics_2024.R'))
 t <- read.csv('output/muster/kennwerte.csv')
 stopifnot(nrow(t) == 8, all(c('r1', 'r9', 'lc_small2') %in% t$variante))
 a <- t[t$variante == 'original', ]

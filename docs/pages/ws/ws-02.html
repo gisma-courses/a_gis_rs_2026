@@ -17,7 +17,7 @@ div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
   width: 0.8em;
-  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
   vertical-align: middle;
 }
 /* CSS for syntax highlighting */
@@ -330,11 +330,11 @@ window.Quarto = {
 
 <div class="quarto-title-meta">
 
-    
-  
-    
+
+
+
   </div>
-  
+
 
 
 </header>
@@ -358,12 +358,12 @@ window.Quarto = {
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">CDSE</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Earth Search</a></li></ul>
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
-<p>Installation: <a href="../../scripts/00_install_packages.R">00_install_packages.R</a>.</p>
+<p>Installation: <a href="../../scripts/00_kurspakete_installieren.R">00_kurspakete_installieren.R</a>.</p>
 <p>Die technische Grundlage ist der <a href="https://github.com/gisma/LV-19-d19-006-25-R/blob/main/src/S1_observation/01-2_get_cdse-sentinel-data.R">CDSE-Abruf aus dem aktuellen Kursrepository</a>. Die Lehrfassung übernimmt STAC-Suche und CDSE-Abruf, verwendet Ihr eigenes Gebiet und berechnet den NDVI anschließend lokal. Der große Projekt-Setup des Repositories wird dafür nicht benötigt.</p>
 <p>Laden Sie beide Skripte in den Ordner <code>scripts/</code> Ihres bestehenden RStudio-Projekts:</p>
 <ul>
-<li><a href="../../scripts/02_sentinel_abruf.R" download="02_sentinel_abruf.R">02_sentinel_abruf.R</a></li>
-<li><a href="../../scripts/03_ndvi_reihe.R" download="03_ndvi_reihe.R">03_ndvi_reihe.R</a></li>
+<li><a href="../../scripts/block1_02_sentinel_cdse.R" download="block1_02_sentinel_cdse.R">block1_02_sentinel_cdse.R</a></li>
+<li><a href="../../scripts/block1_04_ndvi_berechnen.R" download="block1_04_ndvi_berechnen.R">block1_04_ndvi_berechnen.R</a></li>
 </ul>
 <p>Benötigt werden QGIS, RStudio und die R-Pakete <code>sf</code>, <code>terra</code>, <code>rstac</code>, <code>dplyr</code> und <code>CDSE</code>. Installieren Sie fehlende Pakete vor der Sitzung über die Konsole:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">"sf"</span>, <span class="st">"terra"</span>, <span class="st">"rstac"</span>, <span class="st">"dplyr"</span>, <span class="st">"CDSE"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -419,7 +419,7 @@ CDSE_SECRET=Ihr_Client_Secret</code></pre>
 </section>
 <section id="verbindung-im-abrufskript-verwenden" class="level4">
 <h4 class="anchored" data-anchor-id="verbindung-im-abrufskript-verwenden">5. Verbindung im Abrufskript verwenden</h4>
-<p>Der folgende Abschnitt ist bereits in <code>02_sentinel_abruf.R</code> enthalten:</p>
+<p>Der folgende Abschnitt ist bereits in <code>block1_02_sentinel_cdse.R</code> enthalten:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>client <span class="ot">&lt;-</span> CDSE<span class="sc">::</span><span class="fu">GetOAuthClient</span>(</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">id =</span> <span class="fu">Sys.getenv</span>(<span class="st">"CDSE_ID"</span>),</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">secret =</span> <span class="fu">Sys.getenv</span>(<span class="st">"CDSE_SECRET"</span>)</span>
@@ -434,12 +434,12 @@ CDSE_SECRET=Ihr_Client_Secret</code></pre>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
 <p>Earth Search von Element 84 bietet einen öffentlichen STAC-Katalog. Die Suchergebnisse verweisen auf Sentinel-2-L2A-Bänder als Cloud-Optimized GeoTIFFs. Das Skript liest räumliche Ausschnitte direkt aus diesen Dateien und verarbeitet sie lokal. Der Zugriff auf diese öffentlichen HTTPS-Dateien benötigt keine persönlichen Zugangsdaten. <a href="https://github.com/Element84/earth-search">Anbieter und Katalog</a>, <a href="https://registry.opendata.aws/sentinel-2-l2a-cogs/">Sentinel-COGs</a></p>
-<p>Laden Sie <a href="../../scripts/02_sentinel_earthsearch.R">02_sentinel_earthsearch.R</a> und <a href="../../scripts/03_ndvi_reihe.R">03_ndvi_reihe.R</a> in <code>scripts/</code>. Benötigt werden <code>sf</code>, <code>terra</code>, <code>rstac</code> und <code>dplyr</code>.</p>
+<p>Laden Sie <a href="../../scripts/block1_03_sentinel_earth_search.R">block1_03_sentinel_earth_search.R</a> und <a href="../../scripts/block1_04_ndvi_berechnen.R">block1_04_ndvi_berechnen.R</a> in <code>scripts/</code>. Benötigt werden <code>sf</code>, <code>terra</code>, <code>rstac</code> und <code>dplyr</code>.</p>
 <ol type="1">
 <li>Führen Sie nach dem Anlegen Ihrer AOI die Abschnitte 1–3 aus. Das Skript speichert <code>data/stac_treffer_earthsearch.rds</code>, schreibt <code>output/aufnahmekandidaten_earthsearch.csv</code> und schlägt einen Sommertag je Jahr vor. Die Auswahl bearbeiten Sie in <code>data/auswahl.csv</code>.</li>
 <li>Führen Sie die Abschnitte 4–5 mit <code>anzahl_abrufe &lt;- 1</code> aus. Die vier Reflexionsbänder werden anhand der STAC-Metadaten skaliert. Bereits angewandte BOA-Offsets werden berücksichtigt. SCL wird mit nächstem Nachbarn auf das gemeinsame 10-m-Gitter übertragen. <code>dataMask</code> kennzeichnet Pixel, für die alle fünf Eingangsbänder vorliegen und SCL größer als null ist.</li>
 <li>Prüfen Sie den ersten Ausschnitt in RGB und SCL. Mit <code>anzahl_abrufe &lt;- Inf</code> liest Abschnitt 5 anschließend die gesamte Auswahl. Bei überlappenden Szenen werden vollständig verfügbare Pixel nach aufsteigender Szenenbewölkung übernommen. Die Szenen-IDs, Bandadressen und Skalierungsangaben stehen im jeweiligen <code>.tif.rds</code>-Manifest.</li>
-<li>Führen Sie danach Skript 03 aus. Bandfolge, Dateinamen und gemeinsame Auswertungsmaske entsprechen dem nachfolgend beschriebenen Ablauf.</li>
+<li>Führen Sie danach das NDVI-Skript aus. Bandfolge, Dateinamen und gemeinsame Auswertungsmaske entsprechen dem nachfolgend beschriebenen Ablauf.</li>
 </ol>
 <p>Die Katalogbewölkung beschreibt die ganze Szene. Sie ersetzt die Bildkontrolle über Ihrer AOI. Die Verfügbarkeit historischer Szenen prüfen Sie anhand der Suchergebnisse. Der Anbieter weist auf eine pausierte historische Nachlieferung hin. <a href="https://registry.opendata.aws/sentinel-2-l2a-cogs/">Datenangebot und Aktualisierung</a></p>
 </div>
@@ -568,12 +568,12 @@ CDSE_SECRET=Ihr_Client_Secret</code></pre>
 </section>
 <section id="aus-den-aufnahmen-eine-ndvi-reihe-berechnen" class="level3">
 <h3 class="anchored" data-anchor-id="aus-den-aufnahmen-eine-ndvi-reihe-berechnen">4 · Aus den Aufnahmen eine NDVI-Reihe berechnen</h3>
-<p>Öffnen Sie <code>03_ndvi_reihe.R</code>. Führen Sie die Abschnitte 1 und 2 aus. Das Skript prüft, ob alle ausgewählten Aufnahmen vorhanden sind und dasselbe Rastergitter besitzen.</p>
+<p>Öffnen Sie <code>block1_04_ndvi_berechnen.R</code>. Führen Sie die Abschnitte 1 und 2 aus. Das Skript prüft, ob alle ausgewählten Aufnahmen vorhanden sind und dasselbe Rastergitter besitzen.</p>
 <p>Die Berechnung lautet:</p>
 <p><span class="math display">\[
 NDVI = \frac{B08-B04}{B08+B04}
 \]</span></p>
-<p>Vor der Auswertung werden ungültige Daten und bestimmte SCL-Klassen ausgeschlossen. In der Vorlage bleiben Vegetation, unbewachsene Flächen, Wasser und unklassifizierte Pixel erhalten; Wolken, Wolkenschatten, Schnee und weitere ausgeschlossene Klassen werden zu <code>NA</code>. Die Klassen stehen in <code>data/qualitaetsmaske.csv</code>; Skript 03 legt die Datei beim ersten Lauf an. Skript 05 liest dieselbe Datei. Ändern Sie die Maske dort und führen Sie danach Skript 03, 05 und die weiteren Auswertungen erneut aus. Die visuelle Bildprüfung bleibt erforderlich.</p>
+<p>Vor der Auswertung werden ungültige Daten und bestimmte SCL-Klassen ausgeschlossen. In der Vorlage bleiben Vegetation, unbewachsene Flächen, Wasser und unklassifizierte Pixel erhalten; Wolken, Wolkenschatten, Schnee und weitere ausgeschlossene Klassen werden zu <code>NA</code>. Die Klassen stehen in <code>data/qualitaetsmaske.csv</code>; das NDVI-Skript legt die Datei beim ersten Lauf an. das Skript zur Datenabdeckung liest dieselbe Datei. Ändern Sie die Maske dort und führen Sie danach die NDVI-Berechnung, die Datenabdeckungsprüfung und die weiteren Auswertungen erneut aus. Die visuelle Bildprüfung bleibt erforderlich.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">read.csv</span>(<span class="st">"data/qualitaetsmaske.csv"</span>)</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Vorgabe in der Spalte scl: 4, 5, 6, 7</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Das Skript berechnet einen NDVI pro Datum, begrenzt ihn auf Ihr Polygon und schreibt die Ergebnisse nach <code>output/ndvi/</code>. Zusätzlich entstehen <code>output/ndvi_reihe.tif</code> und <code>output/ndvi_banddaten.csv</code>. Die CSV ordnet jedem Band sein tatsächliches Aufnahmedatum zu.</p>
@@ -638,7 +638,7 @@ NDVI = \frac{B08-B04}{B08+B04}
     anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
-        if (clz.startsWith('code-annotation-')) {                     
+        if (clz.startsWith('code-annotation-')) {
           return true;
         }
       }
@@ -658,11 +658,11 @@ NDVI = \frac{B08-B04}{B08+B04}
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
         button.setAttribute("data-bs-title", "Copied!");
-        tooltip = new bootstrap.Tooltip(button, 
-          { trigger: "manual", 
+        tooltip = new bootstrap.Tooltip(button,
+          { trigger: "manual",
             customClass: "code-copy-button-tooltip",
             offset: [0, -8]});
-        tooltip.show();    
+        tooltip.show();
       }
       setTimeout(function() {
         if (tooltip) {
@@ -744,7 +744,7 @@ NDVI = \frac{B08-B04}{B08+B04}
       if (onUntriggerFn) {
         config.onUntrigger = onUntriggerFn;
       }
-      window.tippy(el, config); 
+      window.tippy(el, config);
     }
     const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
     for (var i=0; i<noterefs.length; i++) {
@@ -819,7 +819,7 @@ NDVI = \frac{B08-B04}{B08+B04}
       tippyHover(xref, undefined, function(instance) {
         instance.disable();
         let url = xref.getAttribute('href');
-        let hash = undefined; 
+        let hash = undefined;
         if (url.startsWith('#')) {
           hash = url;
         } else {
@@ -847,7 +847,7 @@ NDVI = \frac{B08-B04}{B08+B04}
               if (note !== null) {
                 const html = processXRef(id, note);
                 instance.setContent(html);
-              } 
+              }
             }).finally(() => {
               instance.enable();
               instance.show();
@@ -871,7 +871,7 @@ NDVI = \frac{B08-B04}{B08+B04}
               }
               const html = processXRef(null, note);
               instance.setContent(html);
-            } 
+            }
           }).finally(() => {
             instance.enable();
             instance.show();
@@ -911,7 +911,7 @@ NDVI = \frac{B08-B04}{B08+B04}
               height = bottom - top;
             }
             if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
+              // cook up a div (if necessary) and position it
               let div = window.document.getElementById("code-annotation-line-highlight");
               if (div === null) {
                 div = window.document.createElement("div");

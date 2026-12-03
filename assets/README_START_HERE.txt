@@ -2,7 +2,7 @@ Mikroklima-Warmup – Einstieg ohne Programmiererfahrung
 
 1. Archive.zip entpacken.
 2. microclimate_beginner.Rproj in RStudio öffnen.
-3. Fehlende Pakete mit scripts/00_install_packages.R installieren.
+3. Fehlende Pakete mit scripts/00_kurspakete_installieren.R installieren.
 4. scripts/microclimate_warmup_minimal.R öffnen und blockweise mit Strg+Enter ausführen.
 5. Karte und Fehlertabelle liegen unter output/warmup/; die interaktive Karte erscheint im Viewer.
 

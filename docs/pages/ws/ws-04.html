@@ -17,7 +17,7 @@ div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
   width: 0.8em;
-  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
   vertical-align: middle;
 }
 </style>
@@ -266,11 +266,11 @@ ul.task-list li input[type="checkbox"] {
 
 <div class="quarto-title-meta">
 
-    
-  
-    
+
+
+
   </div>
-  
+
 
 
 </header>
@@ -279,7 +279,7 @@ ul.task-list li input[type="checkbox"] {
 <p><a href="../../pages/kapitel/burgwald-regionen.html#sitzung-04">Zum Kapitelabschnitt „Sitzung 4 · Landschaftsregionen im Burgwald“</a>.</p>
 <section id="sitzung-04" class="level2">
 <h2 class="anchored" data-anchor-id="sitzung-04">Sitzung 4 · Landschaftsregionen im Burgwald</h2>
-<p><a href="../../assets/burgwald_regionalisierung.zip"><strong>Burgwald-RStudio-Projekt herunterladen</strong></a>. Entpacken Sie das ZIP und öffnen Sie <code>burgwald_regionalisierung.Rproj</code>. In <code>output/</code> liegen die berechneten Karten und Tabellen. <code>01_start.R</code> berechnet die Sentinel-Ergebnisse aus Block 1 neu, <code>02_regionalisierung.R</code> die Ergebnisse für WS04–06. Die Übungen aus der letzten Sitzung stehen im <a href="../../pages/kapitel/burgwald-regionen.html#landscape-metrics">Nachtrag</a>.</p>
+<p><a href="../../assets/block2_landschaftsmuster.zip"><strong>Burgwald-RStudio-Projekt herunterladen</strong></a>. Entpacken Sie das ZIP und öffnen Sie <code>block2_landschaftsmuster.Rproj</code>. In <code>output/</code> liegen die berechneten Karten und Tabellen. <code>01_start.R</code> berechnet den Mustervergleich im 10×10-km-Ausschnitt, <code>02_regionalisierung.R</code> die Ergebnisse für WS04–06. <code>sentinelbasis_neuberechnen.R</code> erneuert bei Bedarf die Sentinel-Basis aus Block 1. Die Übungen aus der letzten Sitzung stehen im <a href="../../pages/kapitel/burgwald-regionen.html#landscape-metrics">Nachtrag</a>.</p>
 <section id="wo-lohnt-sich-eine-kartierung-von-wald-offenland-übergängen" class="level3">
 <h3 class="anchored" data-anchor-id="wo-lohnt-sich-eine-kartierung-von-wald-offenland-übergängen">Wo lohnt sich eine Kartierung von Wald-Offenland-Übergängen?</h3>
 <p>Ein Fenster mit viel Wald kann einen kompakten Bestand oder viele durch Offenland getrennte Waldteile enthalten. Für die Planung einer Begehung brauchen wir deshalb neben dem Waldanteil auch die Lage der Übergänge.</p>
@@ -288,7 +288,7 @@ ul.task-list li input[type="checkbox"] {
 <h4 class="anchored" data-anchor-id="den-unterschied-an-zwei-fenstern-ermitteln">Den Unterschied an zwei Fenstern ermitteln</h4>
 <ol type="1">
 <li>Öffnen Sie <code>clc5.tif</code> aus <code>output/landschaftsregionen/250m/</code> und <code>fenster_wald.gpkg</code> aus <code>output/regionenvergleich/250m/</code>. Markieren Sie die beiden Flächen mit <code>im_fensterpaar</code>. Lesen Sie Waldanteil, Hauptwaldtyp und Waldranddichte ab. Zeigen Sie in der Karte, an welchen Grenzen der Unterschied in der Kantendichte entsteht.</li>
-<li>Im Skript <a href="../../scripts/11_burgwald_landschaftsregionen.R">11_burgwald_landschaftsregionen.R</a> zählt <code>landscapemetrics</code> die Kanten zwischen Wald und Nichtwald innerhalb vollständiger 250-m-Fenster. Der Fensterrand zählt nicht mit. Die Waldranddichte (ED) gibt diese Kantenlänge pro Hektar an. Mit den festen Fenstern haben beide Flächen dieselbe Bezugsgröße.</li>
+<li>Im Skript <a href="../../scripts/block2_06_landschaftsregionen.R">block2_06_landschaftsregionen.R</a> zählt <code>landscapemetrics</code> die Kanten zwischen Wald und Nichtwald innerhalb vollständiger 250-m-Fenster. Der Fensterrand zählt nicht mit. Die Waldranddichte (ED) gibt diese Kantenlänge pro Hektar an. Mit den festen Fenstern haben beide Flächen dieselbe Bezugsgröße.</li>
 </ol>
 </section>
 <section id="aus-fenstern-zusammenhängende-regionen-bilden" class="level4">
@@ -327,7 +327,7 @@ ul.task-list li input[type="checkbox"] {
     anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
-        if (clz.startsWith('code-annotation-')) {                     
+        if (clz.startsWith('code-annotation-')) {
           return true;
         }
       }
@@ -347,11 +347,11 @@ ul.task-list li input[type="checkbox"] {
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
         button.setAttribute("data-bs-title", "Copied!");
-        tooltip = new bootstrap.Tooltip(button, 
-          { trigger: "manual", 
+        tooltip = new bootstrap.Tooltip(button,
+          { trigger: "manual",
             customClass: "code-copy-button-tooltip",
             offset: [0, -8]});
-        tooltip.show();    
+        tooltip.show();
       }
       setTimeout(function() {
         if (tooltip) {
@@ -433,7 +433,7 @@ ul.task-list li input[type="checkbox"] {
       if (onUntriggerFn) {
         config.onUntrigger = onUntriggerFn;
       }
-      window.tippy(el, config); 
+      window.tippy(el, config);
     }
     const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
     for (var i=0; i<noterefs.length; i++) {
@@ -508,7 +508,7 @@ ul.task-list li input[type="checkbox"] {
       tippyHover(xref, undefined, function(instance) {
         instance.disable();
         let url = xref.getAttribute('href');
-        let hash = undefined; 
+        let hash = undefined;
         if (url.startsWith('#')) {
           hash = url;
         } else {
@@ -536,7 +536,7 @@ ul.task-list li input[type="checkbox"] {
               if (note !== null) {
                 const html = processXRef(id, note);
                 instance.setContent(html);
-              } 
+              }
             }).finally(() => {
               instance.enable();
               instance.show();
@@ -560,7 +560,7 @@ ul.task-list li input[type="checkbox"] {
               }
               const html = processXRef(null, note);
               instance.setContent(html);
-            } 
+            }
           }).finally(() => {
             instance.enable();
             instance.show();
@@ -600,7 +600,7 @@ ul.task-list li input[type="checkbox"] {
               height = bottom - top;
             }
             if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
+              // cook up a div (if necessary) and position it
               let div = window.document.getElementById("code-annotation-line-highlight");
               if (div === null) {
                 div = window.document.createElement("div");

@@ -42,7 +42,7 @@ Nachbarn auf 10 m übertragen. Für jedes Szenenprofil werden nur die an
 allen fünf Terminen gültigen Pixel verwendet. Der Anteil wird ausgewiesen.
 Die fünf Aufnahmen sind Einzelbeobachtungen im Juni beziehungsweise August.
 
-Vorbereitung: tools/prepare_muster_10km.py; Analyse: scripts/13_muster_10km.R
-und scripts/14_corine_signaturen.R.
+Vorbereitung: tools/prepare_muster_10km.py; Analyse: scripts/block2_01_muster_und_ndvi.R
+und scripts/block2_02_corine_signaturen.R.
 Methodengrundlage: Jakub Nowosad, EON Summer School 2024.
 https://jakubnowosad.com/eon2024/

@@ -4,13 +4,13 @@
 
 Bearbeiten Sie nach [Worksheet 02](../kapitel/burgwald-daten.qmd#sitzung-02) die beiden folgenden Exkurse. Verwenden Sie Ihr bestehendes Projekt und dieselbe Aufnahmekombination. Ein weiterer Download von Satellitendaten ist dafür nicht erforderlich.
 
-**Reihenfolge:** zuerst die Pixelzählung mit Skript 05, dann die Zeitreihenanalyse mit Skript 04. Die Nummern der Skripte entsprechen ihrer Ergänzung zum Projekt; beide lesen ihre Eingaben selbst ein.
+**Reihenfolge:** zuerst `block1_05_datenabdeckung_pruefen.R`, dann `block1_06_zeitreihe_beschreiben.R`. Beide lesen die vorbereiteten Sentinel-Ergebnisse aus `output/`.
 
 Gezählt und analysiert werden die **fünf ausgewählten Sommertermine**. Die Ergebnisse beschreiben diese Auswahl. Daraus ergibt sich keine allgemeine Wolkenhäufigkeit über den Burgwald.
 
 ::: {.callout-note title="Exkurs 1 · Gültige, bewölkte und fehlende Beobachtungen zählen" collapse="true"}
 
-Laden Sie [05_pixel_counts.R](../../scripts/05_pixel_counts.R){download="05_pixel_counts.R"} in `scripts/` und führen Sie es aus. Es verwendet die abgerufenen Bänder SCL und dataMask sowie die Rot-/NIR-Werte. Ein Pixel wird an jedem Termin genau einer der folgenden Kategorien zugeordnet:
+Laden Sie [block1_05_datenabdeckung_pruefen.R](../../scripts/block1_05_datenabdeckung_pruefen.R){download="block1_05_datenabdeckung_pruefen.R"} in `scripts/` und führen Sie es aus. Es verwendet die abgerufenen Bänder SCL und dataMask sowie die Rot-/NIR-Werte. Ein Pixel wird an jedem Termin genau einer der folgenden Kategorien zugeordnet:
 
 | Ausgabeband | Zählregel pro Termin |
 |---|---|
@@ -45,7 +45,7 @@ Zusätzlich erzeugt `beobachtungs_anteile.tif` zwei Prozentwerte mit unterschied
 
 Nutzen Sie die bereits berechneten NDVI-Raster. Falls Exkurs 1 keine an allen Terminen gültigen Pixel ergibt, dokumentieren Sie diese Einschränkung; die gemeinsame Zeitreihenanalyse kann dann mit dieser Auswahl nicht berechnet werden. Die fünf geladenen Sommertage sind die Beobachtungen dieser Analyse. Die weiteren Treffer des STAC-Katalogs sind zunächst nur Metadaten und werden hier nicht als zusätzliche Beobachtungen verwendet.
 
-Laden Sie [04_zeitreihe_addon.R](../../scripts/04_zeitreihe_addon.R){download="04_zeitreihe_addon.R"} in Ihren Ordner `scripts/`. Das Skript liest die Ergebnisse aus Worksheet 02 selbst ein. Führen Sie es abschnittsweise aus.
+Laden Sie [block1_06_zeitreihe_beschreiben.R](../../scripts/block1_06_zeitreihe_beschreiben.R){download="block1_06_zeitreihe_beschreiben.R"} in Ihren Ordner `scripts/`. Das Skript liest die Ergebnisse aus Worksheet 02 selbst ein. Führen Sie es abschnittsweise aus.
 
 #### 1 · Änderungen zwischen den Beobachtungen untersuchen
 
@@ -90,7 +90,7 @@ Anschließend wird jeweils ein Aufnahmetermin ausgelassen und die Steigung erneu
 
 Geben Sie die größte Zu- und Abnahme mit Datumspaar, die vollständige Steigung und die Spannweite der Auslassungsprüfung an. Markieren Sie je eine räumliche Zu- und Abnahme in der Differenzkarte. Nennen Sie für eine vermutete Ursache eine zusätzliche Aufnahme, mit der sich diese prüfen lässt.
 
-Speichern Sie den untersuchten Stand der `data/auswahl.csv` zusammen mit Ihrer Auswertung. Nach einer Änderung der Bildauswahl führen Sie zuerst Skript 03 und anschließend das Add-on erneut aus.
+Speichern Sie den untersuchten Stand der `data/auswahl.csv` zusammen mit Ihrer Auswertung. Nach einer Änderung der Bildauswahl führen Sie zuerst das NDVI-Skript und anschließend das Add-on erneut aus.
 
 :::
 

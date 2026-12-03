@@ -17,7 +17,7 @@ div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
   width: 0.8em;
-  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
   vertical-align: middle;
 }
 </style>
@@ -265,11 +265,11 @@ ul.task-list li input[type="checkbox"] {
 
 <div class="quarto-title-meta">
 
-    
-  
-    
+
+
+
   </div>
-  
+
 
 
 </header>
@@ -277,9 +277,9 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="gebiet-und-klimadaten" class="level2">
 <h2 class="anchored" data-anchor-id="gebiet-und-klimadaten">Gebiet und Klimadaten</h2>
-<p>Installation: <a href="../../scripts/00_install_packages.R">00_install_packages.R</a>.</p>
+<p>Installation: <a href="../../scripts/00_kurspakete_installieren.R">00_kurspakete_installieren.R</a>.</p>
 <p>Legen Sie in QGIS <code>data/klima_aoi.gpkg</code> mit einem Polygon in Hessen oder Nordrhein-Westfalen an. Wählen Sie einen zusammenhängenden Ausschnitt mit ungefähr 100 km Kantenlänge. Dieses Gebiet ist größer als die Sentinel-AOI aus Block 1; verwenden Sie eine eigene Datei.</p>
-<p>Laden Sie <a href="../../scripts/08_klima_segmentieren.R">08_klima_segmentieren.R</a> nach <code>scripts/</code>. Die Pakete installieren Sie mit <code>block &lt;- 2</code> in <code>00_install_packages.R</code>. Führen Sie das Skript abschnittsweise aus:</p>
+<p>Laden Sie <a href="../../scripts/block2_09_klima_regionen.R">block2_09_klima_regionen.R</a> nach <code>scripts/</code>. Die Pakete installieren Sie mit <code>block &lt;- 2</code> in <code>00_kurspakete_installieren.R</code>. Führen Sie das Skript abschnittsweise aus:</p>
 <ol type="1">
 <li><strong>Gebiet:</strong> Die AOI wird nach EPSG:25832 transformiert. Das Zielgitter hat 1 km Rasterweite.</li>
 <li><strong>Daten:</strong> <code>geodata</code> lädt die zwölf monatlichen Temperaturmittel aus <a href="https://www.worldclim.org/data/worldclim21.html">WorldClim 2.1</a>. Sie gelten für 1970–2000 und sind in Grad Celsius angegeben. Die Bänder werden nach Monatsnummer geordnet, gemeinsam bilinear auf das Zielgitter projiziert und auf die AOI begrenzt. Ausgewertet werden nur Zellen mit zwölf gültigen Werten.</li>
@@ -351,7 +351,7 @@ ul.task-list li input[type="checkbox"] {
     anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
-        if (clz.startsWith('code-annotation-')) {                     
+        if (clz.startsWith('code-annotation-')) {
           return true;
         }
       }
@@ -371,11 +371,11 @@ ul.task-list li input[type="checkbox"] {
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
         button.setAttribute("data-bs-title", "Copied!");
-        tooltip = new bootstrap.Tooltip(button, 
-          { trigger: "manual", 
+        tooltip = new bootstrap.Tooltip(button,
+          { trigger: "manual",
             customClass: "code-copy-button-tooltip",
             offset: [0, -8]});
-        tooltip.show();    
+        tooltip.show();
       }
       setTimeout(function() {
         if (tooltip) {
@@ -457,7 +457,7 @@ ul.task-list li input[type="checkbox"] {
       if (onUntriggerFn) {
         config.onUntrigger = onUntriggerFn;
       }
-      window.tippy(el, config); 
+      window.tippy(el, config);
     }
     const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
     for (var i=0; i<noterefs.length; i++) {
@@ -532,7 +532,7 @@ ul.task-list li input[type="checkbox"] {
       tippyHover(xref, undefined, function(instance) {
         instance.disable();
         let url = xref.getAttribute('href');
-        let hash = undefined; 
+        let hash = undefined;
         if (url.startsWith('#')) {
           hash = url;
         } else {
@@ -560,7 +560,7 @@ ul.task-list li input[type="checkbox"] {
               if (note !== null) {
                 const html = processXRef(id, note);
                 instance.setContent(html);
-              } 
+              }
             }).finally(() => {
               instance.enable();
               instance.show();
@@ -584,7 +584,7 @@ ul.task-list li input[type="checkbox"] {
               }
               const html = processXRef(null, note);
               instance.setContent(html);
-            } 
+            }
           }).finally(() => {
             instance.enable();
             instance.show();
@@ -624,7 +624,7 @@ ul.task-list li input[type="checkbox"] {
               height = bottom - top;
             }
             if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
+              // cook up a div (if necessary) and position it
               let div = window.document.getElementById("code-annotation-line-highlight");
               if (div === null) {
                 div = window.document.createElement("div");

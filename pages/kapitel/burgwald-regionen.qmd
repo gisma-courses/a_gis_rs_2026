@@ -19,6 +19,9 @@ execute:
   echo: true
 ---
 
+[**Block 2 als RStudio-Projekt herunterladen**](../../assets/block2_landschaftsmuster.zip). ZIP vollständig entpacken, `block2_landschaftsmuster.Rproj` öffnen und `01_start.R` ausführen. Daten, Skripte und berechnete Ergebnisse liegen im Projekt.
+
+
 Das Kapitel beginnt mit kategorialen und kontinuierlichen Mustern im 10 × 10 km großen Burgwald-Kontext. Die Beispiele nach Jakub Nowosad verbinden Karten, Szenen und XY-Plots. Die Sitzungen 4–6 schließen mit der Regionalisierung an.
 
 {{< include _ws-04-nachtrag.qmd >}}

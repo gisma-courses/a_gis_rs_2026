@@ -18,6 +18,9 @@ execute:
   echo: true
 ---
 
+[**Block 1 als RStudio-Projekt herunterladen**](../../assets/block1_daten_vegetation.zip). ZIP vollständig entpacken, `block1_daten_vegetation.Rproj` öffnen und `01_start.R` ausführen. Daten, Skripte und berechnete Ergebnisse liegen im Projekt.
+
+
 Die Sitzungen 1–3 führen vom R-Projekt über den Sentinel-Abruf zum Flächenvergleich. Die Aufgaben werden im selben Burgwald-Projekt bearbeitet.
 
 Zum Skripteinstieg stehen das [Mikroklima-Warmup](../microclimate_warmup_reader.qmd) und die [zugehörigen Folien](../../slides/microclimate_warmup_models_revealjs.qmd) bereit.

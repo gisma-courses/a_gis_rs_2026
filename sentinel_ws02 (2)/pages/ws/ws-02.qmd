@@ -46,14 +46,14 @@ Die vorbereiteten Ausschnitte im Burgwald-Projekt wurden über Earth Search / El
 
 #### CDSE
 
-Installation: [00_install_packages.R](../../scripts/00_install_packages.R).
+Installation: [00_kurspakete_installieren.R](../../scripts/00_kurspakete_installieren.R).
 
 Die technische Grundlage ist der [CDSE-Abruf aus dem aktuellen Kursrepository](https://github.com/gisma/LV-19-d19-006-25-R/blob/main/src/S1_observation/01-2_get_cdse-sentinel-data.R). Die Lehrfassung übernimmt STAC-Suche und CDSE-Abruf, verwendet Ihr eigenes Gebiet und berechnet den NDVI anschließend lokal. Der große Projekt-Setup des Repositories wird dafür nicht benötigt.
 
 Laden Sie beide Skripte in den Ordner `scripts/` Ihres bestehenden RStudio-Projekts:
 
-- [02_sentinel_abruf.R](../../scripts/02_sentinel_abruf.R){download="02_sentinel_abruf.R"}
-- [03_ndvi_reihe.R](../../scripts/03_ndvi_reihe.R){download="03_ndvi_reihe.R"}
+- [block1_02_sentinel_cdse.R](../../scripts/block1_02_sentinel_cdse.R){download="block1_02_sentinel_cdse.R"}
+- [block1_04_ndvi_berechnen.R](../../scripts/block1_04_ndvi_berechnen.R){download="block1_04_ndvi_berechnen.R"}
 
 Benötigt werden QGIS, RStudio und die R-Pakete `sf`, `terra`, `rstac`, `dplyr` und `CDSE`. Installieren Sie fehlende Pakete vor der Sitzung über die Konsole:
 
@@ -117,7 +117,7 @@ readRenviron(path.expand("~/.Renviron"))
 
 #### 5. Verbindung im Abrufskript verwenden
 
-Der folgende Abschnitt ist bereits in `02_sentinel_abruf.R` enthalten:
+Der folgende Abschnitt ist bereits in `block1_02_sentinel_cdse.R` enthalten:
 
 ```r
 client <- CDSE::GetOAuthClient(
@@ -138,12 +138,12 @@ Die Menüfolge und die Hinweise zum Secret sind in der [offiziellen CDSE-Anleitu
 
 Earth Search von Element 84 bietet einen öffentlichen STAC-Katalog. Die Suchergebnisse verweisen auf Sentinel-2-L2A-Bänder als Cloud-Optimized GeoTIFFs. Das Skript liest räumliche Ausschnitte direkt aus diesen Dateien und verarbeitet sie lokal. Der Zugriff auf diese öffentlichen HTTPS-Dateien benötigt keine persönlichen Zugangsdaten. [Anbieter und Katalog](https://github.com/Element84/earth-search), [Sentinel-COGs](https://registry.opendata.aws/sentinel-2-l2a-cogs/)
 
-Laden Sie [02_sentinel_earthsearch.R](../../scripts/02_sentinel_earthsearch.R) und [03_ndvi_reihe.R](../../scripts/03_ndvi_reihe.R) in `scripts/`. Benötigt werden `sf`, `terra`, `rstac` und `dplyr`.
+Laden Sie [block1_03_sentinel_earth_search.R](../../scripts/block1_03_sentinel_earth_search.R) und [block1_04_ndvi_berechnen.R](../../scripts/block1_04_ndvi_berechnen.R) in `scripts/`. Benötigt werden `sf`, `terra`, `rstac` und `dplyr`.
 
 1. Führen Sie nach dem Anlegen Ihrer AOI die Abschnitte 1–3 aus. Das Skript speichert `data/stac_treffer_earthsearch.rds`, schreibt `output/aufnahmekandidaten_earthsearch.csv` und schlägt einen Sommertag je Jahr vor. Die Auswahl bearbeiten Sie in `data/auswahl.csv`.
 2. Führen Sie die Abschnitte 4–5 mit `anzahl_abrufe <- 1` aus. Die vier Reflexionsbänder werden anhand der STAC-Metadaten skaliert. Bereits angewandte BOA-Offsets werden berücksichtigt. SCL wird mit nächstem Nachbarn auf das gemeinsame 10-m-Gitter übertragen. `dataMask` kennzeichnet Pixel, für die alle fünf Eingangsbänder vorliegen und SCL größer als null ist.
 3. Prüfen Sie den ersten Ausschnitt in RGB und SCL. Mit `anzahl_abrufe <- Inf` liest Abschnitt 5 anschließend die gesamte Auswahl. Bei überlappenden Szenen werden vollständig verfügbare Pixel nach aufsteigender Szenenbewölkung übernommen. Die Szenen-IDs, Bandadressen und Skalierungsangaben stehen im jeweiligen `.tif.rds`-Manifest.
-4. Führen Sie danach Skript 03 aus. Bandfolge, Dateinamen und gemeinsame Auswertungsmaske entsprechen dem nachfolgend beschriebenen Ablauf.
+4. Führen Sie danach das NDVI-Skript aus. Bandfolge, Dateinamen und gemeinsame Auswertungsmaske entsprechen dem nachfolgend beschriebenen Ablauf.
 
 Die Katalogbewölkung beschreibt die ganze Szene. Sie ersetzt die Bildkontrolle über Ihrer AOI. Die Verfügbarkeit historischer Szenen prüfen Sie anhand der Suchergebnisse. Der Anbieter weist auf eine pausierte historische Nachlieferung hin. [Datenangebot und Aktualisierung](https://registry.opendata.aws/sentinel-2-l2a-cogs/)
 
@@ -226,7 +226,7 @@ Beide Wege verarbeiten jeweils einen Tag und können überlappende Kacheln zusam
 
 ### 4 · Aus den Aufnahmen eine NDVI-Reihe berechnen
 
-Öffnen Sie `03_ndvi_reihe.R`. Führen Sie die Abschnitte 1 und 2 aus. Das Skript prüft, ob alle ausgewählten Aufnahmen vorhanden sind und dasselbe Rastergitter besitzen.
+Öffnen Sie `block1_04_ndvi_berechnen.R`. Führen Sie die Abschnitte 1 und 2 aus. Das Skript prüft, ob alle ausgewählten Aufnahmen vorhanden sind und dasselbe Rastergitter besitzen.
 
 Die Berechnung lautet:
 
@@ -234,7 +234,7 @@ $$
 NDVI = \frac{B08-B04}{B08+B04}
 $$
 
-Vor der Auswertung werden ungültige Daten und bestimmte SCL-Klassen ausgeschlossen. In der Vorlage bleiben Vegetation, unbewachsene Flächen, Wasser und unklassifizierte Pixel erhalten; Wolken, Wolkenschatten, Schnee und weitere ausgeschlossene Klassen werden zu `NA`. Die Klassen stehen in `data/qualitaetsmaske.csv`; Skript 03 legt die Datei beim ersten Lauf an. Skript 05 liest dieselbe Datei. Ändern Sie die Maske dort und führen Sie danach Skript 03, 05 und die weiteren Auswertungen erneut aus. Die visuelle Bildprüfung bleibt erforderlich.
+Vor der Auswertung werden ungültige Daten und bestimmte SCL-Klassen ausgeschlossen. In der Vorlage bleiben Vegetation, unbewachsene Flächen, Wasser und unklassifizierte Pixel erhalten; Wolken, Wolkenschatten, Schnee und weitere ausgeschlossene Klassen werden zu `NA`. Die Klassen stehen in `data/qualitaetsmaske.csv`; das NDVI-Skript legt die Datei beim ersten Lauf an. das Skript zur Datenabdeckung liest dieselbe Datei. Ändern Sie die Maske dort und führen Sie danach die NDVI-Berechnung, die Datenabdeckungsprüfung und die weiteren Auswertungen erneut aus. Die visuelle Bildprüfung bleibt erforderlich.
 
 ```r
 read.csv("data/qualitaetsmaske.csv")

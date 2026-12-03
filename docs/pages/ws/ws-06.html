@@ -17,7 +17,7 @@ div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
   width: 0.8em;
-  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
   vertical-align: middle;
 }
 </style>
@@ -266,11 +266,11 @@ ul.task-list li input[type="checkbox"] {
 
 <div class="quarto-title-meta">
 
-    
-  
-    
+
+
+
   </div>
-  
+
 
 
 </header>
@@ -282,7 +282,7 @@ ul.task-list li input[type="checkbox"] {
 <p>Die Landschaftsregionen aus <a href="../../pages/kapitel/burgwald-regionen.html#sitzung-04">Worksheet 04</a> beschreiben Waldanteil und Waldranddichte. Die NDVI-Regionen aus <a href="../../pages/kapitel/burgwald-regionen.html#sitzung-05">Worksheet 05</a> gruppieren ähnliche Beobachtungen. Jetzt vergleichen wir, welche der Grenzen einen NDVI-Unterschied im Wald räumlich erfasst.</p>
 <section id="vergleich-am-selben-kalendertag" class="level3">
 <h3 class="anchored" data-anchor-id="vergleich-am-selben-kalendertag">Vergleich am selben Kalendertag</h3>
-<p>Öffnen Sie im <a href="../../assets/burgwald_regionalisierung.zip">Burgwald-Projekt</a> den Ordner <code>output/regionenvergleich/250m/</code>. <a href="../../scripts/12_burgwald_regionen_vergleichen.R">Skript 12</a> zieht den NDVI vom 29.06.2018 vom NDVI des 29.06.2019 ab. Die Werte beziehen sich jeweils auf die gleichen gültigen und als Wald kartierten Pixel. Der gleiche Kalendertag verringert Unterschiede durch die Sommerphase. Witterung, Phänologie und Bildbedingungen können zwischen den Jahren variieren.</p>
+<p>Öffnen Sie im <a href="../../assets/block2_landschaftsmuster.zip">Burgwald-Projekt</a> den Ordner <code>output/regionenvergleich/250m/</code>. <a href="../../scripts/block2_08_regionen_vergleichen.R">Skript zum Regionenvergleich</a> zieht den NDVI vom 29.06.2018 vom NDVI des 29.06.2019 ab. Die Werte beziehen sich jeweils auf die gleichen gültigen und als Wald kartierten Pixel. Der gleiche Kalendertag verringert Unterschiede durch die Sommerphase. Witterung, Phänologie und Bildbedingungen können zwischen den Jahren variieren.</p>
 <ol type="1">
 <li><strong>Fensterpaar.</strong> Vergleichen Sie <code>fensterpaar.csv</code> mit der Karte aus WS04. Das Paar hat denselben dominanten Waldtyp, höchstens zehn Prozentpunkte Unterschied im Waldanteil und möglichst unterschiedliche Waldranddichte. Das Skript wählt nach diesen Kriterien und der Zahl gültiger Pixel. Wie unterscheiden sich die mittleren NDVI-Differenzen? Prüfen Sie, wie groß der Unterschied gegenüber der Streuung innerhalb der Fenster ist. Ziehen Sie dafür auch <code>fenster_wald.csv</code> heran.</li>
 <li><strong>Grenzen.</strong> Suchen Sie in <code>abgrenzungen.png</code> eine Stelle, an der die Ergebnisse der beiden Ansätze auseinanderliegen. Stützen Sie sich auf <code>regionen_wald.csv</code> für die Mittelwerte und auf <code>abgrenzungen.csv</code> für Segmentzahl und innere Streuung. Alle vier Abgrenzungen werden auf derselben Schnittmenge gültiger Waldpixel ausgewertet. Prüfen Sie dieselbe Stelle in RGB und SCL. Vergleichen Sie insbesondere, ob der Unterschied bei Grenzen aus dem Ausgangsbild sichtbar bleibt.</li>
@@ -293,7 +293,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="weiterführende-anwendungen" class="level4">
 <h4 class="anchored" data-anchor-id="weiterführende-anwendungen">Weiterführende Anwendungen</h4>
 <p>Prüfen Sie bei Bedarf in <code>fenster_wald.csv</code>, ob die beiden Fenster auch im Mittel ähnlich hoch liegen. Die Höhe <code>hoehe_wald_m</code> stammt aus einem Oberflächenmodell mit rund 30 m Rasterweite. Für eine weitergehende Hypothese wären zum Beispiel Hanglage und Bodeneigenschaften fachlich näher am Wasserhaushalt.</p>
-<p>Wer Waldanteil und Waldranddichte auf einer anderen Skala prüfen will, setzt in Skript 11 und 12 <code>fenster_m &lt;- 500L</code>, führt beide Skripte erneut aus und vergleicht dieselbe Stelle. Für räumliche Textur jenseits der beiden Kennwerte lassen sich Nachbarschaftssignaturen auf gemeinsamen Bezugsflächen vergleichen. Das <a href="https://github.com/gisma-courses/gi-modules/tree/master/content/post/2022-02-16-change-detection-assessing-the-numbers">Change-Detection-Beispiel</a> nutzt dafür zwei vergleichbar klassifizierte Karten. Die Jensen-Shannon-Distanz misst dort einen Unterschied zwischen Signaturen. <a href="../../pages/ws/ws-06-klima.html">Alternative zur Prüfung von Klimaregionen</a></p>
+<p>Wer Waldanteil und Waldranddichte auf einer anderen Skala prüfen will, setzt in den Skripten zur Landschaftsregionalisierung und zum Regionenvergleich <code>fenster_m &lt;- 500L</code>, führt beide Skripte erneut aus und vergleicht dieselbe Stelle. Für räumliche Textur jenseits der beiden Kennwerte lassen sich Nachbarschaftssignaturen auf gemeinsamen Bezugsflächen vergleichen. Das <a href="https://github.com/gisma-courses/gi-modules/tree/master/content/post/2022-02-16-change-detection-assessing-the-numbers">Change-Detection-Beispiel</a> nutzt dafür zwei vergleichbar klassifizierte Karten. Die Jensen-Shannon-Distanz misst dort einen Unterschied zwischen Signaturen. <a href="../../pages/ws/ws-06-klima.html">Alternative zur Prüfung von Klimaregionen</a></p>
 
 
 </section>
@@ -325,7 +325,7 @@ ul.task-list li input[type="checkbox"] {
     anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
-        if (clz.startsWith('code-annotation-')) {                     
+        if (clz.startsWith('code-annotation-')) {
           return true;
         }
       }
@@ -345,11 +345,11 @@ ul.task-list li input[type="checkbox"] {
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
         button.setAttribute("data-bs-title", "Copied!");
-        tooltip = new bootstrap.Tooltip(button, 
-          { trigger: "manual", 
+        tooltip = new bootstrap.Tooltip(button,
+          { trigger: "manual",
             customClass: "code-copy-button-tooltip",
             offset: [0, -8]});
-        tooltip.show();    
+        tooltip.show();
       }
       setTimeout(function() {
         if (tooltip) {
@@ -431,7 +431,7 @@ ul.task-list li input[type="checkbox"] {
       if (onUntriggerFn) {
         config.onUntrigger = onUntriggerFn;
       }
-      window.tippy(el, config); 
+      window.tippy(el, config);
     }
     const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
     for (var i=0; i<noterefs.length; i++) {
@@ -506,7 +506,7 @@ ul.task-list li input[type="checkbox"] {
       tippyHover(xref, undefined, function(instance) {
         instance.disable();
         let url = xref.getAttribute('href');
-        let hash = undefined; 
+        let hash = undefined;
         if (url.startsWith('#')) {
           hash = url;
         } else {
@@ -534,7 +534,7 @@ ul.task-list li input[type="checkbox"] {
               if (note !== null) {
                 const html = processXRef(id, note);
                 instance.setContent(html);
-              } 
+              }
             }).finally(() => {
               instance.enable();
               instance.show();
@@ -558,7 +558,7 @@ ul.task-list li input[type="checkbox"] {
               }
               const html = processXRef(null, note);
               instance.setContent(html);
-            } 
+            }
           }).finally(() => {
             instance.enable();
             instance.show();
@@ -598,7 +598,7 @@ ul.task-list li input[type="checkbox"] {
               height = bottom - top;
             }
             if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
+              // cook up a div (if necessary) and position it
               let div = window.document.getElementById("code-annotation-line-highlight");
               if (div === null) {
                 div = window.document.createElement("div");

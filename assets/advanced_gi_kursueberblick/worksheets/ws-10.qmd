@@ -31,7 +31,7 @@ Verwenden Sie die selbst abgerufenen Sentinel-Aufnahmen aus Worksheet 02 und den
 
 1. Wählen Sie in der Differenzkarte eine zusammenhängende Fläche mit auffälliger NDVI-Änderung. Speichern Sie das Polygon und das Datumspaar. Geben Sie die mittlere Änderung auf gemeinsamen gültigen Pixeln und deren Zellzahl an.
 2. Prüfen Sie dieselbe Fläche in RGB, SCL und NDVI an beiden Terminen. Dokumentieren Sie Wolken, Schatten, fehlende Daten und den Tag im Jahr. Verwerfen Sie Kandidaten, die bereits durch Bildstörungen erklärt werden.
-3. Laden Sie einen zusätzlichen, möglichst wolkenarmen Sommertag aus einem der beiden Vergleichsjahre. Die reguläre `auswahl.csv` bleibt bei genau einem Datum pro Jahr: Verwenden Sie dafür eine Projektkopie und ersetzen Sie dort die betreffende Jahreszeile durch den zusätzlichen Termin. Führen Sie Skript 02, 03 und die Auswertung erneut aus.
+3. Laden Sie einen zusätzlichen, möglichst wolkenarmen Sommertag aus einem der beiden Vergleichsjahre. Die reguläre `auswahl.csv` bleibt bei genau einem Datum pro Jahr: Verwenden Sie dafür eine Projektkopie und ersetzen Sie dort die betreffende Jahreszeile durch den zusätzlichen Termin. Führen Sie den Datenabruf, die NDVI-Berechnung und die Auswertung erneut aus.
 4. Vergleichen Sie die beiden Datumskombinationen auf exakt derselben Schnittmenge gültiger Pixel aller drei Beobachtungen. Berechnen Sie die Flächenmittel aus den Einzelrastern erneut auf dieser gemeinsamen Maske. Sonst könnten eine neue Bildauswahl und eine geänderte Bezugsfläche gleichzeitig wirken.
 
 ### Ergebnis

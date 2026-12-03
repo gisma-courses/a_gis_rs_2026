@@ -36,7 +36,7 @@ install.packages("sf")
 
 ### 2 · Ein übersichtliches Skript anlegen
 
-Erstellen Sie über **File → New File → R Script** ein Skript und speichern Sie es als `scripts/01_burgwald_puffer.R`. Übernehmen Sie den folgenden Code und ergänzen Sie Name und Datum im Kopf.
+Erstellen Sie über **File → New File → R Script** ein Skript und speichern Sie es als `scripts/block1_01_gebiet_und_puffer.R`. Übernehmen Sie den folgenden Code und ergänzen Sie Name und Datum im Kopf.
 
 Der Aufbau bleibt einfach: **Header → Paket → Einstellungen → Daten → Verarbeitung → Ausgabe → Kontrolle.** Änderungen an Pfaden oder Parametern erfolgen gesammelt im Abschnitt „Einstellungen“.
 
@@ -135,7 +135,7 @@ Starten Sie R über **Session → Restart R** neu. Führen Sie das Skript anschl
 
 Geben Sie Ihren Projektordner mit dem kommentierten Skript und den beiden Ergebnisvarianten weiter. Ergänzen Sie eine kurze Datei `README.md` im Projektordner mit vier Angaben:
 
-- Projektdatei öffnen und anschließend `scripts/01_burgwald_puffer.R` ausführen.
+- Projektdatei öffnen und anschließend `scripts/block1_01_gebiet_und_puffer.R` ausführen.
 - Benötigtes Paket: `sf`; Internetzugang für den ersten Datenabruf.
 - Datenquelle und eigenes Abrufdatum.
 - Ihre Änderung, deren beobachtete Wirkung und gegebenenfalls verwendete KI-Hilfe.

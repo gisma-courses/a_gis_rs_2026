@@ -17,7 +17,7 @@ div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
   width: 0.8em;
-  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
   vertical-align: middle;
 }
 /* CSS for syntax highlighting */
@@ -317,9 +317,9 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <a class="flex-grow-1 no-decor" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <a class="flex-grow-1 no-decor" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
           <h1 class="quarto-secondary-nav-title">Burgwald · Daten und Vegetationssignale</h1>
-        </a>     
+        </a>
     </div>
   </nav>
 </header>
@@ -329,40 +329,40 @@ window.Quarto = {
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="../../">Advanced GI &amp; Fernerkundung</a> 
+      <a href="../../">Advanced GI &amp; Fernerkundung</a>
         <div class="sidebar-tools-main">
   <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
 </div>
     </div>
       </div>
-    <div class="sidebar-menu-container"> 
+    <div class="sidebar-menu-container">
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
+  <div class="sidebar-item-container">
   <a href="../../index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Start und Kursverlauf</span></a>
   </div>
 </li>
         <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
+  <div class="sidebar-item-container">
   <a href="../../pages/kapitel/burgwald-daten.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text">Burgwald · Daten und Vegetationssignale</span></a>
   </div>
 </li>
         <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
+  <div class="sidebar-item-container">
   <a href="../../pages/kapitel/burgwald-regionen.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Burgwald · Landschaftsmuster und Regionen</span></a>
   </div>
 </li>
         <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
+  <div class="sidebar-item-container">
   <a href="../../pages/kapitel/lai-vorhersage.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">LAI · Vorhersage und Gültigkeit</span></a>
   </div>
 </li>
         <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
+  <div class="sidebar-item-container">
   <a href="../../pages/kapitel/veraenderung-transfer.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Veränderung und Transfer</span></a>
   </div>
@@ -375,7 +375,7 @@ window.Quarto = {
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">Inhalt</h2>
-   
+
   <ul class="collapse">
   <li><a href="#sitzung-01" id="toc-sitzung-01" class="nav-link active" data-scroll-target="#sitzung-01">Sitzung 1 · Ein kleines R-Projekt</a></li>
   <li><a href="#sitzung-02" id="toc-sitzung-02" class="nav-link" data-scroll-target="#sitzung-02">Sitzung 2 · Sentinel-Daten und NDVI-Reihe</a></li>
@@ -397,16 +397,17 @@ window.Quarto = {
 
 <div class="quarto-title-meta">
 
-    
-  
-    
+
+
+
   </div>
-  
+
 
 
 </header>
 
 
+<p><a href="../../assets/block1_daten_vegetation.zip"><strong>Block 1 als RStudio-Projekt herunterladen</strong></a>. ZIP vollständig entpacken, <code>block1_daten_vegetation.Rproj</code> öffnen und <code>01_start.R</code> ausführen. Daten, Skripte und berechnete Ergebnisse liegen im Projekt.</p>
 <p>Die Sitzungen 1–3 führen vom R-Projekt über den Sentinel-Abruf zum Flächenvergleich. Die Aufgaben werden im selben Burgwald-Projekt bearbeitet.</p>
 <p>Zum Skripteinstieg stehen das <a href="../../pages/microclimate_warmup_reader.html">Mikroklima-Warmup</a> und die <a href="../../slides/microclimate_warmup_models_revealjs.html">zugehörigen Folien</a> bereit.</p>
 <section id="sitzung-01" class="level2">
@@ -463,7 +464,7 @@ window.Quarto = {
 </section>
 <section id="ein-übersichtliches-skript-anlegen" class="level3">
 <h3 class="anchored" data-anchor-id="ein-übersichtliches-skript-anlegen">2 · Ein übersichtliches Skript anlegen</h3>
-<p>Erstellen Sie über <strong>File → New File → R Script</strong> ein Skript und speichern Sie es als <code>scripts/01_burgwald_puffer.R</code>. Übernehmen Sie den folgenden Code und ergänzen Sie Name und Datum im Kopf.</p>
+<p>Erstellen Sie über <strong>File → New File → R Script</strong> ein Skript und speichern Sie es als <code>scripts/block1_01_gebiet_und_puffer.R</code>. Übernehmen Sie den folgenden Code und ergänzen Sie Name und Datum im Kopf.</p>
 <p>Der Aufbau bleibt einfach: <strong>Header → Paket → Einstellungen → Daten → Verarbeitung → Ausgabe → Kontrolle.</strong> Änderungen an Pfaden oder Parametern erfolgen gesammelt im Abschnitt „Einstellungen“.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ------------------------------------------------------------</span></span>
@@ -553,7 +554,7 @@ window.Quarto = {
 <h3 class="anchored" data-anchor-id="ergebnis">Ergebnis</h3>
 <p>Geben Sie Ihren Projektordner mit dem kommentierten Skript und den beiden Ergebnisvarianten weiter. Ergänzen Sie eine kurze Datei <code>README.md</code> im Projektordner mit vier Angaben:</p>
 <ul>
-<li>Projektdatei öffnen und anschließend <code>scripts/01_burgwald_puffer.R</code> ausführen.</li>
+<li>Projektdatei öffnen und anschließend <code>scripts/block1_01_gebiet_und_puffer.R</code> ausführen.</li>
 <li>Benötigtes Paket: <code>sf</code>; Internetzugang für den ersten Datenabruf.</li>
 <li>Datenquelle und eigenes Abrufdatum.</li>
 <li>Ihre Änderung, deren beobachtete Wirkung und gegebenenfalls verwendete KI-Hilfe.</li>
@@ -578,12 +579,12 @@ window.Quarto = {
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="" aria-current="page">CDSE</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Earth Search</a></li></ul>
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
-<p>Installation: <a href="../../scripts/00_install_packages.R">00_install_packages.R</a>.</p>
+<p>Installation: <a href="../../scripts/00_kurspakete_installieren.R">00_kurspakete_installieren.R</a>.</p>
 <p>Die technische Grundlage ist der <a href="https://github.com/gisma/LV-19-d19-006-25-R/blob/main/src/S1_observation/01-2_get_cdse-sentinel-data.R">CDSE-Abruf aus dem aktuellen Kursrepository</a>. Die Lehrfassung übernimmt STAC-Suche und CDSE-Abruf, verwendet Ihr eigenes Gebiet und berechnet den NDVI anschließend lokal. Der große Projekt-Setup des Repositories wird dafür nicht benötigt.</p>
 <p>Laden Sie beide Skripte in den Ordner <code>scripts/</code> Ihres bestehenden RStudio-Projekts:</p>
 <ul>
-<li><a href="../../scripts/02_sentinel_abruf.R" download="02_sentinel_abruf.R">02_sentinel_abruf.R</a></li>
-<li><a href="../../scripts/03_ndvi_reihe.R" download="03_ndvi_reihe.R">03_ndvi_reihe.R</a></li>
+<li><a href="../../scripts/block1_02_sentinel_cdse.R" download="block1_02_sentinel_cdse.R">block1_02_sentinel_cdse.R</a></li>
+<li><a href="../../scripts/block1_04_ndvi_berechnen.R" download="block1_04_ndvi_berechnen.R">block1_04_ndvi_berechnen.R</a></li>
 </ul>
 <p>Benötigt werden QGIS, RStudio und die R-Pakete <code>sf</code>, <code>terra</code>, <code>rstac</code>, <code>dplyr</code> und <code>CDSE</code>. Installieren Sie fehlende Pakete vor der Sitzung über die Konsole:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">"sf"</span>, <span class="st">"terra"</span>, <span class="st">"rstac"</span>, <span class="st">"dplyr"</span>, <span class="st">"CDSE"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -639,7 +640,7 @@ CDSE_SECRET=Ihr_Client_Secret</code></pre>
 </section>
 <section id="verbindung-im-abrufskript-verwenden" class="level4">
 <h4 class="anchored" data-anchor-id="verbindung-im-abrufskript-verwenden">5. Verbindung im Abrufskript verwenden</h4>
-<p>Der folgende Abschnitt ist bereits in <code>02_sentinel_abruf.R</code> enthalten:</p>
+<p>Der folgende Abschnitt ist bereits in <code>block1_02_sentinel_cdse.R</code> enthalten:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>client <span class="ot">&lt;-</span> CDSE<span class="sc">::</span><span class="fu">GetOAuthClient</span>(</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">id =</span> <span class="fu">Sys.getenv</span>(<span class="st">"CDSE_ID"</span>),</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">secret =</span> <span class="fu">Sys.getenv</span>(<span class="st">"CDSE_SECRET"</span>)</span>
@@ -654,12 +655,12 @@ CDSE_SECRET=Ihr_Client_Secret</code></pre>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
 <p>Earth Search von Element 84 bietet einen öffentlichen STAC-Katalog. Die Suchergebnisse verweisen auf Sentinel-2-L2A-Bänder als Cloud-Optimized GeoTIFFs. Das Skript liest räumliche Ausschnitte direkt aus diesen Dateien und verarbeitet sie lokal. Der Zugriff auf diese öffentlichen HTTPS-Dateien benötigt keine persönlichen Zugangsdaten. <a href="https://github.com/Element84/earth-search">Anbieter und Katalog</a>, <a href="https://registry.opendata.aws/sentinel-2-l2a-cogs/">Sentinel-COGs</a></p>
-<p>Laden Sie <a href="../../scripts/02_sentinel_earthsearch.R">02_sentinel_earthsearch.R</a> und <a href="../../scripts/03_ndvi_reihe.R">03_ndvi_reihe.R</a> in <code>scripts/</code>. Benötigt werden <code>sf</code>, <code>terra</code>, <code>rstac</code> und <code>dplyr</code>.</p>
+<p>Laden Sie <a href="../../scripts/block1_03_sentinel_earth_search.R">block1_03_sentinel_earth_search.R</a> und <a href="../../scripts/block1_04_ndvi_berechnen.R">block1_04_ndvi_berechnen.R</a> in <code>scripts/</code>. Benötigt werden <code>sf</code>, <code>terra</code>, <code>rstac</code> und <code>dplyr</code>.</p>
 <ol type="1">
 <li>Führen Sie nach dem Anlegen Ihrer AOI die Abschnitte 1–3 aus. Das Skript speichert <code>data/stac_treffer_earthsearch.rds</code>, schreibt <code>output/aufnahmekandidaten_earthsearch.csv</code> und schlägt einen Sommertag je Jahr vor. Die Auswahl bearbeiten Sie in <code>data/auswahl.csv</code>.</li>
 <li>Führen Sie die Abschnitte 4–5 mit <code>anzahl_abrufe &lt;- 1</code> aus. Die vier Reflexionsbänder werden anhand der STAC-Metadaten skaliert. Bereits angewandte BOA-Offsets werden berücksichtigt. SCL wird mit nächstem Nachbarn auf das gemeinsame 10-m-Gitter übertragen. <code>dataMask</code> kennzeichnet Pixel, für die alle fünf Eingangsbänder vorliegen und SCL größer als null ist.</li>
 <li>Prüfen Sie den ersten Ausschnitt in RGB und SCL. Mit <code>anzahl_abrufe &lt;- Inf</code> liest Abschnitt 5 anschließend die gesamte Auswahl. Bei überlappenden Szenen werden vollständig verfügbare Pixel nach aufsteigender Szenenbewölkung übernommen. Die Szenen-IDs, Bandadressen und Skalierungsangaben stehen im jeweiligen <code>.tif.rds</code>-Manifest.</li>
-<li>Führen Sie danach Skript 03 aus. Bandfolge, Dateinamen und gemeinsame Auswertungsmaske entsprechen dem nachfolgend beschriebenen Ablauf.</li>
+<li>Führen Sie danach das NDVI-Skript aus. Bandfolge, Dateinamen und gemeinsame Auswertungsmaske entsprechen dem nachfolgend beschriebenen Ablauf.</li>
 </ol>
 <p>Die Katalogbewölkung beschreibt die ganze Szene. Sie ersetzt die Bildkontrolle über Ihrer AOI. Die Verfügbarkeit historischer Szenen prüfen Sie anhand der Suchergebnisse. Der Anbieter weist auf eine pausierte historische Nachlieferung hin. <a href="https://registry.opendata.aws/sentinel-2-l2a-cogs/">Datenangebot und Aktualisierung</a></p>
 </div>
@@ -788,12 +789,12 @@ CDSE_SECRET=Ihr_Client_Secret</code></pre>
 </section>
 <section id="aus-den-aufnahmen-eine-ndvi-reihe-berechnen" class="level3">
 <h3 class="anchored" data-anchor-id="aus-den-aufnahmen-eine-ndvi-reihe-berechnen">4 · Aus den Aufnahmen eine NDVI-Reihe berechnen</h3>
-<p>Öffnen Sie <code>03_ndvi_reihe.R</code>. Führen Sie die Abschnitte 1 und 2 aus. Das Skript prüft, ob alle ausgewählten Aufnahmen vorhanden sind und dasselbe Rastergitter besitzen.</p>
+<p>Öffnen Sie <code>block1_04_ndvi_berechnen.R</code>. Führen Sie die Abschnitte 1 und 2 aus. Das Skript prüft, ob alle ausgewählten Aufnahmen vorhanden sind und dasselbe Rastergitter besitzen.</p>
 <p>Die Berechnung lautet:</p>
 <p><span class="math display">\[
 NDVI = \frac{B08-B04}{B08+B04}
 \]</span></p>
-<p>Vor der Auswertung werden ungültige Daten und bestimmte SCL-Klassen ausgeschlossen. In der Vorlage bleiben Vegetation, unbewachsene Flächen, Wasser und unklassifizierte Pixel erhalten; Wolken, Wolkenschatten, Schnee und weitere ausgeschlossene Klassen werden zu <code>NA</code>. Die Klassen stehen in <code>data/qualitaetsmaske.csv</code>; Skript 03 legt die Datei beim ersten Lauf an. Skript 05 liest dieselbe Datei. Ändern Sie die Maske dort und führen Sie danach Skript 03, 05 und die weiteren Auswertungen erneut aus. Die visuelle Bildprüfung bleibt erforderlich.</p>
+<p>Vor der Auswertung werden ungültige Daten und bestimmte SCL-Klassen ausgeschlossen. In der Vorlage bleiben Vegetation, unbewachsene Flächen, Wasser und unklassifizierte Pixel erhalten; Wolken, Wolkenschatten, Schnee und weitere ausgeschlossene Klassen werden zu <code>NA</code>. Die Klassen stehen in <code>data/qualitaetsmaske.csv</code>; das NDVI-Skript legt die Datei beim ersten Lauf an. das Skript zur Datenabdeckung liest dieselbe Datei. Ändern Sie die Maske dort und führen Sie danach die NDVI-Berechnung, die Datenabdeckungsprüfung und die weiteren Auswertungen erneut aus. Die visuelle Bildprüfung bleibt erforderlich.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">read.csv</span>(<span class="st">"data/qualitaetsmaske.csv"</span>)</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Vorgabe in der Spalte scl: 4, 5, 6, 7</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Das Skript berechnet einen NDVI pro Datum, begrenzt ihn auf Ihr Polygon und schreibt die Ergebnisse nach <code>output/ndvi/</code>. Zusätzlich entstehen <code>output/ndvi_reihe.tif</code> und <code>output/ndvi_banddaten.csv</code>. Die CSV ordnet jedem Band sein tatsächliches Aufnahmedatum zu.</p>
@@ -835,7 +836,7 @@ NDVI = \frac{B08-B04}{B08+B04}
 <section id="hausaufgabe" class="level3">
 <h3 class="anchored" data-anchor-id="hausaufgabe">Hausaufgabe</h3>
 <p>Bearbeiten Sie nach <a href="../../pages/kapitel/burgwald-daten.html#sitzung-02">Worksheet 02</a> die beiden folgenden Exkurse. Verwenden Sie Ihr bestehendes Projekt und dieselbe Aufnahmekombination. Ein weiterer Download von Satellitendaten ist dafür nicht erforderlich.</p>
-<p><strong>Reihenfolge:</strong> zuerst die Pixelzählung mit Skript 05, dann die Zeitreihenanalyse mit Skript 04. Die Nummern der Skripte entsprechen ihrer Ergänzung zum Projekt; beide lesen ihre Eingaben selbst ein.</p>
+<p><strong>Reihenfolge:</strong> zuerst <code>block1_05_datenabdeckung_pruefen.R</code>, dann <code>block1_06_zeitreihe_beschreiben.R</code>. Beide lesen die vorbereiteten Sentinel-Ergebnisse aus <code>output/</code>.</p>
 <p>Gezählt und analysiert werden die <strong>fünf ausgewählten Sommertermine</strong>. Die Ergebnisse beschreiben diese Auswahl. Daraus ergibt sich keine allgemeine Wolkenhäufigkeit über den Burgwald.</p>
 <div class="callout callout-style-default callout-note callout-titled" title="Exkurs 1 · Gültige, bewölkte und fehlende Beobachtungen zählen">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
@@ -849,7 +850,7 @@ NDVI = \frac{B08-B04}{B08+B04}
 </div>
 <div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Laden Sie <a href="../../scripts/05_pixel_counts.R" download="05_pixel_counts.R">05_pixel_counts.R</a> in <code>scripts/</code> und führen Sie es aus. Es verwendet die abgerufenen Bänder SCL und dataMask sowie die Rot-/NIR-Werte. Ein Pixel wird an jedem Termin genau einer der folgenden Kategorien zugeordnet:</p>
+<p>Laden Sie <a href="../../scripts/block1_05_datenabdeckung_pruefen.R" download="block1_05_datenabdeckung_pruefen.R">block1_05_datenabdeckung_pruefen.R</a> in <code>scripts/</code> und führen Sie es aus. Es verwendet die abgerufenen Bänder SCL und dataMask sowie die Rot-/NIR-Werte. Ein Pixel wird an jedem Termin genau einer der folgenden Kategorien zugeordnet:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -917,7 +918,7 @@ NDVI = \frac{B08-B04}{B08+B04}
 <div class="callout-body-container callout-body">
 <p><strong>Auswertung:</strong> Differenzen zwischen den Aufnahmen, lineare Steigung und Empfindlichkeit gegenüber einzelnen Terminen berechnen.</p>
 <p>Nutzen Sie die bereits berechneten NDVI-Raster. Falls Exkurs 1 keine an allen Terminen gültigen Pixel ergibt, dokumentieren Sie diese Einschränkung; die gemeinsame Zeitreihenanalyse kann dann mit dieser Auswahl nicht berechnet werden. Die fünf geladenen Sommertage sind die Beobachtungen dieser Analyse. Die weiteren Treffer des STAC-Katalogs sind zunächst nur Metadaten und werden hier nicht als zusätzliche Beobachtungen verwendet.</p>
-<p>Laden Sie <a href="../../scripts/04_zeitreihe_addon.R" download="04_zeitreihe_addon.R">04_zeitreihe_addon.R</a> in Ihren Ordner <code>scripts/</code>. Das Skript liest die Ergebnisse aus Worksheet 02 selbst ein. Führen Sie es abschnittsweise aus.</p>
+<p>Laden Sie <a href="../../scripts/block1_06_zeitreihe_beschreiben.R" download="block1_06_zeitreihe_beschreiben.R">block1_06_zeitreihe_beschreiben.R</a> in Ihren Ordner <code>scripts/</code>. Das Skript liest die Ergebnisse aus Worksheet 02 selbst ein. Führen Sie es abschnittsweise aus.</p>
 <section id="änderungen-zwischen-den-beobachtungen-untersuchen" class="level4">
 <h4 class="anchored" data-anchor-id="änderungen-zwischen-den-beobachtungen-untersuchen">1 · Änderungen zwischen den Beobachtungen untersuchen</h4>
 <p>Das Skript verwendet ausschließlich Pixel, die an allen Terminen gültig sind. Öffnen Sie <code>output/zeitreihe/zeitreihe_kennwerte.csv</code>.</p>
@@ -982,7 +983,7 @@ NDVI = \frac{B08-B04}{B08+B04}
 <section id="ergebnis-1" class="level4">
 <h4 class="anchored" data-anchor-id="ergebnis-1">Ergebnis</h4>
 <p>Geben Sie die größte Zu- und Abnahme mit Datumspaar, die vollständige Steigung und die Spannweite der Auslassungsprüfung an. Markieren Sie je eine räumliche Zu- und Abnahme in der Differenzkarte. Nennen Sie für eine vermutete Ursache eine zusätzliche Aufnahme, mit der sich diese prüfen lässt.</p>
-<p>Speichern Sie den untersuchten Stand der <code>data/auswahl.csv</code> zusammen mit Ihrer Auswertung. Nach einer Änderung der Bildauswahl führen Sie zuerst Skript 03 und anschließend das Add-on erneut aus.</p>
+<p>Speichern Sie den untersuchten Stand der <code>data/auswahl.csv</code> zusammen mit Ihrer Auswertung. Nach einer Änderung der Bildauswahl führen Sie zuerst das NDVI-Skript und anschließend das Add-on erneut aus.</p>
 </section>
 </div>
 </div>
@@ -1006,13 +1007,13 @@ NDVI = \frac{B08-B04}{B08+B04}
 <section id="datengrundlage" class="level3">
 <h3 class="anchored" data-anchor-id="datengrundlage">Datengrundlage</h3>
 <p>Verwenden Sie die fünf ausgewählten Sommeraufnahmen aus <a href="../../pages/kapitel/burgwald-daten.html#sitzung-02">Worksheet 02</a>, das RGB-Bild und die Qualitätsbänder. Wählen Sie innerhalb der AOI drei kleine, getrennte Vergleichsflächen: Wald, Offenland und eine im Bild auffällige Fläche. Der aktuelle Kartenhintergrund dient der Orientierung; die Landbedeckung am Aufnahmetag prüfen Sie im jeweiligen Sentinel-Bild.</p>
-<p>Falls Sie mit einer älteren Wald-AOI arbeiten, die kein Offenland enthält, legen Sie eine Kopie des Projekts an und erweitern Sie dort die AOI auf einen gemischten Ausschnitt mit höchstens 5 km Kantenlänge. Archivieren Sie den bisherigen Ordner <code>data/sentinel/</code> und führen Sie Skript 02 und 03 für das neue Gebiet erneut aus.</p>
+<p>Falls Sie mit einer älteren Wald-AOI arbeiten, die kein Offenland enthält, legen Sie eine Kopie des Projekts an und erweitern Sie dort die AOI auf einen gemischten Ausschnitt mit höchstens 5 km Kantenlänge. Archivieren Sie den bisherigen Ordner <code>data/sentinel/</code> und führen Sie den Datenabruf und die NDVI-Berechnung für das neue Gebiet erneut aus.</p>
 </section>
 <section id="vergleich-ausführen" class="level3">
 <h3 class="anchored" data-anchor-id="vergleich-ausführen">Vergleich ausführen</h3>
 <ol type="1">
 <li>Zeichnen Sie in QGIS drei Polygonobjekte in <code>data/vergleichsflaechen.gpkg</code>. Das Textfeld <code>typ</code> enthält genau einmal <code>wald</code>, <code>offenland</code> und <code>auffaellig</code>. Die Polygone müssen innerhalb Ihrer AOI liegen und mehrere 10-m-Zellen umfassen.</li>
-<li>Laden Sie <a href="../../scripts/06_indices_vergleichen.R">06_indices_vergleichen.R</a> nach <code>scripts/</code> und führen Sie es aus. Es vergleicht pro Fläche dieselben, an allen fünf Terminen gültigen Zellen.</li>
+<li>Laden Sie <a href="../../scripts/block1_07_ndvi_kndvi_vergleichen.R">block1_07_ndvi_kndvi_vergleichen.R</a> nach <code>scripts/</code> und führen Sie es aus. Es vergleicht pro Fläche dieselben, an allen fünf Terminen gültigen Zellen.</li>
 <li>Öffnen Sie <code>output/indices/kndvi_reihe.tif</code> und die NDVI-Reihe in QGIS. Verwenden Sie über alle Termine feste Skalen: NDVI −1 bis 1, kNDVI 0 bis 1. Vergleichen Sie für einen gemeinsamen Termin die Werte an denselben Zellpositionen.</li>
 </ol>
 <p>Die hier verwendete RBF-Variante lautet</p>
@@ -1031,7 +1032,7 @@ NDVI = \frac{B08-B04}{B08+B04}
 </section>
 <section id="weiter-mit-block-2" class="level3">
 <h3 class="anchored" data-anchor-id="weiter-mit-block-2">Weiter mit Block 2</h3>
-<p>Im <a href="../../assets/burgwald_regionalisierung.zip">Burgwald-RStudio-Projekt</a> sind fünf Sentinel-Aufnahmen, die Beispielpolygone und die NDVI-Reihe für den Wiedereinstieg enthalten. In <a href="../../pages/kapitel/burgwald-regionen.html#sitzung-04">Worksheet 04</a> vergleichen Sie zwei Flächen mit ähnlichem Waldanteil und unterschiedlicher Waldranddichte. Danach bilden Sie Regionen aus Landbedeckungsmustern und NDVI-Verläufen und vergleichen ihre Grenzen auf gemeinsamen Waldpixeln.</p>
+<p>Im <a href="../../assets/block2_landschaftsmuster.zip">Burgwald-RStudio-Projekt</a> sind fünf Sentinel-Aufnahmen, die Beispielpolygone und die NDVI-Reihe für den Wiedereinstieg enthalten. In <a href="../../pages/kapitel/burgwald-regionen.html#sitzung-04">Worksheet 04</a> vergleichen Sie zwei Flächen mit ähnlichem Waldanteil und unterschiedlicher Waldranddichte. Danach bilden Sie Regionen aus Landbedeckungsmustern und NDVI-Verläufen und vergleichen ihre Grenzen auf gemeinsamen Waldpixeln.</p>
 <p><a href="../../slides/block1_recap_revealjs.html">Rückblick und Übergang als Folien</a>.</p>
 <p><a href="../../slides/block1_recap_revealjs.html">Rückblick und Anschluss als Folien</a> · <a href="../../pages/kapitel/burgwald-regionen.html">Weiter zu Landschaftsmustern und Regionen</a></p>
 
@@ -1064,7 +1065,7 @@ NDVI = \frac{B08-B04}{B08+B04}
     anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
-        if (clz.startsWith('code-annotation-')) {                     
+        if (clz.startsWith('code-annotation-')) {
           return true;
         }
       }
@@ -1084,11 +1085,11 @@ NDVI = \frac{B08-B04}{B08+B04}
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
         button.setAttribute("data-bs-title", "Copied!");
-        tooltip = new bootstrap.Tooltip(button, 
-          { trigger: "manual", 
+        tooltip = new bootstrap.Tooltip(button,
+          { trigger: "manual",
             customClass: "code-copy-button-tooltip",
             offset: [0, -8]});
-        tooltip.show();    
+        tooltip.show();
       }
       setTimeout(function() {
         if (tooltip) {
@@ -1170,7 +1171,7 @@ NDVI = \frac{B08-B04}{B08+B04}
       if (onUntriggerFn) {
         config.onUntrigger = onUntriggerFn;
       }
-      window.tippy(el, config); 
+      window.tippy(el, config);
     }
     const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
     for (var i=0; i<noterefs.length; i++) {
@@ -1245,7 +1246,7 @@ NDVI = \frac{B08-B04}{B08+B04}
       tippyHover(xref, undefined, function(instance) {
         instance.disable();
         let url = xref.getAttribute('href');
-        let hash = undefined; 
+        let hash = undefined;
         if (url.startsWith('#')) {
           hash = url;
         } else {
@@ -1273,7 +1274,7 @@ NDVI = \frac{B08-B04}{B08+B04}
               if (note !== null) {
                 const html = processXRef(id, note);
                 instance.setContent(html);
-              } 
+              }
             }).finally(() => {
               instance.enable();
               instance.show();
@@ -1297,7 +1298,7 @@ NDVI = \frac{B08-B04}{B08+B04}
               }
               const html = processXRef(null, note);
               instance.setContent(html);
-            } 
+            }
           }).finally(() => {
             instance.enable();
             instance.show();
@@ -1337,7 +1338,7 @@ NDVI = \frac{B08-B04}{B08+B04}
               height = bottom - top;
             }
             if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
+              // cook up a div (if necessary) and position it
               let div = window.document.getElementById("code-annotation-line-highlight");
               if (div === null) {
                 div = window.document.createElement("div");
@@ -1462,7 +1463,7 @@ NDVI = \frac{B08-B04}{B08+B04}
   <div class="nav-page nav-page-previous">
       <a href="../../index.html" class="pagination-link" aria-label="Start und Kursverlauf">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Start und Kursverlauf</span>
-      </a>          
+      </a>
   </div>
   <div class="nav-page nav-page-next">
       <a href="../../pages/kapitel/burgwald-regionen.html" class="pagination-link" aria-label="Burgwald · Landschaftsmuster und Regionen">

@@ -71,16 +71,16 @@ for archive, project, additions in [
         'worksheets/ws-04.md': None,
         'worksheets/ws-05.md': None,
         'worksheets/ws-06.md': None,
-        'scripts/10_ndvi_segmentieren.R': ROOT/'scripts/10_ndvi_segmentieren.R',
-        'scripts/11_burgwald_landschaftsregionen.R': ROOT/'scripts/11_burgwald_landschaftsregionen.R',
-        'scripts/12_burgwald_regionen_vergleichen.R': ROOT/'scripts/12_burgwald_regionen_vergleichen.R',
+        'scripts/block2_07_ndvi_regionen.R': ROOT/'scripts/block2_07_ndvi_regionen.R',
+        'scripts/block2_06_landschaftsregionen.R': ROOT/'scripts/block2_06_landschaftsregionen.R',
+        'scripts/block2_08_regionen_vergleichen.R': ROOT/'scripts/block2_08_regionen_vergleichen.R',
         'output/regionenvergleich/250m/fenster_wald.gpkg': None,
         'output/regionenvergleich/250m/abgrenzungen.csv': None,
     }),
 ]:
     with zipfile.ZipFile(ROOT/'assets'/archive) as z:
         expected = {f'{project}.Rproj': None, '01_start.R': None,
-                    'scripts/02_sentinel_earthsearch.R': ROOT/'scripts/02_sentinel_earthsearch.R',
+                    'scripts/block1_03_sentinel_earth_search.R': ROOT/'scripts/block1_03_sentinel_earth_search.R',
                     'output/ndvi_reihe.tif': None, **additions}
         for name, source in expected.items():
             path = f'{project}/{name}'
@@ -96,10 +96,10 @@ with zipfile.ZipFile(ROOT/'assets/burgwald_muster_10km.zip') as z:
                  'lehrmaterial.pdf', 'data/muster_10km/corine_2018_100m.tif'):
         if prefix+name not in z.namelist():
             raise SystemExit('Incomplete 10-km teaching project: '+name)
-    for name in ('scripts/13_muster_10km.R', 'scripts/14_corine_signaturen.R',
-                 'scripts/15_corine_js_suche.R', 'scripts/muster_funktionen.R',
-                 'scripts/16_corine_zusammensetzung.R',
-                 'scripts/17_corine_skalen.R',
+    for name in ('scripts/block2_01_muster_und_ndvi.R', 'scripts/block2_02_corine_signaturen.R',
+                 'scripts/block2_03_corine_mustersuche.R', 'scripts/block2_hilfsfunktionen.R',
+                 'scripts/block2_04_klassen_und_nachbarschaften.R',
+                 'scripts/block2_05_skalen_vergleichen.R',
                  'tools/prepare_muster_10km.py'):
         if z.read(prefix+name) != (ROOT/name).read_bytes():
             raise SystemExit('Stale 10-km project source: '+name)

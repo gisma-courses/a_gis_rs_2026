@@ -17,7 +17,7 @@ div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
   width: 0.8em;
-  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
   vertical-align: middle;
 }
 </style>
@@ -295,11 +295,11 @@ window.Quarto = {
 
 <div class="quarto-title-meta">
 
-    
-  
-    
+
+
+
   </div>
-  
+
 
 
 </header>
@@ -311,13 +311,13 @@ window.Quarto = {
 <section id="datengrundlage" class="level3">
 <h3 class="anchored" data-anchor-id="datengrundlage">Datengrundlage</h3>
 <p>Verwenden Sie die fünf ausgewählten Sommeraufnahmen aus <a href="../../pages/kapitel/burgwald-daten.html#sitzung-02">Worksheet 02</a>, das RGB-Bild und die Qualitätsbänder. Wählen Sie innerhalb der AOI drei kleine, getrennte Vergleichsflächen: Wald, Offenland und eine im Bild auffällige Fläche. Der aktuelle Kartenhintergrund dient der Orientierung; die Landbedeckung am Aufnahmetag prüfen Sie im jeweiligen Sentinel-Bild.</p>
-<p>Falls Sie mit einer älteren Wald-AOI arbeiten, die kein Offenland enthält, legen Sie eine Kopie des Projekts an und erweitern Sie dort die AOI auf einen gemischten Ausschnitt mit höchstens 5 km Kantenlänge. Archivieren Sie den bisherigen Ordner <code>data/sentinel/</code> und führen Sie Skript 02 und 03 für das neue Gebiet erneut aus.</p>
+<p>Falls Sie mit einer älteren Wald-AOI arbeiten, die kein Offenland enthält, legen Sie eine Kopie des Projekts an und erweitern Sie dort die AOI auf einen gemischten Ausschnitt mit höchstens 5 km Kantenlänge. Archivieren Sie den bisherigen Ordner <code>data/sentinel/</code> und führen Sie den Datenabruf und die NDVI-Berechnung für das neue Gebiet erneut aus.</p>
 </section>
 <section id="vergleich-ausführen" class="level3">
 <h3 class="anchored" data-anchor-id="vergleich-ausführen">Vergleich ausführen</h3>
 <ol type="1">
 <li>Zeichnen Sie in QGIS drei Polygonobjekte in <code>data/vergleichsflaechen.gpkg</code>. Das Textfeld <code>typ</code> enthält genau einmal <code>wald</code>, <code>offenland</code> und <code>auffaellig</code>. Die Polygone müssen innerhalb Ihrer AOI liegen und mehrere 10-m-Zellen umfassen.</li>
-<li>Laden Sie <a href="../../scripts/06_indices_vergleichen.R">06_indices_vergleichen.R</a> nach <code>scripts/</code> und führen Sie es aus. Es vergleicht pro Fläche dieselben, an allen fünf Terminen gültigen Zellen.</li>
+<li>Laden Sie <a href="../../scripts/block1_07_ndvi_kndvi_vergleichen.R">block1_07_ndvi_kndvi_vergleichen.R</a> nach <code>scripts/</code> und führen Sie es aus. Es vergleicht pro Fläche dieselben, an allen fünf Terminen gültigen Zellen.</li>
 <li>Öffnen Sie <code>output/indices/kndvi_reihe.tif</code> und die NDVI-Reihe in QGIS. Verwenden Sie über alle Termine feste Skalen: NDVI −1 bis 1, kNDVI 0 bis 1. Vergleichen Sie für einen gemeinsamen Termin die Werte an denselben Zellpositionen.</li>
 </ol>
 <p>Die hier verwendete RBF-Variante lautet</p>
@@ -336,7 +336,7 @@ window.Quarto = {
 </section>
 <section id="weiter-mit-block-2" class="level3">
 <h3 class="anchored" data-anchor-id="weiter-mit-block-2">Weiter mit Block 2</h3>
-<p>Im <a href="../../assets/burgwald_regionalisierung.zip">Burgwald-RStudio-Projekt</a> sind fünf Sentinel-Aufnahmen, die Beispielpolygone und die NDVI-Reihe für den Wiedereinstieg enthalten. In <a href="../../pages/kapitel/burgwald-regionen.html#sitzung-04">Worksheet 04</a> vergleichen Sie zwei Flächen mit ähnlichem Waldanteil und unterschiedlicher Waldranddichte. Danach bilden Sie Regionen aus Landbedeckungsmustern und NDVI-Verläufen und vergleichen ihre Grenzen auf gemeinsamen Waldpixeln.</p>
+<p>Im <a href="../../assets/block2_landschaftsmuster.zip">Burgwald-RStudio-Projekt</a> sind fünf Sentinel-Aufnahmen, die Beispielpolygone und die NDVI-Reihe für den Wiedereinstieg enthalten. In <a href="../../pages/kapitel/burgwald-regionen.html#sitzung-04">Worksheet 04</a> vergleichen Sie zwei Flächen mit ähnlichem Waldanteil und unterschiedlicher Waldranddichte. Danach bilden Sie Regionen aus Landbedeckungsmustern und NDVI-Verläufen und vergleichen ihre Grenzen auf gemeinsamen Waldpixeln.</p>
 <p><a href="../../slides/block1_recap_revealjs.html">Rückblick und Übergang als Folien</a>.</p>
 
 
@@ -368,7 +368,7 @@ window.Quarto = {
     anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
-        if (clz.startsWith('code-annotation-')) {                     
+        if (clz.startsWith('code-annotation-')) {
           return true;
         }
       }
@@ -388,11 +388,11 @@ window.Quarto = {
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
         button.setAttribute("data-bs-title", "Copied!");
-        tooltip = new bootstrap.Tooltip(button, 
-          { trigger: "manual", 
+        tooltip = new bootstrap.Tooltip(button,
+          { trigger: "manual",
             customClass: "code-copy-button-tooltip",
             offset: [0, -8]});
-        tooltip.show();    
+        tooltip.show();
       }
       setTimeout(function() {
         if (tooltip) {
@@ -474,7 +474,7 @@ window.Quarto = {
       if (onUntriggerFn) {
         config.onUntrigger = onUntriggerFn;
       }
-      window.tippy(el, config); 
+      window.tippy(el, config);
     }
     const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
     for (var i=0; i<noterefs.length; i++) {
@@ -549,7 +549,7 @@ window.Quarto = {
       tippyHover(xref, undefined, function(instance) {
         instance.disable();
         let url = xref.getAttribute('href');
-        let hash = undefined; 
+        let hash = undefined;
         if (url.startsWith('#')) {
           hash = url;
         } else {
@@ -577,7 +577,7 @@ window.Quarto = {
               if (note !== null) {
                 const html = processXRef(id, note);
                 instance.setContent(html);
-              } 
+              }
             }).finally(() => {
               instance.enable();
               instance.show();
@@ -601,7 +601,7 @@ window.Quarto = {
               }
               const html = processXRef(null, note);
               instance.setContent(html);
-            } 
+            }
           }).finally(() => {
             instance.enable();
             instance.show();
@@ -641,7 +641,7 @@ window.Quarto = {
               height = bottom - top;
             }
             if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
+              // cook up a div (if necessary) and position it
               let div = window.document.getElementById("code-annotation-line-highlight");
               if (div === null) {
                 div = window.document.createElement("div");

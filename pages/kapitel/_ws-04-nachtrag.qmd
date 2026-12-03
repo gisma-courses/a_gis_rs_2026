@@ -6,7 +6,7 @@
 
 Eine Landschaft lässt sich als Karte betrachten und durch Zahlen beschreiben. Jakub Nowosad führt diesen Übergang in seinen EON-Materialien von Landschaftskennzahlen über informationstheoretische Maße zum Vergleich räumlicher Muster. Hier übertragen wir seine Beispiele auf den Burgwald. Jeder Punkt in den folgenden XY-Plots steht für einen geografisch festgelegten Ausschnitt. Die Zahl am Punkt bezeichnet dieselbe Szene in Karte, Tabelle und Skript. [Nowosad, EON Summer School 2024](https://jakubnowosad.com/eon2024/)
 
-[**RStudio-Projekt mit Daten, Skripten und berechneten Abbildungen**](../../assets/burgwald_muster_10km.zip). Entpacken Sie das ZIP, öffnen Sie `burgwald_muster_10km.Rproj` und führen Sie `01_start.R` aus. Die Ergebnisse stehen bereits unter `output/muster_10km/`. [Skript 13](../../scripts/13_muster_10km.R) berechnet Kennwerte und NDVI-Vergleiche, [Skript 14](../../scripts/14_corine_signaturen.R) die CORINE-Nachbarschaftstabellen und Signaturen. [Skript 15](../../scripts/15_corine_js_suche.R) vergleicht sie mit Jensen–Shannon.
+[**RStudio-Projekt mit Daten, Skripten und berechneten Abbildungen**](../../assets/block2_landschaftsmuster.zip). Entpacken Sie das ZIP, öffnen Sie `block2_landschaftsmuster.Rproj` und führen Sie `01_start.R` aus. Die Ergebnisse stehen bereits unter `output/muster_10km/`. [Kennwerte- und NDVI-Skript](../../scripts/block2_01_muster_und_ndvi.R) berechnet Kennwerte und NDVI-Vergleiche, [Signaturskript](../../scripts/block2_02_corine_signaturen.R) die CORINE-Nachbarschaftstabellen und Signaturen. [Suchskript](../../scripts/block2_03_corine_mustersuche.R) vergleicht sie mit Jensen–Shannon.
 
 #### Untersuchungsraum und Datengrundlage
 
@@ -77,7 +77,7 @@ Die Diagonale beschreibt Nachbarschaften innerhalb derselben Klasse. Die übrige
 
 Für den **ungeordneten Kookkurrenzvektor** wird jedes physische Zellpaar einmal gezählt. Wir behalten eine Hälfte der symmetrischen Matrix einschließlich Diagonale und halbieren die Diagonaleinträge. Die 49 Tabelleneinträge der sieben Klassen werden so zu **28 unterschiedlichen Klassenpaaren**. Die Häufigkeiten dieser Paare summieren sich auf 180. Anschließend wird durch diese Summe geteilt. Die resultierende Signatur `p` enthält relative Paarhäufigkeiten und hat die Summe 1. [Vektorisierung und Normalisierung in comat](https://jakubnowosad.com/comat/reference/get_cove.html)
 
-Nach `01_start.R` lässt sich der Schritt für Szene 25 einzeln ausführen. Die Funktionen und Eingaben stehen in Skript 14.
+Nach `01_start.R` lässt sich der Schritt für Szene 25 einzeln ausführen. Die Funktionen und Eingaben stehen in Signaturskript.
 
 ```{r}
 m <- as.matrix(crop(klassen, grenzen(25)), wide = TRUE)
@@ -118,7 +118,7 @@ Szene 65 enthält mit 16,11 % deutlich mehr Laubwald–Nadelwald-Paare als Szene
 
 ![Die vollständigen Signaturen der sechs zufällig gezogenen Szenen. Jede Spalte bezeichnet dasselbe Klassenpaar. Die Farbe zeigt dessen Anteil an den 180 Paaren der jeweiligen Szene. Zahlen geben die auf ganze Prozent gerundeten Anteile besetzter Komponenten an. Leere Felder stehen für fehlende Klassenpaare. Die genauen Werte bleiben in der CSV-Tabelle erhalten.](../../assets/muster_10km/corine_signaturen.png){#fig-muster-signaturen fig-pos="H"}
 
-H und U lassen sich aus derselben Nachbarschaftstabelle berechnen. Die Randanteile `rowSums(C) / sum(C)` liefern die Grundlage für H. U beschreibt den Zusammenhang zwischen den beiden Klassen eines Nachbarschaftspaares. Skript 14 rechnet beide Werte aus `C` nach und vergleicht sie mit den Kennwerten aus Skript 13. Die Paarhäufigkeiten bleiben in der Signatur einzeln erhalten.
+H und U lassen sich aus derselben Nachbarschaftstabelle berechnen. Die Randanteile `rowSums(C) / sum(C)` liefern die Grundlage für H. U beschreibt den Zusammenhang zwischen den beiden Klassen eines Nachbarschaftspaares. Signaturskript rechnet beide Werte aus `C` nach und vergleicht sie mit den Kennwerten aus Kennwerte- und NDVI-Skript. Die Paarhäufigkeiten bleiben in der Signatur einzeln erhalten.
 
 Auch eine einklassige Szene besitzt eine gültige Signatur. Ihr einziges vorhandenes Klassenpaar hat den Anteil 1, alle übrigen Paare den Anteil 0. Das bisherige Problem der unbestimmten Normierung von U bei H = 0 tritt beim Aufbau der Signatur somit nicht auf.
 
@@ -147,7 +147,7 @@ Nowosads `motif` verwendet dafür `philentropy`. Dessen Verfahren `jensen-shanno
 
 Mit gleichen Gewichten und Logarithmen zur Basis 2 liegen beide Größen zwischen 0 und 1. Null bedeutet identische Signaturen. Eins wird erreicht, wenn die beiden Signaturen kein besetztes Klassenpaar gemeinsam haben. Fehlende Klassenpaare dürfen den Anteil null behalten. Die Berechnung verwendet die positiven Anteile in den Summen und benötigt keine künstlich hinzugefügten Häufigkeiten.
 
-[Skript 15](../../scripts/15_corine_js_suche.R) liest die Signaturen aus Skript 14. Die kurze Funktion in [muster_funktionen.R](../../scripts/muster_funktionen.R) setzt die Formel unmittelbar um. Nach dem Startskript kann eine einzelne Distanz so nachgerechnet werden.
+[Suchskript](../../scripts/block2_03_corine_mustersuche.R) liest die Signaturen aus Signaturskript. Die kurze Funktion in [block2_hilfsfunktionen.R](../../scripts/block2_hilfsfunktionen.R) setzt die Formel unmittelbar um. Nach dem Startskript kann eine einzelne Distanz so nachgerechnet werden.
 
 ```{r}
 p <- signaturmatrix["18", ]
@@ -185,7 +185,7 @@ Szene 14 enthält Siedlung, Ackerland, Grünland und Mischwald. Das Paar Laubwal
 
 Wir rechnen dieselbe Suche zur Referenz 18 mit zwei Beschreibungen. Die **Zusammensetzungssignatur** enthält sieben Klassenanteile, berechnet aus den jeweils 100 Zellen. Die **Nachbarschaftssignatur** enthält die 28 Anteile der Klassenpaare. Beide werden mit derselben Jensen–Shannon-Formel verglichen. Nowosads `motif` führt diese Signaturtypen als `composition` und `cove`. [Signaturtypen](https://jakubnowosad.com/motif/reference/lsp_signature.html)
 
-[Skript 16](../../scripts/16_corine_zusammensetzung.R) berechnet die Zusammensetzung aus `szenen_klassenanteile.csv` und stellt die beiden Suchen gegenüber. Die Werte 0 bis 1 beziehen sich auf unterschiedliche Verteilungen. Ihre Differenz ist deshalb kein isoliertes Maß für die räumliche Konfiguration. Aussagekräftiger sind die Rangfolge und ein Vergleich bei gleichen Klassenanteilen.
+[Vergleichsskript](../../scripts/block2_04_klassen_und_nachbarschaften.R) berechnet die Zusammensetzung aus `szenen_klassenanteile.csv` und stellt die beiden Suchen gegenüber. Die Werte 0 bis 1 beziehen sich auf unterschiedliche Verteilungen. Ihre Differenz ist deshalb kein isoliertes Maß für die räumliche Konfiguration. Aussagekräftiger sind die Rangfolge und ein Vergleich bei gleichen Klassenanteilen.
 
 ![Links die beiden Abstände zur Referenz 18, rechts die zugehörigen Rangfolgen. Die Diagonale rechts markiert gleiche Ränge. Die Nachbarschaftssignatur enthält Klassenidentität und räumliche Kontakte gemeinsam.](../../assets/muster_10km/corine_komposition_xy.png){#fig-muster-komposition fig-pos="H"}
 
@@ -222,7 +222,7 @@ Für ein vollständig belegtes Quadrat mit $n$ Zellen je Seite werden $2n(n-1)$ 
 
 Szene 18 liegt für das größte Fenster zu nah am Nordrand. Für diese Teiluntersuchung dient deshalb **Szene 25** als Referenz. Sie ist die erste der sechs zufällig gezogenen Szenen, die für alle Fenstergrößen geeignet ist. Ihr Mittelpunkt bleibt fest. Auch ihre Referenzsignatur wird für jede Fenstergröße neu berechnet. Die Rangfolgen beziehen sich auf dieselben 35 weiteren Mittelpunkte.
 
-[Skript 17](../../scripts/17_corine_skalen.R) zählt die Nachbarschaften für jeden Ausschnitt unmittelbar aus dem 100-m-Raster neu. Ein bloßer Mittelwert kleinerer Signaturen würde Kontakte an deren bisherigen Grenzen auslassen. Das Skript speichert außerdem die Grenzen der tatsächlich verwendeten Fenster und die Klassenanteile.
+[Skalenskript](../../scripts/block2_05_skalen_vergleichen.R) zählt die Nachbarschaften für jeden Ausschnitt unmittelbar aus dem 100-m-Raster neu. Ein bloßer Mittelwert kleinerer Signaturen würde Kontakte an deren bisherigen Grenzen auslassen. Das Skript speichert außerdem die Grenzen der tatsächlich verwendeten Fenster und die Klassenanteile.
 
 ![Suchkarten für drei Fenstergrößen, jeweils relativ zum entsprechenden Fenster um Referenz 25. Farbskala und 36 Vergleichsmittelpunkte bleiben gleich. Die farbigen 1-km-Zellen markieren die Mittelpunkte; ihre Farbe beschreibt bei größeren Fenstern auch deren Umgebung. Grau markiert die hier ausgeschlossenen Randpositionen. Der schwarze Rahmen zeigt das tatsächliche Referenzfenster.](../../assets/muster_10km/corine_skalen_karten.png){#fig-muster-skalen-karten fig-pos="H"}
 
@@ -387,23 +387,23 @@ Die Mindestabdeckung von 90 % ist eine dokumentierte Arbeitsentscheidung. Im ber
 
 #### 6 · Auswertung erneut ausführen
 
-Öffnen Sie `burgwald_muster_10km.Rproj` in RStudio. Prüfen Sie mit `getwd()`, dass der Projektordner das Arbeitsverzeichnis ist. Führen Sie anschließend `01_start.R` oder die Analyseskripte in dieser Reihenfolge aus.
+Öffnen Sie `block2_landschaftsmuster.Rproj` in RStudio. Prüfen Sie mit `getwd()`, dass der Projektordner das Arbeitsverzeichnis ist. Führen Sie anschließend `01_start.R` oder die Analyseskripte in dieser Reihenfolge aus.
 
 ```r
-source("scripts/13_muster_10km.R")
-source("scripts/14_corine_signaturen.R")
-source("scripts/15_corine_js_suche.R")
-source("scripts/16_corine_zusammensetzung.R")
-source("scripts/17_corine_skalen.R")
+source("scripts/block2_01_muster_und_ndvi.R")
+source("scripts/block2_02_corine_signaturen.R")
+source("scripts/block2_03_corine_mustersuche.R")
+source("scripts/block2_04_klassen_und_nachbarschaften.R")
+source("scripts/block2_05_skalen_vergleichen.R")
 ```
 
 Das Skript umkodiert die CORINE-Klassen anhand der Legendentabelle, berechnet die fünf NDVI-Raster und bildet das gemeinsame Szenengitter. Für jede Szene werden SHDI, AI, H, U, Waldanteil, Datenabdeckung und die fünf NDVI-Mittel gespeichert. Die Zufallsauswahl mit `set.seed(42)` wird vor diesen Vergleichen gezogen.
 
 Die PCA wird aus den fünf Szenenmittelwerten gebildet. Alle Werte haben dieselbe Einheit. Das Skript zentriert die Spalten und verwendet `scale. = FALSE`. Für die euklidische Suche dient die erste zufällig gezogene Szene, ID 18, als Referenz. Das Skript speichert außerdem die verwendeten R- und Paketversionen in `sessionInfo.txt`.
 
-Skript 14 liest das lokale CORINE-Eingangsraster unabhängig von der Sentinel-Aufbereitung. Es zählt innerhalb derselben 100 Fenster die Vierer-Nachbarschaften mit `comat::get_coma()`. `classes = codes` legt die sieben Klassen für jedes Fenster fest. Daraus erzeugt `get_cove(ordered = FALSE, normalization = "pdf")` jeweils die 28 Komponenten der Signatur. Die CSV-Ausgaben enthalten auch alle Nulleinträge. Die ursprüngliche Tabelle und die normierten Vektoren bleiben dadurch getrennt nachlesbar.
+Signaturskript liest das lokale CORINE-Eingangsraster unabhängig von der Sentinel-Aufbereitung. Es zählt innerhalb derselben 100 Fenster die Vierer-Nachbarschaften mit `comat::get_coma()`. `classes = codes` legt die sieben Klassen für jedes Fenster fest. Daraus erzeugt `get_cove(ordered = FALSE, normalization = "pdf")` jeweils die 28 Komponenten der Signatur. Die CSV-Ausgaben enthalten auch alle Nulleinträge. Die ursprüngliche Tabelle und die normierten Vektoren bleiben dadurch getrennt nachlesbar.
 
-Skript 15 verwendet die gespeicherten Signaturen und berechnet die Jensen–Shannon-Distanz in Basis-R. Die Hilfsfunktionen stehen in `scripts/muster_funktionen.R`. Numerisch gleiche Abstände werden für die Rangfolge auf zwölf Nachkommastellen zusammengefasst. Die gespeicherten Abstände behalten ihre Genauigkeit.
+Suchskript verwendet die gespeicherten Signaturen und berechnet die Jensen–Shannon-Distanz in Basis-R. Die Hilfsfunktionen stehen in `scripts/block2_hilfsfunktionen.R`. Numerisch gleiche Abstände werden für die Rangfolge auf zwölf Nachkommastellen zusammengefasst. Die gespeicherten Abstände behalten ihre Genauigkeit.
 
 | Datei unter `output/muster_10km/` | Inhalt |
 |---|---|
@@ -435,7 +435,7 @@ Skript 15 verwendet die gespeicherten Signaturen und berechnet die Jensen–Shan
 
 Die Flächengrundlage lässt sich unmittelbar an den Ausgaben prüfen. `szenen_kennwerte.csv` enthält 100 Zeilen mit eindeutigen IDs. Jede Zeile weist 100 CORINE-Zellen und 10 000 Sentinel-Zellen aus. Die Zufallsauswahl umfasst die IDs 18, 25, 49, 65, 74 und 100. In `aehnlichkeit.csv` hat Szene 18 die Distanz null.
 
-Für CORINE prüft Skript 14 die Symmetrie der Nachbarschaftstabelle, ihre Summe von 360, die 180 ungeordneten Paare und die Signatursumme 1. Es kontrolliert die explizite Umrechnung der Matrix gegen `get_cove()`. Wenn die Kennwerttabelle aus Skript 13 vorliegt, müssen auch die daraus unabhängig rekonstruierten Werte H und U übereinstimmen.
+Für CORINE prüft Signaturskript die Symmetrie der Nachbarschaftstabelle, ihre Summe von 360, die 180 ungeordneten Paare und die Signatursumme 1. Es kontrolliert die explizite Umrechnung der Matrix gegen `get_cove()`. Wenn die Kennwerttabelle aus Kennwerte- und NDVI-Skript vorliegt, müssen auch die daraus unabhängig rekonstruierten Werte H und U übereinstimmen.
 
 Vergleichen Sie nach einer erneuten Ausführung die Szenen-IDs, Rastergitter und Tabellenwerte mit den mitgelieferten Ergebnissen. Die verwendeten R- und Paketversionen stehen in den Dateien `sessionInfo*.txt`.
 

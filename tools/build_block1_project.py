@@ -23,14 +23,14 @@ def build(regionalisierung=False):
         project = Path(tmp)/project_name
         shutil.copytree(DATA, project/'data')
         (project/'scripts').mkdir()
-        for name in ('00_install_packages.R', '02_sentinel_abruf.R', '02_sentinel_earthsearch.R', '03_ndvi_reihe.R',
-                     '04_zeitreihe_addon.R', '05_pixel_counts.R', '06_indices_vergleichen.R',
-                     '10_ndvi_segmentieren.R'):
+        for name in ('00_kurspakete_installieren.R', 'block1_02_sentinel_cdse.R', 'block1_03_sentinel_earth_search.R', 'block1_04_ndvi_berechnen.R',
+                     'block1_06_zeitreihe_beschreiben.R', 'block1_05_datenabdeckung_pruefen.R', 'block1_07_ndvi_kndvi_vergleichen.R',
+                     'block2_07_ndvi_regionen.R'):
             shutil.copy2(ROOT/'scripts'/name, project/'scripts'/name)
         blocks = re.findall(r'```\{r[^}]*\}\s*\n(.*?)\n```',
                             read_source(ROOT/'pages/ws/ws-01.qmd'), re.S)
         buffer_script = next(x for x in blocks if 'puffer_m <- 100' in x and 'st_write' in x)
-        (project/'scripts/01_burgwald_puffer.R').write_text(buffer_script+'\n')
+        (project/'scripts/block1_01_gebiet_und_puffer.R').write_text(buffer_script+'\n')
         (project/f'{project_name}.Rproj').write_text(
             'Version: 1.0\nRestoreWorkspace: No\nSaveWorkspace: No\nAlwaysSaveHistory: No\n'
             'Encoding: UTF-8\nUseSpacesForTab: Yes\nNumSpacesForTab: 2\n')
@@ -40,23 +40,23 @@ for (p in c("sf", "terra")) {
   if (!requireNamespace(p, quietly = TRUE)) stop("Paket fehlt: ", p, "; Skript 00 ausführen.")
 }
 dir.create("output", showWarnings = FALSE)
-source("scripts/01_burgwald_puffer.R")
-source("scripts/03_ndvi_reihe.R")
-source("scripts/05_pixel_counts.R")
-source("scripts/04_zeitreihe_addon.R")
-source("scripts/06_indices_vergleichen.R")
+source("scripts/block1_01_gebiet_und_puffer.R")
+source("scripts/block1_04_ndvi_berechnen.R")
+source("scripts/block1_05_datenabdeckung_pruefen.R")
+source("scripts/block1_06_zeitreihe_beschreiben.R")
+source("scripts/block1_07_ndvi_kndvi_vergleichen.R")
 cat("Block 1: Ergebnisse unter output/.\\n")
 ''')
         (project/'README_START_HERE.txt').write_text('''Block 1 – Burgwald: vollständiges Beispielprojekt
 
 1. ZIP entpacken und block1_burgwald.Rproj in RStudio öffnen.
-2. Falls Pakete fehlen: scripts/00_install_packages.R ausführen (block <- 1).
+2. Falls Pakete fehlen: scripts/00_kurspakete_installieren.R ausführen (block <- 1).
 3. 01_start.R abschnittsweise oder mit Source ausführen.
 4. Ergebnisse liegen unter output/: Puffer, NDVI-Reihe, Datenabdeckung,
    Pixelzählung, beschreibende Zeitreihe und NDVI/kNDVI-Flächenvergleich.
    Die bereits berechneten Ergebnisse sind ebenfalls enthalten.
 5. Für die Weiterführung: terra, sf und supercells installieren und
-   scripts/10_ndvi_segmentieren.R ausführen. Dessen Einstellungen und
+   scripts/block2_07_ndvi_regionen.R ausführen. Dessen Einstellungen und
    Vergleichsvarianten stehen in Worksheet 05/06 des Kurses.
 
 Daten: fünf echte Sentinel-2-L2A-Ausschnitte, 2018–2022, 10-m-UTM-Gitter.
@@ -72,8 +72,8 @@ wurden aus RGB und NDVI ausgewählt und sind keine unabhängigen Referenzen.
 Die auffällige Fläche zeigt einen Unterschied; dessen Ursache ist ungeprüft.
 
 Für einen neuen Abruf in einer Projektkopie zuerst data/sentinel/ archivieren.
-Zugänge: scripts/02_sentinel_abruf.R (CDSE mit persönlicher Anmeldung) oder
-scripts/02_sentinel_earthsearch.R (öffentliche COGs). Beide werden im
+Zugänge: scripts/block1_02_sentinel_cdse.R (CDSE mit persönlicher Anmeldung) oder
+scripts/block1_03_sentinel_earth_search.R (öffentliche COGs). Beide werden im
 Kurskapitel als Tabs erklärt. Zugangsdaten gehören außerhalb des Projekts.
 
 Kurs: https://gisma-courses.github.io/a_gis_rs_2026/
@@ -117,8 +117,8 @@ Kurs: https://gisma-courses.github.io/a_gis_rs_2026/
 def add_regionalisierung(project):
     for path in (ROOT/'data/block2_burgwald').iterdir():
         shutil.copy2(path, project/'data'/path.name)
-    for name in ('07_landschaftsmuster.R', '11_burgwald_landschaftsregionen.R',
-                 '12_burgwald_regionen_vergleichen.R'):
+    for name in ('block2_zusatz_landscape_metrics_2024.R', 'block2_06_landschaftsregionen.R',
+                 'block2_08_regionen_vergleichen.R'):
         shutil.copy2(ROOT/'scripts'/name, project/'scripts'/name)
     nachtrag = project/'nachtrag'
     nachtrag.mkdir()
@@ -129,11 +129,11 @@ def add_regionalisierung(project):
 for (p in c("terra", "sf", "landscapemetrics", "supercells")) {
   if (!requireNamespace(p, quietly = TRUE)) stop("Paket fehlt: ", p)
 }
-source("scripts/11_burgwald_landschaftsregionen.R")
-source("scripts/10_ndvi_segmentieren.R")
+source("scripts/block2_06_landschaftsregionen.R")
+source("scripts/block2_07_ndvi_regionen.R")
 ndvi_segmentieren(zentrieren = TRUE)
 ndvi_segmentieren(abgrenzung = "start")
-source("scripts/12_burgwald_regionen_vergleichen.R")
+source("scripts/block2_08_regionen_vergleichen.R")
 ''')
     (project/'README_START_HERE.txt').write_text('''Burgwald · Block 1 und Regionalisierung
 
@@ -158,7 +158,7 @@ Datengrundlage und Bearbeitung stehen in data/DATENQUELLEN.txt und
 data/DATENQUELLEN_REGIONALISIERUNG.txt. Die fünf Sentinel-Termine sind
 ausgewählte Sommerbeobachtungen aus 2018–2022, keine dichte Zeitreihe.
 Neue Abrufe gehören in eine Projektkopie. Zugang über CDSE oder Earth Search
-mit scripts/02_sentinel_abruf.R bzw. scripts/02_sentinel_earthsearch.R.
+mit scripts/block1_02_sentinel_cdse.R bzw. scripts/block1_03_sentinel_earth_search.R.
 
 Kursmaterialien: https://gisma-courses.github.io/a_gis_rs_2026/
 ''')
@@ -174,12 +174,14 @@ def write_worksheets(project):
         _, front_matter, body = read_source(ROOT/'pages/ws'/f'{name}.qmd').split('---', 2)
         title = next(line for line in front_matter.splitlines() if line.startswith('title: '))
         body = body.replace('../../assets/burgwald_regionalisierung.zip', '../README_START_HERE.txt')
+        body = body.replace('../../assets/block2_landschaftsmuster.zip',
+                            'https://gisma-courses.github.io/a_gis_rs_2026/assets/block2_landschaftsmuster.zip')
         body = body.replace('../../assets/burgwald_muster_10km.zip',
                             'https://gisma-courses.github.io/a_gis_rs_2026/assets/burgwald_muster_10km.zip')
         body = body.replace('../../assets/muster_10km/', 'figures/muster_10km/')
         body = body.replace('../../assets/landscape_metrics_', '../nachtrag/landscape_metrics_')
-        for script in ('13_muster_10km.R', '14_corine_signaturen.R', '15_corine_js_suche.R',
-                       '16_corine_zusammensetzung.R', '17_corine_skalen.R', 'muster_funktionen.R'):
+        for script in ('block2_01_muster_und_ndvi.R', 'block2_02_corine_signaturen.R', 'block2_03_corine_mustersuche.R',
+                       'block2_04_klassen_und_nachbarschaften.R', 'block2_05_skalen_vergleichen.R', 'block2_hilfsfunktionen.R'):
             body = body.replace('../../scripts/'+script,
                                 'https://gisma-courses.github.io/a_gis_rs_2026/scripts/'+script)
         body = body.replace('../../scripts/', '../scripts/').replace('```{r}', '```r')

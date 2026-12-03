@@ -15,7 +15,7 @@ xy <- crds(r)
 values(r) <- ifelse(xy[, 1] < 455000, 1, ifelse(xy[, 2] < 5595000, 2, 3))
 values(r)[1:10] <- NA
 writeRaster(r, 'data/landbedeckung.tif')
-source(file.path(repo, 'scripts/07_landschaftsmuster.R'))
+source(file.path(repo, 'scripts/block2_zusatz_landscape_metrics_2024.R'))
 t <- read.csv('output/muster/kennwerte.csv')
 stopifnot(nrow(t) == 5, abs(t$shdi[1] - t$shdi[2]) < 1e-12,
           abs(t$h_zellen_bits[1] - t$h_zellen_bits[2]) < 1e-12,
@@ -35,10 +35,10 @@ aoi <- st_as_sf(as.polygons(ext(r), crs = crs(r)))
 st_write(aoi, 'data/klima_aoi.gpkg', quiet = TRUE)
 # Replace only the network boundary; all preparation and segmentation code runs.
 assignInNamespace('worldclim_country', function(...) fixture, ns = 'geodata')
-source(file.path(repo, 'scripts/08_klima_segmentieren.R'))
+source(file.path(repo, 'scripts/block2_09_klima_regionen.R'))
 stopifnot(nlyr(rast('data/temperatur_monate.tif')) == 12,
           all(res(rast('data/temperatur_monate.tif')) == 1000))
-source(file.path(repo, 'scripts/09_klima_pruefen.R'))
+source(file.path(repo, 'scripts/block2_10_klima_regionen_pruefen.R'))
 t <- read.csv('output/klima/pruefung/variantenvergleich.csv')
 stopifnot(nrow(t) == 4, length(unique(t$n_pixel)) == 1,
           all(is.finite(t$innere_varianz)), all(t$innere_varianz >= 0),

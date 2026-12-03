@@ -1,0 +1,20 @@
+Block 3 · LAI im Marburger Universitätswald
+
+Quelle: EON2026, block4_machineLearning, ML_AOA.qmd, Case Study 2.
+https://github.com/earth-observation-network/EON2026/tree/main/block4_machineLearning
+Übernommen aus der vorhandenen lokalen EON2026-Kopie am 2026-12-03.
+Die drei Datendateien wurden unverändert übernommen. Die .grd- und .gri-Datei
+gehören zusammen und müssen im selben Verzeichnis liegen.
+
+Sentinel-Ausschnitt: zehn Bänder auf einem 10-m-Gitter in UTM 32N.
+Die Bandnamen nennen den 10.05.2017; neun spektrale Bänder und NDVI.
+Messflächen: 67 LAI-Referenzen mit PlotID, Datum und weiteren Quellattributen.
+Die Attribute werden im Projekt erhalten. Die Vorlage erläutert die
+Messmethode nicht näher; fehlende Angaben werden nicht ergänzt.
+Die Quelle stellt die Rasterbänder als Prädiktoren bereit. Ihre Werte werden
+für die Regression unverändert genutzt und nicht als L2A-Reflexionen deklariert.
+
+Die Kursskripte setzen die Arbeitsaufträge WS07–09 um. Sie schätzen die
+linearen Koeffizienten aus den Daten und ersetzen die Variablenauswahl der
+Vorlage durch einen Random Forest mit festem Prädiktorsatz und mtry.
+Die Repo-Lizenz der Quelle liegt als LIZENZ_EON2026.txt bei.

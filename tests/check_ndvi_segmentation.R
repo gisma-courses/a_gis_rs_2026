@@ -20,7 +20,7 @@ values(x)[1, 2] <- NA
 writeRaster(x, 'output/ndvi_reihe.tif')
 write.csv(data.frame(band = 1:5, datum = as.Date(paste0(2018:2022, '-07-01'))),
           'output/ndvi_banddaten.csv', row.names = FALSE)
-source(file.path(repo, 'scripts/10_ndvi_segmentieren.R'))
+source(file.path(repo, 'scripts/block2_07_ndvi_regionen.R'))
 ndvi_segmentieren(zentrieren = TRUE)
 ndvi_segmentieren(abgrenzung = 'start')
 for (mode in c('niveau_alle', 'form_alle', 'niveau_start')) {

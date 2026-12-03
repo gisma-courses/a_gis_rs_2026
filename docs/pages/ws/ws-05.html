@@ -17,7 +17,7 @@ div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
   width: 0.8em;
-  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
   vertical-align: middle;
 }
 /* CSS for syntax highlighting */
@@ -301,11 +301,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <div class="quarto-title-meta">
 
-    
-  
-    
+
+
+
   </div>
-  
+
 
 
 </header>
@@ -314,10 +314,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><a href="../../pages/kapitel/burgwald-regionen.html#sitzung-05">Zum Kapitelabschnitt „Sitzung 5 · NDVI-Verläufe regionalisieren“</a>.</p>
 <section id="sitzung-05" class="level2">
 <h2 class="anchored" data-anchor-id="sitzung-05">Sitzung 5 · NDVI-Verläufe regionalisieren</h2>
-<p>Verwenden Sie das <a href="../../assets/burgwald_regionalisierung.zip">Burgwald-RStudio-Projekt</a> aus <a href="../../pages/kapitel/burgwald-regionen.html#sitzung-04">Worksheet 04</a>. Die fünf NDVI-Bänder mit Datumstabelle stammen aus Block 1. <code>output/ndvi_segmente/</code> enthält die berechneten Grenzen, Tabellen und Verläufe. Die Reihen enthalten fünf ausgewählte Juni- und Augusttermine von 2018 bis 2022.</p>
+<p>Verwenden Sie das <a href="../../assets/block2_landschaftsmuster.zip">Burgwald-RStudio-Projekt</a> aus <a href="../../pages/kapitel/burgwald-regionen.html#sitzung-04">Worksheet 04</a>. Die fünf NDVI-Bänder mit Datumstabelle stammen aus Block 1. <code>output/ndvi_segmente/</code> enthält die berechneten Grenzen, Tabellen und Verläufe. Die Reihen enthalten fünf ausgewählte Juni- und Augusttermine von 2018 bis 2022.</p>
 <section id="wo-verhält-sich-das-vegetationssignal-räumlich-ähnlich" class="level3">
 <h3 class="anchored" data-anchor-id="wo-verhält-sich-das-vegetationssignal-räumlich-ähnlich">Wo verhält sich das Vegetationssignal räumlich ähnlich?</h3>
-<p>In WS04 war die Landbedeckung vorgegeben. Hier bilden wir Regionen aus den fünf kontinuierlichen NDVI-Werten je Pixel. <a href="../../scripts/10_ndvi_segmentieren.R">Skript 10</a> benutzt <code>supercells</code> und beschränkt die Auswertung auf Pixel, die an allen fünf Tagen gültig sind. Räumliche Nähe und Ähnlichkeit der Werte wirken gemeinsam. Die IDs kennzeichnen Gebiete.</p>
+<p>In WS04 war die Landbedeckung vorgegeben. Hier bilden wir Regionen aus den fünf kontinuierlichen NDVI-Werten je Pixel. <a href="../../scripts/block2_07_ndvi_regionen.R">Skript zur NDVI-Regionalisierung</a> benutzt <code>supercells</code> und beschränkt die Auswertung auf Pixel, die an allen fünf Tagen gültig sind. Räumliche Nähe und Ähnlichkeit der Werte wirken gemeinsam. Die IDs kennzeichnen Gebiete.</p>
 <ol type="1">
 <li>Legen Sie <code>niveau_alle/k25_c01.gpkg</code> über eine NDVI-Aufnahme. Vergleichen Sie mit <code>form_alle/k25_c01.gpkg</code>. Für die zweite Abgrenzung zieht das Skript von jedem Pixel den Mittelwert seiner fünf NDVI-Werte ab. Dadurch können Pixel mit ähnlicher Abfolge trotz unterschiedlicher Ausgangsniveaus in derselben Region liegen.</li>
 <li>Zeigen Sie eine Grenze, die sich damit verschiebt. Vergleichen Sie auf beiden Seiten die ursprünglichen fünf Werte in <code>segment_verlaeufe.csv</code> und prüfen Sie die Landbedeckung. Halten Sie fest, welche Abgrenzung sich eignet, wenn Sie Gebiete mit ähnlicher Entwicklung für eine Bildkontrolle suchen.</li>
@@ -326,7 +326,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="bei-bedarf-neu-ausführen" class="level4">
 <h4 class="anchored" data-anchor-id="bei-bedarf-neu-ausführen">Bei Bedarf neu ausführen</h4>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"scripts/10_ndvi_segmentieren.R"</span>)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"scripts/block2_07_ndvi_regionen.R"</span>)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ndvi_segmentieren</span>(<span class="at">zentrieren =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ndvi_segmentieren</span>(<span class="at">abgrenzung =</span> <span class="st">"start"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -363,7 +363,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
-        if (clz.startsWith('code-annotation-')) {                     
+        if (clz.startsWith('code-annotation-')) {
           return true;
         }
       }
@@ -383,11 +383,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
         button.setAttribute("data-bs-title", "Copied!");
-        tooltip = new bootstrap.Tooltip(button, 
-          { trigger: "manual", 
+        tooltip = new bootstrap.Tooltip(button,
+          { trigger: "manual",
             customClass: "code-copy-button-tooltip",
             offset: [0, -8]});
-        tooltip.show();    
+        tooltip.show();
       }
       setTimeout(function() {
         if (tooltip) {
@@ -469,7 +469,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       if (onUntriggerFn) {
         config.onUntrigger = onUntriggerFn;
       }
-      window.tippy(el, config); 
+      window.tippy(el, config);
     }
     const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
     for (var i=0; i<noterefs.length; i++) {
@@ -544,7 +544,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       tippyHover(xref, undefined, function(instance) {
         instance.disable();
         let url = xref.getAttribute('href');
-        let hash = undefined; 
+        let hash = undefined;
         if (url.startsWith('#')) {
           hash = url;
         } else {
@@ -572,7 +572,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               if (note !== null) {
                 const html = processXRef(id, note);
                 instance.setContent(html);
-              } 
+              }
             }).finally(() => {
               instance.enable();
               instance.show();
@@ -596,7 +596,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               }
               const html = processXRef(null, note);
               instance.setContent(html);
-            } 
+            }
           }).finally(() => {
             instance.enable();
             instance.show();
@@ -636,7 +636,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               height = bottom - top;
             }
             if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
+              // cook up a div (if necessary) and position it
               let div = window.document.getElementById("code-annotation-line-highlight");
               if (div === null) {
                 div = window.document.createElement("div");

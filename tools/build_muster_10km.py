@@ -13,8 +13,8 @@ ROOT = Path(__file__).resolve().parents[1]
 NAME = 'burgwald_muster_10km'
 TARGET = ROOT/'assets'/f'{NAME}.zip'
 LIMIT = 100 * 1024**2
-SCRIPTS = ('13_muster_10km.R', '14_corine_signaturen.R', '15_corine_js_suche.R',
-           '16_corine_zusammensetzung.R', '17_corine_skalen.R')
+SCRIPTS = ('block2_01_muster_und_ndvi.R', 'block2_02_corine_signaturen.R', 'block2_03_corine_mustersuche.R',
+           'block2_04_klassen_und_nachbarschaften.R', 'block2_05_skalen_vergleichen.R')
 FIGURES = ('gebiet', 'szenen_corine', 'kategorien_xy', 'corine_signatur_weg',
            'corine_signaturen', 'corine_js_suche', 'corine_js_beispiele',
            'corine_komposition_xy', 'corine_gleiche_anteile',
@@ -27,7 +27,7 @@ def build():
         project = Path(tmp)/NAME
         (project/'scripts').mkdir(parents=True)
         shutil.copytree(ROOT/'data/muster_10km', project/'data/muster_10km')
-        for name in (*SCRIPTS, 'muster_funktionen.R'):
+        for name in (*SCRIPTS, 'block2_hilfsfunktionen.R'):
             shutil.copy2(ROOT/'scripts'/name, project/'scripts'/name)
         (project/'tools').mkdir()
         shutil.copy2(ROOT/'tools/prepare_muster_10km.py', project/'tools/prepare_muster_10km.py')
@@ -85,7 +85,8 @@ Kurs: https://gisma-courses.github.io/a_gis_rs_2026/
         body = body.replace('../../assets/muster_10km/', 'output/muster_10km/')
         body = body.replace('../../scripts/', 'scripts/')
         body = body.replace('../../tools/', 'tools/')
-        body = body.replace('../../assets/burgwald_muster_10km.zip', 'README_START_HERE.txt')
+        body = body.replace('../../assets/block2_landschaftsmuster.zip', 'README_START_HERE.txt')
+        body = body.replace('block2_landschaftsmuster.Rproj', 'burgwald_muster_10km.Rproj')
         body = re.sub(r'\.\./kapitel/([a-z-]+)\.qmd',
                       lambda match: 'https://gisma-courses.github.io/a_gis_rs_2026/pages/kapitel/'+match[1]+'.html', body)
         body = body.replace('../../assets/', 'https://gisma-courses.github.io/a_gis_rs_2026/assets/')

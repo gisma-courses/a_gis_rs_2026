@@ -11,4 +11,4 @@ Lokale Kopie: landscape_metrics_2024_original.zip
 Das ZIP wurde unverändert übernommen, einschließlich README, Übungen und Lösungen.
 Es enthält eon2024-exercises-main/eon2024-exercises.Rproj und exdata/.
 Es enthält keine Sentinel- oder NDVI-Ergebnisse aus Block 1 des Kurses 2026.
-Ergänzungen für 2026: Nachtrag zu Worksheet 04 und scripts/07_landschaftsmuster.R.
+Ergänzungen für 2026: Nachtrag zu Worksheet 04 und scripts/block2_zusatz_landscape_metrics_2024.R.

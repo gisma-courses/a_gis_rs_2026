@@ -1,6 +1,6 @@
 ## Sitzung 4 · Landschaftsregionen im Burgwald {#sitzung-04}
 
-[**Burgwald-RStudio-Projekt herunterladen**](../../assets/burgwald_regionalisierung.zip). Entpacken Sie das ZIP und öffnen Sie `burgwald_regionalisierung.Rproj`. In `output/` liegen die berechneten Karten und Tabellen. `01_start.R` berechnet die Sentinel-Ergebnisse aus Block 1 neu, `02_regionalisierung.R` die Ergebnisse für WS04–06. Die Übungen aus der letzten Sitzung stehen im [Nachtrag](../kapitel/burgwald-regionen.qmd#landscape-metrics).
+[**Burgwald-RStudio-Projekt herunterladen**](../../assets/block2_landschaftsmuster.zip). Entpacken Sie das ZIP und öffnen Sie `block2_landschaftsmuster.Rproj`. In `output/` liegen die berechneten Karten und Tabellen. `01_start.R` berechnet den Mustervergleich im 10×10-km-Ausschnitt, `02_regionalisierung.R` die Ergebnisse für WS04–06. `sentinelbasis_neuberechnen.R` erneuert bei Bedarf die Sentinel-Basis aus Block 1. Die Übungen aus der letzten Sitzung stehen im [Nachtrag](../kapitel/burgwald-regionen.qmd#landscape-metrics).
 
 ### Wo lohnt sich eine Kartierung von Wald-Offenland-Übergängen?
 
@@ -11,7 +11,7 @@ Wir verwenden CORINE Land Cover 5 ha (CLC5), Stand 2018. Die Klassen 311, 312 un
 #### Den Unterschied an zwei Fenstern ermitteln
 
 1. Öffnen Sie `clc5.tif` aus `output/landschaftsregionen/250m/` und `fenster_wald.gpkg` aus `output/regionenvergleich/250m/`. Markieren Sie die beiden Flächen mit `im_fensterpaar`. Lesen Sie Waldanteil, Hauptwaldtyp und Waldranddichte ab. Zeigen Sie in der Karte, an welchen Grenzen der Unterschied in der Kantendichte entsteht.
-2. Im Skript [11_burgwald_landschaftsregionen.R](../../scripts/11_burgwald_landschaftsregionen.R) zählt `landscapemetrics` die Kanten zwischen Wald und Nichtwald innerhalb vollständiger 250-m-Fenster. Der Fensterrand zählt nicht mit. Die Waldranddichte (ED) gibt diese Kantenlänge pro Hektar an. Mit den festen Fenstern haben beide Flächen dieselbe Bezugsgröße.
+2. Im Skript [block2_06_landschaftsregionen.R](../../scripts/block2_06_landschaftsregionen.R) zählt `landscapemetrics` die Kanten zwischen Wald und Nichtwald innerhalb vollständiger 250-m-Fenster. Der Fensterrand zählt nicht mit. Die Waldranddichte (ED) gibt diese Kantenlänge pro Hektar an. Mit den festen Fenstern haben beide Flächen dieselbe Bezugsgröße.
 
 #### Aus Fenstern zusammenhängende Regionen bilden
 

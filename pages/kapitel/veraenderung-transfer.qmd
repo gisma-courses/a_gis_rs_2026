@@ -18,6 +18,10 @@ execute:
   echo: true
 ---
 
+[**Block 4 als RStudio-Projekt herunterladen**](../../assets/block4_veraenderung.zip). ZIP vollständig entpacken, `block4_veraenderung.Rproj` öffnen und `01_start.R` ausführen. Daten, Skripte und berechnete Ergebnisse liegen im Projekt.
+Für den zusätzlichen Aufnahmetag in WS10 ist ein eigener Abruf vorgesehen. Die OTB-Ausführung in WS11 benötigt eine separate OTB-Installation.
+
+
 Die Sitzungen 10–12 greifen die Sentinel-Ergebnisse wieder auf, ergänzen die Werkzeugübergabe und führen zu einer eigenen räumlichen Untersuchung.
 
 {{< include _ws-10.qmd >}}

@@ -1,7 +1,7 @@
 # Regression: STAC scaling exactly once, integer SCL and common validity.
 library(terra)
 repo <- normalizePath('.')
-code <- parse('scripts/02_sentinel_earthsearch.R')
+code <- parse('scripts/block1_03_sentinel_earth_search.R')
 for (expr in code) {
   if (is.call(expr) && identical(expr[[1]], as.name('<-')) &&
       identical(expr[[2]], as.name('auf_earthsearch_gitter'))) eval(expr)

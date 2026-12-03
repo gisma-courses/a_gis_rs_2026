@@ -33,7 +33,7 @@ def contents(paths):
             else p.read_bytes() for p in paths}
 
 warmup_paths = [ROOT / 'scripts' / n for n in (
-    '00_install_packages.R', '01_run_microclimate_beginner.R',
+    '00_kurspakete_installieren.R', '01_run_microclimate_beginner.R',
     'microclimate_warmup_minimal.R', 'microclimate_beginner_workflow_SIMPLE.r', 'miniflow.R')]
 warmup = contents(warmup_paths)
 warmup['README_START_HERE.txt'] = (ROOT/'assets/README_START_HERE.txt').read_bytes()
@@ -43,7 +43,7 @@ refresh(ROOT/'assets/Archive.zip', warmup)
 prefix = 'microclimate_beginner_rproj/'
 refresh(ROOT/'assets/microclimate_beginner_rproj.zip', {
     prefix+'01_run_microclimate_beginner.R': (ROOT/'scripts/01_run_microclimate_beginner.R').read_bytes(),
-    prefix+'00_install_packages.R': (ROOT/'scripts/00_install_packages.R').read_bytes(),
+    prefix+'00_kurspakete_installieren.R': (ROOT/'scripts/00_kurspakete_installieren.R').read_bytes(),
 })
 
 sheets = sorted((ROOT/'pages/ws').glob('*.qmd'))
@@ -63,15 +63,15 @@ with zipfile.ZipFile(ROOT/'assets/advanced_gi_kursueberblick.zip', 'w', zipfile.
     write_member(z, 'README.txt', 'Quellmaterialien des Kurses. Für Website-Build und Datenpakete das vollständige Repository verwenden.\n')
 
 sentinel_paths = [ROOT/'pages/ws'/n for n in ('ws-02.qmd','ws-03.qmd','ws-02-zusatz.qmd','ws-10.qmd')]
-sentinel_paths += [ROOT/'scripts'/n for n in ('00_install_packages.R','02_sentinel_abruf.R',
-                   '02_sentinel_earthsearch.R','03_ndvi_reihe.R',
-                   '04_zeitreihe_addon.R','05_pixel_counts.R','06_indices_vergleichen.R')]
+sentinel_paths += [ROOT/'scripts'/n for n in ('00_kurspakete_installieren.R','block1_02_sentinel_cdse.R',
+                   'block1_03_sentinel_earth_search.R','block1_04_ndvi_berechnen.R',
+                   'block1_06_zeitreihe_beschreiben.R','block1_05_datenabdeckung_pruefen.R','block1_07_ndvi_kndvi_vergleichen.R')]
 buffer = io.BytesIO()
 with zipfile.ZipFile(buffer, 'w', zipfile.ZIP_DEFLATED) as z:
     for name, content in contents(sentinel_paths).items():
         write_member(z, name, content)
     write_member(z, 'README.md', '# Sentinel-Unterlagen\n\nIm Projekt aus Worksheet 01 weiterarbeiten. '
-               'Skript 02 lädt Aufnahmen; 03 berechnet NDVI; 06 vergleicht NDVI/kNDVI. '
+               'Die Abrufskripte laden Aufnahmen; block1_04_ndvi_berechnen.R berechnet NDVI; block1_07_ndvi_kndvi_vergleichen.R vergleicht die Indizes. '
                'Die Zusatzaufgaben verwenden 05 und 04. '
                'AOI und Zugangsdaten werden nicht mitgeliefert.\n')
 for name in ('sentinel_ws02.zip','sentinel_ws02 (1).zip','sentinel_ws02 (2).zip'):

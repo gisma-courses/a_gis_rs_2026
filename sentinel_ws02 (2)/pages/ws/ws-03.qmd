@@ -27,12 +27,12 @@ search: false
 
 Verwenden Sie die fünf ausgewählten Sommeraufnahmen aus [Worksheet 02](../kapitel/burgwald-daten.qmd#sitzung-02), das RGB-Bild und die Qualitätsbänder. Wählen Sie innerhalb der AOI drei kleine, getrennte Vergleichsflächen: Wald, Offenland und eine im Bild auffällige Fläche. Der aktuelle Kartenhintergrund dient der Orientierung; die Landbedeckung am Aufnahmetag prüfen Sie im jeweiligen Sentinel-Bild.
 
-Falls Sie mit einer älteren Wald-AOI arbeiten, die kein Offenland enthält, legen Sie eine Kopie des Projekts an und erweitern Sie dort die AOI auf einen gemischten Ausschnitt mit höchstens 5 km Kantenlänge. Archivieren Sie den bisherigen Ordner `data/sentinel/` und führen Sie Skript 02 und 03 für das neue Gebiet erneut aus.
+Falls Sie mit einer älteren Wald-AOI arbeiten, die kein Offenland enthält, legen Sie eine Kopie des Projekts an und erweitern Sie dort die AOI auf einen gemischten Ausschnitt mit höchstens 5 km Kantenlänge. Archivieren Sie den bisherigen Ordner `data/sentinel/` und führen Sie den Datenabruf und die NDVI-Berechnung für das neue Gebiet erneut aus.
 
 ### Vergleich ausführen
 
 1. Zeichnen Sie in QGIS drei Polygonobjekte in `data/vergleichsflaechen.gpkg`. Das Textfeld `typ` enthält genau einmal `wald`, `offenland` und `auffaellig`. Die Polygone müssen innerhalb Ihrer AOI liegen und mehrere 10-m-Zellen umfassen.
-2. Laden Sie [06_indices_vergleichen.R](../../scripts/06_indices_vergleichen.R) nach `scripts/` und führen Sie es aus. Es vergleicht pro Fläche dieselben, an allen fünf Terminen gültigen Zellen.
+2. Laden Sie [block1_07_ndvi_kndvi_vergleichen.R](../../scripts/block1_07_ndvi_kndvi_vergleichen.R) nach `scripts/` und führen Sie es aus. Es vergleicht pro Fläche dieselben, an allen fünf Terminen gültigen Zellen.
 3. Öffnen Sie `output/indices/kndvi_reihe.tif` und die NDVI-Reihe in QGIS. Verwenden Sie über alle Termine feste Skalen: NDVI −1 bis 1, kNDVI 0 bis 1. Vergleichen Sie für einen gemeinsamen Termin die Werte an denselben Zellpositionen.
 
 Die hier verwendete RBF-Variante lautet
@@ -55,6 +55,6 @@ Sie haben einen wiederholbaren Projektablauf eingerichtet, Satellitenaufnahmen s
 
 ### Weiter mit Block 2
 
-Im [Burgwald-RStudio-Projekt](../../assets/burgwald_regionalisierung.zip) sind fünf Sentinel-Aufnahmen, die Beispielpolygone und die NDVI-Reihe für den Wiedereinstieg enthalten. In [Worksheet 04](../kapitel/burgwald-regionen.qmd#sitzung-04) vergleichen Sie zwei Flächen mit ähnlichem Waldanteil und unterschiedlicher Waldranddichte. Danach bilden Sie Regionen aus Landbedeckungsmustern und NDVI-Verläufen und vergleichen ihre Grenzen auf gemeinsamen Waldpixeln.
+Im [Burgwald-RStudio-Projekt](../../assets/block2_landschaftsmuster.zip) sind fünf Sentinel-Aufnahmen, die Beispielpolygone und die NDVI-Reihe für den Wiedereinstieg enthalten. In [Worksheet 04](../kapitel/burgwald-regionen.qmd#sitzung-04) vergleichen Sie zwei Flächen mit ähnlichem Waldanteil und unterschiedlicher Waldranddichte. Danach bilden Sie Regionen aus Landbedeckungsmustern und NDVI-Verläufen und vergleichen ihre Grenzen auf gemeinsamen Waldpixeln.
 
 [Rückblick und Übergang als Folien](../../slides/block1_recap_revealjs.qmd).

@@ -1,0 +1,43 @@
+# WS07: lokale EON-LAI-Referenzen und Sentinel-Prädiktoren zusammenführen.
+library(terra)
+library(sf)
+z <- "output/lai"
+dir.create(z, recursive = TRUE, showWarnings = FALSE)
+x <- rast("data/sentinel_uniwald.grd")
+ursprung <- names(x)
+names(x) <- sub(".*_(B[0-9]{2})$", "\\1", ursprung)
+stopifnot(!anyDuplicated(names(x)), "NDVI" %in% names(x))
+write.csv(data.frame(original = ursprung, praediktor = names(x)), file.path(z, "bandnamen.csv"), row.names = FALSE)
+f <- st_read("data/trainingsites_LAI.gpkg", quiet = TRUE) |> st_transform(crs(x))
+stopifnot("LAI" %in% names(f), !any(st_is_empty(f)))
+v <- extract(x, vect(f))
+stopifnot(identical(as.integer(v$ID), seq_len(nrow(f))))
+d <- data.frame(ref_zeile = v$ID, LAI = f$LAI, v[, names(x), drop = FALSE])
+write.csv(d, file.path(z, "referenzen_praediktoren.csv"), row.names = FALSE)
+lm_ok <- complete.cases(d[c("NDVI", "LAI")])
+rf_ok <- complete.cases(d[c("LAI", names(x))])
+modell <- lm(LAI ~ NDVI, data = d[lm_ok, ])
+saveRDS(modell, file.path(z, "lineares_modell.rds"))
+punkte <- f[lm_ok, ]; punkte$angepasst <- fitted(modell); punkte$residuum <- residuals(modell)
+st_write(punkte, file.path(z, "lineare_residuen.gpkg"), delete_dsn = TRUE, quiet = TRUE)
+write.csv(data.frame(ref_zeile = d$ref_zeile[lm_ok], beobachtet = d$LAI[lm_ok],
+                      angepasst = fitted(modell), residuum = residuals(modell)),
+          file.path(z, "lineare_residuen.csv"), row.names = FALSE)
+vorhersage <- predict(x[["NDVI"]], modell, na.rm = TRUE)
+bereich <- range(d$NDVI[lm_ok])
+writeRaster(vorhersage, file.path(z, "lai_linear.tif"), overwrite = TRUE)
+writeRaster(x[["NDVI"]] < bereich[1] | x[["NDVI"]] > bereich[2],
+            file.path(z, "ndvi_ausserhalb_training.tif"), overwrite = TRUE)
+writeRaster(vorhersage < 0, file.path(z, "negative_lai_schaetzung.tif"), overwrite = TRUE)
+saveRDS(d[rf_ok, ], file.path(z, "training.rds"))
+st_write(f[rf_ok, ], file.path(z, "referenzen_vollstaendig.gpkg"), delete_dsn = TRUE, quiet = TRUE)
+write.csv(data.frame(praediktor = names(x)), file.path(z, "praediktoren.csv"), row.names = FALSE)
+write.csv(data.frame(n_referenzen = nrow(f), n_linear = sum(lm_ok), n_rf = sum(rf_ok),
+                      ausgeschlossen_linear = sum(!lm_ok), ausgeschlossen_rf = sum(!rf_ok)),
+          file.path(z, "datenueberblick.csv"), row.names = FALSE)
+writeLines(capture.output(summary(modell)), file.path(z, "lineares_modell.txt"))
+png(file.path(z, "lineares_modell.png"), width = 1500, height = 750)
+par(mfrow = c(1, 2))
+plot(d$NDVI[lm_ok], d$LAI[lm_ok], xlab = "NDVI", ylab = "Beobachteter LAI"); abline(modell, col = "#0077BB")
+plot(fitted(modell), residuals(modell), xlab = "Angepasster LAI", ylab = "Residuum"); abline(h = 0, lty = 2)
+dev.off()

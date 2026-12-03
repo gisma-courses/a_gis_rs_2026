@@ -13,7 +13,7 @@ pkgs <- c("terra", "sf", "dplyr", "tidyr", "lubridate", "ggplot2", "viridis")
 missing <- setdiff(pkgs, rownames(installed.packages()))
 if (length(missing) > 0) {
   stop("Missing packages: ", paste(missing, collapse = ", "),
-       "\nRun 00_install_packages.R first.")
+       "\nRun 00_kurspakete_installieren.R first.")
 }
 invisible(lapply(pkgs, library, character.only = TRUE))
 

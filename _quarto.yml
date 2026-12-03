@@ -2,6 +2,10 @@ project:
   type: website
   output-dir: docs/
   resources:
+    - "assets/block1_daten_vegetation.zip"
+    - "assets/block2_landschaftsmuster.zip"
+    - "assets/block3_lai.zip"
+    - "assets/block4_veraenderung.zip"
     - "assets/Archive.zip"
     - "assets/landscape_metrics_2024_original.zip"
     - "assets/landscape_metrics_2024_quelle.txt"
@@ -56,7 +60,7 @@ website:
           text: Veränderung und Transfer
 
 execute:
-  freeze: auto
+  freeze: false
   echo: false
   message: false
   warning: false

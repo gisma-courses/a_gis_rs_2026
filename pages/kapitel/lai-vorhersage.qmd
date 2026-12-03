@@ -18,6 +18,9 @@ execute:
   echo: true
 ---
 
+[**Block 3 als RStudio-Projekt herunterladen**](../../assets/block3_lai.zip). ZIP vollständig entpacken, `block3_lai.Rproj` öffnen und `01_start.R` ausführen. Daten, Skripte und berechnete Ergebnisse liegen im Projekt.
+
+
 Die Sitzungen 7–9 führen von den LAI-Referenzen über die räumliche Prüfung eines Modells zu seinem Anwendungsbereich. Die Ergebnisse jedes Schritts werden im folgenden Schritt weiterverwendet.
 
 {{< include _ws-07.qmd >}}

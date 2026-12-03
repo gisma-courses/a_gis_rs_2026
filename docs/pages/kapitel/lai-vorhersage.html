@@ -17,7 +17,7 @@ div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
   width: 0.8em;
-  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
   vertical-align: middle;
 }
 </style>
@@ -253,9 +253,9 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <a class="flex-grow-1 no-decor" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <a class="flex-grow-1 no-decor" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
           <h1 class="quarto-secondary-nav-title">LAI · Vorhersage und Gültigkeit</h1>
-        </a>     
+        </a>
     </div>
   </nav>
 </header>
@@ -265,40 +265,40 @@ ul.task-list li input[type="checkbox"] {
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="../../">Advanced GI &amp; Fernerkundung</a> 
+      <a href="../../">Advanced GI &amp; Fernerkundung</a>
         <div class="sidebar-tools-main">
   <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
 </div>
     </div>
       </div>
-    <div class="sidebar-menu-container"> 
+    <div class="sidebar-menu-container">
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
+  <div class="sidebar-item-container">
   <a href="../../index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Start und Kursverlauf</span></a>
   </div>
 </li>
         <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
+  <div class="sidebar-item-container">
   <a href="../../pages/kapitel/burgwald-daten.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Burgwald · Daten und Vegetationssignale</span></a>
   </div>
 </li>
         <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
+  <div class="sidebar-item-container">
   <a href="../../pages/kapitel/burgwald-regionen.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Burgwald · Landschaftsmuster und Regionen</span></a>
   </div>
 </li>
         <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
+  <div class="sidebar-item-container">
   <a href="../../pages/kapitel/lai-vorhersage.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text">LAI · Vorhersage und Gültigkeit</span></a>
   </div>
 </li>
         <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
+  <div class="sidebar-item-container">
   <a href="../../pages/kapitel/veraenderung-transfer.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Veränderung und Transfer</span></a>
   </div>
@@ -311,7 +311,7 @@ ul.task-list li input[type="checkbox"] {
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">Inhalt</h2>
-   
+
   <ul class="collapse">
   <li><a href="#sitzung-07" id="toc-sitzung-07" class="nav-link active" data-scroll-target="#sitzung-07">Sitzung 7 · Referenzdaten und LAI-Schätzung</a></li>
   <li><a href="#sitzung-08" id="toc-sitzung-08" class="nav-link" data-scroll-target="#sitzung-08">Sitzung 8 · Räumlich validieren</a></li>
@@ -332,22 +332,23 @@ ul.task-list li input[type="checkbox"] {
 
 <div class="quarto-title-meta">
 
-    
-  
-    
+
+
+
   </div>
-  
+
 
 
 </header>
 
 
+<p><a href="../../assets/block3_lai.zip"><strong>Block 3 als RStudio-Projekt herunterladen</strong></a>. ZIP vollständig entpacken, <code>block3_lai.Rproj</code> öffnen und <code>01_start.R</code> ausführen. Daten, Skripte und berechnete Ergebnisse liegen im Projekt.</p>
 <p>Die Sitzungen 7–9 führen von den LAI-Referenzen über die räumliche Prüfung eines Modells zu seinem Anwendungsbereich. Die Ergebnisse jedes Schritts werden im folgenden Schritt weiterverwendet.</p>
 <section id="sitzung-07" class="level2">
 <h2 class="anchored" data-anchor-id="sitzung-07">Sitzung 7 · Referenzdaten und LAI-Schätzung</h2>
 <section id="daten-übernehmen" class="level3">
 <h3 class="anchored" data-anchor-id="daten-übernehmen">Daten übernehmen</h3>
-<p>Laden Sie den Datenordner der <a href="https://github.com/earth-observation-network/EON2026/tree/main/block4_machineLearning">EON2026-Materialien zu Machine Learning</a> und verwenden Sie aus <code>ML_AOA.qmd</code> den Abschnitt <strong>Case Study 2: Modelling the Leaf Area Index</strong>. Benötigt werden <code>trainingsites_LAI.gpkg</code> sowie <code>sentinel_uniwald.grd</code> einschließlich der zugehörigen Rasterdatendatei. Übernehmen Sie die Eingangsdaten in Ihr Projekt. Das Beispiel liegt im Marburger Universitätswald.</p>
+<p>Das <a href="../../assets/block3_lai.zip">Block-3-Projekt</a> enthält die originalen EON-Eingaben <code>trainingsites_LAI.gpkg</code> sowie <code>sentinel_uniwald.grd</code> und <code>sentinel_uniwald.gri</code> im Ordner <code>data/</code>. Öffnen Sie <code>block3_lai.Rproj</code>. Die Skripte <code>block3_01_lai_daten_und_modell.R</code>, <code>block3_02_lai_raeumlich_validieren.R</code> und <code>block3_03_lai_anwendungsbereich.R</code> führen die folgenden Arbeitsaufträge aus. Quelle ist <a href="https://github.com/earth-observation-network/EON2026/tree/main/block4_machineLearning">Case Study 2 der EON2026-Materialien</a>. Das Beispiel liegt im Marburger Universitätswald.</p>
 <p>Lesen Sie die LAI-Referenzen mit <code>sf</code>, den Prädiktorstack mit <code>terra</code>. Prüfen Sie CRS, räumliche Überdeckung, Zahl der Referenzen und verfügbare Prädiktorbänder. Halten Sie Mess- und Aufnahmezeitpunkt sowie die Messmethode fest, soweit sie im Quelldatensatz dokumentiert sind. Fehlende Angaben werden als fehlend ausgewiesen.</p>
 </section>
 <section id="lineares-modell-ausführen" class="level3">
@@ -431,7 +432,7 @@ ul.task-list li input[type="checkbox"] {
     anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
-        if (clz.startsWith('code-annotation-')) {                     
+        if (clz.startsWith('code-annotation-')) {
           return true;
         }
       }
@@ -451,11 +452,11 @@ ul.task-list li input[type="checkbox"] {
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
         button.setAttribute("data-bs-title", "Copied!");
-        tooltip = new bootstrap.Tooltip(button, 
-          { trigger: "manual", 
+        tooltip = new bootstrap.Tooltip(button,
+          { trigger: "manual",
             customClass: "code-copy-button-tooltip",
             offset: [0, -8]});
-        tooltip.show();    
+        tooltip.show();
       }
       setTimeout(function() {
         if (tooltip) {
@@ -537,7 +538,7 @@ ul.task-list li input[type="checkbox"] {
       if (onUntriggerFn) {
         config.onUntrigger = onUntriggerFn;
       }
-      window.tippy(el, config); 
+      window.tippy(el, config);
     }
     const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
     for (var i=0; i<noterefs.length; i++) {
@@ -612,7 +613,7 @@ ul.task-list li input[type="checkbox"] {
       tippyHover(xref, undefined, function(instance) {
         instance.disable();
         let url = xref.getAttribute('href');
-        let hash = undefined; 
+        let hash = undefined;
         if (url.startsWith('#')) {
           hash = url;
         } else {
@@ -640,7 +641,7 @@ ul.task-list li input[type="checkbox"] {
               if (note !== null) {
                 const html = processXRef(id, note);
                 instance.setContent(html);
-              } 
+              }
             }).finally(() => {
               instance.enable();
               instance.show();
@@ -664,7 +665,7 @@ ul.task-list li input[type="checkbox"] {
               }
               const html = processXRef(null, note);
               instance.setContent(html);
-            } 
+            }
           }).finally(() => {
             instance.enable();
             instance.show();
@@ -704,7 +705,7 @@ ul.task-list li input[type="checkbox"] {
               height = bottom - top;
             }
             if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
+              // cook up a div (if necessary) and position it
               let div = window.document.getElementById("code-annotation-line-highlight");
               if (div === null) {
                 div = window.document.createElement("div");
@@ -829,7 +830,7 @@ ul.task-list li input[type="checkbox"] {
   <div class="nav-page nav-page-previous">
       <a href="../../pages/kapitel/burgwald-regionen.html" class="pagination-link" aria-label="Burgwald · Landschaftsmuster und Regionen">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Burgwald · Landschaftsmuster und Regionen</span>
-      </a>          
+      </a>
   </div>
   <div class="nav-page nav-page-next">
       <a href="../../pages/kapitel/veraenderung-transfer.html" class="pagination-link" aria-label="Veränderung und Transfer">

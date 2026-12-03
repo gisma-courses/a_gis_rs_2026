@@ -41,7 +41,7 @@ Im Verlauf des Kurses entsteht ein Projektordner mit Datenquellen, Skripten, Par
 
 Sie richten einen reproduzierbaren Arbeitsablauf ein und beschaffen Sentinel-2-Daten für den Burgwald. Sie lernen, eine automatisierte Bildauswahl zu kontrollieren und Vegetationsindizes anhand konkreter Flächen zu interpretieren. Der Vergleich unterschiedlicher Aufnahmetermine zeigt, wie stark Datenqualität und zeitlicher Bezug die Aussage beeinflussen.
 
-[Burgwald-Beispielprojekt für Block 1](assets/block1_burgwald_projekt.zip) mit fünf Sentinel-Aufnahmen, Skripten und Ergebnissen.
+[Burgwald-Beispielprojekt für Block 1](assets/block1_daten_vegetation.zip) mit fünf Sentinel-Aufnahmen, Skripten und Ergebnissen.
 
 | Sitzung | Inhalt und Lernziel | Arbeitsauftrag |
 |---|---|---|
@@ -53,7 +53,7 @@ Sie richten einen reproduzierbaren Arbeitsablauf ein und beschaffen Sentinel-2-D
 
 Die [Einführung nach Jakub Nowosad](pages/kapitel/burgwald-regionen.qmd#landscape-metrics) vergleicht kategoriale CORINE- und kontinuierliche Sentinel-Daten im 10 × 10 km großen Burgwald-Kontext. Im Burgwald untersuchen wir dann, wo Wald-Offenland-Übergänge gehäuft auftreten und wo Waldflächen ähnliche NDVI-Änderungen zeigen. Auf denselben Waldpixeln prüfen wir, was sich mit den unterschiedlichen Grenzen für eine Kartierung ableiten lässt.
 
-[Burgwald-RStudio-Projekt für Block 1 und 2](assets/burgwald_regionalisierung.zip) mit Originalübungen, Sentinel-Aufnahmen, CLC5 2018, Höhenmodell und berechneten Ergebnissen.
+[RStudio-Projekt für Block 2](assets/block2_landschaftsmuster.zip) mit dem 10×10-km-Mustervergleich, den Originalübungen, den Daten für WS04–06 und berechneten Ergebnissen.
 
 | Sitzung | Inhalt und Lernziel | Arbeitsauftrag |
 |---|---|---|
@@ -71,6 +71,8 @@ Am LAI-Beispiel aus den EON-Materialien verfolgen Sie den Weg von punktuellen Re
 | 8 · Räumlich validieren | Einen Random Forest mit zufälligen und räumlichen Prüffaltungen vergleichen; bei gleichen Prädiktoren und Modelleinstellungen die Bedeutung der Prüfsituation erkennen. | [Sitzung 8](pages/kapitel/lai-vorhersage.qmd#sitzung-08) |
 | 9 · Anwendungsbereich prüfen | Vorhersage und AOA gemeinsam interpretieren; untersuchen, wie eine Änderung der Prädiktorauswahl Modellgüte und Anwendungsbereich beeinflusst. | [Sitzung 9](pages/kapitel/lai-vorhersage.qmd#sitzung-09) |
 
+[RStudio-Projekt für Block 3 herunterladen](assets/block3_lai.zip) mit Daten, Skripten und Lehrmaterial.
+
 ## [Veränderung und Transfer](pages/kapitel/veraenderung-transfer.qmd)
 
 Sie greifen die Sentinel-Daten erneut auf und untersuchen zeitliche Veränderungen. Zusätzliche Beobachtungen helfen, auffällige Signale zu überprüfen. An einem begrenzten R–OTB-Beispiel lernen Sie, einen Verarbeitungsschritt über Werkzeuggrenzen hinweg nachzuvollziehen. Abschließend übertragen Sie einen erprobten Ansatz auf eine eigene räumliche Frage.
@@ -80,6 +82,8 @@ Sie greifen die Sentinel-Daten erneut auf und untersuchen zeitliche Veränderung
 | 10 · Veränderungen untersuchen | Sommeraufnahmen mehrerer Jahre vergleichen; Veränderungskandidaten anhand der Originalbilder und einer zusätzlichen Aufnahme prüfen. | [Sitzung 10](pages/kapitel/veraenderung-transfer.qmd#sitzung-10) |
 | 11 · Werkzeuge verbinden | Eine bandweise Standardisierung über R, `link2GI` und OTB ausführen; Werte, Georeferenzierung und Übergabe zwischen den Werkzeugen kontrollieren. | [Sitzung 11](pages/kapitel/veraenderung-transfer.qmd#sitzung-11) |
 | 12 · Eigenständig übertragen | Eine begrenzte Frage zu Landschaftsmustern, Klimaregionalisierung oder zeitlicher Veränderung für einen eigenen Ausschnitt bearbeiten und den Ablauf durch eine andere Gruppe nachvollziehen lassen. | [Sitzung 12](pages/kapitel/veraenderung-transfer.qmd#sitzung-12) |
+
+[RStudio-Projekt für Block 4 herunterladen](assets/block4_veraenderung.zip) mit Daten, Skripten und Lehrmaterial.
 
 ## Was Sie am Ende können sollen
 

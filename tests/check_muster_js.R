@@ -1,5 +1,5 @@
 # Fachliche Grenzfälle und Namenszuordnung der gemeinsamen JS-Berechnung.
-source("scripts/muster_funktionen.R")
+source("scripts/block2_hilfsfunktionen.R")
 nah <- c(A = 0.5, B = 0.5, C = 0)
 fern <- c(A = 0, B = 0, C = 1)
 stopifnot(js_distanz(nah, nah) == 0, js_distanz(nah, fern) == 1,

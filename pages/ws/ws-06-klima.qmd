@@ -17,7 +17,7 @@ execute:
 
 ## Segmentierungen prüfen
 
-Verwenden Sie die Ergebnisse aus dem [Klima-Zusatz zu Worksheet 05](ws-05-klima.qmd). Laden Sie [09_klima_pruefen.R](../../scripts/09_klima_pruefen.R) nach `scripts/` und führen Sie es aus. Es berechnet eine zusätzliche Segmentierung auf einem 2-km-Gitter und bewertet alle vier Grenzvarianten auf denselben vollständigen 1-km-Klimazellen.
+Verwenden Sie die Ergebnisse aus dem [Klima-Zusatz zu Worksheet 05](ws-05-klima.qmd). Laden Sie [block2_10_klima_regionen_pruefen.R](../../scripts/block2_10_klima_regionen_pruefen.R) nach `scripts/` und führen Sie es aus. Es berechnet eine zusätzliche Segmentierung auf einem 2-km-Gitter und bewertet alle vier Grenzvarianten auf denselben vollständigen 1-km-Klimazellen.
 
 Die Ergebnisse stehen unter `output/klima/pruefung/`:
 
