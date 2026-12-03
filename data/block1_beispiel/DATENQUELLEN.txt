@@ -1,0 +1,28 @@
+Beispielprojekt Burgwald, vorbereitet am 2026-12-02
+
+Satellitendaten: Copernicus Sentinel-2 L2A, öffentlich bereitgestellt als COGs
+über Earth Search / Element 84, https://earth-search.aws.element84.com/v1/.
+Original-Item-IDs, Aufnahmezeitpunkte, Prozessierungsbaseline, Asset-URLs,
+Skalierung und earthsearch:boa_offset_applied stehen in stac_auswahl.json.
+Die COGs melden earthsearch:boa_offset_applied = true. Die BOA-Offsets sind
+bereits berücksichtigt; bei der Übernahme wurde nur der Skalierungsfaktor
+0,0001 angewendet. Der Offset wird nicht ein zweites Mal abgezogen.
+
+Übernahme: tools/prepare_block1_data.py, Rasterio/GDAL. Gemeinsames
+EPSG:32632-Gitter mit 10 m Rasterweite. Reflexionen bilinear, SCL mit
+nächstem Nachbarn übertragen. dataMask kennzeichnet vorhandene Daten
+in den vier Reflexionsbändern und der SCL. Keine Wolkenhäufigkeitsstatistik
+über den gesamten Zeitraum: Es sind fünf ausgewählte Aufnahmetage.
+
+AOI: bestehender Burgwald-Ausschnitt des Kursprojekts.
+Gebietsgrenze für WS01: burgwald_hull.GPKG aus
+https://raw.githubusercontent.com/gisma/LV-19-d19-006-25-R/main/burgwald_hull.GPKG
+
+Vergleichsflächen: manuell geprüft anhand der bereitgestellten RGB-Bilder;
+die auffällige Fläche wurde anhand einer starken NDVI-Differenz eingegrenzt.
+Sie sind Arbeitsflächen für einen explorativen Vergleich, keine unabhängigen
+Validierungsdaten. Die Interpretation Wald/Offenland gilt für die sichtbaren
+Bildverhältnisse und ersetzt keine Geländeaufnahme.
+
+Das Paket enthält keine Zugangsdaten und verwendet keine persönlichen
+CDSE-Tokens. Ein authentifizierter CDSE-Abruf ist ein eigener Arbeitsschritt.

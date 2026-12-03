@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.26">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Burgwald · Landschaftsmuster und Regionen</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../pages/kapitel/lai-vorhersage.html" rel="next">
+<link href="../../pages/kapitel/burgwald-daten.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-597958c53c93a607afca12fd375c57ed.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-7ac2f9da8c2617a4fdd15004b4601015.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-597958c53c93a607afca12fd375c57ed.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-c5ca5c32b214fe74a527b2ba75d794cd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-c8e893c45ba768c613f97d88ef0faa80.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-c5ca5c32b214fe74a527b2ba75d794cd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<meta property="og:title" content="Burgwald · Landschaftsmuster und Regionen">
+<meta property="og:description" content="">
+<meta name="twitter:title" content="Burgwald · Landschaftsmuster und Regionen">
+<meta name="twitter:description" content="">
+<meta name="twitter:creator" content="@gisma">
+<meta name="twitter:card" content="summary">
+</head>
+
+<body class="nav-sidebar docked quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <a class="flex-grow-1 no-decor" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+          <h1 class="quarto-secondary-nav-title">Burgwald · Landschaftsmuster und Regionen</h1>
+        </a>     
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">Advanced GI &amp; Fernerkundung</a> 
+        <div class="sidebar-tools-main">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+    </div>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Start und Kursverlauf</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/kapitel/burgwald-daten.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Burgwald · Daten und Vegetationssignale</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/kapitel/burgwald-regionen.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Burgwald · Landschaftsmuster und Regionen</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/kapitel/lai-vorhersage.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">LAI · Vorhersage und Gültigkeit</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/kapitel/veraenderung-transfer.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Veränderung und Transfer</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Inhalt</h2>
+   
+  <ul class="collapse">
+  <li><a href="#landscape-metrics" id="toc-landscape-metrics" class="nav-link active" data-scroll-target="#landscape-metrics">Rückblick · Landscape Metrics</a></li>
+  <li><a href="#sitzung-04" id="toc-sitzung-04" class="nav-link" data-scroll-target="#sitzung-04">Sitzung 4 · Landschaftsregionen im Burgwald</a></li>
+  <li><a href="#sitzung-05" id="toc-sitzung-05" class="nav-link" data-scroll-target="#sitzung-05">Sitzung 5 · NDVI-Verläufe regionalisieren</a></li>
+  <li><a href="#sitzung-06" id="toc-sitzung-06" class="nav-link" data-scroll-target="#sitzung-06">Sitzung 6 · Abgrenzungen am NDVI-Signal prüfen</a></li>
+  <li><a href="#vertiefung-mit-klimadaten" id="toc-vertiefung-mit-klimadaten" class="nav-link" data-scroll-target="#vertiefung-mit-klimadaten">Vertiefung mit Klimadaten</a></li>
+  </ul>
+<div class="toc-actions"><ul class="collapse"><li><a href="https://github.com/gisma-courses/a_gis_rs_2026/edit/main/pages/kapitel/burgwald-regionen.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/gisma-courses/a_gis_rs_2026/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div><div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="burgwald-regionen.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li><li><a href="burgwald-regionen.docx"><i class="bi bi-file-word"></i>MS Word</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title d-none d-lg-block">Burgwald · Landschaftsmuster und Regionen</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Die Tour durch Landscape Metrics aus der letzten Sitzung steht am Anfang dieses Kapitels. Die Sitzungen 4–6 schließen mit der Regionalisierung von Landbedeckung und NDVI-Beobachtungen im Burgwald an.</p>
+<section id="landscape-metrics" class="level2">
+<h2 class="anchored" data-anchor-id="landscape-metrics">Rückblick · Landscape Metrics</h2>
+<p>Die Übungen aus der letzten Sitzung stehen hier zum Nachschlagen. Die gemeinsame Diskussion der Unterschiede beginnt in <a href="../../pages/kapitel/burgwald-regionen.html#sitzung-04">Worksheet 04</a>.</p>
+<p><a href="../../assets/landscape_metrics_2024_original.zip"><strong>Originalprojekt mit Übungen, Lösungen und Beispieldaten</strong></a>. Im Burgwald-Paket liegt dasselbe ZIP unter <code>nachtrag/</code>. Entpacken Sie es separat und öffnen Sie <code>eon2024-exercises.Rproj</code>.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Original-Worksheet</th>
+<th>Inhalt im Projekt</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://gisma-courses.github.io/LV-19-d19-006-24/worksheets/ws-02.html">WS 1 · Warm-up</a></td>
+<td><code>exercises1.R</code>: <code>lc_small</code> und <code>lc_small2</code>, Aggregation Index (AI), Total Edge (TE), gleitendes 9 × 9-Fenster und Kennzahlen um Stichprobenpunkte</td>
+</tr>
+<tr class="even">
+<td><a href="https://gisma-courses.github.io/LV-19-d19-006-24/worksheets/ws-03.html">WS 2 · Landscape Metrics, Teil 1</a></td>
+<td><code>exercises2.R</code>: Shannon-Diversität (SHDI), AI, marginale Entropie und relative gegenseitige Information auf Polygonen</td>
+</tr>
+<tr class="odd">
+<td><a href="https://gisma-courses.github.io/LV-19-d19-006-24/worksheets/ws-04.html">WS 3 · Landscape Metrics, Teil 2</a></td>
+<td>Tutorials zu <code>sample_lsm()</code>, unregelmäßigen Flächen und Hilfsfunktionen. Der Originalauftrag ergänzt OSM-Landnutzung und einen FRAGSTATS-Transfer.</td>
+</tr>
+<tr class="even">
+<td><a href="https://gisma-courses.github.io/LV-19-d19-006-24/worksheets/ws-05.html">WS 4 · Pattern-based spatial analysis</a></td>
+<td><code>exercises3.R</code>: weiterführende Suche nach ähnlichen Landbedeckungsmustern mit einer räumlichen Signatur</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Was die Kennzahlen messen.</strong> SHDI beschreibt die Vielfalt der Klassenanteile. AI misst die räumliche Aggregation anhand gleichartiger Zellnachbarschaften. TE gibt die Kantenlänge in Metern an. ED bezieht sie auf die Fläche und hat die Einheit m/ha. Für beide beeinflussen Rasterweite, Ausschnitt und die Behandlung des äußeren Rands den Wert. Die marginale Entropie aus <code>lsm_l_ent()</code> beruht auf Nachbarschaftspaaren. Relative gegenseitige Information beschreibt, wie viel eine Nachbarklasse über die andere verrät.</p>
+<p><strong>Was ein Fenster liefert.</strong> Ein gleitendes Fenster ergibt für jede Position einen lokalen Kennwert. Die Fensterausgaben überlappen sich. Für zusammenhängende Regionen braucht es zusätzlich eine Regel dafür, wann benachbarte Gebiete zu derselben Region gehören.</p>
+<p>Das <a href="../../scripts/07_landschaftsmuster.R">Ergänzungsskript</a> lässt sich im entpackten Originalprojekt ausführen. Es stellt <code>lc_small</code> einer zufälligen Umordnung derselben Klassenwerte gegenüber. Damit lässt sich der Einfluss der Anordnung bei konstanten Klassenanteilen prüfen.</p>
+<p><a href="https://jakubnowosad.com/eon2024/">Originalfolien und Aufgaben</a> · <a href="../../assets/landscape_metrics_2024_quelle.txt">Quelle und Prüfsumme des ZIP</a></p>
+</section>
+<section id="sitzung-04" class="level2">
+<h2 class="anchored" data-anchor-id="sitzung-04">Sitzung 4 · Landschaftsregionen im Burgwald</h2>
+<p><a href="../../assets/burgwald_regionalisierung.zip"><strong>Burgwald-RStudio-Projekt herunterladen</strong></a>. Entpacken Sie das ZIP und öffnen Sie <code>burgwald_regionalisierung.Rproj</code>. In <code>output/</code> liegen die berechneten Karten und Tabellen. <code>01_start.R</code> berechnet die Sentinel-Ergebnisse aus Block 1 neu, <code>02_regionalisierung.R</code> die Ergebnisse für WS04–06. Die Übungen aus der letzten Sitzung stehen im <a href="../../pages/kapitel/burgwald-regionen.html#landscape-metrics">Nachtrag</a>.</p>
+<section id="wo-lohnt-sich-eine-kartierung-von-wald-offenland-übergängen" class="level3">
+<h3 class="anchored" data-anchor-id="wo-lohnt-sich-eine-kartierung-von-wald-offenland-übergängen">Wo lohnt sich eine Kartierung von Wald-Offenland-Übergängen?</h3>
+<p>Ein Fenster mit viel Wald kann einen kompakten Bestand oder viele durch Offenland getrennte Waldteile enthalten. Für die Planung einer Begehung brauchen wir deshalb neben dem Waldanteil auch die Lage der Übergänge.</p>
+<p>Wir verwenden CORINE Land Cover 5 ha (CLC5), Stand 2018. Die Klassen 311, 312 und 313 stehen für Laub-, Nadel- und Mischwald. Im Ausschnitt kommen außerdem Wiesen und Weiden (231) sowie Wald-Strauch-Übergangsstadien (324) vor. Das Skript rastert die BKG-Polygone auf das bestehende 10-m-Sentinel-Gitter. Die 5-ha-Generalisierung des Ausgangsprodukts gilt weiterhin. Schmale Schneisen, kleine Lichtungen und die tatsächliche Lage eines Bestandsrands können im RGB-Bild anders aussehen. © GeoBasis-DE / <a href="https://www.bkg.bund.de">BKG</a> (2026), <a href="https://www.govdata.de/dl-de/by-2-0">dl-de/by-2-0</a>, Ausschnitt bearbeitet. <a href="https://gdz.bkg.bund.de/index.php/default/corine-land-cover-5-ha-stand-2018-clc5-2018.html">BKG-Produktbeschreibung</a></p>
+<section id="den-unterschied-an-zwei-fenstern-ermitteln" class="level4">
+<h4 class="anchored" data-anchor-id="den-unterschied-an-zwei-fenstern-ermitteln">Den Unterschied an zwei Fenstern ermitteln</h4>
+<ol type="1">
+<li>Öffnen Sie <code>clc5.tif</code> aus <code>output/landschaftsregionen/250m/</code> und <code>fenster_wald.gpkg</code> aus <code>output/regionenvergleich/250m/</code>. Markieren Sie die beiden Flächen mit <code>im_fensterpaar</code>. Lesen Sie Waldanteil, Hauptwaldtyp und Waldranddichte ab. Zeigen Sie in der Karte, an welchen Grenzen der Unterschied in der Kantendichte entsteht.</li>
+<li>Im Skript <a href="../../scripts/11_burgwald_landschaftsregionen.R">11_burgwald_landschaftsregionen.R</a> zählt <code>landscapemetrics</code> die Kanten zwischen Wald und Nichtwald innerhalb vollständiger 250-m-Fenster. Der Fensterrand zählt nicht mit. Die Waldranddichte (ED) gibt diese Kantenlänge pro Hektar an. Mit den festen Fenstern haben beide Flächen dieselbe Bezugsgröße.</li>
+</ol>
+</section>
+<section id="aus-fenstern-zusammenhängende-regionen-bilden" class="level4">
+<h4 class="anchored" data-anchor-id="aus-fenstern-zusammenhängende-regionen-bilden">Aus Fenstern zusammenhängende Regionen bilden</h4>
+<p>Vergleichen Sie <code>anteil.gpkg</code> und <code>anteil_und_rand.gpkg</code>. Beide Läufe gruppieren räumlich benachbarte Fenster mit <code>supercells</code>. Der erste verwendet den Waldanteil, der zweite zusätzlich die Waldranddichte. Jedes Merkmal wird vor der Gruppierung z-standardisiert. Die Klassen dienen zur Berechnung der Anteile und Kanten. Die Distanz beruht auf diesen Kennwerten.</p>
+<p>Markieren Sie eine Grenze, die sich mit der Waldranddichte verschiebt. Prüfen Sie mit den CORINE-Klassen und dem Sentinel-RGB vom Juni 2018, ob Sie dort ein Gebiet mit gehäuften Wald-Offenland-Übergängen für die Begehung auswählen würden. Für RGB wählen Sie im Sentinel-TIFF die Bänder 3, 2 und 1. Geben Sie die Fenster-IDs, die Kennwerte und den Kartenbefund an. Die Regionsgrenzen gelten für diese Fensterlage und -größe.</p>
+<p><a href="../../pages/kapitel/burgwald-regionen.html#sitzung-05">Weiter mit den Sentinel-Regionen</a></p>
+</section>
+</section>
+</section>
+<section id="sitzung-05" class="level2">
+<h2 class="anchored" data-anchor-id="sitzung-05">Sitzung 5 · NDVI-Verläufe regionalisieren</h2>
+<p>Verwenden Sie das <a href="../../assets/burgwald_regionalisierung.zip">Burgwald-RStudio-Projekt</a> aus <a href="../../pages/kapitel/burgwald-regionen.html#sitzung-04">Worksheet 04</a>. Die fünf NDVI-Bänder mit Datumstabelle stammen aus Block 1. <code>output/ndvi_segmente/</code> enthält die berechneten Grenzen, Tabellen und Verläufe. Die Reihen enthalten fünf ausgewählte Juni- und Augusttermine von 2018 bis 2022.</p>
+<section id="wo-verhält-sich-das-vegetationssignal-räumlich-ähnlich" class="level3">
+<h3 class="anchored" data-anchor-id="wo-verhält-sich-das-vegetationssignal-räumlich-ähnlich">Wo verhält sich das Vegetationssignal räumlich ähnlich?</h3>
+<p>In WS04 war die Landbedeckung vorgegeben. Hier bilden wir Regionen aus den fünf kontinuierlichen NDVI-Werten je Pixel. <a href="../../scripts/10_ndvi_segmentieren.R">Skript 10</a> benutzt <code>supercells</code> und beschränkt die Auswertung auf Pixel, die an allen fünf Tagen gültig sind. Räumliche Nähe und Ähnlichkeit der Werte wirken gemeinsam. Die IDs kennzeichnen Gebiete.</p>
+<ol type="1">
+<li>Legen Sie <code>niveau_alle/k25_c01.gpkg</code> über eine NDVI-Aufnahme. Vergleichen Sie mit <code>form_alle/k25_c01.gpkg</code>. Für die zweite Abgrenzung zieht das Skript von jedem Pixel den Mittelwert seiner fünf NDVI-Werte ab. Dadurch können Pixel mit ähnlicher Abfolge trotz unterschiedlicher Ausgangsniveaus in derselben Region liegen.</li>
+<li>Zeigen Sie eine Grenze, die sich damit verschiebt. Vergleichen Sie auf beiden Seiten die ursprünglichen fünf Werte in <code>segment_verlaeufe.csv</code> und prüfen Sie die Landbedeckung. Halten Sie fest, welche Abgrenzung sich eignet, wenn Sie Gebiete mit ähnlicher Entwicklung für eine Bildkontrolle suchen.</li>
+<li>Vergleichen Sie <code>niveau_start/k25_c01.gpkg</code> mit der Abgrenzung aus fünf Terminen. In der Startvariante werden die Grenzen allein aus der Aufnahme vom 29.06.2018 gebildet. Damit lässt sich in WS06 prüfen, wie stark ein späterer Befund von der Grenzziehung abhängt.</li>
+</ol>
+<section id="bei-bedarf-neu-ausführen" class="level4">
+<h4 class="anchored" data-anchor-id="bei-bedarf-neu-ausführen">Bei Bedarf neu ausführen</h4>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"scripts/10_ndvi_segmentieren.R"</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ndvi_segmentieren</span>(<span class="at">zentrieren =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ndvi_segmentieren</span>(<span class="at">abgrenzung =</span> <span class="st">"start"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Der erste Aufruf erzeugt <code>niveau_alle</code>. Je Abgrenzung berechnet das Skript drei Varianten: 25 bzw. 50 Zielsegmente mit Kompaktheit 0,1 und 25 mit Kompaktheit 0,5. <code>variantenvergleich.csv</code> dokumentiert die tatsächliche Segmentzahl und innere NDVI-Varianz. Mehr oder kleinere Regionen können die innere Varianz senken. Für einen Parametertest variieren Sie Zielzahl oder Kompaktheit einzeln.</p>
+<p><a href="../../pages/kapitel/burgwald-regionen.html#sitzung-06">Weiter zum Vergleich auf gemeinsamen Waldpixeln</a> · <a href="../../pages/ws/ws-05-klima.html">Alternative mit Temperaturjahresgängen</a></p>
+</section>
+</section>
+</section>
+<section id="sitzung-06" class="level2">
+<h2 class="anchored" data-anchor-id="sitzung-06">Sitzung 6 · Abgrenzungen am NDVI-Signal prüfen</h2>
+<p>Die Landschaftsregionen aus <a href="../../pages/kapitel/burgwald-regionen.html#sitzung-04">Worksheet 04</a> beschreiben Waldanteil und Waldranddichte. Die NDVI-Regionen aus <a href="../../pages/kapitel/burgwald-regionen.html#sitzung-05">Worksheet 05</a> gruppieren ähnliche Beobachtungen. Jetzt vergleichen wir, welche der Grenzen einen NDVI-Unterschied im Wald räumlich erfasst.</p>
+<section id="vergleich-am-selben-kalendertag" class="level3">
+<h3 class="anchored" data-anchor-id="vergleich-am-selben-kalendertag">Vergleich am selben Kalendertag</h3>
+<p>Öffnen Sie im <a href="../../assets/burgwald_regionalisierung.zip">Burgwald-Projekt</a> den Ordner <code>output/regionenvergleich/250m/</code>. <a href="../../scripts/12_burgwald_regionen_vergleichen.R">Skript 12</a> zieht den NDVI vom 29.06.2018 vom NDVI des 29.06.2019 ab. Die Werte beziehen sich jeweils auf die gleichen gültigen und als Wald kartierten Pixel. Der gleiche Kalendertag verringert Unterschiede durch die Sommerphase. Witterung, Phänologie und Bildbedingungen können zwischen den Jahren variieren.</p>
+<ol type="1">
+<li><strong>Fensterpaar.</strong> Vergleichen Sie <code>fensterpaar.csv</code> mit der Karte aus WS04. Das Paar hat denselben dominanten Waldtyp, höchstens zehn Prozentpunkte Unterschied im Waldanteil und möglichst unterschiedliche Waldranddichte. Das Skript wählt nach diesen Kriterien und der Zahl gültiger Pixel. Wie unterscheiden sich die mittleren NDVI-Differenzen? Prüfen Sie, wie groß der Unterschied gegenüber der Streuung innerhalb der Fenster ist. Ziehen Sie dafür auch <code>fenster_wald.csv</code> heran.</li>
+<li><strong>Grenzen.</strong> Suchen Sie in <code>abgrenzungen.png</code> eine Stelle, an der die Ergebnisse der beiden Ansätze auseinanderliegen. Stützen Sie sich auf <code>regionen_wald.csv</code> für die Mittelwerte und auf <code>abgrenzungen.csv</code> für Segmentzahl und innere Streuung. Alle vier Abgrenzungen werden auf derselben Schnittmenge gültiger Waldpixel ausgewertet. Prüfen Sie dieselbe Stelle in RGB und SCL. Vergleichen Sie insbesondere, ob der Unterschied bei Grenzen aus dem Ausgangsbild sichtbar bleibt.</li>
+<li><strong>Kartierung.</strong> Geben Sie an, an welcher Stelle Sie als Nächstes eine Aufnahme oder einen Bestand überprüfen würden und welche Grenze Sie dazu verwenden. Begründen Sie die Auswahl mit einer NDVI-Differenz, der Zahl gültiger Waldpixel und einem Befund aus den Originalbildern.</li>
+</ol>
+<p>Eine räumlich zusammenhängende NDVI-Abnahme ist ein Kandidat für eine Prüfung auf Störungen. Für eine Trockenstress-Hypothese wären weitere Beobachtungen in vergleichbarer Sommerphase, Witterung oder Bodenfeuchte und gegebenenfalls Bestands- oder Nutzungshinweise nötig. Der Waldtyp aus CLC5 liefert hier die erste zusätzliche Kontextvariable. Die Abgrenzung aus fünf Terminen verwendet bereits das Signal, das wir beurteilen. Ihre innere Streuung beschreibt die Anpassung an die Daten.</p>
+<p><strong>Für die 90 Minuten.</strong> 25 Minuten für das Fensterpaar und den Übergang von Kennzahlen zu Landschaftsregionen, 25 für eine NDVI-Grenze aus WS05, 40 für Vergleich, Bildkontrolle und Befund. Die Ausgaben liegen im Projekt bereit.</p>
+<section id="weiterführende-anwendungen" class="level4">
+<h4 class="anchored" data-anchor-id="weiterführende-anwendungen">Weiterführende Anwendungen</h4>
+<p>Prüfen Sie bei Bedarf in <code>fenster_wald.csv</code>, ob die beiden Fenster auch im Mittel ähnlich hoch liegen. Die Höhe <code>hoehe_wald_m</code> stammt aus einem Oberflächenmodell mit rund 30 m Rasterweite. Für eine weitergehende Hypothese wären zum Beispiel Hanglage und Bodeneigenschaften fachlich näher am Wasserhaushalt.</p>
+<p>Wer Waldanteil und Waldranddichte auf einer anderen Skala prüfen will, setzt in Skript 11 und 12 <code>fenster_m &lt;- 500L</code>, führt beide Skripte erneut aus und vergleicht dieselbe Stelle. Für räumliche Textur jenseits der beiden Kennwerte lassen sich Nachbarschaftssignaturen auf gemeinsamen Bezugsflächen vergleichen. Das <a href="https://github.com/gisma-courses/gi-modules/tree/master/content/post/2022-02-16-change-detection-assessing-the-numbers">Change-Detection-Beispiel</a> nutzt dafür zwei vergleichbar klassifizierte Karten. Die Jensen-Shannon-Distanz misst dort einen Unterschied zwischen Signaturen. <a href="../../pages/ws/ws-06-klima.html">Alternative zur Prüfung von Klimaregionen</a></p>
+</section>
+</section>
+</section>
+<section id="vertiefung-mit-klimadaten" class="level2">
+<h2 class="anchored" data-anchor-id="vertiefung-mit-klimadaten">Vertiefung mit Klimadaten</h2>
+<p>Die alternative Datengrundlage wird in <a href="../../pages/ws/ws-05-klima.html">Klimadaten segmentieren</a> und <a href="../../pages/ws/ws-06-klima.html">Klimaregionalisierungen beurteilen</a> bearbeitet.</p>
+<p><a href="../../pages/kapitel/lai-vorhersage.html">Weiter zu LAI, Vorhersage und Gültigkeit</a></p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/gisma-courses\.github\.io\/a_gis_rs_2026");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../pages/kapitel/burgwald-daten.html" class="pagination-link" aria-label="Burgwald · Daten und Vegetationssignale">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Burgwald · Daten und Vegetationssignale</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../pages/kapitel/lai-vorhersage.html" class="pagination-link" aria-label="LAI · Vorhersage und Gültigkeit">
+        <span class="nav-page-text">LAI · Vorhersage und Gültigkeit</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/gisma-courses/a_gis_rs_2026/edit/main/pages/kapitel/burgwald-regionen.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/gisma-courses/a_gis_rs_2026/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>

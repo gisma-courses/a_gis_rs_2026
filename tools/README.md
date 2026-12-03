@@ -1,19 +1,47 @@
 Die verbindlichen Quellen sind `index.qmd`, `pages/`, `slides/` und `scripts/`.
 
+Die Kursnavigation umfasst die Startseite und vier Kapitel unter `pages/kapitel/`.
+Die übernommenen Arbeitsaufträge stehen dort in `_ws-*.qmd` und werden mit
+Quarto-Includes eingebunden. Die bisherigen Seiten unter `pages/ws/` verwenden
+dieselben Inhalte für ihre Einzel-PDFs und leiten im Browser zum Kapitelabschnitt
+weiter. Änderungen am Aufgabentext erfolgen in den Includes.
+
+Warmup, Folien und Klimazusätze sind aus den zugehörigen Kapiteln erreichbar.
+`tools/course_sources.py` löst die Includes für die Downloadpakete auf, damit
+die exportierten Arbeitsblätter vollständig bleiben.
+
 Nach Änderungen zuerst die Downloadpakete und anschließend die Website erneuern:
 
 ```sh
 python3 tools/build_downloads.py
 python3 tests/check_materials.py
 Rscript tests/check_r_workflows.R
+Rscript tests/check_earthsearch.R
 Rscript tests/check_warmup.R
 Rscript tests/check_block2.R
 quarto render
 python3 tests/check_materials.py --site docs
 ```
 
-Die R-Prüfung verwendet synthetische Daten unter `/tmp`; sie führt keine CDSE-Anmeldung und keinen Satellitendownload aus. Sie prüft das Zielgitter, kategoriales Resampling, AOI-Abdeckung, Pixelzählung, den beschreibenden Trend und den NDVI/kNDVI-Flächenvergleich. Für einen vollständigen Liveabruf werden persönliche CDSE-Zugangsdaten benötigt. OTB muss für Worksheet 11 zusätzlich installiert sein.
+Die R-Prüfung verwendet synthetische Daten unter `/tmp`; sie führt keine CDSE-Anmeldung und keinen Satellitendownload aus. Sie prüft das Zielgitter, kategoriales Resampling, AOI-Abdeckung, Pixelzählung, den beschreibenden Trend und den NDVI/kNDVI-Flächenvergleich. Für einen CDSE-Liveabruf werden persönliche CDSE-Zugangsdaten benötigt. OTB muss für Worksheet 11 zusätzlich installiert sein.
+
+Im Kapitel zum Sentinel-Abruf stehen CDSE und Earth Search als Tabs. Der
+öffentliche COG-Zugang verwendet `scripts/02_sentinel_earthsearch.R`. Der
+zusätzliche Test prüft STAC-Skalierung, BOA-Offsets, SCL und das Ausgabeformat
+an lokalen Eingaben. `check_materials.py` prüft auch die GitHub-Grenze von
+100 MiB für jede zum Repository gehörende Datei.
 
 `assets/Archive.zip` erhält seine Eingangsdaten, übernimmt aber die aktuellen Warmup-Skripte und die aktuelle Startanleitung. Die nummerierten Sentinel-ZIPs bleiben als kompatible Kopien erhalten. Quellenkopien in `assets/advanced_gi_kursueberblick/` und `sentinel_ws02 (2)/` werden ebenfalls aus `pages/ws/` erzeugt.
 
 Für Block 2 im Installationsskript `block <- 2` wählen. `check_block2.R` prüft mit synthetischen Daten die Umordnung, Fenstermaße, Klimavorbereitung, Segmentierungen und Bewertung. Nur der WorldClim-Download wird im Test ersetzt.
+
+Der Nachtrag in `pages/ws/ws-04-nachtrag.qmd` verweist auf die Original-Worksheets und das unveränderte `assets/landscape_metrics_2024_original.zip`. `Rscript tests/check_landscape_2024.R` prüft Skript 07 mit dessen Originaldaten.
+
+Die beiden Burgwald-ZIPs werden aus den lokalen Sentinel-, CLC5- und Höhendaten einschließlich der berechneten Ausgaben gebaut. Änderungen an Skripten oder WS04–06 vor dem Rendern übernehmen.
+
+```sh
+python3 tools/build_block1_project.py
+python3 tools/build_block1_project.py --regionalisierung
+```
+
+Für den zweiten Build werden `terra`, `sf`, `landscapemetrics` und `supercells` benötigt. Die Skripte rechnen im Projektordner. Die Eingaben und Abrufe stehen in `data/block1_beispiel/DATENQUELLEN.txt` und `data/block2_burgwald/DATENQUELLEN_REGIONALISIERUNG.txt`.

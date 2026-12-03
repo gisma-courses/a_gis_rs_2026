@@ -1,0 +1,15 @@
+Originalprojekt: Describing and comparing spatial patterns: exercises
+Autor / Herkunft: Jakub Nowosad, EON Summer School 2024
+Projekt-README: https://jakubnowosad.com/eon2024/
+Im Kurs 2024 verlinkt unter:
+https://gisma-courses.github.io/LV-19-d19-006-24/worksheets/ws-01.html
+Originaldatei:
+https://raw.githubusercontent.com/gisma-courses/LV-19-d19-006-24/main/assets/exercises-session1.zip
+Lokale Kopie: landscape_metrics_2024_original.zip
+SHA256: 706ff096927ee0a1884a294f0461b92a01af2054b4377de590dcd6c0e72f8915
+Übernommen am: 2026-12-02
+
+Das ZIP wurde unverändert übernommen, einschließlich README, Übungen und Lösungen.
+Es enthält eon2024-exercises-main/eon2024-exercises.Rproj und exdata/.
+Es enthält keine Sentinel- oder NDVI-Ergebnisse aus Block 1 des Kurses 2026.
+Ergänzungen für 2026: Nachtrag zu Worksheet 04 und scripts/07_landschaftsmuster.R.

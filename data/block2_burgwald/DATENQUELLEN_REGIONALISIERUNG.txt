@@ -1,0 +1,39 @@
+Burgwald · Daten für WS04–06
+
+clc5_2018.gpkg
+CORINE Land Cover 5 ha, Stand 2018, Bundesamt für Kartographie und Geodäsie.
+© GeoBasis-DE / BKG (2026) dl-de/by-2-0
+https://www.bkg.bund.de/
+https://www.govdata.de/dl-de/by-2-0
+Bearbeitung: WFS-Abruf, räumlicher Zuschnitt, Projektion und Rasterung.
+
+Produkt und Dienst:
+https://gdz.bkg.bund.de/index.php/default/wfs-corine-land-cover-5-ha-stand-2018-wfs-clc5-2018.html
+https://sgx.geodatenzentrum.de/wfs_clc5_2018?service=WFS&version=1.1.0&request=GetFeature&typeName=clc5_2018%3Aclc5&bbox=50.930%2C8.767%2C50.970%2C8.840%2Curn%3Aogc%3Adef%3Acrs%3AEPSG%3A%3A4326&srsName=EPSG%3A25832
+
+Abruf am 3. Dezember 2026. BBOX im WFS: Breite, Länge, Breite, Länge.
+42 zugeschnittene Polygone. GDAL: Kurven linearisieren, Attribut clc18
+übernehmen, in EPSG:25832 auf (483900, 5642350, 488450, 5646250) zuschneiden,
+nach EPSG:32632 transformieren und als MultiPolygon speichern.
+Skript 11 rastert auf das 10-m-Sentinel-Gitter (Zellmittelpunkt).
+Die Mindestkartierfläche der Quellpolygone beträgt 5 ha.
+
+231  Wiesen und Weiden
+311  Laubwald
+312  Nadelwald
+313  Mischwald
+324  Wald-Strauch-Übergangsstadien
+
+hoehe_30m.tif
+Copernicus DEM GLO-30, öffentliches Oberflächenmodell, AWS-Bereitstellung.
+https://registry.opendata.aws/copernicus-dem/
+https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N50_00_E008_00_DEM/Copernicus_DSM_COG_10_N50_00_E008_00_DEM.tif
+Übernahme mit GDAL: Zuschnitt (8.76, 50.98, 8.85, 50.92) im Quellgitter.
+Skript 12 überträgt für die Waldflächen-Mittelwerte bilinear auf das
+Sentinel-Gitter. Das Modell enthält auch die Höhe der Vegetationsoberfläche.
+
+Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus
+Defence and Space GmbH 2014-2018 provided under COPERNICUS by the
+European Union and ESA; all rights reserved.
+The organisations in charge of the Copernicus programme by law or by
+delegation do not incur any liability for any use of the Copernicus WorldDEM-30.

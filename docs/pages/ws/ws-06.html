@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Worksheet 06 · Regionalisierungen beurteilen</title>
+<title>Worksheet 06 · Abgrenzungen am NDVI-Signal prüfen</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -29,8 +29,6 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
-<link href="../../pages/ws/ws-07.html" rel="next">
-<link href="../../pages/ws/ws-05.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
@@ -72,17 +70,18 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<meta http-equiv="refresh" content="0; url=../kapitel/burgwald-regionen.html#sitzung-06">
 
 
-<meta property="og:title" content="Worksheet 06 · Regionalisierungen beurteilen">
-<meta property="og:description" content="Innere Homogenität, benachbarte Jahresgänge und Rasterauflösung">
-<meta name="twitter:title" content="Worksheet 06 · Regionalisierungen beurteilen">
-<meta name="twitter:description" content="Innere Homogenität, benachbarte Jahresgänge und Rasterauflösung">
+<meta property="og:title" content="Worksheet 06 · Abgrenzungen am NDVI-Signal prüfen">
+<meta property="og:description" content="Waldstruktur und Vegetationssignal im Burgwald">
+<meta name="twitter:title" content="Worksheet 06 · Abgrenzungen am NDVI-Signal prüfen">
+<meta name="twitter:description" content="Waldstruktur und Vegetationssignal im Burgwald">
 <meta name="twitter:creator" content="@gisma">
 <meta name="twitter:card" content="summary">
 </head>
 
-<body class="nav-sidebar docked quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -247,184 +246,9 @@ ul.task-list li input[type="checkbox"] {
   </script>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
-    <div class="container-fluid d-flex">
-      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
-        <i class="bi bi-layout-text-sidebar-reverse"></i>
-      </button>
-        <a class="flex-grow-1 no-decor" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
-          <h1 class="quarto-secondary-nav-title">Worksheet 06 · Regionalisierungen beurteilen</h1>
-        </a>     
-    </div>
-  </nav>
-</header>
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header">
-    <div class="sidebar-title mb-0 py-0">
-      <a href="../../">Advanced GI &amp; Fernerkundung</a> 
-        <div class="sidebar-tools-main">
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
-</div>
-    </div>
-      </div>
-    <div class="sidebar-menu-container"> 
-    <ul class="list-unstyled mt-1">
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Start</span></a>
-  </div>
-</li>
-        <li class="px-0"><hr class="sidebar-divider hi "></li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
- <span class="menu-text">Inhalte</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Kursstruktur</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="px-0"><hr class="sidebar-divider hi "></li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Worksheets</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../pages/ws/ws-01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Worksheet 01</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../pages/ws/ws-02.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Worksheet 02</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../pages/ws/ws-03.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Worksheet 03</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../pages/ws/ws-04.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Worksheet 04</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../pages/ws/ws-05.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Worksheet 05</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../pages/ws/ws-06.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Worksheet 06</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../pages/ws/ws-07.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Worksheet 07</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../pages/ws/ws-08.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Worksheet 08</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../pages/ws/ws-09.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Worksheet 09</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../pages/ws/ws-10.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Worksheet 10</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../pages/ws/ws-11.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Worksheet 11</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../pages/ws/ws-12.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Worksheet 12</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
- <span class="menu-text">Reader</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../pages/microclimate_warmup_reader.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Mikroklima-Warmup Reader</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
- <span class="menu-text">Materials</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../slides/microclimate_warmup_models_revealjs.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Mikroklima-Warmup Foliensatz</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../slides/block1_recap_revealjs.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Block 1 · Rückblick und Anschluss</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-    </ul>
-    </div>
-</nav>
-<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
     <div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="ws-06.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li><li><a href="ws-06.docx"><i class="bi bi-file-word"></i>MS Word</a></li></ul></div></div>
@@ -434,8 +258,8 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title d-none d-lg-block">Worksheet 06 · Regionalisierungen beurteilen</h1>
-<p class="subtitle lead">Innere Homogenität, benachbarte Jahresgänge und Rasterauflösung</p>
+<h1 class="title">Worksheet 06 · Abgrenzungen am NDVI-Signal prüfen</h1>
+<p class="subtitle lead">Waldstruktur und Vegetationssignal im Burgwald</p>
 </div>
 
 
@@ -452,63 +276,28 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="segmentierungen-prüfen" class="level2">
-<h2 class="anchored" data-anchor-id="segmentierungen-prüfen">Segmentierungen prüfen</h2>
-<p>Verwenden Sie die Ergebnisse aus Worksheet 05. Laden Sie <a href="../../scripts/09_klima_pruefen.R">09_klima_pruefen.R</a> nach <code>scripts/</code> und führen Sie es aus. Es berechnet eine zusätzliche Segmentierung auf einem 2-km-Gitter und bewertet alle vier Grenzvarianten auf denselben vollständigen 1-km-Klimazellen.</p>
-<p>Die Ergebnisse stehen unter <code>output/klima/pruefung/</code>:</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Datei</th>
-<th>Inhalt</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>segment_monate.csv</code></td>
-<td>Segment-ID, Monat, Zellzahl, Temperaturmittel, Stichprobenstandardabweichung und Populationsvarianz.</td>
-</tr>
-<tr class="even">
-<td><code>variantenvergleich.csv</code></td>
-<td>Segmentzahl und nach Zellzahl gewichtete innere Varianz, gemittelt über zwölf Monate.</td>
-</tr>
-<tr class="odd">
-<td><code>nachbarschaft.csv</code></td>
-<td>Benachbarte Segmentpaare und mittlere absolute Differenz ihrer zwölf Monatsmittel. Reine Eckkontakte zählen nicht.</td>
-</tr>
-<tr class="even">
-<td><code>*_ids.tif</code></td>
-<td>Segmentzuordnung auf dem gemeinsamen 1-km-Gitter.</td>
-</tr>
-<tr class="odd">
-<td><code>k50_c1_2km.gpkg</code></td>
-<td>Segmentierung aus den gröberen Eingangsdaten.</td>
-</tr>
-<tr class="even">
-<td><code>*_jahresgaenge.png</code></td>
-<td>Jahresgänge einer automatisch gewählten Gruppe aus drei benachbarten Segmenten; die IDs stehen in der Legende.</td>
-</tr>
-</tbody>
-</table>
-<p>Die Standardabweichung ist bei einem einzelnen Pixel nicht bestimmbar. Seine Populationsvarianz beträgt null. Alle Bewertungszellen haben dieselbe Fläche. Mehr Segmente können die innere Streuung schon durch kleinere Flächen verringern; vergleichen Sie die Streuung deshalb stets zusammen mit der Segmentzahl.</p>
-</section>
-<section id="drei-vergleiche" class="level2">
-<h2 class="anchored" data-anchor-id="drei-vergleiche">Drei Vergleiche</h2>
+<p><a href="../../pages/kapitel/burgwald-regionen.html#sitzung-06">Zum Kapitelabschnitt „Sitzung 6 · Abgrenzungen am NDVI-Signal prüfen“</a>.</p>
+<section id="sitzung-06" class="level2">
+<h2 class="anchored" data-anchor-id="sitzung-06">Sitzung 6 · Abgrenzungen am NDVI-Signal prüfen</h2>
+<p>Die Landschaftsregionen aus <a href="../../pages/kapitel/burgwald-regionen.html#sitzung-04">Worksheet 04</a> beschreiben Waldanteil und Waldranddichte. Die NDVI-Regionen aus <a href="../../pages/kapitel/burgwald-regionen.html#sitzung-05">Worksheet 05</a> gruppieren ähnliche Beobachtungen. Jetzt vergleichen wir, welche der Grenzen einen NDVI-Unterschied im Wald räumlich erfasst.</p>
+<section id="vergleich-am-selben-kalendertag" class="level3">
+<h3 class="anchored" data-anchor-id="vergleich-am-selben-kalendertag">Vergleich am selben Kalendertag</h3>
+<p>Öffnen Sie im <a href="../../assets/burgwald_regionalisierung.zip">Burgwald-Projekt</a> den Ordner <code>output/regionenvergleich/250m/</code>. <a href="../../scripts/12_burgwald_regionen_vergleichen.R">Skript 12</a> zieht den NDVI vom 29.06.2018 vom NDVI des 29.06.2019 ab. Die Werte beziehen sich jeweils auf die gleichen gültigen und als Wald kartierten Pixel. Der gleiche Kalendertag verringert Unterschiede durch die Sommerphase. Witterung, Phänologie und Bildbedingungen können zwischen den Jahren variieren.</p>
 <ol type="1">
-<li>Vergleichen Sie die drei Parameterstände aus Worksheet 05 anhand von Segmentzahl und innerer Varianz. Geben Sie die gemessenen Unterschiede an.</li>
-<li>Prüfen Sie die dargestellten Jahresgänge und die zugehörigen Einträge in <code>nachbarschaft.csv</code>. Markieren Sie eine Grenze mit deutlichem und eine mit geringem Unterschied zwischen den benachbarten Jahresgängen.</li>
-<li>Vergleichen Sie <code>k50_c1</code> mit <code>k50_c1_2km</code>. Die gröberen Eingangsdaten entstehen durch Mittelung von jeweils 2 × 2 Zellen; Segmentzahlvorgabe und Kompaktheit bleiben gleich. Legen Sie die Grenzen in QGIS übereinander und markieren Sie eine stabile und eine verschobene Grenze.</li>
+<li><strong>Fensterpaar.</strong> Vergleichen Sie <code>fensterpaar.csv</code> mit der Karte aus WS04. Das Paar hat denselben dominanten Waldtyp, höchstens zehn Prozentpunkte Unterschied im Waldanteil und möglichst unterschiedliche Waldranddichte. Das Skript wählt nach diesen Kriterien und der Zahl gültiger Pixel. Wie unterscheiden sich die mittleren NDVI-Differenzen? Prüfen Sie, wie groß der Unterschied gegenüber der Streuung innerhalb der Fenster ist. Ziehen Sie dafür auch <code>fenster_wald.csv</code> heran.</li>
+<li><strong>Grenzen.</strong> Suchen Sie in <code>abgrenzungen.png</code> eine Stelle, an der die Ergebnisse der beiden Ansätze auseinanderliegen. Stützen Sie sich auf <code>regionen_wald.csv</code> für die Mittelwerte und auf <code>abgrenzungen.csv</code> für Segmentzahl und innere Streuung. Alle vier Abgrenzungen werden auf derselben Schnittmenge gültiger Waldpixel ausgewertet. Prüfen Sie dieselbe Stelle in RGB und SCL. Vergleichen Sie insbesondere, ob der Unterschied bei Grenzen aus dem Ausgangsbild sichtbar bleibt.</li>
+<li><strong>Kartierung.</strong> Geben Sie an, an welcher Stelle Sie als Nächstes eine Aufnahme oder einen Bestand überprüfen würden und welche Grenze Sie dazu verwenden. Begründen Sie die Auswahl mit einer NDVI-Differenz, der Zahl gültiger Waldpixel und einem Befund aus den Originalbildern.</li>
 </ol>
+<p>Eine räumlich zusammenhängende NDVI-Abnahme ist ein Kandidat für eine Prüfung auf Störungen. Für eine Trockenstress-Hypothese wären weitere Beobachtungen in vergleichbarer Sommerphase, Witterung oder Bodenfeuchte und gegebenenfalls Bestands- oder Nutzungshinweise nötig. Der Waldtyp aus CLC5 liefert hier die erste zusätzliche Kontextvariable. Die Abgrenzung aus fünf Terminen verwendet bereits das Signal, das wir beurteilen. Ihre innere Streuung beschreibt die Anpassung an die Daten.</p>
+<p><strong>Für die 90 Minuten.</strong> 25 Minuten für das Fensterpaar und den Übergang von Kennzahlen zu Landschaftsregionen, 25 für eine NDVI-Grenze aus WS05, 40 für Vergleich, Bildkontrolle und Befund. Die Ausgaben liegen im Projekt bereit.</p>
+<section id="weiterführende-anwendungen" class="level4">
+<h4 class="anchored" data-anchor-id="weiterführende-anwendungen">Weiterführende Anwendungen</h4>
+<p>Prüfen Sie bei Bedarf in <code>fenster_wald.csv</code>, ob die beiden Fenster auch im Mittel ähnlich hoch liegen. Die Höhe <code>hoehe_wald_m</code> stammt aus einem Oberflächenmodell mit rund 30 m Rasterweite. Für eine weitergehende Hypothese wären zum Beispiel Hanglage und Bodeneigenschaften fachlich näher am Wasserhaushalt.</p>
+<p>Wer Waldanteil und Waldranddichte auf einer anderen Skala prüfen will, setzt in Skript 11 und 12 <code>fenster_m &lt;- 500L</code>, führt beide Skripte erneut aus und vergleicht dieselbe Stelle. Für räumliche Textur jenseits der beiden Kennwerte lassen sich Nachbarschaftssignaturen auf gemeinsamen Bezugsflächen vergleichen. Das <a href="https://github.com/gisma-courses/gi-modules/tree/master/content/post/2022-02-16-change-detection-assessing-the-numbers">Change-Detection-Beispiel</a> nutzt dafür zwei vergleichbar klassifizierte Karten. Die Jensen-Shannon-Distanz misst dort einen Unterschied zwischen Signaturen. <a href="../../pages/ws/ws-06-klima.html">Alternative zur Prüfung von Klimaregionen</a></p>
+
+
 </section>
-<section id="ergebnis" class="level2">
-<h2 class="anchored" data-anchor-id="ergebnis">Ergebnis</h2>
-<p>Geben Sie die Vergleichstabelle, Jahresgangkurven und eine Grenzvergleichskarte ab. Wählen Sie anhand der Werte eine Regionalisierung für Ihren Ausschnitt. Sie beschreibt Temperaturklimanormalwerte; Niederschlag, Extremereignisse und aktuelle Klimaveränderungen wurden nicht untersucht.</p>
-
-
+</section>
 </section>
 
 </main> <!-- /main -->
@@ -930,18 +719,6 @@ ul.task-list li input[type="checkbox"] {
     }
   });
   </script>
-<nav class="page-navigation">
-  <div class="nav-page nav-page-previous">
-      <a href="../../pages/ws/ws-05.html" class="pagination-link" aria-label="Worksheet 05">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Worksheet 05</span>
-      </a>          
-  </div>
-  <div class="nav-page nav-page-next">
-      <a href="../../pages/ws/ws-07.html" class="pagination-link" aria-label="Worksheet 07">
-        <span class="nav-page-text">Worksheet 07</span> <i class="bi bi-arrow-right-short"></i>
-      </a>
-  </div>
-</nav>
 </div> <!-- /content -->
 
 

@@ -6,6 +6,9 @@ format-links: [html, pdf, docx]
 format:
   html:
     toc: false
+    include-in-header:
+      text: |
+        <meta http-equiv="refresh" content="0; url=../kapitel/veraenderung-transfer.html#sitzung-12">
     code-fold: false
   pdf:
     pdf-engine: lualatex
@@ -13,25 +16,30 @@ format:
 execute:
   eval: false
   echo: true
+search: false
 ---
 
-## Einen der erprobten Ansätze wählen
+[Zum Kapitelabschnitt „Sitzung 12 · Einen Ansatz übertragen“](../kapitel/veraenderung-transfer.qmd#sitzung-12).
+
+## Sitzung 12 · Einen Ansatz übertragen {#sitzung-12}
+
+### Einen der erprobten Ansätze wählen
 
 | Ansatz | Räumliche Aufgabe | Vergleich |
 |---|---|---|
-| Landschaftsmuster | Zwei Ausschnitte in Hessen oder Nordrhein-Westfalen vergleichen. | Gleiche Klassen, Rasterweite, Fenstergröße und Nachbarschaft; SHDI, AI, Entropie und relative gegenseitige Information. |
-| Klimaregionalisierung | Einen neuen Klimaausschnitt segmentieren. | Zwei Parameterstände und eine Prüfung innerer Streuung sowie benachbarter Jahresgänge. |
+| Landschaftsregionen | Wald-Offenland-Übergänge in einem eigenen Landbedeckungsausschnitt kartieren. | Gebiete ähnlichen Waldanteils mit verschiedener Randdichte bei gleichen Klassen, Rasterweite und Fenstergröße. [Worksheet 04](../kapitel/burgwald-regionen.qmd#sitzung-04) |
+| Kontinuierliche Regionalisierung | NDVI-Verläufe in einer eigenen Sentinel-AOI oder Jahresgänge in einem Klimaausschnitt regionalisieren. | Zwei Einstellungen mit gleicher Auswertungsmaske und Vergleich der inneren Streuung und benachbarter Regionen. [Worksheets 05](../kapitel/burgwald-regionen.qmd#sitzung-05) und [06](../kapitel/burgwald-regionen.qmd#sitzung-06) oder [Klima-Zusatz](../ws/ws-05-klima.qmd) |
 | Zeitliche Veränderung | Einen Veränderungskandidaten in einer eigenen Sentinel-AOI prüfen. | Vergleichbare Sommertermine, gemeinsame gültige Pixel und eine zusätzliche Aufnahme. |
 
-Formulieren Sie eine räumlich und zeitlich abgegrenzte Frage. Verwenden Sie den zugehörigen Ablauf aus Worksheet 04, 05–06 oder 02–03 und 10. Passen Sie Gebiet und Parameter an; ein neu entwickelter Algorithmus wird nicht verlangt.
+Formulieren Sie eine räumlich und zeitlich abgegrenzte Frage. Verwenden Sie für die zeitliche Veränderung den Ablauf aus [Worksheet 02](../kapitel/burgwald-daten.qmd#sitzung-02), [03](../kapitel/burgwald-daten.qmd#sitzung-03) und [10](../kapitel/veraenderung-transfer.qmd#sitzung-10). Passen Sie Gebiet und Parameter an.
 
-## Projekt ausführen und weitergeben
+### Projekt ausführen und weitergeben
 
 1. Beschaffen Sie die Eingangsdaten selbst. Speichern Sie Quelle, Produktstand, Abrufdatum, CRS, Rasterweite und zeitlichen Bezug in einer kurzen Datentabelle.
 2. Führen Sie den gewählten Ablauf aus. Vergleichen Sie zwei ausdrücklich benannte Varianten und halten Sie die übrigen Einstellungen konstant. Speichern Sie Parameter und die zugehörigen Ergebnisse getrennt.
 3. Geben Sie Projekt, Skripte und eine `README.md` mit Ausführungsreihenfolge an eine andere Gruppe. Zugangsdaten bleiben außerhalb des Projekts. Die andere Gruppe startet R neu und führt den Ablauf mit lokalen Eingangsdaten erneut aus.
 4. Protokollieren Sie Ausführungsfehler und korrigieren Sie Pfade oder fehlende Schritte. Vergleichen Sie mindestens einen Tabellenwert und Rastergitter beziehungsweise Segmentzahl mit dem ursprünglichen Ergebnis.
 
-## Abgabe
+### Abgabe
 
 Geben Sie den erneut ausführbaren Projektordner, eine Vergleichstabelle, höchstens drei Karten und eine Seite Ergebnistext ab. Der Text enthält die abgegrenzte Frage, den zahlenmäßig belegten Variantenvergleich und die Grenze der räumlichen beziehungsweise zeitlichen Aussage. Die gewählte Datenbasis und die dokumentierten Parameter müssen zu den abgegebenen Karten und Tabellen passen.

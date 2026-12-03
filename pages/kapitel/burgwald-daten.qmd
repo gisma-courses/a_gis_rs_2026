@@ -1,0 +1,33 @@
+---
+title: "Burgwald · Daten und Vegetationssignale"
+format-links: [html, pdf, docx]
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    code-fold: false
+  pdf:
+    pdf-engine: lualatex
+    toc: true
+    toc-depth: 2
+  docx:
+    toc: true
+    toc-depth: 2
+execute:
+  eval: false
+  echo: true
+---
+
+Die Sitzungen 1–3 führen vom R-Projekt über den Sentinel-Abruf zum Flächenvergleich. Die Aufgaben werden im selben Burgwald-Projekt bearbeitet.
+
+Zum Skripteinstieg stehen das [Mikroklima-Warmup](../microclimate_warmup_reader.qmd) und die [zugehörigen Folien](../../slides/microclimate_warmup_models_revealjs.qmd) bereit.
+
+{{< include _ws-01.qmd >}}
+
+{{< include _ws-02.qmd >}}
+
+{{< include _ws-02-zusatz.qmd >}}
+
+{{< include _ws-03.qmd >}}
+
+[Rückblick und Anschluss als Folien](../../slides/block1_recap_revealjs.qmd) · [Weiter zu Landschaftsmustern und Regionen](burgwald-regionen.qmd)

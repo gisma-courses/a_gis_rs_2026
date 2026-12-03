@@ -6,6 +6,9 @@ format-links: [html, pdf, docx]
 format:
   html:
     toc: false
+    include-in-header:
+      text: |
+        <meta http-equiv="refresh" content="0; url=../kapitel/veraenderung-transfer.html#sitzung-11">
     code-fold: false
   pdf:
     pdf-engine: lualatex
@@ -13,15 +16,20 @@ format:
 execute:
   eval: false
   echo: true
+search: false
 ---
 
-## Verarbeitung vorbereiten
+[Zum Kapitelabschnitt „Sitzung 11 · R und OTB verbinden“](../kapitel/veraenderung-transfer.qmd#sitzung-11).
+
+## Sitzung 11 · R und OTB verbinden {#sitzung-11}
+
+### Verarbeitung vorbereiten
 
 Verwenden Sie eine Sentinel-Aufnahme aus Worksheet 02. Installieren Sie [OTB](https://www.orfeo-toolbox.org/CookBook/Installation.html) und das R-Paket `link2GI`. Prüfen Sie mit `link2GI::linkOTB()`, ob die Installation gefunden wird. Verwenden Sie die vier Reflexionsbänder; SCL und dataMask werden nicht standardisiert.
 
 Maskieren Sie in R NoData und die in Worksheet 02 ausgeschlossenen SCL-Klassen. Schreiben Sie für diese Übung nur einen kleinen rechteckigen Ausschnitt, in dem alle Zellen der vier Reflexionsbänder gültig sind, als `output/otb/eingabe.tif`. So benötigt die folgende Übergabe keine zusätzliche NoData-Konvention. Verwenden Sie dieselbe Zellmenge für alle Bandstatistiken.
 
-## Standardisierung ausführen
+### Standardisierung ausführen
 
 Berechnen Sie pro Band Mittelwert und Stichprobenstandardabweichung. Für jedes Band gilt `z = (x - mittelwert) / standardabweichung`; konstante Bänder werden vor der Übergabe ausgeschlossen. Erzeugen Sie in R eine Referenzausgabe.
 
@@ -54,6 +62,6 @@ global(abs(z_r - z_otb), "max", na.rm = TRUE)
 
 **Werkzeugreferenzen:** [BandMathX](https://www.orfeo-toolbox.org/CookBook/Applications/app_BandMathX.html), [link2GI](https://r-spatial.github.io/link2GI/).
 
-## Ergebnis
+### Ergebnis
 
 Speichern Sie Eingabedatei, Bandstatistiken, OTB-Ausdruck und die beiden Ausgaben. Vergleichen Sie CRS, Ausdehnung, Rasterweite, Bandzahl sowie den maximalen absoluten Wertunterschied pro Band. Die standardisierten Bänder sollen näherungsweise Mittelwert null und Standardabweichung eins haben. Kleine Unterschiede durch die Float-Ausgabe sind möglich; dokumentieren Sie die tatsächlich gemessene Abweichung.

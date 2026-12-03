@@ -105,6 +105,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "Search"
   }
 }</script>
+<meta http-equiv="refresh" content="0; url=../kapitel/burgwald-daten.html#datenabdeckung">
 
 
 <meta property="og:title" content="Zusatz zu Worksheet 02 · Datenabdeckung und Zeitreihe">
@@ -310,9 +311,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="hausaufgabe" class="level2">
-<h2 class="anchored" data-anchor-id="hausaufgabe">Hausaufgabe</h2>
-<p>Bearbeiten Sie nach <a href="../../pages/ws/ws-02.html">Worksheet 02</a> die beiden folgenden Exkurse. Verwenden Sie Ihr bestehendes Projekt und dieselbe Aufnahmekombination. Ein weiterer Download von Satellitendaten ist dafür nicht erforderlich.</p>
+<p><a href="../../pages/kapitel/burgwald-daten.html#datenabdeckung">Zum Kapitelabschnitt „Zusatz · Datenabdeckung und Zeitreihe“</a>.</p>
+<section id="datenabdeckung" class="level2">
+<h2 class="anchored" data-anchor-id="datenabdeckung">Zusatz · Datenabdeckung und Zeitreihe</h2>
+<section id="hausaufgabe" class="level3">
+<h3 class="anchored" data-anchor-id="hausaufgabe">Hausaufgabe</h3>
+<p>Bearbeiten Sie nach <a href="../../pages/kapitel/burgwald-daten.html#sitzung-02">Worksheet 02</a> die beiden folgenden Exkurse. Verwenden Sie Ihr bestehendes Projekt und dieselbe Aufnahmekombination. Ein weiterer Download von Satellitendaten ist dafür nicht erforderlich.</p>
 <p><strong>Reihenfolge:</strong> zuerst die Pixelzählung mit Skript 05, dann die Zeitreihenanalyse mit Skript 04. Die Nummern der Skripte entsprechen ihrer Ergänzung zum Projekt; beide lesen ihre Eingaben selbst ein.</p>
 <p>Gezählt und analysiert werden die <strong>fünf ausgewählten Sommertermine</strong>. Die Ergebnisse beschreiben diese Auswahl. Daraus ergibt sich keine allgemeine Wolkenhäufigkeit über den Burgwald.</p>
 <div class="callout callout-style-default callout-note callout-titled" title="Exkurs 1 · Gültige, bewölkte und fehlende Beobachtungen zählen">
@@ -363,8 +367,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 <p><strong>Wichtig:</strong> <code>n_cloudy</code> ist nicht gleich fünf minus <code>n_valid</code>. Auch Schatten, sonstige ausgeschlossene Werte und fehlende Daten können einen NDVI ausschließen. Die SCL ist eine automatische Klassifikation; die Zählung übernimmt deren Zuordnungen.</p>
-<section id="arbeitsauftrag" class="level3">
-<h3 class="anchored" data-anchor-id="arbeitsauftrag">Arbeitsauftrag</h3>
+<section id="arbeitsauftrag" class="level4">
+<h4 class="anchored" data-anchor-id="arbeitsauftrag">Arbeitsauftrag</h4>
 <ol type="1">
 <li>Öffnen Sie <code>output/pixel_counts/beobachtungs_counts.tif</code> in QGIS. Stellen Sie zuerst Band 1 (<code>n_valid</code>), dann Band 2 (<code>n_cloudy</code>) jeweils mit festen Grenzen <strong>0 bis 5</strong> dar. Null ist ein gültiges Zählergebnis; außerhalb Ihrer Untersuchungsfläche bleibt NoData.</li>
 <li>Verwenden Sie das Werkzeug <strong>Objekte abfragen</strong>, um die Bandwerte an drei Stellen zu vergleichen: hohe Verfügbarkeit, niedrige Verfügbarkeit und möglichst hohe Wolkenzahl. Falls Ihre Auswahl keine bewölkten Pixel enthält, dokumentieren Sie genau diesen Befund.</li>
@@ -396,8 +400,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Auswertung:</strong> Differenzen zwischen den Aufnahmen, lineare Steigung und Empfindlichkeit gegenüber einzelnen Terminen berechnen.</p>
 <p>Nutzen Sie die bereits berechneten NDVI-Raster. Falls Exkurs 1 keine an allen Terminen gültigen Pixel ergibt, dokumentieren Sie diese Einschränkung; die gemeinsame Zeitreihenanalyse kann dann mit dieser Auswahl nicht berechnet werden. Die fünf geladenen Sommertage sind die Beobachtungen dieser Analyse. Die weiteren Treffer des STAC-Katalogs sind zunächst nur Metadaten und werden hier nicht als zusätzliche Beobachtungen verwendet.</p>
 <p>Laden Sie <a href="../../scripts/04_zeitreihe_addon.R" download="04_zeitreihe_addon.R">04_zeitreihe_addon.R</a> in Ihren Ordner <code>scripts/</code>. Das Skript liest die Ergebnisse aus Worksheet 02 selbst ein. Führen Sie es abschnittsweise aus.</p>
-<section id="änderungen-zwischen-den-beobachtungen-untersuchen" class="level3">
-<h3 class="anchored" data-anchor-id="änderungen-zwischen-den-beobachtungen-untersuchen">1 · Änderungen zwischen den Beobachtungen untersuchen</h3>
+<section id="änderungen-zwischen-den-beobachtungen-untersuchen" class="level4">
+<h4 class="anchored" data-anchor-id="änderungen-zwischen-den-beobachtungen-untersuchen">1 · Änderungen zwischen den Beobachtungen untersuchen</h4>
 <p>Das Skript verwendet ausschließlich Pixel, die an allen Terminen gültig sind. Öffnen Sie <code>output/zeitreihe/zeitreihe_kennwerte.csv</code>.</p>
 <table class="caption-top table">
 <colgroup>
@@ -439,16 +443,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 <p><strong>Auftrag:</strong> Bestimmen Sie den größten Rückgang und die größte Zunahme, sofern beide auftreten. Nennen Sie jeweils die beiden verglichenen Daten. Prüfen Sie anhand der Originalbilder und der Aufnahmetage, ob die Unterschiede plausibel sind. Differenzen werden in NDVI-Einheiten angegeben, nicht als prozentuale Änderung der Vegetation.</p>
 </section>
-<section id="einen-trend-beschreiben-und-hinterfragen" class="level3">
-<h3 class="anchored" data-anchor-id="einen-trend-beschreiben-und-hinterfragen">2 · Einen Trend beschreiben und hinterfragen</h3>
+<section id="einen-trend-beschreiben-und-hinterfragen" class="level4">
+<h4 class="anchored" data-anchor-id="einen-trend-beschreiben-und-hinterfragen">2 · Einen Trend beschreiben und hinterfragen</h4>
 <p>Das Skript passt eine Gerade an die mittleren NDVI-Werte an. Die Zeitvariable berücksichtigt die tatsächlichen Abstände zwischen den Aufnahmen:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>modell <span class="ot">&lt;-</span> <span class="fu">lm</span>(ndvi <span class="sc">~</span> jahre_seit_start, <span class="at">data =</span> d)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Die Steigung beschreibt die lineare Änderung in <strong>NDVI-Einheiten pro Jahr</strong>. Öffnen Sie <code>output/zeitreihe/zeitreihenanalyse.png</code>. Vergleichen Sie die Gerade mit den beobachteten Werten; geben Sie den Termin mit dem größten absoluten Residuum an.</p>
 <p>Anschließend wird jeweils ein Aufnahmetermin ausgelassen und die Steigung erneut berechnet. Vergleichen Sie die Werte in <code>sensitivitaet.csv</code> mit der Steigung der vollständigen Reihe. Geben Sie an, ob das Vorzeichen bestehen bleibt, und nennen Sie den Termin mit dem größten Einfluss auf die Steigung.</p>
 <p><strong>Diese Prüfung untersucht die Empfindlichkeit gegenüber einzelnen Beobachtungen.</strong> Sie ist keine unabhängige Validierung. Fünf ausgewählte Sommertage erlauben hier eine beschreibende Auswertung; saisonale Zerlegung, Bruchpunkterkennung und Zukunftsprognose sind nicht Gegenstand des Add-ons.</p>
 </section>
-<section id="den-räumlichen-mittelwert-überprüfen" class="level3">
-<h3 class="anchored" data-anchor-id="den-räumlichen-mittelwert-überprüfen">3 · Den räumlichen Mittelwert überprüfen</h3>
+<section id="den-räumlichen-mittelwert-überprüfen" class="level4">
+<h4 class="anchored" data-anchor-id="den-räumlichen-mittelwert-überprüfen">3 · Den räumlichen Mittelwert überprüfen</h4>
 <p>Öffnen Sie <code>output/zeitreihe/differenz_ende_start.tif</code> in QGIS. Verwenden Sie eine divergierende Farbskala mit null als Mitte und gleich großen positiven und negativen Darstellungsgrenzen.</p>
 <ul>
 <li>Negative Werte: niedrigerer NDVI am letzten gegenüber dem ersten Termin.</li>
@@ -457,8 +461,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
 <p><strong>Auftrag:</strong> Markieren Sie je eine Fläche mit Zu- und Abnahme und kontrollieren Sie beide in den ursprünglichen Aufnahmen. Die Differenzkarte vergleicht zwei Termine; sie ist keine Karte des Trends über alle fünf Beobachtungen.</p>
 </section>
-<section id="ergebnis" class="level3">
-<h3 class="anchored" data-anchor-id="ergebnis">Ergebnis</h3>
+<section id="ergebnis" class="level4">
+<h4 class="anchored" data-anchor-id="ergebnis">Ergebnis</h4>
 <p>Geben Sie die größte Zu- und Abnahme mit Datumspaar, die vollständige Steigung und die Spannweite der Auslassungsprüfung an. Markieren Sie je eine räumliche Zu- und Abnahme in der Differenzkarte. Nennen Sie für eine vermutete Ursache eine zusätzliche Aufnahme, mit der sich diese prüfen lässt.</p>
 <p>Speichern Sie den untersuchten Stand der <code>data/auswahl.csv</code> zusammen mit Ihrer Auswertung. Nach einer Änderung der Bildauswahl führen Sie zuerst Skript 03 und anschließend das Add-on erneut aus.</p>
 </section>
@@ -466,8 +470,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </section>
-<section id="abgabe-der-hausaufgabe" class="level2">
-<h2 class="anchored" data-anchor-id="abgabe-der-hausaufgabe">Abgabe der Hausaufgabe</h2>
+<section id="abgabe-der-hausaufgabe" class="level3">
+<h3 class="anchored" data-anchor-id="abgabe-der-hausaufgabe">Abgabe der Hausaufgabe</h3>
 <p>Geben Sie eine kurze Auswertung mit folgenden Bestandteilen ab:</p>
 <ul>
 <li>zwei vergleichbar dargestellte Karten: Anzahl gültiger und Anzahl bewölkter Beobachtungen;</li>
@@ -479,6 +483,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Legen Sie die verwendete <code>auswahl.csv</code> und Ihre kommentierten Skripte bei. Falls Sie die Aufnahmekombination ändern, müssen die NDVI-Reihe und beide Exkurse mit derselben neuen Auswahl erneut berechnet werden.</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->

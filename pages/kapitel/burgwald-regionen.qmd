@@ -1,0 +1,35 @@
+---
+title: "Burgwald · Landschaftsmuster und Regionen"
+format-links: [html, pdf, docx]
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    code-fold: false
+  pdf:
+    pdf-engine: lualatex
+    toc: true
+    toc-depth: 2
+  docx:
+    toc: true
+    toc-depth: 2
+execute:
+  eval: false
+  echo: true
+---
+
+Die Tour durch Landscape Metrics aus der letzten Sitzung steht am Anfang dieses Kapitels. Die Sitzungen 4–6 schließen mit der Regionalisierung von Landbedeckung und NDVI-Beobachtungen im Burgwald an.
+
+{{< include _ws-04-nachtrag.qmd >}}
+
+{{< include _ws-04.qmd >}}
+
+{{< include _ws-05.qmd >}}
+
+{{< include _ws-06.qmd >}}
+
+## Vertiefung mit Klimadaten
+
+Die alternative Datengrundlage wird in [Klimadaten segmentieren](../ws/ws-05-klima.qmd) und [Klimaregionalisierungen beurteilen](../ws/ws-06-klima.qmd) bearbeitet.
+
+[Weiter zu LAI, Vorhersage und Gültigkeit](lai-vorhersage.qmd)

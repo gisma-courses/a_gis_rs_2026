@@ -3,12 +3,28 @@
 from pathlib import Path
 import re
 import zipfile
+import sys
+import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT/'tools'))
+from course_sources import read_source
+
 errors = []
+# GitHub's regular Git limit is 100 MiB. Keep every publishable file below it.
+paths = subprocess.check_output(
+    ['git', 'ls-files', '-z', '--cached', '--others', '--exclude-standard'], cwd=ROOT
+).decode().split('\0')
+for name in set(paths) - {''}:
+    path = ROOT/name
+    if path.is_file() and path.stat().st_size >= 100 * 1024**2:
+        errors.append(f'{name}: reaches GitHub file limit, split the data package')
 source_files = [ROOT/'index.qmd', *ROOT.glob('pages/**/*.qmd'), *ROOT.glob('slides/*.qmd')]
 for path in source_files:
     text = path.read_text()
+    for include in re.findall(r'\{\{< include ([^\s>]+) >\}\}', text):
+        if not (path.parent/include).is_file():
+            errors.append(f'{path}: missing include {include}')
     for number, line in enumerate(text.splitlines(), 1):
         for link in re.findall(r'\]\(([^)]+)\)', line):
             target = link.split('#')[0].split('?')[0]
@@ -30,13 +46,49 @@ for archive in ['assets/Archive.zip', 'assets/sentinel_ws02.zip']:
     with zipfile.ZipFile(ROOT/archive) as z:
         for name in z.namelist():
             if name.startswith(('scripts/', 'pages/')) and (ROOT/name).is_file():
-                if z.read(name) != (ROOT/name).read_bytes():
+                expected = read_source(ROOT/name).encode() if name.endswith('.qmd') else (ROOT/name).read_bytes()
+                if z.read(name) != expected:
                     errors.append(f'{archive}: stale {name}')
 for p in (ROOT/'assets/advanced_gi_kursueberblick/worksheets').glob('*.qmd'):
-    if p.read_bytes() != (ROOT/'pages/ws'/p.name).read_bytes():
+    if p.read_text() != read_source(ROOT/'pages/ws'/p.name):
         errors.append(f'{p}: stale source mirror')
 if errors:
     raise SystemExit('\n'.join(errors))
+# The local fallback is the byte-identical original teaching archive.
+import hashlib
+original = ROOT/'assets/landscape_metrics_2024_original.zip'
+if hashlib.sha256(original.read_bytes()).hexdigest() != '706ff096927ee0a1884a294f0461b92a01af2054b4377de590dcd6c0e72f8915':
+    raise SystemExit('Original Landscape-Metrics-ZIP differs from the verified source')
+with zipfile.ZipFile(original) as z:
+    for name in ('eon2024-exercises.Rproj', 'exdata/lc_small.tif', 'exdata/r1.tif', 'exdata/r9.tif'):
+        if 'eon2024-exercises-main/'+name not in z.namelist():
+            raise SystemExit('Incomplete original project: '+name)
+for archive, project, additions in [
+    ('block1_burgwald_projekt.zip', 'block1_burgwald', {}),
+    ('burgwald_regionalisierung.zip', 'burgwald_regionalisierung', {
+        '02_regionalisierung.R': None,
+        'data/clc5_2018.gpkg': None,
+        'data/hoehe_30m.tif': None,
+        'nachtrag/landscape_metrics_2024_original.zip': original,
+        'worksheets/ws-04-nachtrag.md': None,
+        'worksheets/ws-04.md': None,
+        'worksheets/ws-05.md': None,
+        'worksheets/ws-06.md': None,
+        'scripts/10_ndvi_segmentieren.R': ROOT/'scripts/10_ndvi_segmentieren.R',
+        'scripts/11_burgwald_landschaftsregionen.R': ROOT/'scripts/11_burgwald_landschaftsregionen.R',
+        'scripts/12_burgwald_regionen_vergleichen.R': ROOT/'scripts/12_burgwald_regionen_vergleichen.R',
+        'output/regionenvergleich/250m/fenster_wald.gpkg': None,
+        'output/regionenvergleich/250m/abgrenzungen.csv': None,
+    }),
+]:
+    with zipfile.ZipFile(ROOT/'assets'/archive) as z:
+        expected = {f'{project}.Rproj': None, '01_start.R': None,
+                    'scripts/02_sentinel_earthsearch.R': ROOT/'scripts/02_sentinel_earthsearch.R',
+                    'output/ndvi_reihe.tif': None, **additions}
+        for name, source in expected.items():
+            path = f'{project}/{name}'
+            if path not in z.namelist() or (source and z.read(path) != source.read_bytes()):
+                raise SystemExit(f'{archive}: missing or stale {path}')
 print('PASS: local links, navigation, 12 worksheets, editorial cleanup, download sources')
 
 # Run after `quarto render`: check actual output URLs and resource copies.
@@ -78,8 +130,10 @@ if __name__ == '__main__':
             target = site/'scripts'/p.name
             if not target.exists() or target.read_bytes() != p.read_bytes():
                 errors.append(f'{target}: missing or stale script download')
-        if (site/'assets/Archive.zip').read_bytes() != (ROOT/'assets/Archive.zip').read_bytes():
-            errors.append('Archive.zip: stale site resource')
+        for name in ('Archive.zip', 'landscape_metrics_2024_original.zip',
+                     'block1_burgwald_projekt.zip', 'burgwald_regionalisierung.zip'):
+            if (site/'assets'/name).read_bytes() != (ROOT/'assets'/name).read_bytes():
+                errors.append(f'{name}: stale site resource')
         if errors:
             raise SystemExit('\n'.join(errors))
         print(f'PASS: {len(pages)} rendered pages, output URLs and script/ZIP downloads')

@@ -50,14 +50,16 @@ Die Auslassungsprüfung beschreibt die Empfindlichkeit der Trendgeraden. Sie ist
 
 Ein Mittelwert enthält keine Information darüber, wo hohe und niedrige Werte liegen.
 
-Auch gleiche Landbedeckungsanteile können unterschiedlich angeordnet sein.
+Auch ähnliche Waldanteile können mit sehr unterschiedlich langen Wald-Offenland-Grenzen einhergehen.
 
-WS04 hält die Klassenhäufigkeiten konstant und verändert nur die Anordnung. Danach wird die Fenstergröße variiert.
+Nachtrag: Jakub Nowosads Übungen zu Aggregation, Kanten und Kennzahlen in Fenstern und Polygonen.
+
+WS04: Zwei Burgwald-Fenster stellen denselben dominanten Waldtyp und ähnliche Waldanteile gegenüber. Mit der Waldranddichte bilden wir Regionen für die Kartierung von Übergängen.
 
 ## Regionen aus kontinuierlichen Daten
 
-WS05 gruppiert Zellen anhand von zwölf monatlichen Temperaturmitteln zu zusammenhängenden Regionen.
+WS05 gruppiert Zellen anhand von fünf NDVI-Aufnahmen. Die Abgrenzung kann das mittlere Niveau oder die Form der Reihe betonen.
 
-WS06 prüft innere Streuung, Unterschiede benachbarter Jahresgänge und verschobene Grenzen bei gröberem Raster.
+WS06 vergleicht den NDVI vom 29. Juni 2018 und 2019 auf denselben Waldpixeln. Die Regionsgrenzen aus Landbedeckung und NDVI führen zu unterschiedlichen Bezugsflächen.
 
-Die Temperaturwerte sind Klimanormalwerte für 1970–2000. Sie bilden keine aktuelle Beobachtungsreihe ab.
+[Burgwald-RStudio-Projekt](../assets/burgwald_regionalisierung.zip) · [Worksheet 04](../pages/kapitel/burgwald-regionen.qmd#sitzung-04)

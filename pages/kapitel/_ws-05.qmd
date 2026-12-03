@@ -1,0 +1,23 @@
+## Sitzung 5 · NDVI-Verläufe regionalisieren {#sitzung-05}
+
+Verwenden Sie das [Burgwald-RStudio-Projekt](../../assets/burgwald_regionalisierung.zip) aus [Worksheet 04](../kapitel/burgwald-regionen.qmd#sitzung-04). Die fünf NDVI-Bänder mit Datumstabelle stammen aus Block 1. `output/ndvi_segmente/` enthält die berechneten Grenzen, Tabellen und Verläufe. Die Reihen enthalten fünf ausgewählte Juni- und Augusttermine von 2018 bis 2022.
+
+### Wo verhält sich das Vegetationssignal räumlich ähnlich?
+
+In WS04 war die Landbedeckung vorgegeben. Hier bilden wir Regionen aus den fünf kontinuierlichen NDVI-Werten je Pixel. [Skript 10](../../scripts/10_ndvi_segmentieren.R) benutzt `supercells` und beschränkt die Auswertung auf Pixel, die an allen fünf Tagen gültig sind. Räumliche Nähe und Ähnlichkeit der Werte wirken gemeinsam. Die IDs kennzeichnen Gebiete.
+
+1. Legen Sie `niveau_alle/k25_c01.gpkg` über eine NDVI-Aufnahme. Vergleichen Sie mit `form_alle/k25_c01.gpkg`. Für die zweite Abgrenzung zieht das Skript von jedem Pixel den Mittelwert seiner fünf NDVI-Werte ab. Dadurch können Pixel mit ähnlicher Abfolge trotz unterschiedlicher Ausgangsniveaus in derselben Region liegen.
+2. Zeigen Sie eine Grenze, die sich damit verschiebt. Vergleichen Sie auf beiden Seiten die ursprünglichen fünf Werte in `segment_verlaeufe.csv` und prüfen Sie die Landbedeckung. Halten Sie fest, welche Abgrenzung sich eignet, wenn Sie Gebiete mit ähnlicher Entwicklung für eine Bildkontrolle suchen.
+3. Vergleichen Sie `niveau_start/k25_c01.gpkg` mit der Abgrenzung aus fünf Terminen. In der Startvariante werden die Grenzen allein aus der Aufnahme vom 29.06.2018 gebildet. Damit lässt sich in WS06 prüfen, wie stark ein späterer Befund von der Grenzziehung abhängt.
+
+#### Bei Bedarf neu ausführen
+
+```{r}
+source("scripts/10_ndvi_segmentieren.R")
+ndvi_segmentieren(zentrieren = TRUE)
+ndvi_segmentieren(abgrenzung = "start")
+```
+
+Der erste Aufruf erzeugt `niveau_alle`. Je Abgrenzung berechnet das Skript drei Varianten: 25 bzw. 50 Zielsegmente mit Kompaktheit 0,1 und 25 mit Kompaktheit 0,5. `variantenvergleich.csv` dokumentiert die tatsächliche Segmentzahl und innere NDVI-Varianz. Mehr oder kleinere Regionen können die innere Varianz senken. Für einen Parametertest variieren Sie Zielzahl oder Kompaktheit einzeln.
+
+[Weiter zum Vergleich auf gemeinsamen Waldpixeln](../kapitel/burgwald-regionen.qmd#sitzung-06) · [Alternative mit Temperaturjahresgängen](../ws/ws-05-klima.qmd)

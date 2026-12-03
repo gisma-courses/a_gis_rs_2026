@@ -6,6 +6,9 @@ format-links: [html, pdf, docx]
 format:
   html:
     toc: false
+    include-in-header:
+      text: |
+        <meta http-equiv="refresh" content="0; url=../kapitel/burgwald-daten.html#datenabdeckung">
     code-fold: false
     number-sections: false
   pdf:
@@ -16,11 +19,16 @@ execute:
   echo: true
   warning: false
   message: false
+search: false
 ---
 
-## Hausaufgabe
+[Zum Kapitelabschnitt „Zusatz · Datenabdeckung und Zeitreihe“](../kapitel/burgwald-daten.qmd#datenabdeckung).
 
-Bearbeiten Sie nach [Worksheet 02](ws-02.qmd) die beiden folgenden Exkurse. Verwenden Sie Ihr bestehendes Projekt und dieselbe Aufnahmekombination. Ein weiterer Download von Satellitendaten ist dafür nicht erforderlich.
+## Zusatz · Datenabdeckung und Zeitreihe {#datenabdeckung}
+
+### Hausaufgabe
+
+Bearbeiten Sie nach [Worksheet 02](../kapitel/burgwald-daten.qmd#sitzung-02) die beiden folgenden Exkurse. Verwenden Sie Ihr bestehendes Projekt und dieselbe Aufnahmekombination. Ein weiterer Download von Satellitendaten ist dafür nicht erforderlich.
 
 **Reihenfolge:** zuerst die Pixelzählung mit Skript 05, dann die Zeitreihenanalyse mit Skript 04. Die Nummern der Skripte entsprechen ihrer Ergänzung zum Projekt; beide lesen ihre Eingaben selbst ein.
 
@@ -40,7 +48,7 @@ Laden Sie [05_pixel_counts.R](../../scripts/05_pixel_counts.R){download="05_pixe
 
 **Wichtig:** `n_cloudy` ist nicht gleich fünf minus `n_valid`. Auch Schatten, sonstige ausgeschlossene Werte und fehlende Daten können einen NDVI ausschließen. Die SCL ist eine automatische Klassifikation; die Zählung übernimmt deren Zuordnungen.
 
-### Arbeitsauftrag
+#### Arbeitsauftrag
 
 1. Öffnen Sie `output/pixel_counts/beobachtungs_counts.tif` in QGIS. Stellen Sie zuerst Band 1 (`n_valid`), dann Band 2 (`n_cloudy`) jeweils mit festen Grenzen **0 bis 5** dar. Null ist ein gültiges Zählergebnis; außerhalb Ihrer Untersuchungsfläche bleibt NoData.
 2. Verwenden Sie das Werkzeug **Objekte abfragen**, um die Bandwerte an drei Stellen zu vergleichen: hohe Verfügbarkeit, niedrige Verfügbarkeit und möglichst hohe Wolkenzahl. Falls Ihre Auswahl keine bewölkten Pixel enthält, dokumentieren Sie genau diesen Befund.
@@ -65,7 +73,7 @@ Nutzen Sie die bereits berechneten NDVI-Raster. Falls Exkurs 1 keine an allen Te
 
 Laden Sie [04_zeitreihe_addon.R](../../scripts/04_zeitreihe_addon.R){download="04_zeitreihe_addon.R"} in Ihren Ordner `scripts/`. Das Skript liest die Ergebnisse aus Worksheet 02 selbst ein. Führen Sie es abschnittsweise aus.
 
-### 1 · Änderungen zwischen den Beobachtungen untersuchen
+#### 1 · Änderungen zwischen den Beobachtungen untersuchen
 
 Das Skript verwendet ausschließlich Pixel, die an allen Terminen gültig sind. Öffnen Sie `output/zeitreihe/zeitreihe_kennwerte.csv`.
 
@@ -80,7 +88,7 @@ Das Skript verwendet ausschließlich Pixel, die an allen Terminen gültig sind. 
 
 **Auftrag:** Bestimmen Sie den größten Rückgang und die größte Zunahme, sofern beide auftreten. Nennen Sie jeweils die beiden verglichenen Daten. Prüfen Sie anhand der Originalbilder und der Aufnahmetage, ob die Unterschiede plausibel sind. Differenzen werden in NDVI-Einheiten angegeben, nicht als prozentuale Änderung der Vegetation.
 
-### 2 · Einen Trend beschreiben und hinterfragen
+#### 2 · Einen Trend beschreiben und hinterfragen
 
 Das Skript passt eine Gerade an die mittleren NDVI-Werte an. Die Zeitvariable berücksichtigt die tatsächlichen Abstände zwischen den Aufnahmen:
 
@@ -94,7 +102,7 @@ Anschließend wird jeweils ein Aufnahmetermin ausgelassen und die Steigung erneu
 
 **Diese Prüfung untersucht die Empfindlichkeit gegenüber einzelnen Beobachtungen.** Sie ist keine unabhängige Validierung. Fünf ausgewählte Sommertage erlauben hier eine beschreibende Auswertung; saisonale Zerlegung, Bruchpunkterkennung und Zukunftsprognose sind nicht Gegenstand des Add-ons.
 
-### 3 · Den räumlichen Mittelwert überprüfen
+#### 3 · Den räumlichen Mittelwert überprüfen
 
 Öffnen Sie `output/zeitreihe/differenz_ende_start.tif` in QGIS. Verwenden Sie eine divergierende Farbskala mit null als Mitte und gleich großen positiven und negativen Darstellungsgrenzen.
 
@@ -104,7 +112,7 @@ Anschließend wird jeweils ein Aufnahmetermin ausgelassen und die Steigung erneu
 
 **Auftrag:** Markieren Sie je eine Fläche mit Zu- und Abnahme und kontrollieren Sie beide in den ursprünglichen Aufnahmen. Die Differenzkarte vergleicht zwei Termine; sie ist keine Karte des Trends über alle fünf Beobachtungen.
 
-### Ergebnis
+#### Ergebnis
 
 Geben Sie die größte Zu- und Abnahme mit Datumspaar, die vollständige Steigung und die Spannweite der Auslassungsprüfung an. Markieren Sie je eine räumliche Zu- und Abnahme in der Differenzkarte. Nennen Sie für eine vermutete Ursache eine zusätzliche Aufnahme, mit der sich diese prüfen lässt.
 
@@ -112,7 +120,7 @@ Speichern Sie den untersuchten Stand der `data/auswahl.csv` zusammen mit Ihrer A
 
 :::
 
-## Abgabe der Hausaufgabe
+### Abgabe der Hausaufgabe
 
 Geben Sie eine kurze Auswertung mit folgenden Bestandteilen ab:
 

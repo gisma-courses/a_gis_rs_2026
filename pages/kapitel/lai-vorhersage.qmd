@@ -1,0 +1,29 @@
+---
+title: "LAI · Vorhersage und Gültigkeit"
+format-links: [html, pdf, docx]
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    code-fold: false
+  pdf:
+    pdf-engine: lualatex
+    toc: true
+    toc-depth: 2
+  docx:
+    toc: true
+    toc-depth: 2
+execute:
+  eval: false
+  echo: true
+---
+
+Die Sitzungen 7–9 führen von den LAI-Referenzen über die räumliche Prüfung eines Modells zu seinem Anwendungsbereich. Die Ergebnisse jedes Schritts werden im folgenden Schritt weiterverwendet.
+
+{{< include _ws-07.qmd >}}
+
+{{< include _ws-08.qmd >}}
+
+{{< include _ws-09.qmd >}}
+
+[Weiter zu Veränderung und Transfer](veraenderung-transfer.qmd)

@@ -1,0 +1,21 @@
+## Sitzung 6 · Abgrenzungen am NDVI-Signal prüfen {#sitzung-06}
+
+Die Landschaftsregionen aus [Worksheet 04](../kapitel/burgwald-regionen.qmd#sitzung-04) beschreiben Waldanteil und Waldranddichte. Die NDVI-Regionen aus [Worksheet 05](../kapitel/burgwald-regionen.qmd#sitzung-05) gruppieren ähnliche Beobachtungen. Jetzt vergleichen wir, welche der Grenzen einen NDVI-Unterschied im Wald räumlich erfasst.
+
+### Vergleich am selben Kalendertag
+
+Öffnen Sie im [Burgwald-Projekt](../../assets/burgwald_regionalisierung.zip) den Ordner `output/regionenvergleich/250m/`. [Skript 12](../../scripts/12_burgwald_regionen_vergleichen.R) zieht den NDVI vom 29.06.2018 vom NDVI des 29.06.2019 ab. Die Werte beziehen sich jeweils auf die gleichen gültigen und als Wald kartierten Pixel. Der gleiche Kalendertag verringert Unterschiede durch die Sommerphase. Witterung, Phänologie und Bildbedingungen können zwischen den Jahren variieren.
+
+1. **Fensterpaar.** Vergleichen Sie `fensterpaar.csv` mit der Karte aus WS04. Das Paar hat denselben dominanten Waldtyp, höchstens zehn Prozentpunkte Unterschied im Waldanteil und möglichst unterschiedliche Waldranddichte. Das Skript wählt nach diesen Kriterien und der Zahl gültiger Pixel. Wie unterscheiden sich die mittleren NDVI-Differenzen? Prüfen Sie, wie groß der Unterschied gegenüber der Streuung innerhalb der Fenster ist. Ziehen Sie dafür auch `fenster_wald.csv` heran.
+2. **Grenzen.** Suchen Sie in `abgrenzungen.png` eine Stelle, an der die Ergebnisse der beiden Ansätze auseinanderliegen. Stützen Sie sich auf `regionen_wald.csv` für die Mittelwerte und auf `abgrenzungen.csv` für Segmentzahl und innere Streuung. Alle vier Abgrenzungen werden auf derselben Schnittmenge gültiger Waldpixel ausgewertet. Prüfen Sie dieselbe Stelle in RGB und SCL. Vergleichen Sie insbesondere, ob der Unterschied bei Grenzen aus dem Ausgangsbild sichtbar bleibt.
+3. **Kartierung.** Geben Sie an, an welcher Stelle Sie als Nächstes eine Aufnahme oder einen Bestand überprüfen würden und welche Grenze Sie dazu verwenden. Begründen Sie die Auswahl mit einer NDVI-Differenz, der Zahl gültiger Waldpixel und einem Befund aus den Originalbildern.
+
+Eine räumlich zusammenhängende NDVI-Abnahme ist ein Kandidat für eine Prüfung auf Störungen. Für eine Trockenstress-Hypothese wären weitere Beobachtungen in vergleichbarer Sommerphase, Witterung oder Bodenfeuchte und gegebenenfalls Bestands- oder Nutzungshinweise nötig. Der Waldtyp aus CLC5 liefert hier die erste zusätzliche Kontextvariable. Die Abgrenzung aus fünf Terminen verwendet bereits das Signal, das wir beurteilen. Ihre innere Streuung beschreibt die Anpassung an die Daten.
+
+**Für die 90 Minuten.** 25 Minuten für das Fensterpaar und den Übergang von Kennzahlen zu Landschaftsregionen, 25 für eine NDVI-Grenze aus WS05, 40 für Vergleich, Bildkontrolle und Befund. Die Ausgaben liegen im Projekt bereit.
+
+#### Weiterführende Anwendungen
+
+Prüfen Sie bei Bedarf in `fenster_wald.csv`, ob die beiden Fenster auch im Mittel ähnlich hoch liegen. Die Höhe `hoehe_wald_m` stammt aus einem Oberflächenmodell mit rund 30 m Rasterweite. Für eine weitergehende Hypothese wären zum Beispiel Hanglage und Bodeneigenschaften fachlich näher am Wasserhaushalt.
+
+Wer Waldanteil und Waldranddichte auf einer anderen Skala prüfen will, setzt in Skript 11 und 12 `fenster_m <- 500L`, führt beide Skripte erneut aus und vergleicht dieselbe Stelle. Für räumliche Textur jenseits der beiden Kennwerte lassen sich Nachbarschaftssignaturen auf gemeinsamen Bezugsflächen vergleichen. Das [Change-Detection-Beispiel](https://github.com/gisma-courses/gi-modules/tree/master/content/post/2022-02-16-change-detection-assessing-the-numbers) nutzt dafür zwei vergleichbar klassifizierte Karten. Die Jensen-Shannon-Distanz misst dort einen Unterschied zwischen Signaturen. [Alternative zur Prüfung von Klimaregionen](../ws/ws-06-klima.qmd)

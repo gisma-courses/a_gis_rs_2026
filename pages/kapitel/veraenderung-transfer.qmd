@@ -1,0 +1,29 @@
+---
+title: "Veränderung und Transfer"
+format-links: [html, pdf, docx]
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    code-fold: false
+  pdf:
+    pdf-engine: lualatex
+    toc: true
+    toc-depth: 2
+  docx:
+    toc: true
+    toc-depth: 2
+execute:
+  eval: false
+  echo: true
+---
+
+Die Sitzungen 10–12 greifen die Sentinel-Ergebnisse wieder auf, ergänzen die Werkzeugübergabe und führen zu einer eigenen räumlichen Untersuchung.
+
+{{< include _ws-10.qmd >}}
+
+{{< include _ws-11.qmd >}}
+
+{{< include _ws-12.qmd >}}
+
+[Zur Kursübersicht](../../index.qmd)

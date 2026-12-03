@@ -3,6 +3,7 @@
 from pathlib import Path
 import io
 import zipfile
+from course_sources import read_source
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -24,7 +25,8 @@ def refresh(path, replacements):
             write_member(new, name, content)
 
 def contents(paths):
-    return {str(p.relative_to(ROOT)): p.read_bytes() for p in paths}
+    return {str(p.relative_to(ROOT)): read_source(p).encode() if p.suffix == '.qmd'
+            else p.read_bytes() for p in paths}
 
 warmup_paths = [ROOT / 'scripts' / n for n in (
     '00_install_packages.R', '01_run_microclimate_beginner.R',
@@ -43,20 +45,22 @@ refresh(ROOT/'assets/microclimate_beginner_rproj.zip', {
 sheets = sorted((ROOT/'pages/ws').glob('*.qmd'))
 for p in sheets:
     target = ROOT/'assets/advanced_gi_kursueberblick/worksheets'/p.name
-    target.write_bytes(p.read_bytes())
+    target.write_text(read_source(p))
 # Retained extraction folder uses exactly the same sources as the website.
 for name in ('ws-02.qmd', 'ws-03.qmd', 'ws-02-zusatz.qmd'):
-    (ROOT/'sentinel_ws02 (2)/pages/ws'/name).write_bytes((ROOT/'pages/ws'/name).read_bytes())
+    (ROOT/'sentinel_ws02 (2)/pages/ws'/name).write_text(read_source(ROOT/'pages/ws'/name))
 
-source_paths = [ROOT/'index.qmd', *sheets, ROOT/'pages/microclimate_warmup_reader.qmd',
+source_paths = [ROOT/'_quarto.yml', ROOT/'index.qmd',
+                *sorted(ROOT.glob('pages/**/*.qmd')),
                 *sorted((ROOT/'slides').glob('*.qmd')), *sorted((ROOT/'scripts').glob('*.R'))]
 with zipfile.ZipFile(ROOT/'assets/advanced_gi_kursueberblick.zip', 'w', zipfile.ZIP_DEFLATED) as z:
-    for name, content in contents(source_paths).items():
-        write_member(z, name, content)
+    for path in source_paths:
+        write_member(z, str(path.relative_to(ROOT)), path.read_bytes())
     write_member(z, 'README.txt', 'Quellmaterialien des Kurses. Für Website-Build und Datenpakete das vollständige Repository verwenden.\n')
 
 sentinel_paths = [ROOT/'pages/ws'/n for n in ('ws-02.qmd','ws-03.qmd','ws-02-zusatz.qmd','ws-10.qmd')]
-sentinel_paths += [ROOT/'scripts'/n for n in ('00_install_packages.R','02_sentinel_abruf.R','03_ndvi_reihe.R',
+sentinel_paths += [ROOT/'scripts'/n for n in ('00_install_packages.R','02_sentinel_abruf.R',
+                   '02_sentinel_earthsearch.R','03_ndvi_reihe.R',
                    '04_zeitreihe_addon.R','05_pixel_counts.R','06_indices_vergleichen.R')]
 buffer = io.BytesIO()
 with zipfile.ZipFile(buffer, 'w', zipfile.ZIP_DEFLATED) as z:

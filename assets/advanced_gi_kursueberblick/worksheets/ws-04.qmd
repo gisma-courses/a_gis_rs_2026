@@ -1,11 +1,14 @@
 ---
-title: "Worksheet 04 · Räumliche Muster quantitativ beschreiben"
-subtitle: "Zusammensetzung, Anordnung und Fenstergröße getrennt variieren"
+title: "Worksheet 04 · Landschaftsregionen im Burgwald"
+subtitle: "Regionen aus Waldanteil und Waldranddichte"
 order: 4
 format-links: [html, pdf, docx]
 format:
   html:
     toc: false
+    include-in-header:
+      text: |
+        <meta http-equiv="refresh" content="0; url=../kapitel/burgwald-regionen.html#sitzung-04">
     code-fold: false
   pdf:
     pdf-engine: lualatex
@@ -13,30 +16,30 @@ format:
 execute:
   eval: false
   echo: true
+search: false
 ---
 
-## Daten vorbereiten
+[Zum Kapitelabschnitt „Sitzung 4 · Landschaftsregionen im Burgwald“](../kapitel/burgwald-regionen.qmd#sitzung-04).
 
-Installation: [00_install_packages.R](../../scripts/00_install_packages.R).
+## Sitzung 4 · Landschaftsregionen im Burgwald {#sitzung-04}
 
-Verwenden Sie einen kategorischen Landbedeckungsausschnitt aus Hessen oder Nordrhein-Westfalen, etwa [CORINE Land Cover 2018](https://land.copernicus.eu/en/products/corine-land-cover/clc2018). Schneiden Sie in QGIS einen Ausschnitt mit mindestens 8 km Kantenlänge zu. Speichern Sie ihn in einem metrischen CRS als `data/landbedeckung.tif`. Klassenwerte bleiben ganzzahlig; verwenden Sie beim Umprojizieren den nächsten Nachbarn. Prüfen Sie den NoData-Wert anhand der Produktlegende. Halten Sie Produkt, Bezugsjahr, Rasterweite und Klassensystem fest.
+[**Burgwald-RStudio-Projekt herunterladen**](../../assets/burgwald_regionalisierung.zip). Entpacken Sie das ZIP und öffnen Sie `burgwald_regionalisierung.Rproj`. In `output/` liegen die berechneten Karten und Tabellen. `01_start.R` berechnet die Sentinel-Ergebnisse aus Block 1 neu, `02_regionalisierung.R` die Ergebnisse für WS04–06. Die Übungen aus der letzten Sitzung stehen im [Nachtrag](../kapitel/burgwald-regionen.qmd#landscape-metrics).
 
-Öffnen Sie `scripts/00_install_packages.R`, setzen Sie `block <- 2` und installieren Sie die zusätzlichen Pakete. Laden Sie [07_landschaftsmuster.R](../../scripts/07_landschaftsmuster.R) nach `scripts/` und führen Sie es aus.
+### Wo lohnt sich eine Kartierung von Wald-Offenland-Übergängen?
 
-## Zusammensetzung und Anordnung vergleichen
+Ein Fenster mit viel Wald kann einen kompakten Bestand oder viele durch Offenland getrennte Waldteile enthalten. Für die Planung einer Begehung brauchen wir deshalb neben dem Waldanteil auch die Lage der Übergänge.
 
-Das Skript erzeugt unter `output/muster/` das Original und eine zufällig umgeordnete Variante. Dabei bleiben Gitter, NoData und Klassenhäufigkeiten gleich. Zusätzlich werden um denselben Mittelpunkt Fenster mit 2, 4 und 8 km Kantenlänge ausgeschnitten. Die tatsächlich verwendeten Maße stehen in `kennwerte.csv`; Fenster werden nach innen auf das Zellgitter gerundet.
+Wir verwenden CORINE Land Cover 5 ha (CLC5), Stand 2018. Die Klassen 311, 312 und 313 stehen für Laub-, Nadel- und Mischwald. Im Ausschnitt kommen außerdem Wiesen und Weiden (231) sowie Wald-Strauch-Übergangsstadien (324) vor. Das Skript rastert die BKG-Polygone auf das bestehende 10-m-Sentinel-Gitter. Die 5-ha-Generalisierung des Ausgangsprodukts gilt weiterhin. Schmale Schneisen, kleine Lichtungen und die tatsächliche Lage eines Bestandsrands können im RGB-Bild anders aussehen. © GeoBasis-DE / [BKG](https://www.bkg.bund.de) (2026), [dl-de/by-2-0](https://www.govdata.de/dl-de/by-2-0), Ausschnitt bearbeitet. [BKG-Produktbeschreibung](https://gdz.bkg.bund.de/index.php/default/corine-land-cover-5-ha-stand-2018-clc5-2018.html)
 
-Die Tabelle enthält SHDI, Aggregation Index, zellbasierte Shannon-Entropie in Bits, marginale Entropie aus Nachbarschaftspaaren und relative gegenseitige Information. Für Nachbarschaften werden vier Richtungen verwendet. SHDI nutzt den natürlichen Logarithmus; die zellbasierte Entropie in Bits entspricht `SHDI / log(2)`.
+#### Den Unterschied an zwei Fenstern ermitteln
 
-`lsm_l_ent()` bestimmt Randhäufigkeiten aus Zellpaaren. An Gebietsrändern und NoData-Lücken werden Zellen deshalb anders gewichtet als bei einer einfachen Zählung aller Zellen. Gleiche Klassenanteile garantieren hier keine exakt gleiche marginale Entropie. Bei nur einer Klasse kann die normierte gegenseitige Information undefiniert sein; kennzeichnen Sie solche Werte als nicht auswertbar.
+1. Öffnen Sie `clc5.tif` aus `output/landschaftsregionen/250m/` und `fenster_wald.gpkg` aus `output/regionenvergleich/250m/`. Markieren Sie die beiden Flächen mit `im_fensterpaar`. Lesen Sie Waldanteil, Hauptwaldtyp und Waldranddichte ab. Zeigen Sie in der Karte, an welchen Grenzen der Unterschied in der Kantendichte entsteht.
+2. Im Skript [11_burgwald_landschaftsregionen.R](../../scripts/11_burgwald_landschaftsregionen.R) zählt `landscapemetrics` die Kanten zwischen Wald und Nichtwald innerhalb vollständiger 250-m-Fenster. Der Fensterrand zählt nicht mit. Die Waldranddichte (ED) gibt diese Kantenlänge pro Hektar an. Mit den festen Fenstern haben beide Flächen dieselbe Bezugsgröße.
 
-1. Prüfen Sie in `klassenanteile.csv`, dass Original und Umordnung dieselben Klassenhäufigkeiten haben. SHDI und zellbasierte Entropie müssen übereinstimmen.
-2. Vergleichen Sie AI, marginale Entropie und relative gegenseitige Information. Stellen Sie Original und Umordnung in QGIS mit derselben Klassenlegende dar.
-3. Vergleichen Sie die drei Fenster anhand der Klassenanteile und Maßwerte. Die Umordnung verändert nur die Anordnung; ein anderer Ausschnitt kann zusätzlich die Zusammensetzung verändern.
+#### Aus Fenstern zusammenhängende Regionen bilden
 
-## Ergebnis und Anschluss
+Vergleichen Sie `anteil.gpkg` und `anteil_und_rand.gpkg`. Beide Läufe gruppieren räumlich benachbarte Fenster mit `supercells`. Der erste verwendet den Waldanteil, der zweite zusätzlich die Waldranddichte. Jedes Merkmal wird vor der Gruppierung z-standardisiert. Die Klassen dienen zur Berechnung der Anteile und Kanten. Die Distanz beruht auf diesen Kennwerten.
 
-Geben Sie die beiden Karten und die Kennwerttabelle ab. Belegen Sie die Wirkung der Umordnung und der Fenstergröße jeweils mit einem Zahlenpaar. In [Worksheet 05](ws-05.qmd) wechseln Sie von vorgegebenen Landbedeckungsklassen zu kontinuierlichen Temperaturdaten und bilden daraus räumliche Regionen.
+Markieren Sie eine Grenze, die sich mit der Waldranddichte verschiebt. Prüfen Sie mit den CORINE-Klassen und dem Sentinel-RGB vom Juni 2018, ob Sie dort ein Gebiet mit gehäuften Wald-Offenland-Übergängen für die Begehung auswählen würden. Für RGB wählen Sie im Sentinel-TIFF die Bänder 3, 2 und 1. Geben Sie die Fenster-IDs, die Kennwerte und den Kartenbefund an. Die Regionsgrenzen gelten für diese Fensterlage und -größe.
 
-**Methoden:** [SHDI](https://r-spatialecology.github.io/landscapemetrics/reference/lsm_l_shdi.html), [AI](https://r-spatialecology.github.io/landscapemetrics/reference/lsm_l_ai.html), [marginale Entropie](https://r-spatialecology.github.io/landscapemetrics/reference/lsm_l_ent.html), [relative gegenseitige Information](https://r-spatialecology.github.io/landscapemetrics/reference/lsm_l_relmutinf.html).
+[Weiter mit den Sentinel-Regionen](../kapitel/burgwald-regionen.qmd#sitzung-05)

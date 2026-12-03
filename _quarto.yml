@@ -3,6 +3,10 @@ project:
   output-dir: docs/
   resources:
     - "assets/Archive.zip"
+    - "assets/landscape_metrics_2024_original.zip"
+    - "assets/landscape_metrics_2024_quelle.txt"
+    - "assets/block1_burgwald_projekt.zip"
+    - "assets/burgwald_regionalisierung.zip"
     - "scripts/*.R"
     - "scripts/*.r"
     
@@ -32,68 +36,21 @@ website:
 
   comments: false
 
-  # navbar:
-  #   logo: /images/logo.png
-  #   right:
-  #     - text: "AddOns"
-  #       menu:
-  #         - icon: book
-  #           href: pages/microclimate_warmup_reader.qmd
-  #           text: Mikroklima-Warmup Reader
-  #         - icon: easel
-  #           href: slides/microclimate_warmup_models_revealjs.qmd
-  #           text: Mikroklima-Warmup Foliensatz
-
   sidebar:
-    - title: " Advanced GI & Fernerkundung"
+    - title: "Advanced GI & Fernerkundung"
       style: "docked"
-      collapse-level: 1
       pinned: true
       contents:
         - href: index.qmd
-          text: Start
-        - text: "---"
-        - section: "Inhalte"
-          contents:
-            - href: index.qmd
-              text: Kursstruktur
-        - text: "---"
-        - section: "Worksheets"
-          contents:
-            - href: pages/ws/ws-01.qmd
-              text: "Worksheet 01"
-            - href: pages/ws/ws-02.qmd
-              text: "Worksheet 02"
-            - href: pages/ws/ws-03.qmd
-              text: "Worksheet 03"
-            - href: pages/ws/ws-04.qmd
-              text: "Worksheet 04"
-            - href: pages/ws/ws-05.qmd
-              text: "Worksheet 05"
-            - href: pages/ws/ws-06.qmd
-              text: "Worksheet 06"
-            - href: pages/ws/ws-07.qmd
-              text: "Worksheet 07"
-            - href: pages/ws/ws-08.qmd
-              text: "Worksheet 08"
-            - href: pages/ws/ws-09.qmd
-              text: "Worksheet 09"
-            - href: pages/ws/ws-10.qmd
-              text: "Worksheet 10"
-            - href: pages/ws/ws-11.qmd
-              text: "Worksheet 11"
-            - href: pages/ws/ws-12.qmd
-              text: "Worksheet 12"
-        - section: "Reader"
-          contents:
-            - href: pages/microclimate_warmup_reader.qmd
-              text: Mikroklima-Warmup Reader
-        - section: "Materials"
-          contents:
-            - href: slides/microclimate_warmup_models_revealjs.qmd
-              text: Mikroklima-Warmup Foliensatz
-            - href: slides/block1_recap_revealjs.qmd
-              text: Block 1 · Rückblick und Anschluss
+          text: Start und Kursverlauf
+        - href: pages/kapitel/burgwald-daten.qmd
+          text: "Burgwald · Daten und Vegetationssignale"
+        - href: pages/kapitel/burgwald-regionen.qmd
+          text: "Burgwald · Landschaftsmuster und Regionen"
+        - href: pages/kapitel/lai-vorhersage.qmd
+          text: "LAI · Vorhersage und Gültigkeit"
+        - href: pages/kapitel/veraenderung-transfer.qmd
+          text: Veränderung und Transfer
 
 execute:
   freeze: auto

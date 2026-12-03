@@ -21,9 +21,9 @@ execute:
 
 ## Zielsetzung
 
-Wie beschreiben wir räumliche Muster? Wie bilden wir aus Klimadaten sinnvolle Teilräume? Wo sind räumliche Vorhersagen belastbar, und wann zeigt ein Satellitenbild tatsächlich eine Veränderung?
+Wie beschreiben wir räumliche Muster? Wie bilden wir aus Landbedeckung und kontinuierlichen Messwerten sinnvolle Teilräume? Wo sind räumliche Vorhersagen belastbar, und wann zeigt ein Satellitenbild tatsächlich eine Veränderung?
 
-In diesem Kurs lernen Sie ausgewählte fortgeschrittene Grundlagen der Geoinformationswissenschaft und Fernerkundung anzuwenden. Sie arbeiten mit realen Daten aus Hessen und Nordrhein-Westfalen, beschaffen diese selbst und bearbeiten überschaubare anwendungsbezogene Fragen. Dabei verbinden Sie die räumliche Kontrolle in QGIS mit reproduzierbaren Auswertungen in R und ausgewählten externen Werkzeugen.
+In diesem Kurs lernen Sie ausgewählte fortgeschrittene Grundlagen der Geoinformationswissenschaft und Fernerkundung anzuwenden. Sie arbeiten mit Beispieldaten und realen Daten aus Hessen und Nordrhein-Westfalen, beschaffen diese selbst und bearbeiten überschaubare anwendungsbezogene Fragen. Dabei verbinden Sie die räumliche Kontrolle in QGIS mit reproduzierbaren Auswertungen in R und ausgewählten externen Werkzeugen.
 
 Sie lernen, vorhandene Skripte gezielt anzupassen, methodische Entscheidungen zu vergleichen und Ergebnisse fachlich zu prüfen. Räumliche Auflösung, Untersuchungsgebiet, zeitlicher Bezug und Übertragbarkeit begleiten alle Themen. Ziel ist, dass Sie einen Analyseweg selbstständig ausführen und seine Aussagekraft begründen können.
 
@@ -31,51 +31,55 @@ Sie lernen, vorhandene Skripte gezielt anzupassen, methodische Entscheidungen zu
 
 Das [Mikroklima-Warmup](pages/microclimate_warmup_reader.qmd) bietet vorab einen Einstieg für Studierende ohne Programmiererfahrung: Projekt öffnen, vorhandenes Skript blockweise ausführen und Ergebnisse ansehen. Es setzt keine selbstständige Programmierung voraus.
 
-Die zwölf Sitzungen verbinden kurze fachliche Einführungen mit einem hohen Übungsanteil. Die Arbeitsaufträge finden Sie in den jeweils verlinkten Worksheets.
+Die zwölf Sitzungen sind in vier Kapitel gegliedert. Jedes Kapitel enthält die zugehörigen Arbeitsaufträge. Das Inhaltsverzeichnis führt zu den einzelnen Sitzungen und Ergänzungen.
 
 Sie nutzen Code aus den Kursmaterialien, Dokumentation und KI-Unterstützung. Dazu gehört, Eingaben und Parameter zu verstehen, Änderungen festzuhalten und Ausgaben zu kontrollieren. Sie müssen keine Algorithmen selbst entwickeln. Sie sollen jedoch erklären können, was Ihr Skript verarbeitet und woran Sie ein plausibles Ergebnis erkennen.
 
 Im Verlauf des Kurses entsteht ein Projektordner mit Datenquellen, Skripten, Parametern und ausgewählten Ergebnissen. Ihre Interpretationen unterscheiden zwischen Beobachtung, möglicher Erklärung und verbleibender Unsicherheit.
 
-## Block 1 · Daten beschaffen und Skripte nutzen
+## [Burgwald · Daten und Vegetationssignale](pages/kapitel/burgwald-daten.qmd)
 
 Sie richten einen reproduzierbaren Arbeitsablauf ein und beschaffen Sentinel-2-Daten für den Burgwald. Sie lernen, eine automatisierte Bildauswahl zu kontrollieren und Vegetationsindizes anhand konkreter Flächen zu interpretieren. Der Vergleich unterschiedlicher Aufnahmetermine zeigt, wie stark Datenqualität und zeitlicher Bezug die Aussage beeinflussen.
 
-| Sitzung | Inhalt und Lernziel | Arbeitsauftrag |
-|---|---|---|
-| 1 · Skripte handhaben | Ein vorhandenes Skript übernehmen, Pfade und Parameter anpassen, Fehler mit Dokumentation oder KI bearbeiten und den Ablauf erneut ausführen. | [Worksheet 01](pages/ws/ws-01.qmd) |
-| 2 · Satellitendaten beschaffen | Sentinel-2-Aufnahmen über den CDSE-Workflow abrufen; Abdeckung, Wolken, Schatten und Aufnahmedaten prüfen. | [Worksheet 02](pages/ws/ws-02.qmd) |
-| 3 · Vegetationssignale interpretieren | NDVI und kNDVI an Wald-, Offenland- und auffälligen Vergleichsflächen untersuchen; Unterschiede zwischen Vegetationssignal und Aufnahmebedingungen erkennen. | [Worksheet 03](pages/ws/ws-03.qmd) |
-
-## Block 2 · Räumliche Muster und Klimaregionalisierung
-
-Block 1 hat gezeigt, wie Aufnahmetag, Maske und Bezugsfläche einen Indexvergleich beeinflussen. Nun untersuchen Sie, welche räumlichen Unterschiede eine Flächenzusammenfassung verdeckt. Sie vergleichen klassische Landschaftsmaße mit informationstheoretischen Ansätzen. Dabei untersuchen Sie, welche Informationen über Zusammensetzung und räumliche Anordnung tatsächlich erfasst werden. Anschließend wechseln Sie von kategorischer Landbedeckung zu kontinuierlichen Klimadaten: Sie segmentieren Temperaturjahresgänge und bewerten, wie Parameter und Rasterauflösung die entstehenden Regionen beeinflussen.
+[Burgwald-Beispielprojekt für Block 1](assets/block1_burgwald_projekt.zip) mit fünf Sentinel-Aufnahmen, Skripten und Ergebnissen.
 
 | Sitzung | Inhalt und Lernziel | Arbeitsauftrag |
 |---|---|---|
-| 4 · Muster quantitativ beschreiben | SHDI und Aggregation Index mit Entropie und relativer gegenseitiger Information vergleichen; den Einfluss räumlicher Anordnung und Fenstergröße untersuchen. | [Worksheet 04](pages/ws/ws-04.qmd) |
-| 5 · Klimadaten segmentieren | Monatliche Klimadaten selbst beschaffen und mit `supercells` regionalisieren; Segmentzahl und Kompaktheit kontrolliert variieren. | [Worksheet 05](pages/ws/ws-05.qmd) |
-| 6 · Regionalisierungen beurteilen | Homogenität innerhalb der Segmente, Unterschiede benachbarter Jahresgänge und Empfindlichkeit gegenüber gröberer Rasterauflösung bewerten. | [Worksheet 06](pages/ws/ws-06.qmd) |
+| 1 · Skripte handhaben | Ein vorhandenes Skript übernehmen, Pfade und Parameter anpassen, Fehler mit Dokumentation oder KI bearbeiten und den Ablauf erneut ausführen. | [Sitzung 1](pages/kapitel/burgwald-daten.qmd#sitzung-01) |
+| 2 · Satellitendaten beschaffen | Sentinel-2-Aufnahmen über den CDSE-Workflow abrufen; Abdeckung, Wolken, Schatten und Aufnahmedaten prüfen. | [Sitzung 2](pages/kapitel/burgwald-daten.qmd#sitzung-02) |
+| 3 · Vegetationssignale interpretieren | NDVI und kNDVI an Wald-, Offenland- und auffälligen Vergleichsflächen untersuchen; Unterschiede zwischen Vegetationssignal und Aufnahmebedingungen erkennen. | [Sitzung 3](pages/kapitel/burgwald-daten.qmd#sitzung-03) |
 
-## Block 3 · Räumliche Vorhersagen und Modellgültigkeit
+## [Burgwald · Landschaftsmuster und Regionen](pages/kapitel/burgwald-regionen.qmd)
+
+Die Tour durch Jakub Nowosads `landscapemetrics` steht als [Rückblick](pages/kapitel/burgwald-regionen.qmd#landscape-metrics) bereit. Im Burgwald untersuchen wir dann, wo Wald-Offenland-Übergänge gehäuft auftreten und wo Waldflächen ähnliche NDVI-Änderungen zeigen. Auf denselben Waldpixeln prüfen wir, was sich mit den unterschiedlichen Grenzen für eine Kartierung ableiten lässt.
+
+[Burgwald-RStudio-Projekt für Block 1 und 2](assets/burgwald_regionalisierung.zip) mit Originalübungen, Sentinel-Aufnahmen, CLC5 2018, Höhenmodell und berechneten Ergebnissen.
+
+| Sitzung | Inhalt und Lernziel | Arbeitsauftrag |
+|---|---|---|
+| 4 · Landbedeckungsmuster regionalisieren | Waldanteil und Waldranddichte vergleichen und Teilräume für die Kartierung von Übergängen bilden. | [Sitzung 4](pages/kapitel/burgwald-regionen.qmd#sitzung-04) |
+| 5 · Kontinuierliche Daten regionalisieren | Ähnliche NDVI-Verläufe räumlich gruppieren und prüfen, welche Grenzen vom Niveau oder vom Verlauf geprägt sind. | [Sitzung 5](pages/kapitel/burgwald-regionen.qmd#sitzung-05) |
+| 6 · Grenzen und Veränderung vergleichen | Dieselbe NDVI-Differenz auf gemeinsamen Waldpixeln auswerten und eine Stelle für die Prüfung im Originalbild auswählen. | [Sitzung 6](pages/kapitel/burgwald-regionen.qmd#sitzung-06) |
+
+## [LAI · Vorhersage und Gültigkeit](pages/kapitel/lai-vorhersage.qmd)
 
 Am LAI-Beispiel aus den EON-Materialien verfolgen Sie den Weg von punktuellen Referenzwerten zur flächenhaften Schätzung. Sie prüfen den räumlichen und zeitlichen Bezug der Daten und vergleichen unterschiedliche Validierungsansätze. Mit der Area of Applicability untersuchen Sie anschließend, wo die Prädiktorbedingungen durch die Trainingsdaten abgedeckt sind.
 
 | Sitzung | Inhalt und Lernziel | Arbeitsauftrag |
 |---|---|---|
-| 7 · Referenzdaten und Schätzung | LAI-Referenzen und Satellitendaten zusammenführen; ein einfaches Modell anwenden und dessen Datengrundlage, Residuen und Voraussetzungen beurteilen. | [Worksheet 07](pages/ws/ws-07.qmd) |
-| 8 · Räumlich validieren | Einen Random Forest mit zufälligen und räumlichen Prüffaltungen vergleichen; bei gleichen Prädiktoren und Modelleinstellungen die Bedeutung der Prüfsituation erkennen. | [Worksheet 08](pages/ws/ws-08.qmd) |
-| 9 · Anwendungsbereich prüfen | Vorhersage und AOA gemeinsam interpretieren; untersuchen, wie eine Änderung der Prädiktorauswahl Modellgüte und Anwendungsbereich beeinflusst. | [Worksheet 09](pages/ws/ws-09.qmd) |
+| 7 · Referenzdaten und Schätzung | LAI-Referenzen und Satellitendaten zusammenführen; ein einfaches Modell anwenden und dessen Datengrundlage, Residuen und Voraussetzungen beurteilen. | [Sitzung 7](pages/kapitel/lai-vorhersage.qmd#sitzung-07) |
+| 8 · Räumlich validieren | Einen Random Forest mit zufälligen und räumlichen Prüffaltungen vergleichen; bei gleichen Prädiktoren und Modelleinstellungen die Bedeutung der Prüfsituation erkennen. | [Sitzung 8](pages/kapitel/lai-vorhersage.qmd#sitzung-08) |
+| 9 · Anwendungsbereich prüfen | Vorhersage und AOA gemeinsam interpretieren; untersuchen, wie eine Änderung der Prädiktorauswahl Modellgüte und Anwendungsbereich beeinflusst. | [Sitzung 9](pages/kapitel/lai-vorhersage.qmd#sitzung-09) |
 
-## Block 4 · Veränderungen, Werkzeugverknüpfung und Transfer
+## [Veränderung und Transfer](pages/kapitel/veraenderung-transfer.qmd)
 
 Sie greifen die Sentinel-Daten erneut auf und untersuchen zeitliche Veränderungen. Zusätzliche Beobachtungen helfen, auffällige Signale zu überprüfen. An einem begrenzten R–OTB-Beispiel lernen Sie, einen Verarbeitungsschritt über Werkzeuggrenzen hinweg nachzuvollziehen. Abschließend übertragen Sie einen erprobten Ansatz auf eine eigene räumliche Frage.
 
 | Sitzung | Inhalt und Lernziel | Arbeitsauftrag |
 |---|---|---|
-| 10 · Veränderungen untersuchen | Sommeraufnahmen mehrerer Jahre vergleichen; Veränderungskandidaten anhand der Originalbilder und einer zusätzlichen Aufnahme prüfen. | [Worksheet 10](pages/ws/ws-10.qmd) |
-| 11 · Werkzeuge verbinden | Eine bandweise Standardisierung über R, `link2GI` und OTB ausführen; Werte, Georeferenzierung und Übergabe zwischen den Werkzeugen kontrollieren. | [Worksheet 11](pages/ws/ws-11.qmd) |
-| 12 · Eigenständig übertragen | Eine begrenzte Frage zu Landschaftsmustern, Klimaregionalisierung oder zeitlicher Veränderung für einen eigenen Ausschnitt bearbeiten und den Ablauf durch eine andere Gruppe nachvollziehen lassen. | [Worksheet 12](pages/ws/ws-12.qmd) |
+| 10 · Veränderungen untersuchen | Sommeraufnahmen mehrerer Jahre vergleichen; Veränderungskandidaten anhand der Originalbilder und einer zusätzlichen Aufnahme prüfen. | [Sitzung 10](pages/kapitel/veraenderung-transfer.qmd#sitzung-10) |
+| 11 · Werkzeuge verbinden | Eine bandweise Standardisierung über R, `link2GI` und OTB ausführen; Werte, Georeferenzierung und Übergabe zwischen den Werkzeugen kontrollieren. | [Sitzung 11](pages/kapitel/veraenderung-transfer.qmd#sitzung-11) |
+| 12 · Eigenständig übertragen | Eine begrenzte Frage zu Landschaftsmustern, Klimaregionalisierung oder zeitlicher Veränderung für einen eigenen Ausschnitt bearbeiten und den Ablauf durch eine andere Gruppe nachvollziehen lassen. | [Sitzung 12](pages/kapitel/veraenderung-transfer.qmd#sitzung-12) |
 
 ## Was Sie am Ende können sollen
 

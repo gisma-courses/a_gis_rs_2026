@@ -1,0 +1,20 @@
+## Rückblick · Landscape Metrics {#landscape-metrics}
+
+Die Übungen aus der letzten Sitzung stehen hier zum Nachschlagen. Die gemeinsame Diskussion der Unterschiede beginnt in [Worksheet 04](../kapitel/burgwald-regionen.qmd#sitzung-04).
+
+[**Originalprojekt mit Übungen, Lösungen und Beispieldaten**](../../assets/landscape_metrics_2024_original.zip). Im Burgwald-Paket liegt dasselbe ZIP unter `nachtrag/`. Entpacken Sie es separat und öffnen Sie `eon2024-exercises.Rproj`.
+
+| Original-Worksheet | Inhalt im Projekt |
+|---|---|
+| [WS 1 · Warm-up](https://gisma-courses.github.io/LV-19-d19-006-24/worksheets/ws-02.html) | `exercises1.R`: `lc_small` und `lc_small2`, Aggregation Index (AI), Total Edge (TE), gleitendes 9 × 9-Fenster und Kennzahlen um Stichprobenpunkte |
+| [WS 2 · Landscape Metrics, Teil 1](https://gisma-courses.github.io/LV-19-d19-006-24/worksheets/ws-03.html) | `exercises2.R`: Shannon-Diversität (SHDI), AI, marginale Entropie und relative gegenseitige Information auf Polygonen |
+| [WS 3 · Landscape Metrics, Teil 2](https://gisma-courses.github.io/LV-19-d19-006-24/worksheets/ws-04.html) | Tutorials zu `sample_lsm()`, unregelmäßigen Flächen und Hilfsfunktionen. Der Originalauftrag ergänzt OSM-Landnutzung und einen FRAGSTATS-Transfer. |
+| [WS 4 · Pattern-based spatial analysis](https://gisma-courses.github.io/LV-19-d19-006-24/worksheets/ws-05.html) | `exercises3.R`: weiterführende Suche nach ähnlichen Landbedeckungsmustern mit einer räumlichen Signatur |
+
+**Was die Kennzahlen messen.** SHDI beschreibt die Vielfalt der Klassenanteile. AI misst die räumliche Aggregation anhand gleichartiger Zellnachbarschaften. TE gibt die Kantenlänge in Metern an. ED bezieht sie auf die Fläche und hat die Einheit m/ha. Für beide beeinflussen Rasterweite, Ausschnitt und die Behandlung des äußeren Rands den Wert. Die marginale Entropie aus `lsm_l_ent()` beruht auf Nachbarschaftspaaren. Relative gegenseitige Information beschreibt, wie viel eine Nachbarklasse über die andere verrät.
+
+**Was ein Fenster liefert.** Ein gleitendes Fenster ergibt für jede Position einen lokalen Kennwert. Die Fensterausgaben überlappen sich. Für zusammenhängende Regionen braucht es zusätzlich eine Regel dafür, wann benachbarte Gebiete zu derselben Region gehören.
+
+Das [Ergänzungsskript](../../scripts/07_landschaftsmuster.R) lässt sich im entpackten Originalprojekt ausführen. Es stellt `lc_small` einer zufälligen Umordnung derselben Klassenwerte gegenüber. Damit lässt sich der Einfluss der Anordnung bei konstanten Klassenanteilen prüfen.
+
+[Originalfolien und Aufgaben](https://jakubnowosad.com/eon2024/) · [Quelle und Prüfsumme des ZIP](../../assets/landscape_metrics_2024_quelle.txt)
