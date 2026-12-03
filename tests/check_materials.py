@@ -99,6 +99,7 @@ with zipfile.ZipFile(ROOT/'assets/burgwald_muster_10km.zip') as z:
     for name in ('scripts/13_muster_10km.R', 'scripts/14_corine_signaturen.R',
                  'scripts/15_corine_js_suche.R', 'scripts/muster_funktionen.R',
                  'scripts/16_corine_zusammensetzung.R',
+                 'scripts/17_corine_skalen.R',
                  'tools/prepare_muster_10km.py'):
         if z.read(prefix+name) != (ROOT/name).read_bytes():
             raise SystemExit('Stale 10-km project source: '+name)
@@ -143,9 +144,40 @@ with zipfile.ZipFile(ROOT/'assets/burgwald_muster_10km.zip') as z:
         raise SystemExit('Unexpected matched composition pair')
     if abs(float(pair['d_nachbarschaft']) - 0.0246287205220338) > 1e-12:
         raise SystemExit('Matched composition pair lost its neighbourhood difference')
+    scales = list(csv.DictReader(io.StringIO(z.read(prefix+'output/muster_10km/corine_skalen_suche.csv').decode())))
+    if len(scales) != 108:
+        raise SystemExit('Expected 108 complete scale windows')
+    scale_ids = []
+    for width, cells, pairs in [(1, 100, 180), (2, 400, 760), (5, 2500, 4900)]:
+        selected = [r for r in scales if float(r['breite_km']) == width]
+        scale_ids.append({int(r['szene_id']) for r in selected})
+        if len(selected) != 36 or sorted(int(r['rang']) for r in selected) != list(range(36)):
+            raise SystemExit('Inconsistent scale comparison pool or ranks')
+        for r in selected:
+            if int(r['referenz_id']) != 25 or int(r['n_clc']) != cells or int(r['n_paare']) != pairs:
+                raise SystemExit('Inconsistent scale reference or raster support')
+            if not (0 <= float(r['ueberlappung_referenz']) <= 1):
+                raise SystemExit('Invalid overlap fraction')
+        adjacent = next(r for r in selected if int(r['szene_id']) == 24)
+        if float(adjacent['ueberlappung_referenz']) != {1: 0, 2: 0.5, 5: 0.8}[width]:
+            raise SystemExit('Adjacent-window overlap differs from teaching example')
+        disjoint = next(r for r in selected if int(r['szene_id']) == 74)
+        if float(disjoint['ueberlappung_referenz']) != 0:
+            raise SystemExit('Disjoint scale example overlaps the reference')
+    if not (scale_ids[0] == scale_ids[1] == scale_ids[2]):
+        raise SystemExit('Scale comparisons use different scene centers')
+    geometry = list(csv.DictReader(io.StringIO(z.read(prefix+'output/muster_10km/corine_skalen_fenster.csv').decode())))
+    for r in geometry:
+        half = float(r['breite_km']) * 500
+        if (float(r['xmin']) != float(r['x_m']) - half or float(r['xmax']) != float(r['x_m']) + half
+                or float(r['ymin']) != float(r['y_m']) - half or float(r['ymax']) != float(r['y_m']) + half
+                or float(r['xmin']) < 481000 or float(r['xmax']) > 491000
+                or float(r['ymin']) < 5639000 or float(r['ymax']) > 5649000):
+            raise SystemExit('Scale window is clipped or has a changing center')
 print('PASS: 10-km project, complete source files, raster support and random sample')
 print('PASS: 100 CORINE signatures, shared class pairs, pair counts and normalization')
 print('PASS: CORINE JS search, reference and divergence/distance convention')
+print('PASS: 108 scale windows, fixed centers, raster support and overlap interpretation')
 
 # Run after `quarto render`: check actual output URLs and resource copies.
 if __name__ == '__main__':

@@ -230,6 +230,53 @@ Die JS-Distanz der Klassenanteile beträgt hier **0**, die der Nachbarschaften *
 
 **Auswertung.** Vergleichen Sie in `corine_komposition_vergleich.csv` die beiden Ränge für Szene 25 und 65. Prüfen Sie anschließend am Paar 46/48, welche unterschiedlichen Kontakte trotz gleicher Klassenanteile bestehen. Begründen Sie aus diesen beiden Befunden, ob für die gewählte Referenz bereits die Zusammensetzung genügt oder ob die Nachbarschaftssignatur die Suche wesentlich verändert.
 
+#### Skaligkeit durch die Größe des Auswertungsfensters untersuchen
+
+Bislang stand jede Szene für 1 km². Nun vergrößern wir das Fenster um denselben Mittelpunkt. **Zellgröße, Klassen und Vierer-Nachbarschaft bleiben gleich.** Variiert wird die Fläche, deren Nachbarschaften zur Signatur zusammengefasst werden. Das entspricht Nowosads Unterscheidung zwischen Rasterauflösung und räumlichem Umfang der lokalen Landschaft. [Skalenfragen in den EON-Materialien](https://jakubnowosad.com/eon2024/)
+
+| Fenster | Fläche | CORINE-Zellen | Ungeordnete Nachbarschaftspaare |
+|---|---:|---:|---:|
+| 1 × 1 km | 1 km² | 10 × 10 = 100 | 180 |
+| 2 × 2 km | 4 km² | 20 × 20 = 400 | 760 |
+| 5 × 5 km | 25 km² | 50 × 50 = 2 500 | 4 900 |
+
+Für ein vollständig belegtes Quadrat mit $n$ Zellen je Seite werden $2n(n-1)$ Paare gezählt. Jede Signatur wird durch ihre eigene Paarzahl normiert. Dadurch sind die Vektoren vergleichbar, obwohl die Zahl der Zellen steigt. Die Normierung verhindert jedoch nicht, dass zusätzliche Klassen und Kontakte den Inhalt verändern.
+
+**Die Vergleichsgrundlage bleibt räumlich konstant.** Das 5-km-Fenster muss vollständig im 10 × 10 km großen Untersuchungsraum liegen. Deshalb kommen nur 36 Mittelpunkte infrage. Dieselben 36 werden auch bei den kleineren Fenstern verwendet. Ihre IDs bezeichnen weiterhin die Mittelpunkte des ursprünglichen 1-km-Gitters. Randfenster werden weder abgeschnitten noch durch fehlende Daten ergänzt.
+
+Szene 18 liegt für das größte Fenster zu nah am Nordrand. Für diese Teiluntersuchung dient deshalb **Szene 25** als Referenz. Sie ist die erste der sechs zufällig gezogenen Szenen, die für alle Fenstergrößen geeignet ist. Ihr Mittelpunkt bleibt fest. Auch ihre Referenzsignatur wird für jede Fenstergröße neu berechnet. Die Rangfolgen beziehen sich auf dieselben 35 weiteren Mittelpunkte.
+
+[Skript 17](../../scripts/17_corine_skalen.R) zählt die Nachbarschaften für jeden Ausschnitt unmittelbar aus dem 100-m-Raster neu. Ein bloßer Mittelwert kleinerer Signaturen würde Kontakte an deren bisherigen Grenzen auslassen. Das Skript speichert außerdem die Grenzen der tatsächlich verwendeten Fenster und die Klassenanteile.
+
+![Suchkarten für drei Fenstergrößen, jeweils relativ zum entsprechenden Fenster um Referenz 25. Farbskala und 36 Vergleichsmittelpunkte bleiben gleich. Die farbigen 1-km-Zellen markieren die Mittelpunkte; ihre Farbe beschreibt bei größeren Fenstern auch deren Umgebung. Grau markiert die hier ausgeschlossenen Randpositionen. Der schwarze Rahmen zeigt das tatsächliche Referenzfenster.](../../assets/muster_10km/corine_skalen_karten.png){#fig-muster-skalen-karten fig-pos="H"}
+
+#### Wie ändern sich Abstand und Rangfolge?
+
+Die größte Rangverschiebung zwischen 1 und 5 km zeigt **Szene 24**. Das Skript wählt sie nach dem Betrag dieser Verschiebung unter allen 35 Vergleichszentren aus.
+
+| Vergleich zu Referenz 25 | 1 × 1 km | 2 × 2 km | 5 × 5 km |
+|---|---:|---:|---:|
+| Szene 24, JS-Distanz | 0,658 | 0,302 | 0,085 |
+| Szene 24, Rang | 33 | 8 | 1 |
+| Szene 65, JS-Distanz | 0,186 | 0,343 | 0,231 |
+| Szene 65, Rang | 6 | 20 | 14 |
+| Szene 74, JS-Distanz | 0,602 | 0,617 | 0,335 |
+| Szene 74, Rang | 31 | 33 | 31 |
+
+![Abstände und Ränge derselben 35 Vergleichszentren bei drei Fenstergrößen. Szene 24 mit der größten Rangverschiebung ist violett hervorgehoben. Die zuvor zufällig gezogenen Szenen 65 und 74 bleiben als weitere Belege markiert. Verbindungslinien erleichtern das Lesen zwischen den drei berechneten Größen.](../../assets/muster_10km/corine_skalen_rang.png){#fig-muster-skalen-rang fig-pos="H"}
+
+Bei 1 km enthält Szene 24 viel Laubwald und Offenland, während die Referenz 25 von Nadelwald geprägt ist. In größeren Fenstern werden die benachbarten Waldtypen, Offenflächen und die Siedlung gemeinsam erfasst. Auch die Referenz verändert sich. Ihr Waldanteil sinkt von 100 % auf 92 % und schließlich 86,16 %.
+
+![Referenz 25 und Vergleich 24 bei zunehmender Fenstergröße. Der jeweilige Mittelpunkt bleibt gleich. Jedes Bild füllt dieselbe Darstellungsfläche, umfasst aber einen anderen räumlichen Ausschnitt. Die zugrunde liegenden Zellen bleiben 100 m groß. Farben und Codes gelten durchgängig.](../../assets/muster_10km/corine_skalen_ausschnitte.png){#fig-muster-skalen-ausschnitte fig-pos="H"}
+
+#### Überlappung gehört zur Interpretation
+
+Szene 24 und Referenz 25 liegen nur 1 km auseinander. Ihre 1-km-Fenster besitzen keine gemeinsame Fläche. Bei 2 km überlappen sie zu **50 %**, bei 5 km zu **80 %**. Der große gemeinsame Datenanteil trägt zur geringen Distanz bei. Das Ergebnis belegt daher vor allem, dass sich bei dieser Fenstergröße zunehmend dieselbe Umgebung in beiden Signaturen wiederfindet. Die 36 Fenster bilden bei größeren Flächen überlappende Auswertungen und dürfen für statistische Aussagen nicht als unabhängige Stichproben behandelt werden.
+
+`ueberlappung_referenz` in `corine_skalen_suche.csv` macht diesen Anteil für jede Szene und Fenstergröße sichtbar. Szene 74 überschneidet sich bei keiner der drei Größen mit der Referenz. Dennoch sinkt ihre Distanz zwischen 1 und 5 km von 0,602 auf 0,335, weil die erweiterten Ausschnitte andere Klassenanteile und Nachbarschaften zusammenfassen. Ihre niedrige Position in der Rangfolge bleibt dabei nahezu erhalten. Szene 65 zeigt zugleich, dass der Abstand mit größerem Fenster nicht stetig sinken muss.
+
+**Auswertung.** Vergleichen Sie Szene 24 und 74 anhand von Distanz, Rang und Überlappungsanteil. Erläutern Sie, welchen räumlichen Zusammenhang das 1-km-Fenster beschreibt und welche zusätzliche Umgebung bei 5 km eingeht. Begründen Sie anschließend eine Fenstergröße für die Suche nach Wald-Offenland-Mosaiken. Die Entscheidung legt fest, was in dieser Untersuchung als lokales Landschaftsmuster gelten soll.
+
 #### Kontinuierliche Daten als Wertevektoren
 
 Bei Sentinel arbeiten wir mit kontinuierlichen NDVI-Werten. Nowosad zeigt mit `spquery`, wie sich Raster durch Merkmalsvektoren und deren Distanzen vergleichen lassen. Im ursprünglichen Beispiel besteht der Vektor aus Klimawerten. Hier verwenden wir fünf NDVI-Beobachtungen derselben Szene. [Euklidische Suche mit spquery](https://jakubnowosad.com/spquery/reference/spq_search.html)
@@ -371,6 +418,7 @@ source("scripts/13_muster_10km.R")
 source("scripts/14_corine_signaturen.R")
 source("scripts/15_corine_js_suche.R")
 source("scripts/16_corine_zusammensetzung.R")
+source("scripts/17_corine_skalen.R")
 ```
 
 Das Skript umkodiert die CORINE-Klassen anhand der Legendentabelle, berechnet die fünf NDVI-Raster und bildet das gemeinsame Szenengitter. Für jede Szene werden SHDI, AI, H, U, Waldanteil, Datenabdeckung und die fünf NDVI-Mittel gespeichert. Die Zufallsauswahl mit `set.seed(42)` wird vor diesen Vergleichen gezogen.
@@ -397,6 +445,11 @@ Skript 15 verwendet die gespeicherten Signaturen und berechnet die Jensen–Shan
 | `corine_komposition_signaturen.csv` | Sieben Klassenanteile je Szene als eigenständige Signatur. |
 | `corine_komposition_vergleich.csv`, `corine_komposition_befund.csv` | Beide Suchränge, Rangkorrelation und Überschneidung der fünf nächsten Treffer. |
 | `corine_komposition_paar.csv` | Nach dem dokumentierten Kriterium gewähltes Paar mit gleichen Klassenanteilen. |
+| `corine_skalen_suche.csv` | Distanzen, Ränge, Zell- und Paarzahlen sowie Überlappung mit der jeweiligen Referenz für alle drei Fenstergrößen. |
+| `corine_skalen_signaturen.csv`, `corine_skalen_klassen.csv` | Neu berechnete Paar- und Klassenanteile der 108 Fenster. |
+| `corine_skalen_fenster.csv` | Grenzen und Mittelpunkte aller Auswertungsfenster in EPSG:32632. |
+| `corine_skalen_rangwechsel.csv`, `corine_skalen_beispiele.csv` | Rangverschiebungen sowie festgehaltene Referenz und Belegauswahl. |
+| `corine_js_1km.tif`, `corine_js_2km.tif`, `corine_js_5km.tif` | Suchkarten an denselben 36 Mittelpunkten. |
 | `beispielszenen.csv` | Die sechs zufällig gezogenen Beispiele mit ihren Werten. |
 | `pca_szenen.csv`, `pca_ladungen.csv`, `pca_varianz.csv` | Punktkoordinaten, Ladungen und erklärte Varianz. |
 | `aehnlichkeit.csv` | Nach euklidischer Distanz zur Referenz geordnete Szenen. |

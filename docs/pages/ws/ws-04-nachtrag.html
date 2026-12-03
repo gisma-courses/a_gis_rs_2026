@@ -769,6 +769,133 @@ Abbildung&nbsp;9: Szene 46 und 48 enthalten jeweils sieben Laubwald- und 93 Nade
 <p>Die JS-Distanz der Klassenanteile beträgt hier <strong>0</strong>, die der Nachbarschaften <strong>0,0246</strong>. Auch SHDI und H stimmen überein. U unterscheidet sich mit 0,273 und 0,369. Die Nachbarschaftssignatur erfasst also einen zusätzlichen, hier kleinen Unterschied in der Anordnung. Sie macht daraus keinen großen Landschaftskontrast. Die sieben Laubwaldzellen beschreiben den Anteil innerhalb des Fensters. An seinen Grenzen abgeschnittene Flächen können außerhalb weiterlaufen.</p>
 <p><strong>Auswertung.</strong> Vergleichen Sie in <code>corine_komposition_vergleich.csv</code> die beiden Ränge für Szene 25 und 65. Prüfen Sie anschließend am Paar 46/48, welche unterschiedlichen Kontakte trotz gleicher Klassenanteile bestehen. Begründen Sie aus diesen beiden Befunden, ob für die gewählte Referenz bereits die Zusammensetzung genügt oder ob die Nachbarschaftssignatur die Suche wesentlich verändert.</p>
 </section>
+<section id="skaligkeit-durch-die-größe-des-auswertungsfensters-untersuchen" class="level4">
+<h4 class="anchored" data-anchor-id="skaligkeit-durch-die-größe-des-auswertungsfensters-untersuchen">Skaligkeit durch die Größe des Auswertungsfensters untersuchen</h4>
+<p>Bislang stand jede Szene für 1 km². Nun vergrößern wir das Fenster um denselben Mittelpunkt. <strong>Zellgröße, Klassen und Vierer-Nachbarschaft bleiben gleich.</strong> Variiert wird die Fläche, deren Nachbarschaften zur Signatur zusammengefasst werden. Das entspricht Nowosads Unterscheidung zwischen Rasterauflösung und räumlichem Umfang der lokalen Landschaft. <a href="https://jakubnowosad.com/eon2024/">Skalenfragen in den EON-Materialien</a></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Fenster</th>
+<th style="text-align: right;">Fläche</th>
+<th style="text-align: right;">CORINE-Zellen</th>
+<th style="text-align: right;">Ungeordnete Nachbarschaftspaare</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1 × 1 km</td>
+<td style="text-align: right;">1 km²</td>
+<td style="text-align: right;">10 × 10 = 100</td>
+<td style="text-align: right;">180</td>
+</tr>
+<tr class="even">
+<td>2 × 2 km</td>
+<td style="text-align: right;">4 km²</td>
+<td style="text-align: right;">20 × 20 = 400</td>
+<td style="text-align: right;">760</td>
+</tr>
+<tr class="odd">
+<td>5 × 5 km</td>
+<td style="text-align: right;">25 km²</td>
+<td style="text-align: right;">50 × 50 = 2 500</td>
+<td style="text-align: right;">4 900</td>
+</tr>
+</tbody>
+</table>
+<p>Für ein vollständig belegtes Quadrat mit <span class="math inline">\(n\)</span> Zellen je Seite werden <span class="math inline">\(2n(n-1)\)</span> Paare gezählt. Jede Signatur wird durch ihre eigene Paarzahl normiert. Dadurch sind die Vektoren vergleichbar, obwohl die Zahl der Zellen steigt. Die Normierung verhindert jedoch nicht, dass zusätzliche Klassen und Kontakte den Inhalt verändern.</p>
+<p><strong>Die Vergleichsgrundlage bleibt räumlich konstant.</strong> Das 5-km-Fenster muss vollständig im 10 × 10 km großen Untersuchungsraum liegen. Deshalb kommen nur 36 Mittelpunkte infrage. Dieselben 36 werden auch bei den kleineren Fenstern verwendet. Ihre IDs bezeichnen weiterhin die Mittelpunkte des ursprünglichen 1-km-Gitters. Randfenster werden weder abgeschnitten noch durch fehlende Daten ergänzt.</p>
+<p>Szene 18 liegt für das größte Fenster zu nah am Nordrand. Für diese Teiluntersuchung dient deshalb <strong>Szene 25</strong> als Referenz. Sie ist die erste der sechs zufällig gezogenen Szenen, die für alle Fenstergrößen geeignet ist. Ihr Mittelpunkt bleibt fest. Auch ihre Referenzsignatur wird für jede Fenstergröße neu berechnet. Die Rangfolgen beziehen sich auf dieselben 35 weiteren Mittelpunkte.</p>
+<p><a href="../../scripts/17_corine_skalen.R">Skript 17</a> zählt die Nachbarschaften für jeden Ausschnitt unmittelbar aus dem 100-m-Raster neu. Ein bloßer Mittelwert kleinerer Signaturen würde Kontakte an deren bisherigen Grenzen auslassen. Das Skript speichert außerdem die Grenzen der tatsächlich verwendeten Fenster und die Klassenanteile.</p>
+<div id="fig-muster-skalen-karten" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-muster-skalen-karten-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../assets/muster_10km/corine_skalen_karten.png" class="img-fluid figure-img" data-fig-pos="H">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-muster-skalen-karten-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Abbildung&nbsp;10: Suchkarten für drei Fenstergrößen, jeweils relativ zum entsprechenden Fenster um Referenz 25. Farbskala und 36 Vergleichsmittelpunkte bleiben gleich. Die farbigen 1-km-Zellen markieren die Mittelpunkte; ihre Farbe beschreibt bei größeren Fenstern auch deren Umgebung. Grau markiert die hier ausgeschlossenen Randpositionen. Der schwarze Rahmen zeigt das tatsächliche Referenzfenster.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="wie-ändern-sich-abstand-und-rangfolge" class="level4">
+<h4 class="anchored" data-anchor-id="wie-ändern-sich-abstand-und-rangfolge">Wie ändern sich Abstand und Rangfolge?</h4>
+<p>Die größte Rangverschiebung zwischen 1 und 5 km zeigt <strong>Szene 24</strong>. Das Skript wählt sie nach dem Betrag dieser Verschiebung unter allen 35 Vergleichszentren aus.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Vergleich zu Referenz 25</th>
+<th style="text-align: right;">1 × 1 km</th>
+<th style="text-align: right;">2 × 2 km</th>
+<th style="text-align: right;">5 × 5 km</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Szene 24, JS-Distanz</td>
+<td style="text-align: right;">0,658</td>
+<td style="text-align: right;">0,302</td>
+<td style="text-align: right;">0,085</td>
+</tr>
+<tr class="even">
+<td>Szene 24, Rang</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td>Szene 65, JS-Distanz</td>
+<td style="text-align: right;">0,186</td>
+<td style="text-align: right;">0,343</td>
+<td style="text-align: right;">0,231</td>
+</tr>
+<tr class="even">
+<td>Szene 65, Rang</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">14</td>
+</tr>
+<tr class="odd">
+<td>Szene 74, JS-Distanz</td>
+<td style="text-align: right;">0,602</td>
+<td style="text-align: right;">0,617</td>
+<td style="text-align: right;">0,335</td>
+</tr>
+<tr class="even">
+<td>Szene 74, Rang</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">31</td>
+</tr>
+</tbody>
+</table>
+<div id="fig-muster-skalen-rang" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-muster-skalen-rang-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../assets/muster_10km/corine_skalen_rang.png" class="img-fluid figure-img" data-fig-pos="H">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-muster-skalen-rang-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Abbildung&nbsp;11: Abstände und Ränge derselben 35 Vergleichszentren bei drei Fenstergrößen. Szene 24 mit der größten Rangverschiebung ist violett hervorgehoben. Die zuvor zufällig gezogenen Szenen 65 und 74 bleiben als weitere Belege markiert. Verbindungslinien erleichtern das Lesen zwischen den drei berechneten Größen.
+</figcaption>
+</figure>
+</div>
+<p>Bei 1 km enthält Szene 24 viel Laubwald und Offenland, während die Referenz 25 von Nadelwald geprägt ist. In größeren Fenstern werden die benachbarten Waldtypen, Offenflächen und die Siedlung gemeinsam erfasst. Auch die Referenz verändert sich. Ihr Waldanteil sinkt von 100 % auf 92 % und schließlich 86,16 %.</p>
+<div id="fig-muster-skalen-ausschnitte" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-muster-skalen-ausschnitte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../assets/muster_10km/corine_skalen_ausschnitte.png" class="img-fluid figure-img" data-fig-pos="H">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-muster-skalen-ausschnitte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Abbildung&nbsp;12: Referenz 25 und Vergleich 24 bei zunehmender Fenstergröße. Der jeweilige Mittelpunkt bleibt gleich. Jedes Bild füllt dieselbe Darstellungsfläche, umfasst aber einen anderen räumlichen Ausschnitt. Die zugrunde liegenden Zellen bleiben 100 m groß. Farben und Codes gelten durchgängig.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="überlappung-gehört-zur-interpretation" class="level4">
+<h4 class="anchored" data-anchor-id="überlappung-gehört-zur-interpretation">Überlappung gehört zur Interpretation</h4>
+<p>Szene 24 und Referenz 25 liegen nur 1 km auseinander. Ihre 1-km-Fenster besitzen keine gemeinsame Fläche. Bei 2 km überlappen sie zu <strong>50 %</strong>, bei 5 km zu <strong>80 %</strong>. Der große gemeinsame Datenanteil trägt zur geringen Distanz bei. Das Ergebnis belegt daher vor allem, dass sich bei dieser Fenstergröße zunehmend dieselbe Umgebung in beiden Signaturen wiederfindet. Die 36 Fenster bilden bei größeren Flächen überlappende Auswertungen und dürfen für statistische Aussagen nicht als unabhängige Stichproben behandelt werden.</p>
+<p><code>ueberlappung_referenz</code> in <code>corine_skalen_suche.csv</code> macht diesen Anteil für jede Szene und Fenstergröße sichtbar. Szene 74 überschneidet sich bei keiner der drei Größen mit der Referenz. Dennoch sinkt ihre Distanz zwischen 1 und 5 km von 0,602 auf 0,335, weil die erweiterten Ausschnitte andere Klassenanteile und Nachbarschaften zusammenfassen. Ihre niedrige Position in der Rangfolge bleibt dabei nahezu erhalten. Szene 65 zeigt zugleich, dass der Abstand mit größerem Fenster nicht stetig sinken muss.</p>
+<p><strong>Auswertung.</strong> Vergleichen Sie Szene 24 und 74 anhand von Distanz, Rang und Überlappungsanteil. Erläutern Sie, welchen räumlichen Zusammenhang das 1-km-Fenster beschreibt und welche zusätzliche Umgebung bei 5 km eingeht. Begründen Sie anschließend eine Fenstergröße für die Suche nach Wald-Offenland-Mosaiken. Die Entscheidung legt fest, was in dieser Untersuchung als lokales Landschaftsmuster gelten soll.</p>
+</section>
 <section id="kontinuierliche-daten-als-wertevektoren" class="level4">
 <h4 class="anchored" data-anchor-id="kontinuierliche-daten-als-wertevektoren">Kontinuierliche Daten als Wertevektoren</h4>
 <p>Bei Sentinel arbeiten wir mit kontinuierlichen NDVI-Werten. Nowosad zeigt mit <code>spquery</code>, wie sich Raster durch Merkmalsvektoren und deren Distanzen vergleichen lassen. Im ursprünglichen Beispiel besteht der Vektor aus Klimawerten. Hier verwenden wir fünf NDVI-Beobachtungen derselben Szene. <a href="https://jakubnowosad.com/spquery/reference/spq_search.html">Euklidische Suche mit spquery</a></p>
@@ -779,7 +906,7 @@ Abbildung&nbsp;9: Szene 46 und 48 enthalten jeweils sieben Laubwald- und 93 Nade
 <img src="../../assets/muster_10km/sentinel_profile.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-muster-profile-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Abbildung&nbsp;10: Die fünf NDVI-Komponenten der sechs Beispielszenen auf einer gemeinsamen Zeitachse. Verbindungslinien erleichtern das Lesen. Zwischen den ausgewählten Aufnahmen liegen weitere, hier unberücksichtigte Beobachtungen.
+Abbildung&nbsp;13: Die fünf NDVI-Komponenten der sechs Beispielszenen auf einer gemeinsamen Zeitachse. Verbindungslinien erleichtern das Lesen. Zwischen den ausgewählten Aufnahmen liegen weitere, hier unberücksichtigte Beobachtungen.
 </figcaption>
 </figure>
 </div>
@@ -787,7 +914,7 @@ Abbildung&nbsp;10: Die fünf NDVI-Komponenten der sechs Beispielszenen auf einer
 </section>
 <section id="zwei-ansichten-auf-dieselben-kontinuierlichen-daten" class="level4">
 <h4 class="anchored" data-anchor-id="zwei-ansichten-auf-dieselben-kontinuierlichen-daten">Zwei Ansichten auf dieselben kontinuierlichen Daten</h4>
-<p>Links in <a href="#fig-muster-kontinuierlich" class="quarto-xref">Abbildung&nbsp;11</a> werden die beiden ersten Komponenten direkt gegeneinander aufgetragen. Ein Punkt auf der Diagonalen hat denselben mittleren NDVI am 29. Juni 2018 und 2019. Szene 18 liegt fast auf dieser Linie. Szene 100 liegt darüber, mit einem Mittel von 0,68 im Jahr 2018 und 0,73 im Jahr 2019.</p>
+<p>Links in <a href="#fig-muster-kontinuierlich" class="quarto-xref">Abbildung&nbsp;14</a> werden die beiden ersten Komponenten direkt gegeneinander aufgetragen. Ein Punkt auf der Diagonalen hat denselben mittleren NDVI am 29. Juni 2018 und 2019. Szene 18 liegt fast auf dieser Linie. Szene 100 liegt darüber, mit einem Mittel von 0,68 im Jahr 2018 und 0,73 im Jahr 2019.</p>
 <p>Rechts projiziert eine Hauptkomponentenanalyse die fünf Werte auf zwei Achsen. Nowosad verwendet PCA in seinen Materialien zur Verdichtung mehrdimensionaler Daten. Hier wird sie auf die Szenenvektoren übertragen. Die fünf Komponenten besitzen dieselbe Einheit. Das Skript zentriert die Spalten und führt die PCA ohne zusätzliche Standardisierung durch. <a href="https://jakubnowosad.com/eon2024/">PCA in den Kursmaterialien</a></p>
 <div id="fig-muster-kontinuierlich" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -795,7 +922,7 @@ Abbildung&nbsp;10: Die fünf NDVI-Komponenten der sechs Beispielszenen auf einer
 <img src="../../assets/muster_10km/sentinel_xy.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-muster-kontinuierlich-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Abbildung&nbsp;11: Links der direkte Vergleich zweier NDVI-Komponenten, rechts die PCA der fünf Szenenmittelwerte. Dieselben Szenen-IDs verbinden beide Darstellungen mit den Karten und den Profilen.
+Abbildung&nbsp;14: Links der direkte Vergleich zweier NDVI-Komponenten, rechts die PCA der fünf Szenenmittelwerte. Dieselben Szenen-IDs verbinden beide Darstellungen mit den Karten und den Profilen.
 </figcaption>
 </figure>
 </div>
@@ -814,7 +941,7 @@ d(a,b)=\sqrt{\sum_{t=1}^{5}(a_t-b_t)^2}.
 <img src="../../assets/muster_10km/sentinel_suche.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-muster-suche-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Abbildung&nbsp;12: Euklidische Distanz der fünf NDVI-Mittelwerte zur Szene 18. Die Referenz besitzt Distanz null. Die Farbskala stellt die berechneten Distanzen dar. Die nummerierten Szenen entsprechen der Zufallsauswahl.
+Abbildung&nbsp;15: Euklidische Distanz der fünf NDVI-Mittelwerte zur Szene 18. Die Referenz besitzt Distanz null. Die Farbskala stellt die berechneten Distanzen dar. Die nummerierten Szenen entsprechen der Zufallsauswahl.
 </figcaption>
 </figure>
 </div>
@@ -963,7 +1090,8 @@ Abbildung&nbsp;12: Euklidische Distanz der fünf NDVI-Mittelwerte zur Szene 18. 
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"scripts/13_muster_10km.R"</span>)</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"scripts/14_corine_signaturen.R"</span>)</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"scripts/15_corine_js_suche.R"</span>)</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"scripts/16_corine_zusammensetzung.R"</span>)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"scripts/16_corine_zusammensetzung.R"</span>)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"scripts/17_corine_skalen.R"</span>)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Das Skript umkodiert die CORINE-Klassen anhand der Legendentabelle, berechnet die fünf NDVI-Raster und bildet das gemeinsame Szenengitter. Für jede Szene werden SHDI, AI, H, U, Waldanteil, Datenabdeckung und die fünf NDVI-Mittel gespeichert. Die Zufallsauswahl mit <code>set.seed(42)</code> wird vor diesen Vergleichen gezogen.</p>
 <p>Die PCA wird aus den fünf Szenenmittelwerten gebildet. Alle Werte haben dieselbe Einheit. Das Skript zentriert die Spalten und verwendet <code>scale. = FALSE</code>. Für die euklidische Suche dient die erste zufällig gezogene Szene, ID 18, als Referenz. Das Skript speichert außerdem die verwendeten R- und Paketversionen in <code>sessionInfo.txt</code>.</p>
 <p>Skript 14 liest das lokale CORINE-Eingangsraster unabhängig von der Sentinel-Aufbereitung. Es zählt innerhalb derselben 100 Fenster die Vierer-Nachbarschaften mit <code>comat::get_coma()</code>. <code>classes = codes</code> legt die sieben Klassen für jedes Fenster fest. Daraus erzeugt <code>get_cove(ordered = FALSE, normalization = "pdf")</code> jeweils die 28 Komponenten der Signatur. Die CSV-Ausgaben enthalten auch alle Nulleinträge. Die ursprüngliche Tabelle und die normierten Vektoren bleiben dadurch getrennt nachlesbar.</p>
@@ -1037,18 +1165,38 @@ Abbildung&nbsp;12: Euklidische Distanz der fünf NDVI-Mittelwerte zur Szene 18. 
 <td>Nach dem dokumentierten Kriterium gewähltes Paar mit gleichen Klassenanteilen.</td>
 </tr>
 <tr class="odd">
+<td><code>corine_skalen_suche.csv</code></td>
+<td>Distanzen, Ränge, Zell- und Paarzahlen sowie Überlappung mit der jeweiligen Referenz für alle drei Fenstergrößen.</td>
+</tr>
+<tr class="even">
+<td><code>corine_skalen_signaturen.csv</code>, <code>corine_skalen_klassen.csv</code></td>
+<td>Neu berechnete Paar- und Klassenanteile der 108 Fenster.</td>
+</tr>
+<tr class="odd">
+<td><code>corine_skalen_fenster.csv</code></td>
+<td>Grenzen und Mittelpunkte aller Auswertungsfenster in EPSG:32632.</td>
+</tr>
+<tr class="even">
+<td><code>corine_skalen_rangwechsel.csv</code>, <code>corine_skalen_beispiele.csv</code></td>
+<td>Rangverschiebungen sowie festgehaltene Referenz und Belegauswahl.</td>
+</tr>
+<tr class="odd">
+<td><code>corine_js_1km.tif</code>, <code>corine_js_2km.tif</code>, <code>corine_js_5km.tif</code></td>
+<td>Suchkarten an denselben 36 Mittelpunkten.</td>
+</tr>
+<tr class="even">
 <td><code>beispielszenen.csv</code></td>
 <td>Die sechs zufällig gezogenen Beispiele mit ihren Werten.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>pca_szenen.csv</code>, <code>pca_ladungen.csv</code>, <code>pca_varianz.csv</code></td>
 <td>Punktkoordinaten, Ladungen und erklärte Varianz.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>aehnlichkeit.csv</code></td>
 <td>Nach euklidischer Distanz zur Referenz geordnete Szenen.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>*.png</code></td>
 <td>Die im Hauptreiter erläuterten Abbildungen.</td>
 </tr>

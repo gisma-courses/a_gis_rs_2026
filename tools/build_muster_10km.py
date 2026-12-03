@@ -14,10 +14,11 @@ NAME = 'burgwald_muster_10km'
 TARGET = ROOT/'assets'/f'{NAME}.zip'
 LIMIT = 100 * 1024**2
 SCRIPTS = ('13_muster_10km.R', '14_corine_signaturen.R', '15_corine_js_suche.R',
-           '16_corine_zusammensetzung.R')
+           '16_corine_zusammensetzung.R', '17_corine_skalen.R')
 FIGURES = ('gebiet', 'szenen_corine', 'kategorien_xy', 'corine_signatur_weg',
            'corine_signaturen', 'corine_js_suche', 'corine_js_beispiele',
            'corine_komposition_xy', 'corine_gleiche_anteile',
+           'corine_skalen_karten', 'corine_skalen_rang', 'corine_skalen_ausschnitte',
            'sentinel_profile', 'sentinel_xy', 'sentinel_suche')
 
 
@@ -61,6 +62,9 @@ Skript 15 vergleicht die Signaturen mit Jensen-Shannon. Die Distanz ist
 die Quadratwurzel der Divergenz; beide Werte stehen in der Ergebnistabelle.
 Skript 16 stellt die Suche nach Klassenanteilen und Nachbarschaften gegenüber.
 Ein Paar mit identischen Klassenanteilen zeigt die zusätzliche Information.
+Skript 17 vergleicht 1-, 2- und 5-km-Fenster bei unverändert 100 m Zellgröße.
+Alle Größen verwenden dieselben 36 Mittelpunkte und die Referenz 25.
+Fensterüberlappung und Grenzen werden in den Ergebnistabellen ausgewiesen.
 
 Methodengrundlage: Jakub Nowosad, EON Summer School 2024.
 https://jakubnowosad.com/eon2024/
