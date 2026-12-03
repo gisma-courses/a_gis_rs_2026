@@ -51,7 +51,7 @@ Sie richten einen reproduzierbaren Arbeitsablauf ein und beschaffen Sentinel-2-D
 
 ## [Burgwald · Landschaftsmuster und Regionen](pages/kapitel/burgwald-regionen.qmd)
 
-Die Tour durch Jakub Nowosads `landscapemetrics` steht als [Rückblick](pages/kapitel/burgwald-regionen.qmd#landscape-metrics) bereit. Im Burgwald untersuchen wir dann, wo Wald-Offenland-Übergänge gehäuft auftreten und wo Waldflächen ähnliche NDVI-Änderungen zeigen. Auf denselben Waldpixeln prüfen wir, was sich mit den unterschiedlichen Grenzen für eine Kartierung ableiten lässt.
+Die [Einführung nach Jakub Nowosad](pages/kapitel/burgwald-regionen.qmd#landscape-metrics) vergleicht kategoriale CORINE- und kontinuierliche Sentinel-Daten im 10 × 10 km großen Burgwald-Kontext. Im Burgwald untersuchen wir dann, wo Wald-Offenland-Übergänge gehäuft auftreten und wo Waldflächen ähnliche NDVI-Änderungen zeigen. Auf denselben Waldpixeln prüfen wir, was sich mit den unterschiedlichen Grenzen für eine Kartierung ableiten lässt.
 
 [Burgwald-RStudio-Projekt für Block 1 und 2](assets/burgwald_regionalisierung.zip) mit Originalübungen, Sentinel-Aufnahmen, CLC5 2018, Höhenmodell und berechneten Ergebnissen.
 

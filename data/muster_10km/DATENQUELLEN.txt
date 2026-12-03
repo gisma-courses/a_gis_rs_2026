@@ -1,0 +1,48 @@
+Burgwald-Kontext · 10 × 10 km
+
+Gebiet: EPSG:32632, xmin 481000, ymin 5639000, xmax 491000, ymax 5649000.
+100 Rasterfenster von 1 × 1 km. IDs von links nach rechts, dann von Norden
+nach Süden. Die Begrenzung ist ein Lehr-Ausschnitt um die vorhandene AOI.
+
+CORINE Land Cover 2018
+Produkt U2018_CLC2018_V2020_20u1, Raster 100 m, Version 2020_20u1.
+Quelle: European Union, Copernicus Land Monitoring Service und EEA.
+https://land.copernicus.eu/en/products/corine-land-cover/clc2018
+Für den Ausschnitt wurde die im bestehenden Lehrdatenbestand vorhandene
+Originaldatei verwendet. Produkt und Dateiname stehen in herkunft.json.
+
+Bearbeitung: Rasterzuschnitt und Reprojektion EPSG:3035 nach EPSG:32632
+mit nächstem Nachbarn. Ausgabe 100 × 100 Zellen mit 100 m Rasterweite.
+Die Mindestkartierfläche des Statusprodukts beträgt 25 ha, die minimale
+Breite linearer Elemente 100 m. Die Originalklassen wurden beibehalten.
+Die Rasterdatei speichert Klassen-Indizes. clc_legende.csv enthält die
+Zuordnung zu den dreistelligen CLC-Codes sowie die offiziellen Farben.
+Für die Analyse werden die Indizes anhand dieser Tabelle umkodiert.
+
+Sentinel-2 L2A, fünf ausgewählte Aufnahmen
+2018-06-29, 2019-06-29, 2020-08-07, 2021-06-13, 2022-08-12.
+Copernicus Sentinel-Daten, bereitgestellt als öffentliche COGs von
+Element 84 / Earth Search auf AWS.
+https://registry.opendata.aws/sentinel-2-l2a-cogs/
+https://earth-search.aws.element84.com/v1/
+Die vollständigen Item-IDs, Aufnahmezeitpunkte, Prozessierungsangaben,
+Bandadressen, Skalierungen und earthsearch:boa_offset_applied sind in
+stac_auswahl.json gespeichert. Die Auswahl entspricht Block 1.
+
+Die Rot-/NIR-Bänder wurden aus den COGs auf dem ursprünglichen 10-m-Gitter
+zugeschnitten. SCL liegt mit seiner ursprünglichen 20-m-Rasterweite vor.
+Für RGB sind Blau und Grün des ersten Termins zusätzlich enthalten.
+Die Eingaben behalten die gespeicherten Rohwerte. Das R-Skript setzt die
+TIFF-Skalierung zurück und wendet die STAC-Skalierung genau einmal an.
+Bereits vom Anbieter angewandte BOA-Offsets werden nicht erneut angewandt.
+Die Quelldateien melden earthsearch:boa_offset_applied = true.
+
+In der Analyse bleibt SCL 4, 5, 6 und 7 erhalten. SCL wird mit nächstem
+Nachbarn auf 10 m übertragen. Für jedes Szenenprofil werden nur die an
+allen fünf Terminen gültigen Pixel verwendet. Der Anteil wird ausgewiesen.
+Die fünf Aufnahmen sind Einzelbeobachtungen im Juni beziehungsweise August.
+
+Vorbereitung: tools/prepare_muster_10km.py; Analyse: scripts/13_muster_10km.R
+und scripts/14_corine_signaturen.R.
+Methodengrundlage: Jakub Nowosad, EON Summer School 2024.
+https://jakubnowosad.com/eon2024/

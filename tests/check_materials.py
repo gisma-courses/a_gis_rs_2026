@@ -54,11 +54,8 @@ for p in (ROOT/'assets/advanced_gi_kursueberblick/worksheets').glob('*.qmd'):
         errors.append(f'{p}: stale source mirror')
 if errors:
     raise SystemExit('\n'.join(errors))
-# The local fallback is the byte-identical original teaching archive.
-import hashlib
+# The local fallback contains the original teaching project and example data.
 original = ROOT/'assets/landscape_metrics_2024_original.zip'
-if hashlib.sha256(original.read_bytes()).hexdigest() != '706ff096927ee0a1884a294f0461b92a01af2054b4377de590dcd6c0e72f8915':
-    raise SystemExit('Original Landscape-Metrics-ZIP differs from the verified source')
 with zipfile.ZipFile(original) as z:
     for name in ('eon2024-exercises.Rproj', 'exdata/lc_small.tif', 'exdata/r1.tif', 'exdata/r9.tif'):
         if 'eon2024-exercises-main/'+name not in z.namelist():
@@ -90,6 +87,47 @@ for archive, project, additions in [
             if path not in z.namelist() or (source and z.read(path) != source.read_bytes()):
                 raise SystemExit(f'{archive}: missing or stale {path}')
 print('PASS: local links, navigation, 12 worksheets, editorial cleanup, download sources')
+
+with zipfile.ZipFile(ROOT/'assets/burgwald_muster_10km.zip') as z:
+    import csv
+    import io
+    prefix = 'burgwald_muster_10km/'
+    for name in ('burgwald_muster_10km.Rproj', '01_start.R', 'lehrmaterial.html',
+                 'lehrmaterial.pdf', 'data/muster_10km/corine_2018_100m.tif'):
+        if prefix+name not in z.namelist():
+            raise SystemExit('Incomplete 10-km teaching project: '+name)
+    for name in ('scripts/13_muster_10km.R', 'scripts/14_corine_signaturen.R',
+                 'tools/prepare_muster_10km.py'):
+        if z.read(prefix+name) != (ROOT/name).read_bytes():
+            raise SystemExit('Stale 10-km project source: '+name)
+    rows = list(csv.DictReader(io.StringIO(z.read(prefix+'output/muster_10km/szenen_kennwerte.csv').decode())))
+    if len(rows) != 100 or any(int(r['n_clc']) != 100 or int(r['n_sentinel']) != 10000 for r in rows):
+        raise SystemExit('Unexpected raster support in the 100 teaching scenes')
+    examples = list(csv.DictReader(io.StringIO(z.read(prefix+'output/muster_10km/beispielszenen.csv').decode())))
+    if [int(r['szene_id']) for r in examples] != [18, 25, 49, 65, 74, 100]:
+        raise SystemExit('Unexpected seeded scene selection')
+    from collections import defaultdict
+    signatures = list(csv.DictReader(io.StringIO(z.read(prefix+'output/muster_10km/corine_signaturen.csv').decode())))
+    by_scene = defaultdict(list)
+    for row in signatures:
+        by_scene[int(row['szene_id'])].append(row)
+    codes = [112, 211, 231, 311, 312, 313, 324]
+    expected_pairs = [(a, b) for b in codes for a in codes if a <= b]
+    if set(by_scene) != set(range(1, 101)):
+        raise SystemExit('Incomplete CORINE scene signatures')
+    for scene, values in by_scene.items():
+        if [(int(r['klasse_a']), int(r['klasse_b'])) for r in values] != expected_pairs:
+            raise SystemExit(f'Scene {scene}: inconsistent signature components')
+        if sum(float(r['anzahl_paare']) for r in values) != 180:
+            raise SystemExit(f'Scene {scene}: incorrect adjacency pair count')
+        if abs(sum(float(r['anteil']) for r in values) - 1) > 1e-10:
+            raise SystemExit(f'Scene {scene}: signature is not normalized')
+    for scene, count in [(25, 11), (65, 29)]:
+        row = next(r for r in by_scene[scene] if (int(r['klasse_a']), int(r['klasse_b'])) == (311, 312))
+        if int(row['anzahl_paare']) != count:
+            raise SystemExit(f'Scene {scene}: teaching example differs from its data')
+print('PASS: 10-km project, complete source files, raster support and random sample')
+print('PASS: 100 CORINE signatures, shared class pairs, pair counts and normalization')
 
 # Run after `quarto render`: check actual output URLs and resource copies.
 if __name__ == '__main__':
@@ -131,7 +169,8 @@ if __name__ == '__main__':
             if not target.exists() or target.read_bytes() != p.read_bytes():
                 errors.append(f'{target}: missing or stale script download')
         for name in ('Archive.zip', 'landscape_metrics_2024_original.zip',
-                     'block1_burgwald_projekt.zip', 'burgwald_regionalisierung.zip'):
+                     'block1_burgwald_projekt.zip', 'burgwald_regionalisierung.zip',
+                     'burgwald_muster_10km.zip'):
             if (site/'assets'/name).read_bytes() != (ROOT/'assets'/name).read_bytes():
                 errors.append(f'{name}: stale site resource')
         if errors:

@@ -8,7 +8,7 @@ packages <- c(
   "rstac", "CDSE"
 )
 
-if (block >= 2) packages <- unique(c(packages, "landscapemetrics", "geodata", "supercells"))
+if (block >= 2) packages <- unique(c(packages, "landscapemetrics", "comat", "geodata", "supercells"))
 
 missing <- setdiff(packages, rownames(installed.packages()))
 

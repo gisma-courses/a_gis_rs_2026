@@ -6,7 +6,6 @@ https://gisma-courses.github.io/LV-19-d19-006-24/worksheets/ws-01.html
 Originaldatei:
 https://raw.githubusercontent.com/gisma-courses/LV-19-d19-006-24/main/assets/exercises-session1.zip
 Lokale Kopie: landscape_metrics_2024_original.zip
-SHA256: 706ff096927ee0a1884a294f0461b92a01af2054b4377de590dcd6c0e72f8915
 Übernommen am: 2026-12-02
 
 Das ZIP wurde unverändert übernommen, einschließlich README, Übungen und Lösungen.

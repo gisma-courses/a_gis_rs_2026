@@ -1,0 +1,23 @@
+{
+  "bounds": [
+    481000,
+    5639000,
+    491000,
+    5649000
+  ],
+  "crs": "EPSG:32632",
+  "resolution": 10,
+  "clc": {
+    "product": "CORINE Land Cover 2018, V2020_20u1, raster 100 m",
+    "file": "U2018_CLC2018_V2020_20u1.tif",
+    "resampling": "nearest neighbour",
+    "url": "https://land.copernicus.eu/en/products/corine-land-cover/clc2018"
+  },
+  "dates": [
+    "2018-06-29",
+    "2019-06-29",
+    "2020-08-07",
+    "2021-06-13",
+    "2022-08-12"
+  ]
+}

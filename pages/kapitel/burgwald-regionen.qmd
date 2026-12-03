@@ -1,5 +1,6 @@
 ---
 title: "Burgwald · Landschaftsmuster und Regionen"
+lang: de
 format-links: [html, pdf, docx]
 format:
   html:
@@ -18,7 +19,7 @@ execute:
   echo: true
 ---
 
-Die Tour durch Landscape Metrics aus der letzten Sitzung steht am Anfang dieses Kapitels. Die Sitzungen 4–6 schließen mit der Regionalisierung von Landbedeckung und NDVI-Beobachtungen im Burgwald an.
+Das Kapitel beginnt mit kategorialen und kontinuierlichen Mustern im 10 × 10 km großen Burgwald-Kontext. Die Beispiele nach Jakub Nowosad verbinden Karten, Szenen und XY-Plots. Die Sitzungen 4–6 schließen mit der Regionalisierung an.
 
 {{< include _ws-04-nachtrag.qmd >}}
 

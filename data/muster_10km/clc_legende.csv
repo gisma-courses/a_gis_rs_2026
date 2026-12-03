@@ -1,0 +1,8 @@
+rasterwert,code,bezeichnung,farbe
+2,112,Locker bebaute Siedlungsflächen,#FF0000
+12,211,Nicht bewässertes Ackerland,#FFFFA8
+18,231,Wiesen und Weiden,#E6E64D
+23,311,Laubwald,#80FF00
+24,312,Nadelwald,#00A600
+25,313,Mischwald,#4DFF00
+29,324,Wald-Strauch-Übergangsstadien,#A6F200

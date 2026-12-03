@@ -1,6 +1,7 @@
 ---
-title: "Nachtrag · Tour durch landscapemetrics"
-subtitle: "Übungen von Jakub Nowosad"
+title: "Kategoriale und kontinuierliche Muster"
+lang: de
+subtitle: "Burgwald-Kontext · Methoden nach Jakub Nowosad"
 order: 4
 format-links: [html, pdf, docx]
 format:
@@ -19,6 +20,6 @@ execute:
 search: false
 ---
 
-[Zum Kapitelabschnitt „Rückblick · Landscape Metrics“](../kapitel/burgwald-regionen.qmd#landscape-metrics).
+[Zum Kapitelabschnitt „Kategoriale und kontinuierliche Muster“](../kapitel/burgwald-regionen.qmd#landscape-metrics).
 
 {{< include ../kapitel/_ws-04-nachtrag.qmd >}}

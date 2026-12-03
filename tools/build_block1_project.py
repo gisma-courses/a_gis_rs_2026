@@ -4,8 +4,6 @@ Data acquisition is separate: tools/prepare_block1_data.py. No credentials in ZI
 """
 import argparse
 from pathlib import Path
-import hashlib
-import json
 import re
 import shutil
 import subprocess
@@ -100,9 +98,6 @@ Kurs: https://gisma-courses.github.io/a_gis_rs_2026/
         for result in required:
             if not (project/result).is_file():
                 raise RuntimeError('Missing project result: '+result)
-        manifest = {str(p.relative_to(project)): hashlib.sha256(p.read_bytes()).hexdigest()
-                    for p in sorted(project.rglob('*')) if p.is_file()}
-        (project/'PRUEFSUMMEN.json').write_text(json.dumps(manifest, indent=2))
         archive = Path(tmp)/target.name
         with zipfile.ZipFile(archive, 'w', compression=zipfile.ZIP_DEFLATED) as z:
             for p in sorted(project.rglob('*')):
@@ -172,13 +167,23 @@ Kursmaterialien: https://gisma-courses.github.io/a_gis_rs_2026/
 def write_worksheets(project):
     worksheets = project/'worksheets'
     worksheets.mkdir(exist_ok=True)
+    if (ROOT/'assets/muster_10km').exists():
+        shutil.copytree(ROOT/'assets/muster_10km', worksheets/'figures/muster_10km', dirs_exist_ok=True)
     names = ('ws-04-nachtrag', 'ws-04', 'ws-05', 'ws-06')
     for name in names:
         _, front_matter, body = read_source(ROOT/'pages/ws'/f'{name}.qmd').split('---', 2)
         title = next(line for line in front_matter.splitlines() if line.startswith('title: '))
         body = body.replace('../../assets/burgwald_regionalisierung.zip', '../README_START_HERE.txt')
+        body = body.replace('../../assets/burgwald_muster_10km.zip',
+                            'https://gisma-courses.github.io/a_gis_rs_2026/assets/burgwald_muster_10km.zip')
+        body = body.replace('../../assets/muster_10km/', 'figures/muster_10km/')
         body = body.replace('../../assets/landscape_metrics_', '../nachtrag/landscape_metrics_')
+        for script in ('13_muster_10km.R', '14_corine_signaturen.R'):
+            body = body.replace('../../scripts/'+script,
+                                'https://gisma-courses.github.io/a_gis_rs_2026/scripts/'+script)
         body = body.replace('../../scripts/', '../scripts/').replace('```{r}', '```r')
+        body = body.replace('../../tools/prepare_muster_10km.py',
+                            'https://gisma-courses.github.io/a_gis_rs_2026/tools/prepare_muster_10km.py')
         # Chapter links become local worksheet links when that section is bundled.
         for sheet, anchor in (('ws-04-nachtrag', 'landscape-metrics'),
                               ('ws-04', 'sitzung-04'), ('ws-05', 'sitzung-05'),
@@ -191,6 +196,11 @@ def write_worksheets(project):
             body = body.replace(f'({sheet}.qmd)', f'({sheet}.md)')
         body = re.sub(r'\((ws-0[56]-klima)\.qmd\)',
                       r'(https://gisma-courses.github.io/a_gis_rs_2026/pages/ws/\1.html)', body)
+        for figure, label in re.findall(r'!\[[^\]]*\]\(([^)]+)\)\{#(fig-[^\s}]+)[^}]*\}', body):
+            body = body.replace('@'+label, '[Abbildung]('+figure+')')
+        body = re.sub(r'\{#fig-[^}]+\}', '', body)
+        body = re.sub(r'```\{=latex\}.*?```', '', body, flags=re.S)
+        body = body.replace(':::: {.panel-tabset}', '').replace('\n::::\n', '\n')
         (worksheets/f'{name}.md').write_text('# '+title.split('"')[1]+'\n'+body)
 
 

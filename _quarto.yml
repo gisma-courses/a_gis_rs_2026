@@ -7,6 +7,9 @@ project:
     - "assets/landscape_metrics_2024_quelle.txt"
     - "assets/block1_burgwald_projekt.zip"
     - "assets/burgwald_regionalisierung.zip"
+    - "assets/burgwald_muster_10km.zip"
+    - "assets/muster_10km/*.png"
+    - "tools/prepare_muster_10km.py"
     - "scripts/*.R"
     - "scripts/*.r"
     

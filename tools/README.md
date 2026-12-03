@@ -1,5 +1,26 @@
 Die verbindlichen Quellen sind `index.qmd`, `pages/`, `slides/` und `scripts/`.
 
+Der Einstieg mit CORINE und Sentinel im 10-km-Kontext steht in
+`pages/kapitel/_ws-04-nachtrag.qmd`. Der Reiter zur Datenakquise erläutert
+`tools/prepare_muster_10km.py`. Das Skript verwendet das vorhandene
+CORINE-Raster und die gespeicherten Sentinel-Item-Metadaten.
+
+```sh
+python3 tools/prepare_muster_10km.py --corine-raster /Pfad/U2018_CLC2018_V2020_20u1.tif
+python3 tools/build_muster_10km.py
+```
+
+Der Paketbau führt `scripts/13_muster_10km.R` und `scripts/14_corine_signaturen.R` im temporären Projekt aus,
+rendert das Lehrmaterial und übernimmt die Abbildungen nach `assets/muster_10km/`.
+Das Projekt-ZIP enthält Eingaben, Skripte, Tabellen, Abbildungen und das
+Lehrmaterial als HTML und PDF. Der Build benötigt `terra`,
+`landscapemetrics`, `jsonlite`, `comat` und Quarto mit LaTeX.
+
+Skript 14 ergänzt die CORINE-Nachbarschaftstabellen und normierten
+Kookkurrenzvektoren nach Nowosad. Es hält alle sieben Klassen und 28
+ungeordneten Klassenpaare fest und prüft Paarzahlen, Normalisierung und
+die Übereinstimmung der rekonstruierten H-/U-Werte mit Skript 13.
+
 Die Kursnavigation umfasst die Startseite und vier Kapitel unter `pages/kapitel/`.
 Die übernommenen Arbeitsaufträge stehen dort in `_ws-*.qmd` und werden mit
 Quarto-Includes eingebunden. Die bisherigen Seiten unter `pages/ws/` verwenden
@@ -35,7 +56,7 @@ an lokalen Eingaben. `check_materials.py` prüft auch die GitHub-Grenze von
 
 Für Block 2 im Installationsskript `block <- 2` wählen. `check_block2.R` prüft mit synthetischen Daten die Umordnung, Fenstermaße, Klimavorbereitung, Segmentierungen und Bewertung. Nur der WorldClim-Download wird im Test ersetzt.
 
-Der Nachtrag in `pages/ws/ws-04-nachtrag.qmd` verweist auf die Original-Worksheets und das unveränderte `assets/landscape_metrics_2024_original.zip`. `Rscript tests/check_landscape_2024.R` prüft Skript 07 mit dessen Originaldaten.
+Der Nachtrag in `pages/kapitel/_ws-04-nachtrag.qmd` enthält die Burgwald-Einführung und dokumentiert die Datenvorbereitung in einem eigenen Reiter. Das ursprüngliche `assets/landscape_metrics_2024_original.zip` bleibt als Quellenmaterial verfügbar. `Rscript tests/check_landscape_2024.R` prüft Skript 07 mit dessen Originaldaten.
 
 Die beiden Burgwald-ZIPs werden aus den lokalen Sentinel-, CLC5- und Höhendaten einschließlich der berechneten Ausgaben gebaut. Änderungen an Skripten oder WS04–06 vor dem Rendern übernehmen.
 
