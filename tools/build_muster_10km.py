@@ -15,7 +15,8 @@ TARGET = ROOT/'assets'/f'{NAME}.zip'
 LIMIT = 100 * 1024**2
 SCRIPTS = ('13_muster_10km.R', '14_corine_signaturen.R', '15_corine_js_suche.R')
 FIGURES = ('gebiet', 'szenen_corine', 'kategorien_xy', 'corine_signatur_weg',
-           'corine_signaturen', 'sentinel_profile', 'sentinel_xy', 'sentinel_suche')
+           'corine_signaturen', 'corine_js_suche', 'corine_js_beispiele',
+           'sentinel_profile', 'sentinel_xy', 'sentinel_suche')
 
 
 def build():

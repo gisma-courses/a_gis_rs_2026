@@ -29,3 +29,9 @@ js_matrix <- function(x) {
   }
   d
 }
+
+corine_zeichnen <- function(r, legende, ...) {
+  k <- terra::classify(r, cbind(legende$code, seq_len(nrow(legende))), others = NA)
+  plot(k, col = legende$farbe, breaks = seq(0.5, nrow(legende) + 0.5),
+       legend = FALSE, axes = FALSE, ...)
+}

@@ -709,6 +709,74 @@ d_{\mathrm{JS}}(p,q)=\sqrt{D_{\mathrm{JS}}(p,q)}.
 <p><code>corine_js_suche.csv</code> enthält die geordnete Suche mit Referenz-ID, Divergenz und Distanz. Die Referenz selbst hat Rang 0. Für die übrigen Szenen werden bei numerisch gleichen Distanzen die IDs aufsteigend geordnet. <code>corine_js_matrix.csv</code> enthält zusätzlich die Abstände aller 100 Szenen zueinander. In <code>corine_js_beitraege.csv</code> lässt sich für jedes Klassenpaar nachlesen, welchen Beitrag es zur Divergenz gegenüber Szene 18 leistet. Diese Beiträge summieren sich zur Divergenz. Ihre Quadratwurzel ergibt die Distanz.</p>
 <p>Ein großer Abstand beschreibt unterschiedliche Landbedeckungsmuster innerhalb der gewählten Fenster. Die CORINE-Karte stammt aus einem einzigen Bezugsjahr. Aus dem Abstand folgt weder ein zeitlicher Veränderungsnachweis noch eine Aussage über Trockenstress.</p>
 </section>
+<section id="suchergebnisse-an-karte-und-klassenpaaren-erklären" class="level4">
+<h4 class="anchored" data-anchor-id="suchergebnisse-an-karte-und-klassenpaaren-erklären">Suchergebnisse an Karte und Klassenpaaren erklären</h4>
+<div id="fig-muster-js-suche" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-muster-js-suche-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../assets/muster_10km/corine_js_suche.png" class="img-fluid figure-img" data-fig-pos="H">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-muster-js-suche-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Abbildung&nbsp;6: Links die Jensen–Shannon-Distanz aller 100 Szenen zur Referenz 18. Die Karte behält das 1-km-Szenengitter. Rechts die Rangfolge der 99 weiteren Szenen. Szene 8 ist der nächste Treffer; Szene 14 steht beispielhaft für einen maximalen Abstand.
+</figcaption>
+</figure>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 40%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Szene</th>
+<th style="text-align: right;">JS-Distanz zu 18</th>
+<th>Befund</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>18</td>
+<td style="text-align: right;">0</td>
+<td>Referenz, vollständig aus Waldklassen.</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td style="text-align: right;">0,052</td>
+<td>Nächster Treffer, ebenfalls vollständig Wald.</td>
+</tr>
+<tr class="odd">
+<td>65</td>
+<td style="text-align: right;">0,726</td>
+<td>Vollständig Wald, überwiegend andere Waldtypen als in der Referenz.</td>
+</tr>
+<tr class="even">
+<td>25</td>
+<td style="text-align: right;">0,740</td>
+<td>Vollständig Wald, hoher Anteil von Nadelwald–Nadelwald-Paaren.</td>
+</tr>
+<tr class="odd">
+<td>14</td>
+<td style="text-align: right;">1</td>
+<td>Siedlung, Ackerland, Grünland und Mischwald, ohne ein besetztes Klassenpaar mit der Referenz zu teilen.</td>
+</tr>
+</tbody>
+</table>
+<p>Die drei Ausschnitte in <a href="#fig-muster-js-beispiele" class="quarto-xref">Abbildung&nbsp;7</a> werden aus dem Suchergebnis bestimmt. Neben der Referenz erscheinen der nächste Treffer und eine Szene mit maximalem Abstand. Bei mehreren maximalen Abständen wird die kleinste ID gezeigt. Diese Auswahl dient der Ergebnisinterpretation. Die sechs zu Beginn zufällig gezogenen Beispiele bleiben davon unberührt.</p>
+<div id="fig-muster-js-beispiele" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-muster-js-beispiele-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../assets/muster_10km/corine_js_beispiele.png" class="img-fluid figure-img" data-fig-pos="H">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-muster-js-beispiele-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Abbildung&nbsp;7: Referenz 18, nächster Treffer 8 und Szene 14 mit maximalem Abstand. Alle Ausschnitte umfassen 1 km². Farben und CORINE-Codes behalten ihre Bedeutung. Die Flächenanteile und Nachbarschaften lassen sich damit unmittelbar zur berechneten Distanz in Beziehung setzen.
+</figcaption>
+</figure>
+</div>
+<p>In Szene 18 entfallen 90 % der Paare auf Laubwald–Laubwald, in Szene 8 sind es 93,33 %. Die Anteile von Nadelwald–Nadelwald betragen 4,44 und 2,78 %, die gemischten Laubwald–Nadelwald-Paare 5,56 und 3,89 %. Alle drei besetzten Komponenten liegen nahe beieinander. Daraus entsteht die geringe Distanz von 0,052.</p>
+<p>Szene 14 enthält Siedlung, Ackerland, Grünland und Mischwald. Das Paar Laubwald–Laubwald fehlt dort vollständig. Allein diese Komponente trägt 0,45 zur Divergenz von insgesamt 1 bei. Grünland–Grünland trägt weitere 0,164 bei. Die Datei <code>corine_js_beitraege.csv</code> macht diese Beiträge nachlesbar. Trotz vorhandenen Mischwalds teilt Szene 14 kein besetztes Klassenpaar mit der Referenz. Die Codes gehen als getrennte Kategorien ein. Eine ökologische Nähe verschiedener Waldtypen erhält dabei keine Sondergewichtung.</p>
+<p><strong>Die Suche berücksichtigt die Klassenidentität.</strong> Ein Nadelwaldmosaik kann deshalb trotz hoher räumlicher Bündelung weit von einer Laubwaldreferenz entfernt liegen. Für die fachliche Frage müssen wir zusätzlich prüfen, wie viel der Rangfolge bereits durch die Klassenanteile erklärt wird. Der anschließende Vergleich stellt dafür Zusammensetzung und Nachbarschaften gegenüber.</p>
+</section>
 <section id="kontinuierliche-daten-als-wertevektoren" class="level4">
 <h4 class="anchored" data-anchor-id="kontinuierliche-daten-als-wertevektoren">Kontinuierliche Daten als Wertevektoren</h4>
 <p>Bei Sentinel arbeiten wir mit kontinuierlichen NDVI-Werten. Nowosad zeigt mit <code>spquery</code>, wie sich Raster durch Merkmalsvektoren und deren Distanzen vergleichen lassen. Im ursprünglichen Beispiel besteht der Vektor aus Klimawerten. Hier verwenden wir fünf NDVI-Beobachtungen derselben Szene. <a href="https://jakubnowosad.com/spquery/reference/spq_search.html">Euklidische Suche mit spquery</a></p>
@@ -719,7 +787,7 @@ d_{\mathrm{JS}}(p,q)=\sqrt{D_{\mathrm{JS}}(p,q)}.
 <img src="../../assets/muster_10km/sentinel_profile.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-muster-profile-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Abbildung&nbsp;6: Die fünf NDVI-Komponenten der sechs Beispielszenen auf einer gemeinsamen Zeitachse. Verbindungslinien erleichtern das Lesen. Zwischen den ausgewählten Aufnahmen liegen weitere, hier unberücksichtigte Beobachtungen.
+Abbildung&nbsp;8: Die fünf NDVI-Komponenten der sechs Beispielszenen auf einer gemeinsamen Zeitachse. Verbindungslinien erleichtern das Lesen. Zwischen den ausgewählten Aufnahmen liegen weitere, hier unberücksichtigte Beobachtungen.
 </figcaption>
 </figure>
 </div>
@@ -727,7 +795,7 @@ Abbildung&nbsp;6: Die fünf NDVI-Komponenten der sechs Beispielszenen auf einer 
 </section>
 <section id="zwei-ansichten-auf-dieselben-kontinuierlichen-daten" class="level4">
 <h4 class="anchored" data-anchor-id="zwei-ansichten-auf-dieselben-kontinuierlichen-daten">Zwei Ansichten auf dieselben kontinuierlichen Daten</h4>
-<p>Links in <a href="#fig-muster-kontinuierlich" class="quarto-xref">Abbildung&nbsp;7</a> werden die beiden ersten Komponenten direkt gegeneinander aufgetragen. Ein Punkt auf der Diagonalen hat denselben mittleren NDVI am 29. Juni 2018 und 2019. Szene 18 liegt fast auf dieser Linie. Szene 100 liegt darüber, mit einem Mittel von 0,68 im Jahr 2018 und 0,73 im Jahr 2019.</p>
+<p>Links in <a href="#fig-muster-kontinuierlich" class="quarto-xref">Abbildung&nbsp;9</a> werden die beiden ersten Komponenten direkt gegeneinander aufgetragen. Ein Punkt auf der Diagonalen hat denselben mittleren NDVI am 29. Juni 2018 und 2019. Szene 18 liegt fast auf dieser Linie. Szene 100 liegt darüber, mit einem Mittel von 0,68 im Jahr 2018 und 0,73 im Jahr 2019.</p>
 <p>Rechts projiziert eine Hauptkomponentenanalyse die fünf Werte auf zwei Achsen. Nowosad verwendet PCA in seinen Materialien zur Verdichtung mehrdimensionaler Daten. Hier wird sie auf die Szenenvektoren übertragen. Die fünf Komponenten besitzen dieselbe Einheit. Das Skript zentriert die Spalten und führt die PCA ohne zusätzliche Standardisierung durch. <a href="https://jakubnowosad.com/eon2024/">PCA in den Kursmaterialien</a></p>
 <div id="fig-muster-kontinuierlich" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -735,7 +803,7 @@ Abbildung&nbsp;6: Die fünf NDVI-Komponenten der sechs Beispielszenen auf einer 
 <img src="../../assets/muster_10km/sentinel_xy.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-muster-kontinuierlich-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Abbildung&nbsp;7: Links der direkte Vergleich zweier NDVI-Komponenten, rechts die PCA der fünf Szenenmittelwerte. Dieselben Szenen-IDs verbinden beide Darstellungen mit den Karten und den Profilen.
+Abbildung&nbsp;9: Links der direkte Vergleich zweier NDVI-Komponenten, rechts die PCA der fünf Szenenmittelwerte. Dieselben Szenen-IDs verbinden beide Darstellungen mit den Karten und den Profilen.
 </figcaption>
 </figure>
 </div>
@@ -754,7 +822,7 @@ d(a,b)=\sqrt{\sum_{t=1}^{5}(a_t-b_t)^2}.
 <img src="../../assets/muster_10km/sentinel_suche.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-muster-suche-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Abbildung&nbsp;8: Euklidische Distanz der fünf NDVI-Mittelwerte zur Szene 18. Die Referenz besitzt Distanz null. Die Farbskala stellt die berechneten Distanzen dar. Die nummerierten Szenen entsprechen der Zufallsauswahl.
+Abbildung&nbsp;10: Euklidische Distanz der fünf NDVI-Mittelwerte zur Szene 18. Die Referenz besitzt Distanz null. Die Farbskala stellt die berechneten Distanzen dar. Die nummerierten Szenen entsprechen der Zufallsauswahl.
 </figcaption>
 </figure>
 </div>
@@ -956,22 +1024,26 @@ Abbildung&nbsp;8: Euklidische Distanz der fünf NDVI-Mittelwerte zur Szene 18. D
 <td>Distanz und Divergenz zur Referenz 18 sowie Distanzmatrix aller Szenen.</td>
 </tr>
 <tr class="even">
+<td><code>corine_js_distanz.tif</code>, <code>corine_js_beispiele.csv</code></td>
+<td>Suchkarte im ursprünglichen Szenengitter und die nach dem Ergebnis ausgewählten Belege.</td>
+</tr>
+<tr class="odd">
 <td><code>corine_js_beitraege.csv</code></td>
 <td>Beitrag jedes Klassenpaares zur Divergenz gegenüber der Referenz.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>beispielszenen.csv</code></td>
 <td>Die sechs zufällig gezogenen Beispiele mit ihren Werten.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>pca_szenen.csv</code>, <code>pca_ladungen.csv</code>, <code>pca_varianz.csv</code></td>
 <td>Punktkoordinaten, Ladungen und erklärte Varianz.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>aehnlichkeit.csv</code></td>
 <td>Nach euklidischer Distanz zur Referenz geordnete Szenen.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>*.png</code></td>
 <td>Die im Hauptreiter erläuterten Abbildungen.</td>
 </tr>

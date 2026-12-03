@@ -159,6 +159,28 @@ js_distanz(p, q)
 
 Ein großer Abstand beschreibt unterschiedliche Landbedeckungsmuster innerhalb der gewählten Fenster. Die CORINE-Karte stammt aus einem einzigen Bezugsjahr. Aus dem Abstand folgt weder ein zeitlicher Veränderungsnachweis noch eine Aussage über Trockenstress.
 
+#### Suchergebnisse an Karte und Klassenpaaren erklären
+
+![Links die Jensen–Shannon-Distanz aller 100 Szenen zur Referenz 18. Die Karte behält das 1-km-Szenengitter. Rechts die Rangfolge der 99 weiteren Szenen. Szene 8 ist der nächste Treffer; Szene 14 steht beispielhaft für einen maximalen Abstand.](../../assets/muster_10km/corine_js_suche.png){#fig-muster-js-suche fig-pos="H"}
+
+| Szene | JS-Distanz zu 18 | Befund |
+|---|---:|---|
+| 18 | 0 | Referenz, vollständig aus Waldklassen. |
+| 8 | 0,052 | Nächster Treffer, ebenfalls vollständig Wald. |
+| 65 | 0,726 | Vollständig Wald, überwiegend andere Waldtypen als in der Referenz. |
+| 25 | 0,740 | Vollständig Wald, hoher Anteil von Nadelwald–Nadelwald-Paaren. |
+| 14 | 1 | Siedlung, Ackerland, Grünland und Mischwald, ohne ein besetztes Klassenpaar mit der Referenz zu teilen. |
+
+Die drei Ausschnitte in @fig-muster-js-beispiele werden aus dem Suchergebnis bestimmt. Neben der Referenz erscheinen der nächste Treffer und eine Szene mit maximalem Abstand. Bei mehreren maximalen Abständen wird die kleinste ID gezeigt. Diese Auswahl dient der Ergebnisinterpretation. Die sechs zu Beginn zufällig gezogenen Beispiele bleiben davon unberührt.
+
+![Referenz 18, nächster Treffer 8 und Szene 14 mit maximalem Abstand. Alle Ausschnitte umfassen 1 km². Farben und CORINE-Codes behalten ihre Bedeutung. Die Flächenanteile und Nachbarschaften lassen sich damit unmittelbar zur berechneten Distanz in Beziehung setzen.](../../assets/muster_10km/corine_js_beispiele.png){#fig-muster-js-beispiele fig-pos="H"}
+
+In Szene 18 entfallen 90 % der Paare auf Laubwald–Laubwald, in Szene 8 sind es 93,33 %. Die Anteile von Nadelwald–Nadelwald betragen 4,44 und 2,78 %, die gemischten Laubwald–Nadelwald-Paare 5,56 und 3,89 %. Alle drei besetzten Komponenten liegen nahe beieinander. Daraus entsteht die geringe Distanz von 0,052.
+
+Szene 14 enthält Siedlung, Ackerland, Grünland und Mischwald. Das Paar Laubwald–Laubwald fehlt dort vollständig. Allein diese Komponente trägt 0,45 zur Divergenz von insgesamt 1 bei. Grünland–Grünland trägt weitere 0,164 bei. Die Datei `corine_js_beitraege.csv` macht diese Beiträge nachlesbar. Trotz vorhandenen Mischwalds teilt Szene 14 kein besetztes Klassenpaar mit der Referenz. Die Codes gehen als getrennte Kategorien ein. Eine ökologische Nähe verschiedener Waldtypen erhält dabei keine Sondergewichtung.
+
+**Die Suche berücksichtigt die Klassenidentität.** Ein Nadelwaldmosaik kann deshalb trotz hoher räumlicher Bündelung weit von einer Laubwaldreferenz entfernt liegen. Für die fachliche Frage müssen wir zusätzlich prüfen, wie viel der Rangfolge bereits durch die Klassenanteile erklärt wird. Der anschließende Vergleich stellt dafür Zusammensetzung und Nachbarschaften gegenüber.
+
 #### Kontinuierliche Daten als Wertevektoren
 
 Bei Sentinel arbeiten wir mit kontinuierlichen NDVI-Werten. Nowosad zeigt mit `spquery`, wie sich Raster durch Merkmalsvektoren und deren Distanzen vergleichen lassen. Im ursprünglichen Beispiel besteht der Vektor aus Klimawerten. Hier verwenden wir fünf NDVI-Beobachtungen derselben Szene. [Euklidische Suche mit spquery](https://jakubnowosad.com/spquery/reference/spq_search.html)
@@ -320,6 +342,7 @@ Skript 15 verwendet die gespeicherten Signaturen und berechnet die Jensen–Shan
 | `corine_signaturen_breit.csv` | Eine Zeile je Szene, feste Spalten für die 28 Signaturkomponenten. |
 | `corine_signatur_kontrolle.csv` | Paarzahl, Signatursumme, Anteil gleichartiger Paare sowie aus der Tabelle rekonstruierte H- und U-Werte. |
 | `corine_js_suche.csv`, `corine_js_matrix.csv` | Distanz und Divergenz zur Referenz 18 sowie Distanzmatrix aller Szenen. |
+| `corine_js_distanz.tif`, `corine_js_beispiele.csv` | Suchkarte im ursprünglichen Szenengitter und die nach dem Ergebnis ausgewählten Belege. |
 | `corine_js_beitraege.csv` | Beitrag jedes Klassenpaares zur Divergenz gegenüber der Referenz. |
 | `beispielszenen.csv` | Die sechs zufällig gezogenen Beispiele mit ihren Werten. |
 | `pca_szenen.csv`, `pca_ladungen.csv`, `pca_varianz.csv` | Punktkoordinaten, Ladungen und erklärte Varianz. |

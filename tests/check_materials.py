@@ -134,6 +134,9 @@ with zipfile.ZipFile(ROOT/'assets/burgwald_muster_10km.zip') as z:
         divergence, distance = float(row['js_divergenz']), float(row['js_distanz'])
         if not (0 <= distance <= 1+1e-12) or abs(divergence-distance**2) > 1e-12:
             raise SystemExit('CORINE JS divergence/distance mismatch')
+    selected = list(csv.DictReader(io.StringIO(z.read(prefix+'output/muster_10km/corine_js_beispiele.csv').decode())))
+    if [int(r['szene_id']) for r in selected] != [18, 8, 14]:
+        raise SystemExit('Unexpected reference, nearest scene or smallest maximum-distance scene')
 print('PASS: 10-km project, complete source files, raster support and random sample')
 print('PASS: 100 CORINE signatures, shared class pairs, pair counts and normalization')
 print('PASS: CORINE JS search, reference and divergence/distance convention')
