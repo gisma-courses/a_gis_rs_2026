@@ -1,5 +1,9 @@
 ## Sitzung 1 · Ein kleines R-Projekt {#sitzung-01}
 
+::: {.callout-important}
+Die hier bisher verwendete `burgwald_hull.GPKG` enthält 40 ungültige Polygone mit Fläche null. Die folgende alte Fassung ist deshalb zur Überarbeitung zurückgestellt. Der [geprüfte Entwurf für Sitzung 1](../entwuerfe/block1_sitzung01.qmd) verwendet die vorhandene gültige AOI und steht zur einzelnen Abnahme bereit.
+:::
+
 ### Ziel
 
 Sie richten ein kleines R-Projekt ein, trennen Eingangsdaten, Skripte und Ergebnisse und führen einen überschaubaren Analyseablauf aus. Anschließend verändern Sie einen Parameter und prüfen die Wirkung. Sie nutzen dabei relative Pfade, einen aussagekräftigen Skriptkopf und kurze Kommentare.

@@ -15,4 +15,4 @@ Lesen Sie die LAI-Referenzen mit `sf`, den Prädiktorstack mit `terra`. Prüfen 
 
 ### Ergebnis
 
-Geben Sie eine Datenübersicht, die Regressionsgleichung, ein Streudiagramm und eine LAI-Karte mit Referenzpunkten ab. Nennen Sie Zahl und Wertebereich der verwendeten Referenzen sowie erkennbare Residuenmuster. Der Fehler an den zum Fit verwendeten Punkten ist ein Anpassungsfehler; die Prüfung an ausgelassenen Referenzen folgt in [Worksheet 08](../kapitel/lai-vorhersage.qmd#sitzung-08).
+Geben Sie eine Datenübersicht, die Regressionsgleichung, ein Streudiagramm und eine LAI-Karte mit Referenzpunkten ab. Nennen Sie Zahl und Wertebereich der verwendeten Referenzen sowie erkennbare Residuenmuster. Der Fehler an den zum Fit verwendeten Punkten ist ein Anpassungsfehler; die Prüfung an ausgelassenen Referenzen folgt in [Worksheet 08](../ws/ws-08.qmd).

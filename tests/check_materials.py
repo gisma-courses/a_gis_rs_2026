@@ -40,7 +40,7 @@ for n in range(1, 13):
         errors.append(f'{p}: empty worksheet')
 config = (ROOT/'_quarto.yml').read_text()
 for target in re.findall(r'href: (\S+)', config):
-    if not (ROOT/target).exists():
+    if not (ROOT/target.split('#')[0]).exists():
         errors.append(f'_quarto.yml: missing {target}')
 for archive in ['assets/Archive.zip', 'assets/sentinel_ws02.zip']:
     with zipfile.ZipFile(ROOT/archive) as z:

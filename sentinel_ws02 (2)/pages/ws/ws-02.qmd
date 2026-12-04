@@ -1,14 +1,12 @@
 ---
-title: "Worksheet 02 · Sentinel-Daten beschaffen und eine NDVI-Reihe berechnen"
+title: "Block 1 · Sitzung 2"
 subtitle: "Datensouveränität - Untersuchungsfläche, ausgewählte Aufnahmen und reproduzierbare Ergebnisse"
 order: 2
 format-links: [html, pdf, docx]
 format:
   html:
+    title-block-banner: /images/banner-block1-daten.png
     toc: false
-    include-in-header:
-      text: |
-        <meta http-equiv="refresh" content="0; url=../kapitel/burgwald-daten.html#sitzung-02">
     code-fold: false
     number-sections: false
   pdf:
@@ -19,10 +17,10 @@ execute:
   echo: true
   warning: false
   message: false
-search: false
+search: true
 ---
 
-[Zum Kapitelabschnitt „Sitzung 2 · Sentinel-Daten und NDVI-Reihe“](../kapitel/burgwald-daten.qmd#sitzung-02).
+[Zur Übersicht von Block 1](../kapitel/burgwald-daten.qmd).
 
 ## Sitzung 2 · Sentinel-Daten und NDVI-Reihe {#sitzung-02}
 
@@ -277,4 +275,4 @@ Ihr Projekt enthält die selbst gewählte Fläche, die Aufnahmekandidaten, Ihre 
 
 **Abgabe:** eine Verlaufsgrafik, die zugehörige CSV und fünf bis acht Sätze zur Aussagekraft der Reihe. Eine beobachtete Abnahme wird zunächst als verändertes Vegetationssignal beschrieben. Ihre Ursache muss anhand weiterer Beobachtungen geprüft werden.
 
-In [Worksheet 03](../kapitel/burgwald-daten.qmd#sitzung-03) vergleichen Sie NDVI und kNDVI auf Wald-, Offenland- und auffälligen Vergleichsflächen. Die [Hausaufgabe zu Pixelverfügbarkeit und Zeitreihe](../kapitel/burgwald-daten.qmd#datenabdeckung) bleibt als Zusatz zu dieser Sitzung verfügbar; ihre Ergebnisse werden in Worksheet 10 weiterverwendet.
+In [Worksheet 03](../ws/ws-03.qmd) vergleichen Sie NDVI und kNDVI auf Wald-, Offenland- und auffälligen Vergleichsflächen. Die [Hausaufgabe zu Pixelverfügbarkeit und Zeitreihe](../ws/ws-02-zusatz.qmd) bleibt als Zusatz zu dieser Sitzung verfügbar; ihre Ergebnisse werden in Worksheet 10 weiterverwendet.

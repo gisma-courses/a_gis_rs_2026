@@ -8,6 +8,7 @@ import shutil
 import subprocess
 import tempfile
 import zipfile
+from course_sources import read_source
 
 ROOT = Path(__file__).resolve().parents[1]
 NAME = 'burgwald_muster_10km'
@@ -81,7 +82,7 @@ Kurs: https://gisma-courses.github.io/a_gis_rs_2026/
             if not (output/f'{name}.png').is_file():
                 raise RuntimeError('Missing figure '+name)
 
-        body = (ROOT/'pages/kapitel/_ws-04-nachtrag.qmd').read_text().split('\n', 2)[2]
+        body = read_source(ROOT/'pages/kapitel/_ws-04-nachtrag.qmd').split('\n', 2)[2]
         body = body.replace('../../assets/muster_10km/', 'output/muster_10km/')
         body = body.replace('../../scripts/', 'scripts/')
         body = body.replace('../../tools/', 'tools/')

@@ -2,7 +2,7 @@
 
 ### Datengrundlage
 
-Verwenden Sie die fünf ausgewählten Sommeraufnahmen aus [Worksheet 02](../kapitel/burgwald-daten.qmd#sitzung-02), das RGB-Bild und die Qualitätsbänder. Wählen Sie innerhalb der AOI drei kleine, getrennte Vergleichsflächen: Wald, Offenland und eine im Bild auffällige Fläche. Der aktuelle Kartenhintergrund dient der Orientierung; die Landbedeckung am Aufnahmetag prüfen Sie im jeweiligen Sentinel-Bild.
+Verwenden Sie die fünf ausgewählten Sommeraufnahmen aus [Worksheet 02](../ws/ws-02.qmd), das RGB-Bild und die Qualitätsbänder. Wählen Sie innerhalb der AOI drei kleine, getrennte Vergleichsflächen: Wald, Offenland und eine im Bild auffällige Fläche. Der aktuelle Kartenhintergrund dient der Orientierung; die Landbedeckung am Aufnahmetag prüfen Sie im jeweiligen Sentinel-Bild.
 
 Falls Sie mit einer älteren Wald-AOI arbeiten, die kein Offenland enthält, legen Sie eine Kopie des Projekts an und erweitern Sie dort die AOI auf einen gemischten Ausschnitt mit höchstens 5 km Kantenlänge. Archivieren Sie den bisherigen Ordner `data/sentinel/` und führen Sie den Datenabruf und die NDVI-Berechnung für das neue Gebiet erneut aus.
 
@@ -24,7 +24,7 @@ Geben Sie `flaechenvergleich.csv`, die Verlaufsgrafik mit beiden Indizes und ein
 
 **Methodengrundlage:** [Camps-Valls et al. (2021), A unified vegetation index for quantifying the terrestrial biosphere](https://doi.org/10.1126/sciadv.abc7447).
 
-Die [Hausaufgabe zu Pixelverfügbarkeit und Zeitreihe](../kapitel/burgwald-daten.qmd#datenabdeckung) ergänzt diesen Vergleich.
+Die [Hausaufgabe zu Pixelverfügbarkeit und Zeitreihe](../ws/ws-02-zusatz.qmd) ergänzt diesen Vergleich.
 
 ### Abschluss von Block 1
 
@@ -32,6 +32,6 @@ Sie haben einen wiederholbaren Projektablauf eingerichtet, Satellitenaufnahmen s
 
 ### Weiter mit Block 2
 
-Im [Burgwald-RStudio-Projekt](../../assets/block2_landschaftsmuster.zip) sind fünf Sentinel-Aufnahmen, die Beispielpolygone und die NDVI-Reihe für den Wiedereinstieg enthalten. In [Worksheet 04](../kapitel/burgwald-regionen.qmd#sitzung-04) vergleichen Sie zwei Flächen mit ähnlichem Waldanteil und unterschiedlicher Waldranddichte. Danach bilden Sie Regionen aus Landbedeckungsmustern und NDVI-Verläufen und vergleichen ihre Grenzen auf gemeinsamen Waldpixeln.
+Im [Burgwald-RStudio-Projekt](../../assets/block2_landschaftsmuster.zip) sind fünf Sentinel-Aufnahmen, die Beispielpolygone und die NDVI-Reihe für den Wiedereinstieg enthalten. In [Worksheet 04](../ws/ws-04.qmd) vergleichen Sie zwei Flächen mit ähnlichem Waldanteil und unterschiedlicher Waldranddichte. Danach bilden Sie Regionen aus Landbedeckungsmustern und NDVI-Verläufen und vergleichen ihre Grenzen auf gemeinsamen Waldpixeln.
 
 [Rückblick und Übergang als Folien](../../slides/block1_recap_revealjs.qmd).

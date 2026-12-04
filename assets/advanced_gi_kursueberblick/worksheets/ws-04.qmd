@@ -1,14 +1,12 @@
 ---
-title: "Worksheet 04 · Landschaftsregionen im Burgwald"
+title: "Block 2 · Sitzung 4"
 subtitle: "Regionen aus Waldanteil und Waldranddichte"
 order: 4
 format-links: [html, pdf, docx]
 format:
   html:
+    title-block-banner: /images/banner-block2-muster.png
     toc: false
-    include-in-header:
-      text: |
-        <meta http-equiv="refresh" content="0; url=../kapitel/burgwald-regionen.html#sitzung-04">
     code-fold: false
   pdf:
     pdf-engine: lualatex
@@ -16,14 +14,14 @@ format:
 execute:
   eval: false
   echo: true
-search: false
+search: true
 ---
 
-[Zum Kapitelabschnitt „Sitzung 4 · Landschaftsregionen im Burgwald“](../kapitel/burgwald-regionen.qmd#sitzung-04).
+[Zur Übersicht von Block 2](../kapitel/burgwald-regionen.qmd).
 
 ## Sitzung 4 · Landschaftsregionen im Burgwald {#sitzung-04}
 
-[**Burgwald-RStudio-Projekt herunterladen**](../../assets/block2_landschaftsmuster.zip). Entpacken Sie das ZIP und öffnen Sie `block2_landschaftsmuster.Rproj`. In `output/` liegen die berechneten Karten und Tabellen. `01_start.R` berechnet den Mustervergleich im 10×10-km-Ausschnitt, `02_regionalisierung.R` die Ergebnisse für WS04–06. `sentinelbasis_neuberechnen.R` erneuert bei Bedarf die Sentinel-Basis aus Block 1. Die Übungen aus der letzten Sitzung stehen im [Nachtrag](../kapitel/burgwald-regionen.qmd#landscape-metrics).
+[**Burgwald-RStudio-Projekt herunterladen**](../../assets/block2_landschaftsmuster.zip). Entpacken Sie das ZIP und öffnen Sie `block2_landschaftsmuster.Rproj`. In `output/` liegen die berechneten Karten und Tabellen. `01_start.R` berechnet den Mustervergleich im 10×10-km-Ausschnitt, `02_regionalisierung.R` die Ergebnisse für WS04–06. `sentinelbasis_neuberechnen.R` erneuert bei Bedarf die Sentinel-Basis aus Block 1. Die Übungen aus der letzten Sitzung stehen im [Nachtrag](../ws/ws-04-nachtrag.qmd).
 
 ### Wo lohnt sich eine Kartierung von Wald-Offenland-Übergängen?
 
@@ -42,4 +40,4 @@ Vergleichen Sie `anteil.gpkg` und `anteil_und_rand.gpkg`. Beide Läufe gruppiere
 
 Markieren Sie eine Grenze, die sich mit der Waldranddichte verschiebt. Prüfen Sie mit den CORINE-Klassen und dem Sentinel-RGB vom Juni 2018, ob Sie dort ein Gebiet mit gehäuften Wald-Offenland-Übergängen für die Begehung auswählen würden. Für RGB wählen Sie im Sentinel-TIFF die Bänder 3, 2 und 1. Geben Sie die Fenster-IDs, die Kennwerte und den Kartenbefund an. Die Regionsgrenzen gelten für diese Fensterlage und -größe.
 
-[Weiter mit den Sentinel-Regionen](../kapitel/burgwald-regionen.qmd#sitzung-05)
+[Weiter mit den Sentinel-Regionen](../ws/ws-05.qmd)

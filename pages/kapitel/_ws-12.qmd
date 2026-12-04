@@ -4,11 +4,11 @@
 
 | Ansatz | Räumliche Aufgabe | Vergleich |
 |---|---|---|
-| Landschaftsregionen | Wald-Offenland-Übergänge in einem eigenen Landbedeckungsausschnitt kartieren. | Gebiete ähnlichen Waldanteils mit verschiedener Randdichte bei gleichen Klassen, Rasterweite und Fenstergröße. [Worksheet 04](../kapitel/burgwald-regionen.qmd#sitzung-04) |
-| Kontinuierliche Regionalisierung | NDVI-Verläufe in einer eigenen Sentinel-AOI oder Jahresgänge in einem Klimaausschnitt regionalisieren. | Zwei Einstellungen mit gleicher Auswertungsmaske und Vergleich der inneren Streuung und benachbarter Regionen. [Worksheets 05](../kapitel/burgwald-regionen.qmd#sitzung-05) und [06](../kapitel/burgwald-regionen.qmd#sitzung-06) oder [Klima-Zusatz](../ws/ws-05-klima.qmd) |
+| Landschaftsregionen | Wald-Offenland-Übergänge in einem eigenen Landbedeckungsausschnitt kartieren. | Gebiete ähnlichen Waldanteils mit verschiedener Randdichte bei gleichen Klassen, Rasterweite und Fenstergröße. [Worksheet 04](../ws/ws-04.qmd) |
+| Kontinuierliche Regionalisierung | NDVI-Verläufe in einer eigenen Sentinel-AOI oder Jahresgänge in einem Klimaausschnitt regionalisieren. | Zwei Einstellungen mit gleicher Auswertungsmaske und Vergleich der inneren Streuung und benachbarter Regionen. [Worksheets 05](../ws/ws-05.qmd) und [06](../ws/ws-06.qmd) oder [Klima-Zusatz](../ws/ws-05-klima.qmd) |
 | Zeitliche Veränderung | Einen Veränderungskandidaten in einer eigenen Sentinel-AOI prüfen. | Vergleichbare Sommertermine, gemeinsame gültige Pixel und eine zusätzliche Aufnahme. |
 
-Formulieren Sie eine räumlich und zeitlich abgegrenzte Frage. Verwenden Sie für die zeitliche Veränderung den Ablauf aus [Worksheet 02](../kapitel/burgwald-daten.qmd#sitzung-02), [03](../kapitel/burgwald-daten.qmd#sitzung-03) und [10](../kapitel/veraenderung-transfer.qmd#sitzung-10). Passen Sie Gebiet und Parameter an.
+Formulieren Sie eine räumlich und zeitlich abgegrenzte Frage. Verwenden Sie für die zeitliche Veränderung den Ablauf aus [Worksheet 02](../ws/ws-02.qmd), [03](../ws/ws-03.qmd) und [10](../ws/ws-10.qmd). Passen Sie Gebiet und Parameter an.
 
 ### Projekt ausführen und weitergeben
 

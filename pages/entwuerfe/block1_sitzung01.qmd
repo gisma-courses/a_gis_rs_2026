@@ -1,0 +1,163 @@
+---
+title: "Block 1 · Sitzung 1"
+subtitle: "Räumliche Daten prüfen und ein vorhandenes Skript ausführen"
+lang: de
+search: false
+format-links: [html, pdf]
+format:
+  html:
+    title-block-banner: /images/banner-block1-daten.png
+    toc: false
+    code-overflow: wrap
+  pdf:
+    pdf-engine: lualatex
+execute:
+  eval: false
+  echo: true
+---
+
+**Entwurf zur Abnahme.** Diese Sitzung wird einzeln überarbeitet. Die übrigen Sitzungen bleiben inhaltlich unverändert.
+
+Wir beginnen mit dem Untersuchungsgebiet für die späteren Sentinel-Auswertungen. Ein vorhandenes R-Skript liest die Fläche, prüft ihre Geometrie, erweitert sie um einen einstellbaren Abstand und speichert das Ergebnis. An diesem kleinen Ablauf lassen sich Pfade, Parameter, Koordinatensystem und räumliches Ergebnis gemeinsam kontrollieren.
+
+**Ergebnis der Sitzung:** Sie können das Skript abschnittsweise lesen, mit 100 und 500 m ausführen und die Wirkung anhand von Karte und Flächenwerten belegen. Die Eingabedatei bleibt dabei unverändert.
+
+:::: {.panel-tabset}
+
+## 1 · Daten und Ergebnis
+
+### Der Burgwald-Ausschnitt
+
+`aoi.gpkg` enthält ein gültiges Polygon in **WGS 84 / UTM 32N, EPSG:32632**. Seine Fläche beträgt **16,3022 km²**. Es legt den Untersuchungsraum fest, innerhalb dessen wir ab Sitzung 2 Satellitendaten auswerten. Die Fläche umfasst Wald, Offenland und weitere Landbedeckungen; sie ist keine kartierte Waldgrenze.
+
+![Das Untersuchungsgebiet im Sentinel-2-Bild vom 29.06.2018. Die helle, dunkel umrandete Linie zeigt die AOI aus dem Kursprojekt. Norden liegt oben; der Maßstabsbalken entspricht 1 km. Das RGB-Bild verwendet Rot, Grün und Blau mit einer festen Darstellungsspanne von 0 bis 0,2.](../../assets/sitzung01/untersuchungsgebiet.png){#fig-s01-gebiet fig-pos="H"}
+
+Die AOI stammt aus dem vorhandenen Burgwald-Projekt. Das Bild sind Copernicus-Sentinel-2-L2A-Daten aus dem öffentlichen Earth-Search-Angebot von Element 84. Datum, Bänder, Skalierung und Herkunft sind im Block-1-Projekt dokumentiert. [Datengrundlage herunterladen](../../assets/block1_daten_vegetation.zip)
+
+### Ein Parameter verändert den räumlichen Bezug
+
+`st_buffer()` erweitert die Fläche um den gewählten Abstand. Hier vergleichen wir **100 und 500 m**. Beide Werte sind Einstellungen für diese Skriptübung. Eine fachlich begründete Wirkungszone, etwa für Waldrandeffekte, ist damit nicht festgelegt.
+
+![Dasselbe Untersuchungsgebiet mit 100 und 500 m Puffer. Beide Karten verwenden dieselben Grenzen und denselben Maßstab. Grün zeigt die Eingabefläche, Hellblau die Erweiterung. Die Achsen geben UTM-Koordinaten in Kilometern an.](../../assets/sitzung01/puffervergleich.png){#fig-s01-puffer fig-pos="H"}
+
+| Einstellung | Gesamte Fläche | Zusätzlich zur AOI |
+|---|---:|---:|
+| Ausgangsgebiet | 16,3022 km² | — |
+| 100 m Puffer | 17,9553 km² | 1,6531 km² |
+| 500 m Puffer | 25,1959 km² | 8,8937 km² |
+
+Die zusätzliche Fläche entsteht entlang der Kontur und an den abgerundeten Ecken. Der fünfmal größere Abstand erzeugt hier rund 5,38-mal so viel zusätzliche Fläche. **Abstand und Fläche sind unterschiedliche Größen.** Das Skript muss deshalb sowohl die Einstellung in Metern als auch die daraus entstandene Fläche ausgeben.
+
+Die Ergebnisse werden unter `output/` abgelegt. `data/aoi.gpkg` bleibt der unveränderte Untersuchungsraum für die folgenden Sitzungen. Ein anderer Pufferabstand schreibt eine weitere Ergebnisvariante und ändert die AOI nicht automatisch.
+
+::: {.callout-important collapse="true" title="Befund zur bisherigen Quelldatei burgwald_hull.GPKG"}
+
+Die alte Sitzung bezeichnete diese Datei als Gebietsgrenze. Die Prüfung ergibt jedoch **40 ungültige Polygone**. In jedem Polygonring wird nur eine einzige Koordinate mehrfach wiederholt. Nach der Transformation in ein metrisches Koordinatensystem haben alle 40 Objekte die Fläche null. Die Attribute `area` und `perimeter` sind ebenfalls null. Der Befund wurde auch am [verlinkten Originaldatensatz](https://raw.githubusercontent.com/gisma/LV-19-d19-006-25-R/main/burgwald_hull.GPKG) bestätigt; dessen Geometrien entsprechen der Kurskopie.
+
+Ein Beispiel aus der Datei lautet gekürzt:
+
+```text
+POLYGON ((8.82878 50.89088, 8.82878 50.89088, …))
+```
+
+Die alte Pufferberechnung kann daraus trotzdem Kreisflächen erzeugen. Ein erzeugtes GeoPackage oder eine gezeichnete Karte belegt deshalb noch keine fachlich brauchbare Eingabe.
+
+Eine Geometrie-Reparatur mit GEOS erzeugt aus diesen kollabierten Ringen Punkte. Die fehlenden Gebietsgrenzen werden dadurch nicht rekonstruiert. Für diese Sitzung verwenden wir die bereits vorhandene, gültige `aoi.gpkg`. Die Originaldatei wird nicht überschrieben.
+
+[Prüftabelle der 40 Originalgeometrien](../../assets/sitzung01/pruefung_altdatei.csv)
+
+:::
+
+## 2 · Ablauf und Skript
+
+### Vom Projekt zur Ergebnisdatei
+
+Das [kleine Prüfprojekt für diese Sitzung](../../assets/entwurf_block1_sitzung01.zip) enthält die gültige AOI, das geprüfte Skript und beide berechneten Puffer. Entpacken Sie es vollständig und öffnen Sie `block1_sitzung01.Rproj` in RStudio.
+
+```text
+block1_sitzung01/
+├── block1_sitzung01.Rproj
+├── data/aoi.gpkg
+├── scripts/block1_01_gebiet_und_puffer.R
+└── output/
+    ├── puffer_100m.gpkg
+    ├── puffer_100m.png
+    ├── puffer_100m_flaechen.csv
+    ├── puffer_500m.gpkg
+    ├── puffer_500m.png
+    └── puffer_500m_flaechen.csv
+```
+
+**Die Projektdatei bestimmt den Ausgangspunkt der relativen Pfade.** `data/aoi.gpkg` wird vom Projektordner aus gelesen, auch wenn das Skript unter `scripts/` liegt. Kontrollieren Sie in der Konsole:
+
+```r
+getwd()
+file.exists("data/aoi.gpkg")
+```
+
+Die zweite Zeile muss `TRUE` ergeben. Das Skript benötigt `sf`; falls das Paket fehlt, installieren Sie es einmal mit `install.packages("sf")`.
+
+### Drei Stellen im Code gemeinsam nachvollziehen
+
+**Einstellungen.** Hier werden Eingabe und gewünschter Abstand festgelegt. Der Parameter geht zugleich in den Ausgabenamen ein.
+
+```r
+puffer_m <- 100
+eingabe <- file.path("data", "aoi.gpkg")
+ausgabe <- file.path("output", paste0("puffer_", puffer_m, "m"))
+```
+
+**Datenprüfung und Verarbeitung.** Das vollständige Skript prüft zuerst Geometrietyp, Gültigkeit und positiven Flächeninhalt. Anschließend wird der Abstand im metrischen Koordinatensystem berechnet.
+
+```r
+gebiet <- st_transform(gebiet, 32632)
+puffer <- st_buffer(gebiet, dist = puffer_m)
+```
+
+**Ausgabe und Kontrolle.** Das GeoPackage enthält die neue Geometrie. Die CSV-Datei enthält Abstand, ursprüngliche Fläche, Pufferfläche und Flächenzuwachs. Der Dateiname hält die Variante fest.
+
+```r
+st_write(puffer, paste0(ausgabe, ".gpkg"),
+         delete_dsn = TRUE, quiet = TRUE)
+```
+
+Ein erneuter Lauf ersetzt die gleichnamige Ergebnisdatei. Eine andere Einstellung erzeugt wegen des anderen Namens eine zweite Variante. Ein- und Ausgabe bleiben getrennt.
+
+::: {.callout-note collapse="true" title="Vollständiges Skript · geprüfte Fassung"}
+
+[R-Datei herunterladen](../../entwuerfe/sitzung01/scripts/block1_01_gebiet_und_puffer.R)
+
+```r
+{{< include ../../entwuerfe/sitzung01/scripts/block1_01_gebiet_und_puffer.R >}}
+```
+
+:::
+
+## 3 · Ausführen und belegen
+
+### Die beiden Varianten nachvollziehen
+
+1. Öffnen Sie das Skript im Prüfprojekt. Führen Sie die Abschnitte mit **Ctrl+Enter** aus. Lesen Sie insbesondere die Geometrieprüfungen, bevor Sie den Puffer berechnen.
+2. Führen Sie das vollständige Skript mit `puffer_m <- 100` aus. Vergleichen Sie die ausgegebene EPSG-Nummer und die beiden Flächenwerte mit dem ersten Reiter. Öffnen Sie Eingabe und Ergebnis gemeinsam in QGIS.
+3. Ändern Sie ausschließlich den Abstand auf `puffer_m <- 500`. Führen Sie das Skript erneut aus. Zeigen Sie in der Karte die hinzugekommene Fläche und lesen Sie den Flächenzuwachs aus der CSV-Datei ab.
+4. Starten Sie R über **Session → Restart R** neu und führen Sie das Skript vollständig aus. Es muss seine Eingabe selbst lesen und das Ergebnis ohne vorher gespeicherte R-Objekte erzeugen.
+
+### Was am Ergebnis nachzuweisen ist
+
+Der Puffer muss die AOI vollständig enthalten. Beide Varianten müssen im selben Koordinatensystem liegen. Die Datei unter `data/` bleibt erhalten; die Ergebnisnamen unterscheiden die Abstände.
+
+Geben Sie das Skript mit einem ergänzten Kopf, die zwei GeoPackages, die Flächentabellen und eine gemeinsame Kartenansicht weiter. In einer kurzen `README.md` reichen die Projektdatei, die Ausführungsreihenfolge, das Paket `sf` sowie Ihr belegter Parametervergleich. Die andere Person soll den Ablauf aus einer frischen R-Sitzung ausführen können.
+
+::: {.callout-note collapse="true" title="Bei einem Pfad- oder Datenfehler"}
+
+Prüfen Sie zuerst `getwd()` und `file.exists("data/aoi.gpkg")`. Ein fehlender Pfad und eine ungültige Geometrie sind unterschiedliche Probleme. Die Meldung zur Eingabe soll angeben, welcher Fall vorliegt.
+
+Wenn Sie Dokumentation oder KI verwenden, übergeben Sie die genaue Meldung, die betroffenen Codezeilen und die tatsächliche Ordnerstruktur. Kontrollieren Sie die vorgeschlagene Korrektur anschließend am Datensatz. Ein vollständiger Neustart mit anschließendem Skriptlauf prüft, ob die Lösung vom bisherigen R-Arbeitszustand unabhängig ist.
+
+:::
+
+### Anschluss an Sitzung 2
+
+Die geprüfte AOI wird dort für die Auswahl und Auswertung von Sentinel-Aufnahmen verwendet. Neu kommen Aufnahmezeitpunkt, räumliche Abdeckung und Qualitätsmaske hinzu. Der hier geübte Ablauf bleibt erhalten: Eingabe prüfen, Einstellungen festlegen, berechnen und Ergebnis räumlich kontrollieren.
+
+::::

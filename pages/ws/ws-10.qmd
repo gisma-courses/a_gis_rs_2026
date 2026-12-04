@@ -1,14 +1,12 @@
 ---
-title: "Worksheet 10 · Veränderungen untersuchen"
+title: "Block 4 · Sitzung 10"
 subtitle: "Sommervergleich mit einer zusätzlichen Aufnahme überprüfen"
 order: 10
 format-links: [html, pdf, docx]
 format:
   html:
+    title-block-banner: /images/banner-block4-veraenderung.png
     toc: false
-    include-in-header:
-      text: |
-        <meta http-equiv="refresh" content="0; url=../kapitel/veraenderung-transfer.html#sitzung-10">
     code-fold: false
   pdf:
     pdf-engine: lualatex
@@ -16,9 +14,9 @@ format:
 execute:
   eval: false
   echo: true
-search: false
+search: true
 ---
 
-[Zum Kapitelabschnitt „Sitzung 10 · Veränderungen untersuchen“](../kapitel/veraenderung-transfer.qmd#sitzung-10).
+[Zur Übersicht von Block 4](../kapitel/veraenderung-transfer.qmd).
 
 {{< include ../kapitel/_ws-10.qmd >}}

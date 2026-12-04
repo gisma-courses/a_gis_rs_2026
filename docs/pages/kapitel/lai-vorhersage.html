@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>LAI · Vorhersage und Gültigkeit</title>
+<title>Block 3 · LAI und Gültigkeit</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -17,7 +17,7 @@ div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
   width: 0.8em;
-  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
 </style>
@@ -29,8 +29,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
-<link href="../../pages/kapitel/veraenderung-transfer.html" rel="next">
-<link href="../../pages/kapitel/burgwald-regionen.html" rel="prev">
+<link href="../../pages/ws/ws-07.html" rel="next">
+<link href="../../pages/ws/ws-06.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
@@ -43,9 +43,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-597958c53c93a607afca12fd375c57ed.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-c5ca5c32b214fe74a527b2ba75d794cd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-c8e893c45ba768c613f97d88ef0faa80.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-c5ca5c32b214fe74a527b2ba75d794cd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-7ee1517e378b1eed86ed86c3e4f26a5e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-539e905237efd59d0d717aa5e73aad62.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-7ee1517e378b1eed86ed86c3e4f26a5e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -72,17 +72,35 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<style>
+
+      .quarto-title-block .quarto-title-banner h1,
+      .quarto-title-block .quarto-title-banner h2,
+      .quarto-title-block .quarto-title-banner h3,
+      .quarto-title-block .quarto-title-banner h4,
+      .quarto-title-block .quarto-title-banner h5,
+      .quarto-title-block .quarto-title-banner h6
+      {
+        color: #183747;
+      }
+
+      .quarto-title-block .quarto-title-banner {
+        color: #183747;
+background: /images/banner-block3-lai.png;
+      }
+</style>
 
 
-<meta property="og:title" content="LAI · Vorhersage und Gültigkeit">
+<link rel="stylesheet" href="../../css/styles.css">
+<meta property="og:title" content="Block 3 · LAI und Gültigkeit">
 <meta property="og:description" content="">
-<meta name="twitter:title" content="LAI · Vorhersage und Gültigkeit">
+<meta name="twitter:title" content="Block 3 · LAI und Gültigkeit">
 <meta name="twitter:description" content="">
 <meta name="twitter:creator" content="@gisma">
 <meta name="twitter:card" content="summary">
 </head>
 
-<body class="nav-sidebar docked quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar docked nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -247,62 +265,199 @@ ul.task-list li input[type="checkbox"] {
   </script>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top">
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Advanced GI &amp; Fernerkundung</span>
+    </a>
+  </div>
+        <div class="quarto-navbar-tools tools-end">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+          <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
   <nav class="quarto-secondary-nav">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <a class="flex-grow-1 no-decor" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
-          <h1 class="quarto-secondary-nav-title">LAI · Vorhersage und Gültigkeit</h1>
-        </a>
+        <a class="flex-grow-1 no-decor" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+          <h1 class="quarto-secondary-nav-title">Block 3 · LAI und Gültigkeit</h1>
+        </a>     
     </div>
   </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title d-none d-lg-block">Block 3 · LAI und Gültigkeit</h1>
+                      </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header">
-    <div class="sidebar-title mb-0 py-0">
-      <a href="../../">Advanced GI &amp; Fernerkundung</a>
-        <div class="sidebar-tools-main">
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
-</div>
-    </div>
-      </div>
-    <div class="sidebar-menu-container">
+    <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
-  <div class="sidebar-item-container">
+  <div class="sidebar-item-container"> 
   <a href="../../index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Start und Kursverlauf</span></a>
   </div>
 </li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container">
-  <a href="../../pages/kapitel/burgwald-daten.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Burgwald · Daten und Vegetationssignale</span></a>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../pages/kapitel/burgwald-daten.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Block 1 · Daten und Vegetation</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/entwuerfe/block1_sitzung01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 · Projekt und Datenprüfung</span></a>
   </div>
 </li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container">
-  <a href="../../pages/kapitel/burgwald-regionen.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Burgwald · Landschaftsmuster und Regionen</span></a>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/ws/ws-02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 · Sentinel und NDVI</span></a>
   </div>
 </li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container">
-  <a href="../../pages/kapitel/lai-vorhersage.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">LAI · Vorhersage und Gültigkeit</span></a>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/ws/ws-02-zusatz.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Zusatz · Datenabdeckung</span></a>
   </div>
 </li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container">
-  <a href="../../pages/kapitel/veraenderung-transfer.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Veränderung und Transfer</span></a>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/ws/ws-03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 · Vegetationssignale</span></a>
   </div>
 </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../pages/kapitel/burgwald-regionen.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Block 2 · Muster und Regionen</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/ws/ws-04-nachtrag.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Kennwerte und Signaturen</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/ws/mustersuche-skalen.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mustersuche und Skaligkeit</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/ws/sentinel-muster.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Kontinuierliche Muster</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/ws/ws-04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 · Landschaftsregionen</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/ws/ws-05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5 · NDVI regionalisieren</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/ws/ws-06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6 · Abgrenzungen prüfen</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../pages/kapitel/lai-vorhersage.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Block 3 · LAI und Gültigkeit</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/ws/ws-07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7 · LAI schätzen</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/ws/ws-08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8 · Räumlich validieren</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/ws/ws-09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9 · Anwendungsbereich</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../pages/kapitel/veraenderung-transfer.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Block 4 · Veränderung und Transfer</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/ws/ws-10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10 · Veränderung prüfen</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/ws/ws-11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11 · R und OTB</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/ws/ws-12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">12 · Eigenständig übertragen</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
     </ul>
     </div>
 </nav>
@@ -311,103 +466,57 @@ ul.task-list li input[type="checkbox"] {
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">Inhalt</h2>
-
+   
   <ul class="collapse">
-  <li><a href="#sitzung-07" id="toc-sitzung-07" class="nav-link active" data-scroll-target="#sitzung-07">Sitzung 7 · Referenzdaten und LAI-Schätzung</a></li>
-  <li><a href="#sitzung-08" id="toc-sitzung-08" class="nav-link" data-scroll-target="#sitzung-08">Sitzung 8 · Räumlich validieren</a></li>
-  <li><a href="#sitzung-09" id="toc-sitzung-09" class="nav-link" data-scroll-target="#sitzung-09">Sitzung 9 · Anwendungsbereich prüfen</a></li>
+  <li><a href="#sitzungen" id="toc-sitzungen" class="nav-link active" data-scroll-target="#sitzungen">Sitzungen</a></li>
   </ul>
 <div class="toc-actions"><ul class="collapse"><li><a href="https://github.com/gisma-courses/a_gis_rs_2026/edit/main/pages/kapitel/lai-vorhersage.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/gisma-courses/a_gis_rs_2026/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div><div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="lai-vorhersage.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li><li><a href="lai-vorhersage.docx"><i class="bi bi-file-word"></i>MS Word</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
-
-
-<header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<h1 class="title d-none d-lg-block">LAI · Vorhersage und Gültigkeit</h1>
-</div>
-
-
-
-<div class="quarto-title-meta">
+<main class="content quarto-banner-title-block" id="quarto-document-content">
 
 
 
 
-  </div>
-
-
-
-</header>
 
 
 <p><a href="../../assets/block3_lai.zip"><strong>Block 3 als RStudio-Projekt herunterladen</strong></a>. ZIP vollständig entpacken, <code>block3_lai.Rproj</code> öffnen und <code>01_start.R</code> ausführen. Daten, Skripte und berechnete Ergebnisse liegen im Projekt.</p>
 <p>Die Sitzungen 7–9 führen von den LAI-Referenzen über die räumliche Prüfung eines Modells zu seinem Anwendungsbereich. Die Ergebnisse jedes Schritts werden im folgenden Schritt weiterverwendet.</p>
-<section id="sitzung-07" class="level2">
-<h2 class="anchored" data-anchor-id="sitzung-07">Sitzung 7 · Referenzdaten und LAI-Schätzung</h2>
-<section id="daten-übernehmen" class="level3">
-<h3 class="anchored" data-anchor-id="daten-übernehmen">Daten übernehmen</h3>
-<p>Das <a href="../../assets/block3_lai.zip">Block-3-Projekt</a> enthält die originalen EON-Eingaben <code>trainingsites_LAI.gpkg</code> sowie <code>sentinel_uniwald.grd</code> und <code>sentinel_uniwald.gri</code> im Ordner <code>data/</code>. Öffnen Sie <code>block3_lai.Rproj</code>. Die Skripte <code>block3_01_lai_daten_und_modell.R</code>, <code>block3_02_lai_raeumlich_validieren.R</code> und <code>block3_03_lai_anwendungsbereich.R</code> führen die folgenden Arbeitsaufträge aus. Quelle ist <a href="https://github.com/earth-observation-network/EON2026/tree/main/block4_machineLearning">Case Study 2 der EON2026-Materialien</a>. Das Beispiel liegt im Marburger Universitätswald.</p>
-<p>Lesen Sie die LAI-Referenzen mit <code>sf</code>, den Prädiktorstack mit <code>terra</code>. Prüfen Sie CRS, räumliche Überdeckung, Zahl der Referenzen und verfügbare Prädiktorbänder. Halten Sie Mess- und Aufnahmezeitpunkt sowie die Messmethode fest, soweit sie im Quelldatensatz dokumentiert sind. Fehlende Angaben werden als fehlend ausgewiesen.</p>
-</section>
-<section id="lineares-modell-ausführen" class="level3">
-<h3 class="anchored" data-anchor-id="lineares-modell-ausführen">Lineares Modell ausführen</h3>
-<ol type="1">
-<li>Transformieren Sie die Referenzgeometrien in das Raster-CRS. Extrahieren Sie die Prädiktoren an den Referenzen. Die <code>ID</code>-Spalte aus <code>terra::extract()</code> dient der Zuordnung zur Referenz; sie ist kein Prädiktor.</li>
-<li>Schließen Sie unvollständige NDVI-/LAI-Paare aus und protokollieren Sie deren Anzahl. Berechnen Sie <code>lm(LAI ~ NDVI, data = trainDat)</code> und erzeugen Sie die flächenhafte Schätzung mit dem Modellobjekt. Übernehmen Sie keine fest eingetragenen Regressionskoeffizienten aus der Vorlage.</li>
-<li>Speichern Sie die beobachteten und angepassten LAI-Werte sowie die Residuen. Zeichnen Sie Residuen gegen angepasste Werte und stellen Sie ihre Vorzeichen an den Referenzorten kartografisch dar.</li>
-<li>Markieren Sie Zellen, deren NDVI außerhalb des Trainingsbereichs liegt, und prüfen Sie die Karte auf negative LAI-Schätzungen.</li>
-</ol>
-</section>
-<section id="ergebnis" class="level3">
-<h3 class="anchored" data-anchor-id="ergebnis">Ergebnis</h3>
-<p>Geben Sie eine Datenübersicht, die Regressionsgleichung, ein Streudiagramm und eine LAI-Karte mit Referenzpunkten ab. Nennen Sie Zahl und Wertebereich der verwendeten Referenzen sowie erkennbare Residuenmuster. Der Fehler an den zum Fit verwendeten Punkten ist ein Anpassungsfehler; die Prüfung an ausgelassenen Referenzen folgt in <a href="../../pages/kapitel/lai-vorhersage.html#sitzung-08">Worksheet 08</a>.</p>
-</section>
-</section>
-<section id="sitzung-08" class="level2">
-<h2 class="anchored" data-anchor-id="sitzung-08">Sitzung 8 · Räumlich validieren</h2>
-<section id="vergleich-vorbereiten" class="level3">
-<h3 class="anchored" data-anchor-id="vergleich-vorbereiten">Vergleich vorbereiten</h3>
-<p>Verwenden Sie die vollständigen LAI-/Prädiktorpaare aus <a href="../../pages/kapitel/lai-vorhersage.html#sitzung-07">Worksheet 07</a> und den Abschnitt <strong>The machine learning way</strong> der <a href="https://github.com/earth-observation-network/EON2026/blob/main/block4_machineLearning/ML_AOA.qmd">EON-Vorlage</a>. Übernehmen Sie daraus die räumliche Faltung mit <code>CAST::knndm()</code>. Die Zahl der Faltungen beträgt in beiden Prüfungen drei.</p>
-<p>Für diesen Vergleich wird keine Variablenauswahl ausgeführt: Ersetzen Sie die <code>ffs()</code>-Modellierung der Vorlage durch <code>caret::train(..., method = "rf")</code>. Legen Sie die Prädiktornamen ausdrücklich fest; <code>ID</code>, Koordinatenkennungen und LAI dürfen nicht versehentlich in den Prädiktorsatz gelangen.</p>
-</section>
-<section id="zwei-prüfungen-ausführen" class="level3">
-<h3 class="anchored" data-anchor-id="zwei-prüfungen-ausführen">Zwei Prüfungen ausführen</h3>
-<ol type="1">
-<li>Erzeugen Sie mit <code>set.seed(42)</code> drei zufällige Faltungen, beispielsweise mit <code>caret::createFolds()</code>, und die drei räumlichen Faltungen mit <code>CAST::knndm()</code>. Speichern Sie die jeweiligen Trainings- und Testindizes und stellen Sie die Testzuordnung an den Referenzorten dar.</li>
-<li>Trainieren Sie mit beiden Faltungssätzen denselben Random Forest: gleiche Prädiktoren, <code>ntree = 500</code>, genau ein festes <code>mtry</code> und dieselben sonstigen Einstellungen. Verwenden Sie <code>trainControl(index = ..., indexOut = ..., savePredictions = "final", method = "cv")</code> und ein einzeiliges <code>tuneGrid</code>. Setzen Sie den Zufallsstart vor jedem Training erneut.</li>
-<li>Berechnen Sie aus den zurückgehaltenen Vorhersagen RMSE, MAE und mittleren Fehler als <code>mean(pred - obs)</code>. Jede Referenz soll pro Prüfverfahren genau einmal getestet werden. Berechnen Sie zusätzlich Kennwerte pro Faltung.</li>
-<li>Vergleichen Sie die Trainings-Test-Abstände anhand von <code>CAST::geodist()</code> und stellen Sie die räumliche Prüfsituation den Abständen zwischen Trainingspunkten und Vorhersagegebiet gegenüber.</li>
-</ol>
-</section>
-<section id="ergebnis-1" class="level3">
-<h3 class="anchored" data-anchor-id="ergebnis-1">Ergebnis</h3>
-<p>Geben Sie Faltungskarten, die Tabelle der zurückgehaltenen Vorhersagen und einen Kennwertvergleich ab. Geben Sie an, für welche räumliche Entfernungssituation die jeweiligen Fehler stehen. Nennen Sie die zahlenmäßige Fehlerdifferenz; ein größerer räumlicher Fehler wird nicht vorausgesetzt. Bewahren Sie das räumlich geprüfte Modell mit seinen Faltungen für <a href="../../pages/kapitel/lai-vorhersage.html#sitzung-09">Worksheet 09</a> auf.</p>
-</section>
-</section>
-<section id="sitzung-09" class="level2">
-<h2 class="anchored" data-anchor-id="sitzung-09">Sitzung 9 · Anwendungsbereich prüfen</h2>
-<section id="aoa-zum-räumlich-geprüften-modell-berechnen" class="level3">
-<h3 class="anchored" data-anchor-id="aoa-zum-räumlich-geprüften-modell-berechnen">AOA zum räumlich geprüften Modell berechnen</h3>
-<p>Verwenden Sie das räumlich geprüfte Random-Forest-Modell aus <a href="../../pages/kapitel/lai-vorhersage.html#sitzung-08">Worksheet 08</a>, seine gespeicherten Faltungen und denselben Prädiktorstack. Der <a href="https://github.com/earth-observation-network/EON2026/blob/main/block4_machineLearning/ML_AOA.qmd">AOA-Abschnitt der EON-Vorlage</a> verwendet <code>CAST::aoa()</code>.</p>
-<ol type="1">
-<li>Erzeugen Sie die LAI-Vorhersage und die AOA mit genau den beim Training verwendeten Prädiktoren. Speichern Sie Vorhersage, Dissimilarity Index und binäre AOA.</li>
-<li>Stellen Sie LAI und AOA gemeinsam dar. Berechnen Sie den Flächenanteil innerhalb der AOA bezogen auf Zellen mit vollständigen Eingabeprädiktoren. NoData wird nicht als außerhalb der AOA gezählt.</li>
-<li>Entfernen Sie genau einen benannten Prädiktor. Trainieren Sie erneut mit denselben räumlichen Faltungen und unveränderten übrigen Einstellungen. Falls <code>mtry</code> die verbleibende Prädiktorzahl überschreiten würde, wählen Sie vor beiden Trainings einen zulässigen gemeinsamen Wert.</li>
-<li>Berechnen Sie Vorhersage und AOA erneut. Vergleichen Sie räumlichen CV-RMSE, AOA-Flächenanteil und die neu hinzugekommenen beziehungsweise entfallenen AOA-Bereiche auf derselben vollständigen Zellmenge.</li>
-</ol>
-</section>
-<section id="ergebnis-2" class="level3">
-<h3 class="anchored" data-anchor-id="ergebnis-2">Ergebnis</h3>
-<p>Geben Sie eine Tabelle für beide Prädiktorsätze und eine Karte der AOA-Änderung ab. Prüfen Sie einen neu ausgeschlossenen Bereich anhand seiner Prädiktorwerte und der Wertebereiche im Training. Ein größerer AOA-Anteil bedeutet nicht automatisch ein genaueres Modell. Die AOA beschreibt die Abdeckung im verwendeten Prädiktorraum; sie weist weder die korrekte LAI-Messung noch die zeitliche Übertragbarkeit nach.</p>
+<section id="sitzungen" class="level2">
+<h2 class="anchored" data-anchor-id="sitzungen">Sitzungen</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Sitzung</th>
+<th>Schwerpunkt</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="../../pages/ws/ws-07.html">7 · LAI schätzen</a></td>
+<td>Referenzdaten und Satellitenwerte verbinden und ein Modell anpassen.</td>
+</tr>
+<tr class="even">
+<td><a href="../../pages/ws/ws-08.html">8 · Räumlich validieren</a></td>
+<td>Zufällige und räumliche Prüffaltungen vergleichen.</td>
+</tr>
+<tr class="odd">
+<td><a href="../../pages/ws/ws-09.html">9 · Anwendungsbereich</a></td>
+<td>Vorhersage und Abdeckung der Prädiktorbedingungen beurteilen.</td>
+</tr>
+</tbody>
+</table>
 <p><a href="../../pages/kapitel/veraenderung-transfer.html">Weiter zu Veränderung und Transfer</a></p>
 
 
 </section>
-</section>
 
 </main> <!-- /main -->
+<footer class="footer-banner" aria-label="Kurs und Impressum">
+  <a href="https://gisma-courses.github.io/gc/">GISMA · 2026</a>
+  <span aria-hidden="true">·</span>
+  <a href="https://www.uni-marburg.de/de/impressum">Impressum der Universität Marburg</a>
+</footer>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -432,7 +541,7 @@ ul.task-list li input[type="checkbox"] {
     anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
-        if (clz.startsWith('code-annotation-')) {
+        if (clz.startsWith('code-annotation-')) {                     
           return true;
         }
       }
@@ -452,11 +561,11 @@ ul.task-list li input[type="checkbox"] {
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
         button.setAttribute("data-bs-title", "Copied!");
-        tooltip = new bootstrap.Tooltip(button,
-          { trigger: "manual",
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
             offset: [0, -8]});
-        tooltip.show();
+        tooltip.show();    
       }
       setTimeout(function() {
         if (tooltip) {
@@ -538,7 +647,7 @@ ul.task-list li input[type="checkbox"] {
       if (onUntriggerFn) {
         config.onUntrigger = onUntriggerFn;
       }
-      window.tippy(el, config);
+      window.tippy(el, config); 
     }
     const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
     for (var i=0; i<noterefs.length; i++) {
@@ -613,7 +722,7 @@ ul.task-list li input[type="checkbox"] {
       tippyHover(xref, undefined, function(instance) {
         instance.disable();
         let url = xref.getAttribute('href');
-        let hash = undefined;
+        let hash = undefined; 
         if (url.startsWith('#')) {
           hash = url;
         } else {
@@ -641,7 +750,7 @@ ul.task-list li input[type="checkbox"] {
               if (note !== null) {
                 const html = processXRef(id, note);
                 instance.setContent(html);
-              }
+              } 
             }).finally(() => {
               instance.enable();
               instance.show();
@@ -665,7 +774,7 @@ ul.task-list li input[type="checkbox"] {
               }
               const html = processXRef(null, note);
               instance.setContent(html);
-            }
+            } 
           }).finally(() => {
             instance.enable();
             instance.show();
@@ -705,7 +814,7 @@ ul.task-list li input[type="checkbox"] {
               height = bottom - top;
             }
             if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it
+              // cook up a div (if necessary) and position it 
               let div = window.document.getElementById("code-annotation-line-highlight");
               if (div === null) {
                 div = window.document.createElement("div");
@@ -828,13 +937,13 @@ ul.task-list li input[type="checkbox"] {
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../../pages/kapitel/burgwald-regionen.html" class="pagination-link" aria-label="Burgwald · Landschaftsmuster und Regionen">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Burgwald · Landschaftsmuster und Regionen</span>
-      </a>
+      <a href="../../pages/ws/ws-06.html" class="pagination-link" aria-label="6 · Abgrenzungen prüfen">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">6 · Abgrenzungen prüfen</span>
+      </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../../pages/kapitel/veraenderung-transfer.html" class="pagination-link" aria-label="Veränderung und Transfer">
-        <span class="nav-page-text">Veränderung und Transfer</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../../pages/ws/ws-07.html" class="pagination-link" aria-label="7 · LAI schätzen">
+        <span class="nav-page-text">7 · LAI schätzen</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

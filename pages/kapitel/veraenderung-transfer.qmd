@@ -1,8 +1,9 @@
 ---
-title: "Veränderung und Transfer"
+title: "Block 4 · Veränderung und Transfer"
 format-links: [html, pdf, docx]
 format:
   html:
+    title-block-banner: /images/banner-block4-veraenderung.png
     toc: true
     toc-depth: 2
     code-fold: false
@@ -24,10 +25,12 @@ Für den zusätzlichen Aufnahmetag in WS10 ist ein eigener Abruf vorgesehen. Die
 
 Die Sitzungen 10–12 greifen die Sentinel-Ergebnisse wieder auf, ergänzen die Werkzeugübergabe und führen zu einer eigenen räumlichen Untersuchung.
 
-{{< include _ws-10.qmd >}}
+## Sitzungen
 
-{{< include _ws-11.qmd >}}
-
-{{< include _ws-12.qmd >}}
+| Sitzung | Schwerpunkt |
+|---|---|
+| [10 · Veränderung prüfen](../ws/ws-10.qmd) | Zeitliche Unterschiede mit Originalbildern und zusätzlicher Aufnahme prüfen. |
+| [11 · R und OTB](../ws/ws-11.qmd) | Einen Verarbeitungsschritt zwischen R und OTB nachvollziehen. |
+| [12 · Eigenständig übertragen](../ws/ws-12.qmd) | Einen erprobten Ansatz auf eine eigene räumliche Frage übertragen. |
 
 [Zur Kursübersicht](../../index.qmd)

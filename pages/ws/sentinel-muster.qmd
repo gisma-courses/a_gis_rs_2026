@@ -1,0 +1,37 @@
+---
+title: "Block 2 · Kontinuierliche Muster"
+lang: de
+subtitle: "Burgwald-Kontext · Methoden nach Jakub Nowosad"
+order: 4
+format-links: [html, pdf, docx]
+format:
+  html:
+    title-block-banner: /images/banner-block2-muster.png
+    toc: false
+    code-fold: false
+  pdf:
+    pdf-engine: lualatex
+  docx: default
+execute:
+  eval: false
+  echo: true
+search: true
+---
+
+[Zur Übersicht von Block 2](../kapitel/burgwald-regionen.qmd).
+
+## Kontinuierliche Muster
+
+:::: {.panel-tabset}
+
+### Muster vergleichen
+
+{{< include ../kapitel/_muster_sentinel.qmd >}}
+
+### Datenakquise und Aufbereitung {#datenakquise}
+
+Die vollständige [Dokumentation der Datenakquise und Aufbereitung](ws-04-nachtrag.qmd#datenakquise) steht auf der ersten Seite. Alle drei Seiten verwenden dasselbe Projekt und dieselben Daten.
+
+::::
+
+[← Mustersuche und Skaligkeit](mustersuche-skalen.qmd)

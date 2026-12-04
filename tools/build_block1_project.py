@@ -169,7 +169,7 @@ def write_worksheets(project):
     worksheets.mkdir(exist_ok=True)
     if (ROOT/'assets/muster_10km').exists():
         shutil.copytree(ROOT/'assets/muster_10km', worksheets/'figures/muster_10km', dirs_exist_ok=True)
-    names = ('ws-04-nachtrag', 'ws-04', 'ws-05', 'ws-06')
+    names = ('ws-04-nachtrag', 'mustersuche-skalen', 'sentinel-muster', 'ws-04', 'ws-05', 'ws-06')
     for name in names:
         _, front_matter, body = read_source(ROOT/'pages/ws'/f'{name}.qmd').split('---', 2)
         title = next(line for line in front_matter.splitlines() if line.startswith('title: '))
@@ -196,8 +196,8 @@ def write_worksheets(project):
                       lambda match: 'https://gisma-courses.github.io/a_gis_rs_2026/pages/kapitel/'+match[1]+'.html', body)
         body = body.replace('../ws/ws-', 'ws-')
         for sheet in names:
-            body = body.replace(f'({sheet}.qmd)', f'({sheet}.md)')
-        body = re.sub(r'\((ws-0[56]-klima)\.qmd\)',
+            body = re.sub(r'\('+re.escape(sheet)+r'\.qmd(?=[)#])', '('+sheet+'.md', body)
+        body = re.sub(r'\((ws-[\w-]+)\.qmd\)',
                       r'(https://gisma-courses.github.io/a_gis_rs_2026/pages/ws/\1.html)', body)
         for figure, label in re.findall(r'!\[[^\]]*\]\(([^)]+)\)\{#(fig-[^\s}]+)[^}]*\}', body):
             body = body.replace('@'+label, '[Abbildung]('+figure+')')

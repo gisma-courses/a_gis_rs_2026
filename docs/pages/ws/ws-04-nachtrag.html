@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Kategoriale und kontinuierliche Muster</title>
+<title>Block 2 · Kennwerte und Signaturen</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -17,7 +17,7 @@ div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
   width: 0.8em;
-  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
 /* CSS for syntax highlighting */
@@ -64,6 +64,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
+<link href="../../pages/ws/mustersuche-skalen.html" rel="next">
+<link href="../../pages/kapitel/burgwald-regionen.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
@@ -76,9 +78,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-597958c53c93a607afca12fd375c57ed.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-c5ca5c32b214fe74a527b2ba75d794cd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-c8e893c45ba768c613f97d88ef0faa80.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-c5ca5c32b214fe74a527b2ba75d794cd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-7ee1517e378b1eed86ed86c3e4f26a5e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-539e905237efd59d0d717aa5e73aad62.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-7ee1517e378b1eed86ed86c3e4f26a5e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -105,44 +107,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "Suchen"
   }
 }</script>
-<meta http-equiv="refresh" content="0; url=../kapitel/burgwald-regionen.html#landscape-metrics">
+<style>
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
+      .quarto-title-block .quarto-title-banner h1,
+      .quarto-title-block .quarto-title-banner h2,
+      .quarto-title-block .quarto-title-banner h3,
+      .quarto-title-block .quarto-title-banner h4,
+      .quarto-title-block .quarto-title-banner h5,
+      .quarto-title-block .quarto-title-banner h6
+      {
+        color: #183747;
       }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
-<meta property="og:title" content="Kategoriale und kontinuierliche Muster">
+      .quarto-title-block .quarto-title-banner {
+        color: #183747;
+background: /images/banner-block2-muster.png;
+      }
+</style>
+
+
+<link rel="stylesheet" href="../../css/styles.css">
+<meta property="og:title" content="Block 2 · Kennwerte und Signaturen">
 <meta property="og:description" content="Burgwald-Kontext · Methoden nach Jakub Nowosad">
 <meta property="og:image" content="https://gisma-courses.github.io/a_gis_rs_2026/assets/muster_10km/gebiet.png">
 <meta property="og:image:height" content="1200">
 <meta property="og:image:width" content="1800">
-<meta name="twitter:title" content="Kategoriale und kontinuierliche Muster">
+<meta name="twitter:title" content="Block 2 · Kennwerte und Signaturen">
 <meta name="twitter:description" content="Burgwald-Kontext · Methoden nach Jakub Nowosad">
 <meta name="twitter:image" content="https://gisma-courses.github.io/a_gis_rs_2026/assets/muster_10km/gebiet.png">
 <meta name="twitter:creator" content="@gisma">
@@ -151,7 +141,7 @@ window.Quarto = {
 <meta name="twitter:card" content="summary_large_image">
 </head>
 
-<body class="quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar docked nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -316,39 +306,218 @@ window.Quarto = {
   </script>
 
 <div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Advanced GI &amp; Fernerkundung</span>
+    </a>
+  </div>
+        <div class="quarto-navbar-tools tools-end">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Dunkelmodus umschalten"><i class="bi"></i></a>
+</div>
+          <div id="quarto-search" class="" title="Suchen"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <a class="flex-grow-1 no-decor" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+          <h1 class="quarto-secondary-nav-title">Block 2 · Kennwerte und Signaturen</h1>
+        </a>     
+    </div>
+  </nav>
+</header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title d-none d-lg-block">Block 2 · Kennwerte und Signaturen</h1>
+            <p class="subtitle lead">Burgwald-Kontext · Methoden nach Jakub Nowosad</p>
+                      </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Start und Kursverlauf</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../pages/kapitel/burgwald-daten.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Block 1 · Daten und Vegetation</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Abschnitt umschalten">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/entwuerfe/block1_sitzung01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 · Projekt und Datenprüfung</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/ws/ws-02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 · Sentinel und NDVI</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/ws/ws-02-zusatz.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Zusatz · Datenabdeckung</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/ws/ws-03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 · Vegetationssignale</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../pages/kapitel/burgwald-regionen.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Block 2 · Muster und Regionen</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Abschnitt umschalten">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/ws/ws-04-nachtrag.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Kennwerte und Signaturen</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/ws/mustersuche-skalen.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mustersuche und Skaligkeit</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/ws/sentinel-muster.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Kontinuierliche Muster</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/ws/ws-04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 · Landschaftsregionen</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/ws/ws-05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5 · NDVI regionalisieren</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/ws/ws-06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6 · Abgrenzungen prüfen</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../pages/kapitel/lai-vorhersage.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Block 3 · LAI und Gültigkeit</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Abschnitt umschalten">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/ws/ws-07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7 · LAI schätzen</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/ws/ws-08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8 · Räumlich validieren</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/ws/ws-09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9 · Anwendungsbereich</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../pages/kapitel/veraenderung-transfer.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Block 4 · Veränderung und Transfer</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Abschnitt umschalten">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/ws/ws-10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10 · Veränderung prüfen</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/ws/ws-11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11 · R und OTB</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../pages/ws/ws-12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">12 · Eigenständig übertragen</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
     <div class="quarto-alternate-formats"><h2>Andere Formate</h2><ul><li><a href="ws-04-nachtrag.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li><li><a href="ws-04-nachtrag.docx"><i class="bi bi-file-word"></i>MS Word</a></li></ul></div></div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
-
-
-<header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<h1 class="title">Kategoriale und kontinuierliche Muster</h1>
-<p class="subtitle lead">Burgwald-Kontext · Methoden nach Jakub Nowosad</p>
-</div>
-
-
-
-<div class="quarto-title-meta">
+<main class="content quarto-banner-title-block" id="quarto-document-content">
 
 
 
 
-  </div>
 
 
-
-</header>
-
-
-<p><a href="../../pages/kapitel/burgwald-regionen.html#landscape-metrics">Zum Kapitelabschnitt „Kategoriale und kontinuierliche Muster“</a>.</p>
+<p><a href="../../pages/kapitel/burgwald-regionen.html">Zur Übersicht von Block 2</a>.</p>
 <section id="landscape-metrics" class="level2">
-<h2 class="anchored" data-anchor-id="landscape-metrics">Kategoriale und kontinuierliche Muster</h2>
+<h2 class="anchored" data-anchor-id="landscape-metrics">Kennwerte und Signaturen</h2>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Muster vergleichen</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Datenakquise und Aufbereitung</a></li></ul>
 <div class="tab-content">
@@ -469,8 +638,8 @@ Abbildung&nbsp;3: Jeder Punkt bezeichnet eine der 100 Szenen. Links stehen SHDI 
 <p><strong>Szene 25 und Szene 65 zeigen den Nutzen des Vergleichs.</strong> Beide bestehen in CORINE vollständig aus Waldklassen. Ihre SHDI-Werte liegen mit 0,57 und 0,49 relativ nahe beieinander. AI unterscheidet sich dagegen deutlich mit 96,98 und 86,88 %. Auch U unterscheidet sich mit 0,47 und 0,20. In <a href="#fig-muster-szenen" class="quarto-xref">Abbildung&nbsp;2</a> liegen die Waldtypen in Szene 25 stärker gebündelt. Szene 65 enthält häufiger wechselnde Nachbarschaften. Waldanteil, Vielfalt der Waldtypen und deren räumliche Anordnung sind damit drei unterschiedliche Beschreibungen desselben Ausschnitts.</p>
 <p>Die Lage im XY-Plot fasst die Szene durch zwei Zahlen zusammen. Nahe Punkte können unterschiedliche Klassen enthalten. Die Szenenbilder und die Tabelle <code>szenen_klassenanteile.csv</code> geben den Zahlen ihre räumliche und thematische Bedeutung.</p>
 </section>
-<section id="von-den-rasterzellen-zur-nachbarschaftstabelle" class="level4">
-<h4 class="anchored" data-anchor-id="von-den-rasterzellen-zur-nachbarschaftstabelle">Von den Rasterzellen zur Nachbarschaftstabelle</h4>
+<section id="corine-signaturen" class="level4">
+<h4 class="anchored" data-anchor-id="corine-signaturen">Von den Rasterzellen zur Nachbarschaftstabelle</h4>
 <p>Für die weitere Mustersuche beschreiben wir jede Szene durch die Häufigkeiten ihrer Klassenpaare. Das ist der Übergang zu Nowosads <strong>räumlichen Signaturen</strong>. Ausgangspunkt ist eine Kontingenztabelle der räumlichen Nachbarschaften, die Kookkurrenzmatrix <code>C</code>. Ihre Zeilen und Spalten enthalten dieselben CORINE-Klassen. Der Eintrag <code>C[311, 312]</code> zählt, wie oft eine Laubwaldzelle direkt an Nadelwald grenzt. <a href="https://jakubnowosad.com/eon2024/#spatial-signatures">Nowosads Herleitung</a>, <a href="https://jakubnowosad.com/comat/reference/get_coma.html">comat</a></p>
 <p>Wir verwenden die vier direkten Nachbarn oben, unten, links und rechts. Jedes 10 × 10 Zellen große Fenster enthält <strong>90 horizontale und 90 vertikale Zellpaare</strong>. Nachbarschaften über den Fensterrand werden ausgelassen. <code>get_coma()</code> zählt jedes Paar in beiden Leserichtungen. Deshalb ist die Matrix symmetrisch und ihre Einträge summieren sich auf 360. Ein Laubwald–Nadelwald-Paar erscheint einmal bei 311/312 und einmal bei 312/311. Ein Paar aus zwei Nadelwaldzellen erhöht den Diagonaleintrag 312/312 um zwei.</p>
 <p>Für Szene 25 ergibt sich folgender Ausschnitt aus der Tabelle. Die vier weiteren Klassen besitzen in dieser Szene ausschließlich Nulleinträge.</p>
@@ -618,349 +787,15 @@ Abbildung&nbsp;5: Die vollständigen Signaturen der sechs zufällig gezogenen Sz
 <p>Die Signatur fasst die Nachbarschaften des gesamten Fensters zusammen. Sie hält beispielsweise die elf Laubwald–Nadelwald-Kontakte der Szene 25 fest, speichert aber weder deren Lage noch die Zugehörigkeit zu einzelnen Waldflächen. Eine Drehung des Fensters um 90° lässt die hier verwendeten Paarhäufigkeiten unverändert. Flächenformen beeinflussen die Häufigkeiten, lassen sich daraus aber nicht eindeutig rekonstruieren. Unterschiedliche Karten können dieselbe Signatur besitzen. Wir suchen damit Szenen mit ähnlichen Klassen und Nachbarschaften. Ob ein Waldkorridor zusammenhängend verläuft, muss zusätzlich an der Karte untersucht werden. Bei CORINE gilt die Beschreibung für das generalisierte 100-m-Raster.</p>
 <p><strong>Nachvollziehen am Datensatz.</strong> Rufen Sie in <code>corine_signaturen.csv</code> das Paar 311/312 für Szene 25 und 65 auf und berechnen Sie die beiden Anteile aus den Häufigkeiten. Vergleichen Sie die betroffenen Nachbarschaften in den Rasterausschnitten. Wählen Sie anschließend anhand von <code>corine_signatur_kontrolle.csv</code> eine Szene mit H = 0 und bestimmen Sie das einzige besetzte Klassenpaar. Damit ist die Grundlage für den anschließenden Distanzvergleich gelegt.</p>
 </section>
-<section id="corine-signaturen-mit-jensenshannon-vergleichen" class="level4">
-<h4 class="anchored" data-anchor-id="corine-signaturen-mit-jensenshannon-vergleichen">CORINE-Signaturen mit Jensen–Shannon vergleichen</h4>
-<p>Jetzt vergleichen wir die vollständigen 28 Komponenten. Die erste zufällig gezogene Szene, ID 18, bleibt die Referenz. Jede der übrigen 99 Szenen erhält einen Abstand zu dieser Referenz. Das entspricht Nowosads Mustersuche mit normierten Kookkurrenzvektoren. <a href="https://jakubnowosad.com/motif/reference/lsp_to_dist.html">Mustersuche mit motif</a></p>
-<p>Für zwei Signaturen <span class="math inline">\(p\)</span> und <span class="math inline">\(q\)</span> bildet <span class="math inline">\(m=(p+q)/2\)</span> ihre gemeinsame Mitte. Die <strong>Jensen–Shannon-Divergenz</strong> misst, wie stark beide Vektoren von dieser Mitte abweichen.</p>
-<p><span class="math display">\[
-D_{\mathrm{JS}}(p,q)=\frac{1}{2}\sum_{i:p_i&gt;0}p_i\log_2\frac{p_i}{m_i}
-+\frac{1}{2}\sum_{i:q_i&gt;0}q_i\log_2\frac{q_i}{m_i}.
-\]</span></p>
-<p>Für die <strong>Jensen–Shannon-Distanz</strong> ziehen wir die Quadratwurzel.</p>
-<p><span class="math display">\[
-d_{\mathrm{JS}}(p,q)=\sqrt{D_{\mathrm{JS}}(p,q)}.
-\]</span></p>
-<p>Nowosads <code>motif</code> verwendet dafür <code>philentropy</code>. Dessen Verfahren <code>jensen-shannon</code> liefert die Divergenz. Hier werden beide Größen ausdrücklich unterschieden und als <code>js_divergenz</code> und <code>js_distanz</code> gespeichert. Ihre Rangfolgen sind gleich, ihre Zahlenwerte unterscheiden sich. <a href="https://drostlab.github.io/philentropy/reference/JSD.html">Definition und Unterscheidung</a></p>
-<p>Mit gleichen Gewichten und Logarithmen zur Basis 2 liegen beide Größen zwischen 0 und 1. Null bedeutet identische Signaturen. Eins wird erreicht, wenn die beiden Signaturen kein besetztes Klassenpaar gemeinsam haben. Fehlende Klassenpaare dürfen den Anteil null behalten. Die Berechnung verwendet die positiven Anteile in den Summen und benötigt keine künstlich hinzugefügten Häufigkeiten.</p>
-<p><a href="../../scripts/block2_03_corine_mustersuche.R">Suchskript</a> liest die Signaturen aus Signaturskript. Die kurze Funktion in <a href="../../scripts/block2_hilfsfunktionen.R">block2_hilfsfunktionen.R</a> setzt die Formel unmittelbar um. Nach dem Startskript kann eine einzelne Distanz so nachgerechnet werden.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> signaturmatrix[<span class="st">"18"</span>, ]</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>q <span class="ot">&lt;-</span> signaturmatrix[<span class="st">"25"</span>, ]</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">js_distanz</span>(p, q)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p><code>corine_js_suche.csv</code> enthält die geordnete Suche mit Referenz-ID, Divergenz und Distanz. Die Referenz selbst hat Rang 0. Für die übrigen Szenen werden bei numerisch gleichen Distanzen die IDs aufsteigend geordnet. <code>corine_js_matrix.csv</code> enthält zusätzlich die Abstände aller 100 Szenen zueinander. In <code>corine_js_beitraege.csv</code> lässt sich für jedes Klassenpaar nachlesen, welchen Beitrag es zur Divergenz gegenüber Szene 18 leistet. Diese Beiträge summieren sich zur Divergenz. Ihre Quadratwurzel ergibt die Distanz.</p>
-<p>Ein großer Abstand beschreibt unterschiedliche Landbedeckungsmuster innerhalb der gewählten Fenster. Die CORINE-Karte stammt aus einem einzigen Bezugsjahr. Aus dem Abstand folgt weder ein zeitlicher Veränderungsnachweis noch eine Aussage über Trockenstress.</p>
-</section>
-<section id="suchergebnisse-an-karte-und-klassenpaaren-erklären" class="level4">
-<h4 class="anchored" data-anchor-id="suchergebnisse-an-karte-und-klassenpaaren-erklären">Suchergebnisse an Karte und Klassenpaaren erklären</h4>
-<div id="fig-muster-js-suche" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-muster-js-suche-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="../../assets/muster_10km/corine_js_suche.png" class="img-fluid figure-img" data-fig-pos="H">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-muster-js-suche-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Abbildung&nbsp;6: Links die Jensen–Shannon-Distanz aller 100 Szenen zur Referenz 18. Die Karte behält das 1-km-Szenengitter. Rechts die Rangfolge der 99 weiteren Szenen. Szene 8 ist der nächste Treffer; Szene 14 steht beispielhaft für einen maximalen Abstand.
-</figcaption>
-</figure>
-</div>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 30%">
-<col style="width: 40%">
-<col style="width: 30%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Szene</th>
-<th style="text-align: right;">JS-Distanz zu 18</th>
-<th>Befund</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>18</td>
-<td style="text-align: right;">0</td>
-<td>Referenz, vollständig aus Waldklassen.</td>
-</tr>
-<tr class="even">
-<td>8</td>
-<td style="text-align: right;">0,052</td>
-<td>Nächster Treffer, ebenfalls vollständig Wald.</td>
-</tr>
-<tr class="odd">
-<td>65</td>
-<td style="text-align: right;">0,726</td>
-<td>Vollständig Wald, überwiegend andere Waldtypen als in der Referenz.</td>
-</tr>
-<tr class="even">
-<td>25</td>
-<td style="text-align: right;">0,740</td>
-<td>Vollständig Wald, hoher Anteil von Nadelwald–Nadelwald-Paaren.</td>
-</tr>
-<tr class="odd">
-<td>14</td>
-<td style="text-align: right;">1</td>
-<td>Siedlung, Ackerland, Grünland und Mischwald, ohne ein besetztes Klassenpaar mit der Referenz zu teilen.</td>
-</tr>
-</tbody>
-</table>
-<p>Die drei Ausschnitte in <a href="#fig-muster-js-beispiele" class="quarto-xref">Abbildung&nbsp;7</a> werden aus dem Suchergebnis bestimmt. Neben der Referenz erscheinen der nächste Treffer und eine Szene mit maximalem Abstand. Bei mehreren maximalen Abständen wird die kleinste ID gezeigt. Diese Auswahl dient der Ergebnisinterpretation. Die sechs zu Beginn zufällig gezogenen Beispiele bleiben davon unberührt.</p>
-<div id="fig-muster-js-beispiele" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-muster-js-beispiele-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="../../assets/muster_10km/corine_js_beispiele.png" class="img-fluid figure-img" data-fig-pos="H">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-muster-js-beispiele-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Abbildung&nbsp;7: Referenz 18, nächster Treffer 8 und Szene 14 mit maximalem Abstand. Alle Ausschnitte umfassen 1 km². Farben und CORINE-Codes behalten ihre Bedeutung. Die Flächenanteile und Nachbarschaften lassen sich damit unmittelbar zur berechneten Distanz in Beziehung setzen.
-</figcaption>
-</figure>
-</div>
-<p>In Szene 18 entfallen 90 % der Paare auf Laubwald–Laubwald, in Szene 8 sind es 93,33 %. Die Anteile von Nadelwald–Nadelwald betragen 4,44 und 2,78 %, die gemischten Laubwald–Nadelwald-Paare 5,56 und 3,89 %. Alle drei besetzten Komponenten liegen nahe beieinander. Daraus entsteht die geringe Distanz von 0,052.</p>
-<p>Szene 14 enthält Siedlung, Ackerland, Grünland und Mischwald. Das Paar Laubwald–Laubwald fehlt dort vollständig. Allein diese Komponente trägt 0,45 zur Divergenz von insgesamt 1 bei. Grünland–Grünland trägt weitere 0,164 bei. Die Datei <code>corine_js_beitraege.csv</code> macht diese Beiträge nachlesbar. Trotz vorhandenen Mischwalds teilt Szene 14 kein besetztes Klassenpaar mit der Referenz. Die Codes gehen als getrennte Kategorien ein. Eine ökologische Nähe verschiedener Waldtypen erhält dabei keine Sondergewichtung.</p>
-<p><strong>Die Suche berücksichtigt die Klassenidentität.</strong> Ein Nadelwaldmosaik kann deshalb trotz hoher räumlicher Bündelung weit von einer Laubwaldreferenz entfernt liegen. Für die fachliche Frage müssen wir zusätzlich prüfen, wie viel der Rangfolge bereits durch die Klassenanteile erklärt wird. Der anschließende Vergleich stellt dafür Zusammensetzung und Nachbarschaften gegenüber.</p>
-</section>
-<section id="was-tragen-die-nachbarschaften-zusätzlich-bei" class="level4">
-<h4 class="anchored" data-anchor-id="was-tragen-die-nachbarschaften-zusätzlich-bei">Was tragen die Nachbarschaften zusätzlich bei?</h4>
-<p>Wir rechnen dieselbe Suche zur Referenz 18 mit zwei Beschreibungen. Die <strong>Zusammensetzungssignatur</strong> enthält sieben Klassenanteile, berechnet aus den jeweils 100 Zellen. Die <strong>Nachbarschaftssignatur</strong> enthält die 28 Anteile der Klassenpaare. Beide werden mit derselben Jensen–Shannon-Formel verglichen. Nowosads <code>motif</code> führt diese Signaturtypen als <code>composition</code> und <code>cove</code>. <a href="https://jakubnowosad.com/motif/reference/lsp_signature.html">Signaturtypen</a></p>
-<p><a href="../../scripts/block2_04_klassen_und_nachbarschaften.R">Vergleichsskript</a> berechnet die Zusammensetzung aus <code>szenen_klassenanteile.csv</code> und stellt die beiden Suchen gegenüber. Die Werte 0 bis 1 beziehen sich auf unterschiedliche Verteilungen. Ihre Differenz ist deshalb kein isoliertes Maß für die räumliche Konfiguration. Aussagekräftiger sind die Rangfolge und ein Vergleich bei gleichen Klassenanteilen.</p>
-<div id="fig-muster-komposition" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-muster-komposition-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="../../assets/muster_10km/corine_komposition_xy.png" class="img-fluid figure-img" data-fig-pos="H">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-muster-komposition-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Abbildung&nbsp;8: Links die beiden Abstände zur Referenz 18, rechts die zugehörigen Rangfolgen. Die Diagonale rechts markiert gleiche Ränge. Die Nachbarschaftssignatur enthält Klassenidentität und räumliche Kontakte gemeinsam.
-</figcaption>
-</figure>
-</div>
-<p>Die Rangkorrelation nach Spearman beträgt <strong>0,9993</strong>. Beide Verfahren finden dieselben fünf nächsten Szenen, lediglich in etwas anderer Reihenfolge. In diesem Ausschnitt und für diese Referenz wird die Suche somit fast vollständig von der Zusammensetzung bestimmt. Daraus folgt keine allgemeine Gleichwertigkeit der beiden Beschreibungen. CORINE ist stark generalisiert, und Szene 18 wird von Laubwald dominiert.</p>
-<p>Für einen gezielten Gegenvergleich sucht das Skript unter allen 4.950 Szenenpaaren nach <strong>identischen Klassenanteilen</strong> und wählt darunter das Paar mit der größten verbleibenden Nachbarschaftsdistanz. Das sind Szene 46 und 48. Die Auswahl erfolgt nach dem erklärten Kriterium und ergänzt die sechs zufälligen Beispiele.</p>
-<div id="fig-muster-gleiche-anteile" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-muster-gleiche-anteile-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="../../assets/muster_10km/corine_gleiche_anteile.png" class="img-fluid figure-img" data-fig-pos="H">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-muster-gleiche-anteile-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Abbildung&nbsp;9: Szene 46 und 48 enthalten jeweils sieben Laubwald- und 93 Nadelwaldzellen. Rechts die Häufigkeiten ihrer drei besetzten Klassenpaare. Die Klassenanteile stimmen überein, die Nachbarschaften unterscheiden sich geringfügig. Die hellgrünen Zellen sind Laubwald, die dunkelgrünen Nadelwald.
-</figcaption>
-</figure>
-</div>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Merkmal</th>
-<th style="text-align: right;">Szene 46</th>
-<th style="text-align: right;">Szene 48</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Anteil Laubwald / Nadelwald</td>
-<td style="text-align: right;">7 % / 93 %</td>
-<td style="text-align: right;">7 % / 93 %</td>
-</tr>
-<tr class="even">
-<td>Laubwald–Laubwald-Paare</td>
-<td style="text-align: right;">6</td>
-<td style="text-align: right;">7</td>
-</tr>
-<tr class="odd">
-<td>Laubwald–Nadelwald-Paare</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">8</td>
-</tr>
-<tr class="even">
-<td>Nadelwald–Nadelwald-Paare</td>
-<td style="text-align: right;">164</td>
-<td style="text-align: right;">165</td>
-</tr>
-</tbody>
-</table>
-<p>Die JS-Distanz der Klassenanteile beträgt hier <strong>0</strong>, die der Nachbarschaften <strong>0,0246</strong>. Auch SHDI und H stimmen überein. U unterscheidet sich mit 0,273 und 0,369. Die Nachbarschaftssignatur erfasst also einen zusätzlichen, hier kleinen Unterschied in der Anordnung. Sie macht daraus keinen großen Landschaftskontrast. Die sieben Laubwaldzellen beschreiben den Anteil innerhalb des Fensters. An seinen Grenzen abgeschnittene Flächen können außerhalb weiterlaufen.</p>
-<p><strong>Auswertung.</strong> Vergleichen Sie in <code>corine_komposition_vergleich.csv</code> die beiden Ränge für Szene 25 und 65. Prüfen Sie anschließend am Paar 46/48, welche unterschiedlichen Kontakte trotz gleicher Klassenanteile bestehen. Begründen Sie aus diesen beiden Befunden, ob für die gewählte Referenz bereits die Zusammensetzung genügt oder ob die Nachbarschaftssignatur die Suche wesentlich verändert.</p>
-</section>
-<section id="skaligkeit-durch-die-größe-des-auswertungsfensters-untersuchen" class="level4">
-<h4 class="anchored" data-anchor-id="skaligkeit-durch-die-größe-des-auswertungsfensters-untersuchen">Skaligkeit durch die Größe des Auswertungsfensters untersuchen</h4>
-<p>Bislang stand jede Szene für 1 km². Nun vergrößern wir das Fenster um denselben Mittelpunkt. <strong>Zellgröße, Klassen und Vierer-Nachbarschaft bleiben gleich.</strong> Variiert wird die Fläche, deren Nachbarschaften zur Signatur zusammengefasst werden. Das entspricht Nowosads Unterscheidung zwischen Rasterauflösung und räumlichem Umfang der lokalen Landschaft. <a href="https://jakubnowosad.com/eon2024/">Skalenfragen in den EON-Materialien</a></p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Fenster</th>
-<th style="text-align: right;">Fläche</th>
-<th style="text-align: right;">CORINE-Zellen</th>
-<th style="text-align: right;">Ungeordnete Nachbarschaftspaare</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>1 × 1 km</td>
-<td style="text-align: right;">1 km²</td>
-<td style="text-align: right;">10 × 10 = 100</td>
-<td style="text-align: right;">180</td>
-</tr>
-<tr class="even">
-<td>2 × 2 km</td>
-<td style="text-align: right;">4 km²</td>
-<td style="text-align: right;">20 × 20 = 400</td>
-<td style="text-align: right;">760</td>
-</tr>
-<tr class="odd">
-<td>5 × 5 km</td>
-<td style="text-align: right;">25 km²</td>
-<td style="text-align: right;">50 × 50 = 2 500</td>
-<td style="text-align: right;">4 900</td>
-</tr>
-</tbody>
-</table>
-<p>Für ein vollständig belegtes Quadrat mit <span class="math inline">\(n\)</span> Zellen je Seite werden <span class="math inline">\(2n(n-1)\)</span> Paare gezählt. Jede Signatur wird durch ihre eigene Paarzahl normiert. Dadurch sind die Vektoren vergleichbar, obwohl die Zahl der Zellen steigt. Die Normierung verhindert jedoch nicht, dass zusätzliche Klassen und Kontakte den Inhalt verändern.</p>
-<p><strong>Die Vergleichsgrundlage bleibt räumlich konstant.</strong> Das 5-km-Fenster muss vollständig im 10 × 10 km großen Untersuchungsraum liegen. Deshalb kommen nur 36 Mittelpunkte infrage. Dieselben 36 werden auch bei den kleineren Fenstern verwendet. Ihre IDs bezeichnen weiterhin die Mittelpunkte des ursprünglichen 1-km-Gitters. Randfenster werden weder abgeschnitten noch durch fehlende Daten ergänzt.</p>
-<p>Szene 18 liegt für das größte Fenster zu nah am Nordrand. Für diese Teiluntersuchung dient deshalb <strong>Szene 25</strong> als Referenz. Sie ist die erste der sechs zufällig gezogenen Szenen, die für alle Fenstergrößen geeignet ist. Ihr Mittelpunkt bleibt fest. Auch ihre Referenzsignatur wird für jede Fenstergröße neu berechnet. Die Rangfolgen beziehen sich auf dieselben 35 weiteren Mittelpunkte.</p>
-<p><a href="../../scripts/block2_05_skalen_vergleichen.R">Skalenskript</a> zählt die Nachbarschaften für jeden Ausschnitt unmittelbar aus dem 100-m-Raster neu. Ein bloßer Mittelwert kleinerer Signaturen würde Kontakte an deren bisherigen Grenzen auslassen. Das Skript speichert außerdem die Grenzen der tatsächlich verwendeten Fenster und die Klassenanteile.</p>
-<div id="fig-muster-skalen-karten" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-muster-skalen-karten-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="../../assets/muster_10km/corine_skalen_karten.png" class="img-fluid figure-img" data-fig-pos="H">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-muster-skalen-karten-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Abbildung&nbsp;10: Suchkarten für drei Fenstergrößen, jeweils relativ zum entsprechenden Fenster um Referenz 25. Farbskala und 36 Vergleichsmittelpunkte bleiben gleich. Die farbigen 1-km-Zellen markieren die Mittelpunkte; ihre Farbe beschreibt bei größeren Fenstern auch deren Umgebung. Grau markiert die hier ausgeschlossenen Randpositionen. Der schwarze Rahmen zeigt das tatsächliche Referenzfenster.
-</figcaption>
-</figure>
-</div>
-</section>
-<section id="wie-ändern-sich-abstand-und-rangfolge" class="level4">
-<h4 class="anchored" data-anchor-id="wie-ändern-sich-abstand-und-rangfolge">Wie ändern sich Abstand und Rangfolge?</h4>
-<p>Die größte Rangverschiebung zwischen 1 und 5 km zeigt <strong>Szene 24</strong>. Das Skript wählt sie nach dem Betrag dieser Verschiebung unter allen 35 Vergleichszentren aus.</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Vergleich zu Referenz 25</th>
-<th style="text-align: right;">1 × 1 km</th>
-<th style="text-align: right;">2 × 2 km</th>
-<th style="text-align: right;">5 × 5 km</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Szene 24, JS-Distanz</td>
-<td style="text-align: right;">0,658</td>
-<td style="text-align: right;">0,302</td>
-<td style="text-align: right;">0,085</td>
-</tr>
-<tr class="even">
-<td>Szene 24, Rang</td>
-<td style="text-align: right;">33</td>
-<td style="text-align: right;">8</td>
-<td style="text-align: right;">1</td>
-</tr>
-<tr class="odd">
-<td>Szene 65, JS-Distanz</td>
-<td style="text-align: right;">0,186</td>
-<td style="text-align: right;">0,343</td>
-<td style="text-align: right;">0,231</td>
-</tr>
-<tr class="even">
-<td>Szene 65, Rang</td>
-<td style="text-align: right;">6</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">14</td>
-</tr>
-<tr class="odd">
-<td>Szene 74, JS-Distanz</td>
-<td style="text-align: right;">0,602</td>
-<td style="text-align: right;">0,617</td>
-<td style="text-align: right;">0,335</td>
-</tr>
-<tr class="even">
-<td>Szene 74, Rang</td>
-<td style="text-align: right;">31</td>
-<td style="text-align: right;">33</td>
-<td style="text-align: right;">31</td>
-</tr>
-</tbody>
-</table>
-<div id="fig-muster-skalen-rang" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-muster-skalen-rang-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="../../assets/muster_10km/corine_skalen_rang.png" class="img-fluid figure-img" data-fig-pos="H">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-muster-skalen-rang-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Abbildung&nbsp;11: Abstände und Ränge derselben 35 Vergleichszentren bei drei Fenstergrößen. Szene 24 mit der größten Rangverschiebung ist violett hervorgehoben. Die zuvor zufällig gezogenen Szenen 65 und 74 bleiben als weitere Belege markiert. Verbindungslinien erleichtern das Lesen zwischen den drei berechneten Größen.
-</figcaption>
-</figure>
-</div>
-<p>Bei 1 km enthält Szene 24 viel Laubwald und Offenland, während die Referenz 25 von Nadelwald geprägt ist. In größeren Fenstern werden die benachbarten Waldtypen, Offenflächen und die Siedlung gemeinsam erfasst. Auch die Referenz verändert sich. Ihr Waldanteil sinkt von 100 % auf 92 % und schließlich 86,16 %.</p>
-<div id="fig-muster-skalen-ausschnitte" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-pos="H">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-muster-skalen-ausschnitte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="../../assets/muster_10km/corine_skalen_ausschnitte.png" class="img-fluid figure-img" data-fig-pos="H">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-muster-skalen-ausschnitte-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Abbildung&nbsp;12: Referenz 25 und Vergleich 24 bei zunehmender Fenstergröße. Der jeweilige Mittelpunkt bleibt gleich. Jedes Bild füllt dieselbe Darstellungsfläche, umfasst aber einen anderen räumlichen Ausschnitt. Die zugrunde liegenden Zellen bleiben 100 m groß. Farben und Codes gelten durchgängig.
-</figcaption>
-</figure>
-</div>
-</section>
-<section id="überlappung-gehört-zur-interpretation" class="level4">
-<h4 class="anchored" data-anchor-id="überlappung-gehört-zur-interpretation">Überlappung gehört zur Interpretation</h4>
-<p>Szene 24 und Referenz 25 liegen nur 1 km auseinander. Ihre 1-km-Fenster besitzen keine gemeinsame Fläche. Bei 2 km überlappen sie zu <strong>50 %</strong>, bei 5 km zu <strong>80 %</strong>. Der große gemeinsame Datenanteil trägt zur geringen Distanz bei. Das Ergebnis belegt daher vor allem, dass sich bei dieser Fenstergröße zunehmend dieselbe Umgebung in beiden Signaturen wiederfindet. Die 36 Fenster bilden bei größeren Flächen überlappende Auswertungen und dürfen für statistische Aussagen nicht als unabhängige Stichproben behandelt werden.</p>
-<p><code>ueberlappung_referenz</code> in <code>corine_skalen_suche.csv</code> macht diesen Anteil für jede Szene und Fenstergröße sichtbar. Szene 74 überschneidet sich bei keiner der drei Größen mit der Referenz. Dennoch sinkt ihre Distanz zwischen 1 und 5 km von 0,602 auf 0,335, weil die erweiterten Ausschnitte andere Klassenanteile und Nachbarschaften zusammenfassen. Ihre niedrige Position in der Rangfolge bleibt dabei nahezu erhalten. Szene 65 zeigt zugleich, dass der Abstand mit größerem Fenster nicht stetig sinken muss.</p>
-<p><strong>Auswertung.</strong> Vergleichen Sie Szene 24 und 74 anhand von Distanz, Rang und Überlappungsanteil. Erläutern Sie, welchen räumlichen Zusammenhang das 1-km-Fenster beschreibt und welche zusätzliche Umgebung bei 5 km eingeht. Begründen Sie anschließend eine Fenstergröße für die Suche nach Wald-Offenland-Mosaiken. Die Entscheidung legt fest, was in dieser Untersuchung als lokales Landschaftsmuster gelten soll.</p>
-</section>
-<section id="kontinuierliche-daten-als-wertevektoren" class="level4">
-<h4 class="anchored" data-anchor-id="kontinuierliche-daten-als-wertevektoren">Kontinuierliche Daten als Wertevektoren</h4>
-<p>Bei Sentinel arbeiten wir mit kontinuierlichen NDVI-Werten. Nowosad zeigt mit <code>spquery</code>, wie sich Raster durch Merkmalsvektoren und deren Distanzen vergleichen lassen. Im ursprünglichen Beispiel besteht der Vektor aus Klimawerten. Hier verwenden wir fünf NDVI-Beobachtungen derselben Szene. <a href="https://jakubnowosad.com/spquery/reference/spq_search.html">Euklidische Suche mit spquery</a></p>
-<p>Die Vektorkomponenten sind die NDVI-Mittel vom <strong>29.06.2018, 29.06.2019, 07.08.2020, 13.06.2021 und 12.08.2022</strong>. Für jede Szene werden nur Pixel verwendet, die an allen fünf Tagen nach der gemeinsamen Qualitätsmaske gültig sind. Ihre Zahl steht in <code>szenen_kennwerte.csv</code>. Im vorliegenden Datensatz bleiben je Szene mindestens 99,48 % der Pixel erhalten. Alle 100 Szenen erfüllen die im Skript festgelegte Mindestabdeckung von 90 %.</p>
-<div id="fig-muster-profile" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-muster-profile-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="../../assets/muster_10km/sentinel_profile.png" class="img-fluid figure-img">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-muster-profile-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Abbildung&nbsp;13: Die fünf NDVI-Komponenten der sechs Beispielszenen auf einer gemeinsamen Zeitachse. Verbindungslinien erleichtern das Lesen. Zwischen den ausgewählten Aufnahmen liegen weitere, hier unberücksichtigte Beobachtungen.
-</figcaption>
-</figure>
-</div>
-<p>Szene 18 besitzt an allen fünf Terminen ein hohes mittleres Vegetationssignal zwischen 0,89 und 0,90. Szene 100 enthält in CORINE nur 26 % Wald und zeigt deutlich größere Unterschiede zwischen den ausgewählten Tagen. Ihr Mittel reicht von 0,53 bis 0,83. Die Juni- und Augustaufnahmen erfassen unterschiedliche Sommerphasen. Landbedeckung, Nutzung und Aufnahmezeit wirken gemeinsam auf das Szenenmittel.</p>
-</section>
-<section id="zwei-ansichten-auf-dieselben-kontinuierlichen-daten" class="level4">
-<h4 class="anchored" data-anchor-id="zwei-ansichten-auf-dieselben-kontinuierlichen-daten">Zwei Ansichten auf dieselben kontinuierlichen Daten</h4>
-<p>Links in <a href="#fig-muster-kontinuierlich" class="quarto-xref">Abbildung&nbsp;14</a> werden die beiden ersten Komponenten direkt gegeneinander aufgetragen. Ein Punkt auf der Diagonalen hat denselben mittleren NDVI am 29. Juni 2018 und 2019. Szene 18 liegt fast auf dieser Linie. Szene 100 liegt darüber, mit einem Mittel von 0,68 im Jahr 2018 und 0,73 im Jahr 2019.</p>
-<p>Rechts projiziert eine Hauptkomponentenanalyse die fünf Werte auf zwei Achsen. Nowosad verwendet PCA in seinen Materialien zur Verdichtung mehrdimensionaler Daten. Hier wird sie auf die Szenenvektoren übertragen. Die fünf Komponenten besitzen dieselbe Einheit. Das Skript zentriert die Spalten und führt die PCA ohne zusätzliche Standardisierung durch. <a href="https://jakubnowosad.com/eon2024/">PCA in den Kursmaterialien</a></p>
-<div id="fig-muster-kontinuierlich" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-muster-kontinuierlich-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="../../assets/muster_10km/sentinel_xy.png" class="img-fluid figure-img">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-muster-kontinuierlich-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Abbildung&nbsp;14: Links der direkte Vergleich zweier NDVI-Komponenten, rechts die PCA der fünf Szenenmittelwerte. Dieselben Szenen-IDs verbinden beide Darstellungen mit den Karten und den Profilen.
-</figcaption>
-</figure>
-</div>
-<p>PC1 erklärt hier 96,26 % der Variation zwischen den Szenen, PC2 weitere 2,11 %. Die Ladungen auf PC1 haben für alle fünf Termine dasselbe Vorzeichen. Die Hauptachse ordnet damit überwiegend nach dem allgemeinen NDVI-Niveau. PC2 hebt besonders die Aufnahme vom Juni 2021 gegenüber den beiden Augustaufnahmen hervor. Die Ladungen stehen in <code>pca_ladungen.csv</code>. Eine geringe Distanz im PCA-Plot muss anhand der ursprünglichen fünf Werte geprüft werden, weil die Projektion einen Teil der Variation ausblendet.</p>
-</section>
-<section id="ähnliche-kontinuierliche-szenen-suchen" class="level4">
-<h4 class="anchored" data-anchor-id="ähnliche-kontinuierliche-szenen-suchen">Ähnliche kontinuierliche Szenen suchen</h4>
-<p>Die erste zufällig gezogene Szene, ID 18, dient als Referenz. Entsprechend Nowosads euklidischer Suche wird ihr Fünfervektor mit allen Szenenvektoren verglichen. Das Skript setzt die Distanzberechnung unmittelbar in Basis-R um.</p>
-<p><span class="math display">\[
-d(a,b)=\sqrt{\sum_{t=1}^{5}(a_t-b_t)^2}.
-\]</span></p>
-<p>Die Suche gewichtet alle fünf Beobachtungen gleich. Nahe Werte zeigen ähnliche NDVI-Niveaus an diesen Terminen. Durch die Mittelung innerhalb einer Szene geht die Lage der hohen und niedrigen Pixel verloren. Die euklidische Distanz der Szenenmittel beschreibt daher eine andere Eigenschaft als die kategoriale Nachbarschaftsanalyse.</p>
-<div id="fig-muster-suche" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-muster-suche-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="../../assets/muster_10km/sentinel_suche.png" class="img-fluid figure-img">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-muster-suche-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Abbildung&nbsp;15: Euklidische Distanz der fünf NDVI-Mittelwerte zur Szene 18. Die Referenz besitzt Distanz null. Die Farbskala stellt die berechneten Distanzen dar. Die nummerierten Szenen entsprechen der Zufallsauswahl.
-</figcaption>
-</figure>
-</div>
-<p>Szene 8 ist mit einer Distanz von 0,016 die ähnlichste weitere Szene zur Referenz. Die Rangfolge aller Szenen steht in <code>aehnlichkeit.csv</code>. Für einen eigenen Vergleich kann im Skript eine andere <code>referenz_id</code> gesetzt werden. Anhand der fünf Komponenten lässt sich anschließend erklären, wodurch eine nahe oder entfernte Szene ihren Abstand erhält.</p>
-</section>
-<section id="vom-kennwert-zum-weiteren-mustervergleich" class="level4">
-<h4 class="anchored" data-anchor-id="vom-kennwert-zum-weiteren-mustervergleich">Vom Kennwert zum weiteren Mustervergleich</h4>
-<p>Bei CORINE vergleichen wir die normierten Nachbarschaftssignaturen mit Jensen–Shannon. Bei Sentinel vergleichen wir die fünf kontinuierlichen Szenenmittel mit der euklidischen Distanz. Beide Suchen verwenden dieselben 1-km²-Fenster und die Referenzszene 18. Sie beschreiben unterschiedliche Eigenschaften des Gebiets. Die Karten bleiben für die Interpretation erforderlich.</p>
-<p>Die <a href="../../assets/landscape_metrics_2024_original.zip">Originalübungen mit Lösungen</a> bleiben als Quellenmaterial der letzten Sitzung verfügbar. <a href="../../assets/landscape_metrics_2024_quelle.txt">Herkunft des Originalprojekts</a></p>
-</section>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
 <p>Der Hauptreiter verwendet die im Projekt enthaltenen Ausschnitte. Dieser Reiter dokumentiert, wie sie vorbereitet wurden und wie sich die Auswertung vollständig wiederholen lässt. Die Vorbereitung steht in <a href="../../tools/prepare_muster_10km.py">prepare_muster_10km.py</a>. Das Projekt-ZIP enthält dasselbe Skript unter <code>tools/</code>.</p>
 <section id="projekt-und-software" class="level4">
 <h4 class="anchored" data-anchor-id="projekt-und-software">1 · Projekt und Software</h4>
 <p>Die Auswertung benötigt R mit <code>terra</code>, <code>landscapemetrics</code>, <code>jsonlite</code> und Nowosads Paket <code>comat</code> für die Kookkurrenztabellen und -vektoren. Die Datenvorbereitung verwendet Python 3 mit den GDAL-Python-Bindings. Beide Schritte beziehen relative Pfade auf den Projektordner.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">"terra"</span>, <span class="st">"landscapemetrics"</span>, <span class="st">"jsonlite"</span>, <span class="st">"comat"</span>))</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">"terra"</span>, <span class="st">"landscapemetrics"</span>, <span class="st">"jsonlite"</span>, <span class="st">"comat"</span>))</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Für die erneute Datenvorbereitung prüfen Sie in der verwendeten Python-Umgebung, ob GDAL verfügbar ist.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-c</span> <span class="st">"from osgeo import gdal; print(gdal.VersionInfo())"</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-c</span> <span class="st">"from osgeo import gdal; print(gdal.VersionInfo())"</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Python mit GDAL steht beispielsweise in einer eingerichteten GIS-Umgebung zur Verfügung. Der Name des Python-Aufrufs kann dort <code>python</code> statt <code>python3</code> lauten. Für die Auswertung aus den bereitgestellten Daten genügt die R-Umgebung.</p>
 </section>
 <section id="corine-ausgangsraster-und-ausschnitt" class="level4">
@@ -1033,14 +868,14 @@ Abbildung&nbsp;15: Euklidische Distanz der fünf NDVI-Mittelwerte zur Szene 18. 
 </tbody>
 </table>
 <p><code>stac_auswahl.json</code> enthält die vollständigen Item-Metadaten. Dazu gehören die Zeitpunkte, Prozessierungsangaben und HTTPS-Adressen der einzelnen Bänder. Die Auswahl ist dadurch auch dann nachvollziehbar, wenn eine spätere Katalogsuche andere Vorschläge liefert. Das Vorbereitungsskript liest diese festgehaltene Auswahl und schneidet die angegebenen COG-Dateien zu.</p>
-<p>Eine eigene Katalogsuche kann mit dem parallel dokumentierten <a href="../../pages/kapitel/burgwald-daten.html#sitzung-02">Earth-Search-Abruf aus Sitzung 2</a> durchgeführt werden. Für die Reproduktion dieser Lehreinheit gelten die oben aufgeführten Items. Die Kandidatenauswahl und die Reproduktion einer gespeicherten Auswahl sind zwei unterschiedliche Arbeitsschritte.</p>
+<p>Eine eigene Katalogsuche kann mit dem parallel dokumentierten <a href="../../pages/ws/ws-02.html">Earth-Search-Abruf aus Sitzung 2</a> durchgeführt werden. Für die Reproduktion dieser Lehreinheit gelten die oben aufgeführten Items. Die Kandidatenauswahl und die Reproduktion einer gespeicherten Auswahl sind zwei unterschiedliche Arbeitsschritte.</p>
 </section>
 <section id="vorbereitung-aufrufen" class="level4">
 <h4 class="anchored" data-anchor-id="vorbereitung-aufrufen">4 · Vorbereitung aufrufen</h4>
 <p>Öffnen Sie ein Terminal im entpackten Projektordner. Setzen Sie beim folgenden Aufruf den Pfad zu Ihrer vorhandenen CORINE-Originaldatei ein.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> tools/prepare_muster_10km.py <span class="dt">\</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--corine-raster</span> <span class="st">"/Pfad/zum/U2018_CLC2018_V2020_20u1.tif"</span> <span class="dt">\</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--auswahl</span> data/muster_10km/stac_auswahl.json</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> tools/prepare_muster_10km.py <span class="dt">\</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--corine-raster</span> <span class="st">"/Pfad/zum/U2018_CLC2018_V2020_20u1.tif"</span> <span class="dt">\</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--auswahl</span> data/muster_10km/stac_auswahl.json</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Der Ablauf umfasst folgende Verarbeitung.</p>
 <ol type="1">
 <li>CORINE wird unmittelbar aus dem Raster auf die festgelegten Grenzen zugeschnitten und nach UTM 32N übertragen.</li>
@@ -1087,11 +922,11 @@ Abbildung&nbsp;15: Euklidische Distanz der fünf NDVI-Mittelwerte zur Szene 18. 
 <section id="auswertung-erneut-ausführen" class="level4">
 <h4 class="anchored" data-anchor-id="auswertung-erneut-ausführen">6 · Auswertung erneut ausführen</h4>
 <p>Öffnen Sie <code>block2_landschaftsmuster.Rproj</code> in RStudio. Prüfen Sie mit <code>getwd()</code>, dass der Projektordner das Arbeitsverzeichnis ist. Führen Sie anschließend <code>01_start.R</code> oder die Analyseskripte in dieser Reihenfolge aus.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"scripts/block2_01_muster_und_ndvi.R"</span>)</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"scripts/block2_02_corine_signaturen.R"</span>)</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"scripts/block2_03_corine_mustersuche.R"</span>)</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"scripts/block2_04_klassen_und_nachbarschaften.R"</span>)</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"scripts/block2_05_skalen_vergleichen.R"</span>)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"scripts/block2_01_muster_und_ndvi.R"</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"scripts/block2_02_corine_signaturen.R"</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"scripts/block2_03_corine_mustersuche.R"</span>)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"scripts/block2_04_klassen_und_nachbarschaften.R"</span>)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"scripts/block2_05_skalen_vergleichen.R"</span>)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Das Skript umkodiert die CORINE-Klassen anhand der Legendentabelle, berechnet die fünf NDVI-Raster und bildet das gemeinsame Szenengitter. Für jede Szene werden SHDI, AI, H, U, Waldanteil, Datenabdeckung und die fünf NDVI-Mittel gespeichert. Die Zufallsauswahl mit <code>set.seed(42)</code> wird vor diesen Vergleichen gezogen.</p>
 <p>Die PCA wird aus den fünf Szenenmittelwerten gebildet. Alle Werte haben dieselbe Einheit. Das Skript zentriert die Spalten und verwendet <code>scale. = FALSE</code>. Für die euklidische Suche dient die erste zufällig gezogene Szene, ID 18, als Referenz. Das Skript speichert außerdem die verwendeten R- und Paketversionen in <code>sessionInfo.txt</code>.</p>
 <p>Signaturskript liest das lokale CORINE-Eingangsraster unabhängig von der Sentinel-Aufbereitung. Es zählt innerhalb derselben 100 Fenster die Vierer-Nachbarschaften mit <code>comat::get_coma()</code>. <code>classes = codes</code> legt die sieben Klassen für jedes Fenster fest. Daraus erzeugt <code>get_cove(ordered = FALSE, normalization = "pdf")</code> jeweils die 28 Komponenten der Signatur. Die CSV-Ausgaben enthalten auch alle Nulleinträge. Die ursprüngliche Tabelle und die normierten Vektoren bleiben dadurch getrennt nachlesbar.</p>
@@ -1212,11 +1047,17 @@ Abbildung&nbsp;15: Euklidische Distanz der fünf NDVI-Mittelwerte zur Szene 18. 
 </div>
 </div>
 </div>
+<p><a href="../../pages/ws/mustersuche-skalen.html">Mustersuche und Skaligkeit →</a></p>
 
 
 </section>
 
 </main> <!-- /main -->
+<footer class="footer-banner" aria-label="Kurs und Impressum">
+  <a href="https://gisma-courses.github.io/gc/">GISMA · 2026</a>
+  <span aria-hidden="true">·</span>
+  <a href="https://www.uni-marburg.de/de/impressum">Impressum der Universität Marburg</a>
+</footer>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -1241,7 +1082,7 @@ Abbildung&nbsp;15: Euklidische Distanz der fünf NDVI-Mittelwerte zur Szene 18. 
     anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
-        if (clz.startsWith('code-annotation-')) {
+        if (clz.startsWith('code-annotation-')) {                     
           return true;
         }
       }
@@ -1261,11 +1102,11 @@ Abbildung&nbsp;15: Euklidische Distanz der fünf NDVI-Mittelwerte zur Szene 18. 
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
         button.setAttribute("data-bs-title", "Kopiert");
-        tooltip = new bootstrap.Tooltip(button,
-          { trigger: "manual",
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
             offset: [0, -8]});
-        tooltip.show();
+        tooltip.show();    
       }
       setTimeout(function() {
         if (tooltip) {
@@ -1347,7 +1188,7 @@ Abbildung&nbsp;15: Euklidische Distanz der fünf NDVI-Mittelwerte zur Szene 18. 
       if (onUntriggerFn) {
         config.onUntrigger = onUntriggerFn;
       }
-      window.tippy(el, config);
+      window.tippy(el, config); 
     }
     const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
     for (var i=0; i<noterefs.length; i++) {
@@ -1422,7 +1263,7 @@ Abbildung&nbsp;15: Euklidische Distanz der fünf NDVI-Mittelwerte zur Szene 18. 
       tippyHover(xref, undefined, function(instance) {
         instance.disable();
         let url = xref.getAttribute('href');
-        let hash = undefined;
+        let hash = undefined; 
         if (url.startsWith('#')) {
           hash = url;
         } else {
@@ -1450,7 +1291,7 @@ Abbildung&nbsp;15: Euklidische Distanz der fünf NDVI-Mittelwerte zur Szene 18. 
               if (note !== null) {
                 const html = processXRef(id, note);
                 instance.setContent(html);
-              }
+              } 
             }).finally(() => {
               instance.enable();
               instance.show();
@@ -1474,7 +1315,7 @@ Abbildung&nbsp;15: Euklidische Distanz der fünf NDVI-Mittelwerte zur Szene 18. 
               }
               const html = processXRef(null, note);
               instance.setContent(html);
-            }
+            } 
           }).finally(() => {
             instance.enable();
             instance.show();
@@ -1514,7 +1355,7 @@ Abbildung&nbsp;15: Euklidische Distanz der fünf NDVI-Mittelwerte zur Szene 18. 
               height = bottom - top;
             }
             if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it
+              // cook up a div (if necessary) and position it 
               let div = window.document.getElementById("code-annotation-line-highlight");
               if (div === null) {
                 div = window.document.createElement("div");
@@ -1635,6 +1476,18 @@ Abbildung&nbsp;15: Euklidische Distanz der fünf NDVI-Mittelwerte zur Szene 18. 
     }
   });
   </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../pages/kapitel/burgwald-regionen.html" class="pagination-link" aria-label="Block 2 · Muster und Regionen">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Block 2 · Muster und Regionen</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../pages/ws/mustersuche-skalen.html" class="pagination-link" aria-label="Mustersuche und Skaligkeit">
+        <span class="nav-page-text">Mustersuche und Skaligkeit</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
 </div> <!-- /content -->
 
 

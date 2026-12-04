@@ -5,10 +5,8 @@ order: 1
 format-links: [html, pdf, docx]
 format:
   html:
+    title-block-banner: /images/banner-block1-daten.png
     toc: false
-    include-in-header:
-      text: |
-        <meta http-equiv="refresh" content="0; url=../kapitel/burgwald-daten.html#sitzung-01">
     code-fold: false
     number-sections: false
   pdf:
@@ -22,9 +20,13 @@ execute:
 search: false
 ---
 
-[Zum Kapitelabschnitt „Sitzung 1 · Ein kleines R-Projekt“](../kapitel/burgwald-daten.qmd#sitzung-01).
+[Zur Übersicht von Block 1](../kapitel/burgwald-daten.qmd).
 
 ## Sitzung 1 · Ein kleines R-Projekt {#sitzung-01}
+
+::: {.callout-important}
+Die hier bisher verwendete `burgwald_hull.GPKG` enthält 40 ungültige Polygone mit Fläche null. Die folgende alte Fassung ist deshalb zur Überarbeitung zurückgestellt. Der [geprüfte Entwurf für Sitzung 1](../entwuerfe/block1_sitzung01.qmd) verwendet die vorhandene gültige AOI und steht zur einzelnen Abnahme bereit.
+:::
 
 ### Ziel
 

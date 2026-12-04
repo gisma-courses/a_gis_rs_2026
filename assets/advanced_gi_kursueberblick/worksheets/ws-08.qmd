@@ -1,14 +1,12 @@
 ---
-title: "Worksheet 08 · Räumlich validieren"
+title: "Block 3 · Sitzung 8"
 subtitle: "Random Forest mit zufälligen und räumlichen Prüffaltungen"
 order: 8
 format-links: [html, pdf, docx]
 format:
   html:
+    title-block-banner: /images/banner-block3-lai.png
     toc: false
-    include-in-header:
-      text: |
-        <meta http-equiv="refresh" content="0; url=../kapitel/lai-vorhersage.html#sitzung-08">
     code-fold: false
   pdf:
     pdf-engine: lualatex
@@ -16,16 +14,16 @@ format:
 execute:
   eval: false
   echo: true
-search: false
+search: true
 ---
 
-[Zum Kapitelabschnitt „Sitzung 8 · Räumlich validieren“](../kapitel/lai-vorhersage.qmd#sitzung-08).
+[Zur Übersicht von Block 3](../kapitel/lai-vorhersage.qmd).
 
 ## Sitzung 8 · Räumlich validieren {#sitzung-08}
 
 ### Vergleich vorbereiten
 
-Verwenden Sie die vollständigen LAI-/Prädiktorpaare aus [Worksheet 07](../kapitel/lai-vorhersage.qmd#sitzung-07) und den Abschnitt **The machine learning way** der [EON-Vorlage](https://github.com/earth-observation-network/EON2026/blob/main/block4_machineLearning/ML_AOA.qmd). Übernehmen Sie daraus die räumliche Faltung mit `CAST::knndm()`. Die Zahl der Faltungen beträgt in beiden Prüfungen drei.
+Verwenden Sie die vollständigen LAI-/Prädiktorpaare aus [Worksheet 07](../ws/ws-07.qmd) und den Abschnitt **The machine learning way** der [EON-Vorlage](https://github.com/earth-observation-network/EON2026/blob/main/block4_machineLearning/ML_AOA.qmd). Übernehmen Sie daraus die räumliche Faltung mit `CAST::knndm()`. Die Zahl der Faltungen beträgt in beiden Prüfungen drei.
 
 Für diesen Vergleich wird keine Variablenauswahl ausgeführt: Ersetzen Sie die `ffs()`-Modellierung der Vorlage durch `caret::train(..., method = "rf")`. Legen Sie die Prädiktornamen ausdrücklich fest; `ID`, Koordinatenkennungen und LAI dürfen nicht versehentlich in den Prädiktorsatz gelangen.
 
@@ -38,4 +36,4 @@ Für diesen Vergleich wird keine Variablenauswahl ausgeführt: Ersetzen Sie die 
 
 ### Ergebnis
 
-Geben Sie Faltungskarten, die Tabelle der zurückgehaltenen Vorhersagen und einen Kennwertvergleich ab. Geben Sie an, für welche räumliche Entfernungssituation die jeweiligen Fehler stehen. Nennen Sie die zahlenmäßige Fehlerdifferenz; ein größerer räumlicher Fehler wird nicht vorausgesetzt. Bewahren Sie das räumlich geprüfte Modell mit seinen Faltungen für [Worksheet 09](../kapitel/lai-vorhersage.qmd#sitzung-09) auf.
+Geben Sie Faltungskarten, die Tabelle der zurückgehaltenen Vorhersagen und einen Kennwertvergleich ab. Geben Sie an, für welche räumliche Entfernungssituation die jeweiligen Fehler stehen. Nennen Sie die zahlenmäßige Fehlerdifferenz; ein größerer räumlicher Fehler wird nicht vorausgesetzt. Bewahren Sie das räumlich geprüfte Modell mit seinen Faltungen für [Worksheet 09](../ws/ws-09.qmd) auf.

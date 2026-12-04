@@ -2,7 +2,7 @@
 
 ### Hausaufgabe
 
-Bearbeiten Sie nach [Worksheet 02](../kapitel/burgwald-daten.qmd#sitzung-02) die beiden folgenden Exkurse. Verwenden Sie Ihr bestehendes Projekt und dieselbe Aufnahmekombination. Ein weiterer Download von Satellitendaten ist dafür nicht erforderlich.
+Bearbeiten Sie nach [Worksheet 02](../ws/ws-02.qmd) die beiden folgenden Exkurse. Verwenden Sie Ihr bestehendes Projekt und dieselbe Aufnahmekombination. Ein weiterer Download von Satellitendaten ist dafür nicht erforderlich.
 
 **Reihenfolge:** zuerst `block1_05_datenabdeckung_pruefen.R`, dann `block1_06_zeitreihe_beschreiben.R`. Beide lesen die vorbereiteten Sentinel-Ergebnisse aus `output/`.
 

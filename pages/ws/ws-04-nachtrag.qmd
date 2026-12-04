@@ -1,15 +1,13 @@
 ---
-title: "Kategoriale und kontinuierliche Muster"
+title: "Block 2 · Kennwerte und Signaturen"
 lang: de
 subtitle: "Burgwald-Kontext · Methoden nach Jakub Nowosad"
 order: 4
 format-links: [html, pdf, docx]
 format:
   html:
+    title-block-banner: /images/banner-block2-muster.png
     toc: false
-    include-in-header:
-      text: |
-        <meta http-equiv="refresh" content="0; url=../kapitel/burgwald-regionen.html#landscape-metrics">
     code-fold: false
   pdf:
     pdf-engine: lualatex
@@ -17,9 +15,25 @@ format:
 execute:
   eval: false
   echo: true
-search: false
+search: true
 ---
 
-[Zum Kapitelabschnitt „Kategoriale und kontinuierliche Muster“](../kapitel/burgwald-regionen.qmd#landscape-metrics).
+[Zur Übersicht von Block 2](../kapitel/burgwald-regionen.qmd).
 
-{{< include ../kapitel/_ws-04-nachtrag.qmd >}}
+## Kennwerte und Signaturen {#landscape-metrics}
+
+:::: {.panel-tabset}
+
+### Muster vergleichen
+
+{{< include ../kapitel/_muster_grundlagen.qmd >}}
+
+{{< include ../kapitel/_muster_signaturen.qmd >}}
+
+### Datenakquise und Aufbereitung {#datenakquise}
+
+{{< include ../kapitel/_muster_datenakquise.qmd >}}
+
+::::
+
+[Mustersuche und Skaligkeit →](mustersuche-skalen.qmd)

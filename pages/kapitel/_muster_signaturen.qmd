@@ -1,0 +1,68 @@
+#### Von den Rasterzellen zur Nachbarschaftstabelle {#corine-signaturen}
+
+Für die weitere Mustersuche beschreiben wir jede Szene durch die Häufigkeiten ihrer Klassenpaare. Das ist der Übergang zu Nowosads **räumlichen Signaturen**. Ausgangspunkt ist eine Kontingenztabelle der räumlichen Nachbarschaften, die Kookkurrenzmatrix `C`. Ihre Zeilen und Spalten enthalten dieselben CORINE-Klassen. Der Eintrag `C[311, 312]` zählt, wie oft eine Laubwaldzelle direkt an Nadelwald grenzt. [Nowosads Herleitung](https://jakubnowosad.com/eon2024/#spatial-signatures), [comat](https://jakubnowosad.com/comat/reference/get_coma.html)
+
+Wir verwenden die vier direkten Nachbarn oben, unten, links und rechts. Jedes 10 × 10 Zellen große Fenster enthält **90 horizontale und 90 vertikale Zellpaare**. Nachbarschaften über den Fensterrand werden ausgelassen. `get_coma()` zählt jedes Paar in beiden Leserichtungen. Deshalb ist die Matrix symmetrisch und ihre Einträge summieren sich auf 360. Ein Laubwald–Nadelwald-Paar erscheint einmal bei 311/312 und einmal bei 312/311. Ein Paar aus zwei Nadelwaldzellen erhöht den Diagonaleintrag 312/312 um zwei.
+
+Für Szene 25 ergibt sich folgender Ausschnitt aus der Tabelle. Die vier weiteren Klassen besitzen in dieser Szene ausschließlich Nulleinträge.
+
+| Klasse i / Nachbarklasse j | 311 Laubwald | 312 Nadelwald | 313 Mischwald |
+|---|---:|---:|---:|
+| 311 Laubwald | 44 | 11 | 0 |
+| 312 Nadelwald | 11 | 282 | 4 |
+| 313 Mischwald | 0 | 4 | 4 |
+
+Die Diagonale beschreibt Nachbarschaften innerhalb derselben Klasse. Die übrigen Einträge beschreiben Kontakte zwischen unterschiedlichen Klassen. Damit enthält die Tabelle sowohl die Identität der Klassen als auch Informationen über ihre unmittelbare räumliche Anordnung.
+
+#### Aus der Tabelle eine vergleichbare Signatur bilden
+
+Für den **ungeordneten Kookkurrenzvektor** wird jedes physische Zellpaar einmal gezählt. Wir behalten eine Hälfte der symmetrischen Matrix einschließlich Diagonale und halbieren die Diagonaleinträge. Die 49 Tabelleneinträge der sieben Klassen werden so zu **28 unterschiedlichen Klassenpaaren**. Die Häufigkeiten dieser Paare summieren sich auf 180. Anschließend wird durch diese Summe geteilt. Die resultierende Signatur `p` enthält relative Paarhäufigkeiten und hat die Summe 1. [Vektorisierung und Normalisierung in comat](https://jakubnowosad.com/comat/reference/get_cove.html)
+
+Nach `01_start.R` lässt sich der Schritt für Szene 25 einzeln ausführen. Die Funktionen und Eingaben stehen in Signaturskript.
+
+```{r}
+m <- as.matrix(crop(klassen, grenzen(25)), wide = TRUE)
+C <- comat::get_coma(m, neighbourhood = 4, classes = codes)
+
+# Jedes ungerichtete Paar einmal, danach auf Summe 1 normieren.
+n <- comat::get_cove(C, ordered = FALSE, normalization = "none")
+p <- comat::get_cove(C, ordered = FALSE, normalization = "pdf")
+sum(n)  # 180
+sum(p)  # 1
+```
+
+Der entscheidende Rechenschritt lässt sich auch unmittelbar an der Matrix ablesen.
+
+```{r}
+einfach <- C
+diag(einfach) <- diag(einfach) / 2
+n_explizit <- einfach[upper.tri(einfach, diag = TRUE)]
+p_explizit <- n_explizit / sum(n_explizit)
+```
+
+Nur das obere Dreieck zu entnehmen würde gleichartige Paare doppelt gewichten. Deshalb gehört die Halbierung der Diagonale zur Umrechnung. Alle Szenen verwenden die **gleichen sieben Klassen und dieselbe Reihenfolge der 28 Paare**. Fehlende Klassenpaare erhalten null und bleiben Teil des Vektors. Die Spaltenüberschriften in `corine_signaturen_breit.csv`, etwa `311_312`, halten die Bedeutung jeder Komponente fest.
+
+![Von der CORINE-Szene über die Nachbarschaftstabelle zur normierten Signatur. Beide Szenen bestehen vollständig aus Waldklassen. Die Tabellen zeigen den Wald-Ausschnitt der vollständigen 7 × 7 Matrix. Die Balken zeigen dessen sechs ungeordnete Klassenpaare. Die weiteren 22 Signaturkomponenten sind in diesen beiden Szenen null.](../../assets/muster_10km/corine_signatur_weg.png){#fig-muster-signatur-weg fig-pos="H"}
+
+| Klassenpaar | Anzahl 25 | Anteil 25 | Anzahl 65 | Anteil 65 |
+|---|---:|---:|---:|---:|
+| 311–311 | 22 | 0,1222 | 21 | 0,1167 |
+| 311–312 | 11 | 0,0611 | 29 | 0,1611 |
+| 312–312 | 141 | 0,7833 | 130 | 0,7222 |
+| 311–313 | 0 | 0 | 0 | 0 |
+| 312–313 | 4 | 0,0222 | 0 | 0 |
+| 313–313 | 2 | 0,0111 | 0 | 0 |
+
+Szene 65 enthält mit 16,11 % deutlich mehr Laubwald–Nadelwald-Paare als Szene 25 mit 6,11 %. Der Anteil gleichartiger Paare beträgt insgesamt 83,89 % beziehungsweise 91,67 %. Diese Anteile beschreiben die tatsächlich gezählten Nachbarschaften. AI aus dem vorherigen Abschnitt hat eine andere Normierung und deshalb andere Zahlenwerte. Die Signatur hält zusätzlich fest, welche Klassen an den Kontakten beteiligt sind.
+
+#### Welche Musterinformation bleibt erhalten?
+
+![Die vollständigen Signaturen der sechs zufällig gezogenen Szenen. Jede Spalte bezeichnet dasselbe Klassenpaar. Die Farbe zeigt dessen Anteil an den 180 Paaren der jeweiligen Szene. Zahlen geben die auf ganze Prozent gerundeten Anteile besetzter Komponenten an. Leere Felder stehen für fehlende Klassenpaare. Die genauen Werte bleiben in der CSV-Tabelle erhalten.](../../assets/muster_10km/corine_signaturen.png){#fig-muster-signaturen fig-pos="H"}
+
+H und U lassen sich aus derselben Nachbarschaftstabelle berechnen. Die Randanteile `rowSums(C) / sum(C)` liefern die Grundlage für H. U beschreibt den Zusammenhang zwischen den beiden Klassen eines Nachbarschaftspaares. Signaturskript rechnet beide Werte aus `C` nach und vergleicht sie mit den Kennwerten aus Kennwerte- und NDVI-Skript. Die Paarhäufigkeiten bleiben in der Signatur einzeln erhalten.
+
+Auch eine einklassige Szene besitzt eine gültige Signatur. Ihr einziges vorhandenes Klassenpaar hat den Anteil 1, alle übrigen Paare den Anteil 0. Das bisherige Problem der unbestimmten Normierung von U bei H = 0 tritt beim Aufbau der Signatur somit nicht auf.
+
+Die Signatur fasst die Nachbarschaften des gesamten Fensters zusammen. Sie hält beispielsweise die elf Laubwald–Nadelwald-Kontakte der Szene 25 fest, speichert aber weder deren Lage noch die Zugehörigkeit zu einzelnen Waldflächen. Eine Drehung des Fensters um 90° lässt die hier verwendeten Paarhäufigkeiten unverändert. Flächenformen beeinflussen die Häufigkeiten, lassen sich daraus aber nicht eindeutig rekonstruieren. Unterschiedliche Karten können dieselbe Signatur besitzen. Wir suchen damit Szenen mit ähnlichen Klassen und Nachbarschaften. Ob ein Waldkorridor zusammenhängend verläuft, muss zusätzlich an der Karte untersucht werden. Bei CORINE gilt die Beschreibung für das generalisierte 100-m-Raster.
+
+**Nachvollziehen am Datensatz.** Rufen Sie in `corine_signaturen.csv` das Paar 311/312 für Szene 25 und 65 auf und berechnen Sie die beiden Anteile aus den Häufigkeiten. Vergleichen Sie die betroffenen Nachbarschaften in den Rasterausschnitten. Wählen Sie anschließend anhand von `corine_signatur_kontrolle.csv` eine Szene mit H = 0 und bestimmen Sie das einzige besetzte Klassenpaar. Damit ist die Grundlage für den anschließenden Distanzvergleich gelegt.

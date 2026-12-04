@@ -5,10 +5,8 @@ order: 1
 format-links: [html, pdf, docx]
 format:
   html:
+    title-block-banner: /images/banner-block1-daten.png
     toc: false
-    include-in-header:
-      text: |
-        <meta http-equiv="refresh" content="0; url=../kapitel/burgwald-daten.html#sitzung-01">
     code-fold: false
     number-sections: false
   pdf:
@@ -22,6 +20,6 @@ execute:
 search: false
 ---
 
-[Zum Kapitelabschnitt „Sitzung 1 · Ein kleines R-Projekt“](../kapitel/burgwald-daten.qmd#sitzung-01).
+[Zur Übersicht von Block 1](../kapitel/burgwald-daten.qmd).
 
 {{< include ../kapitel/_ws-01.qmd >}}

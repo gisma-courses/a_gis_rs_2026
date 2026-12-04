@@ -1,14 +1,12 @@
 ---
-title: "Zusatz zu Worksheet 02 · Datenabdeckung und Zeitreihe"
+title: "Block 1 · Zusatz zur Datenabdeckung"
 subtitle: "Zwei Exkurse mit den Ergebnissen aus Worksheet 02"
 order: 3
 format-links: [html, pdf, docx]
 format:
   html:
+    title-block-banner: /images/banner-block1-daten.png
     toc: false
-    include-in-header:
-      text: |
-        <meta http-equiv="refresh" content="0; url=../kapitel/burgwald-daten.html#datenabdeckung">
     code-fold: false
     number-sections: false
   pdf:
@@ -19,9 +17,9 @@ execute:
   echo: true
   warning: false
   message: false
-search: false
+search: true
 ---
 
-[Zum Kapitelabschnitt „Zusatz · Datenabdeckung und Zeitreihe“](../kapitel/burgwald-daten.qmd#datenabdeckung).
+[Zur Übersicht von Block 1](../kapitel/burgwald-daten.qmd).
 
 {{< include ../kapitel/_ws-02-zusatz.qmd >}}

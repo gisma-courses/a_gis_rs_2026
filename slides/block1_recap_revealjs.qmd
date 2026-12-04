@@ -62,4 +62,4 @@ WS05 gruppiert Zellen anhand von fünf NDVI-Aufnahmen. Die Abgrenzung kann das m
 
 WS06 vergleicht den NDVI vom 29. Juni 2018 und 2019 auf denselben Waldpixeln. Die Regionsgrenzen aus Landbedeckung und NDVI führen zu unterschiedlichen Bezugsflächen.
 
-[Burgwald-RStudio-Projekt](../assets/burgwald_regionalisierung.zip) · [Worksheet 04](../pages/kapitel/burgwald-regionen.qmd#sitzung-04)
+[Burgwald-RStudio-Projekt](../assets/burgwald_regionalisierung.zip) · [Worksheet 04](../pages/ws/ws-04.qmd)

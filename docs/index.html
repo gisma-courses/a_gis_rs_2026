@@ -17,7 +17,7 @@ div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
   width: 0.8em;
-  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
 </style>
@@ -42,9 +42,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-597958c53c93a607afca12fd375c57ed.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-c5ca5c32b214fe74a527b2ba75d794cd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-c8e893c45ba768c613f97d88ef0faa80.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-c5ca5c32b214fe74a527b2ba75d794cd.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-7ee1517e378b1eed86ed86c3e4f26a5e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-539e905237efd59d0d717aa5e73aad62.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-7ee1517e378b1eed86ed86c3e4f26a5e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -71,8 +71,26 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<style>
+
+      .quarto-title-block .quarto-title-banner h1,
+      .quarto-title-block .quarto-title-banner h2,
+      .quarto-title-block .quarto-title-banner h3,
+      .quarto-title-block .quarto-title-banner h4,
+      .quarto-title-block .quarto-title-banner h5,
+      .quarto-title-block .quarto-title-banner h6
+      {
+        color: #183747;
+      }
+
+      .quarto-title-block .quarto-title-banner {
+        color: #183747;
+background: /images/banner-block1-daten.png;
+      }
+</style>
 
 
+<link rel="stylesheet" href="css/styles.css">
 <meta property="og:title" content="Advanced GI &amp; Fernerkundung">
 <meta property="og:description" content="Räumliche Muster, Regionalisierung und belastbare Auswertungen">
 <meta name="twitter:title" content="Advanced GI &amp; Fernerkundung">
@@ -81,7 +99,7 @@ ul.task-list li input[type="checkbox"] {
 <meta name="twitter:card" content="summary">
 </head>
 
-<body class="nav-sidebar docked fullcontent quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar docked nav-fixed fullcontent quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -246,90 +264,212 @@ ul.task-list li input[type="checkbox"] {
   </script>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top">
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Advanced GI &amp; Fernerkundung</span>
+    </a>
+  </div>
+        <div class="quarto-navbar-tools tools-end">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+          <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
   <nav class="quarto-secondary-nav">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <a class="flex-grow-1 no-decor" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <a class="flex-grow-1 no-decor" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
           <h1 class="quarto-secondary-nav-title">Advanced GI &amp; Fernerkundung</h1>
-        </a>
+        </a>     
     </div>
   </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title d-none d-lg-block">Advanced GI &amp; Fernerkundung</h1>
+            <p class="subtitle lead">Räumliche Muster, Regionalisierung und belastbare Auswertungen</p>
+                      </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header">
-    <div class="sidebar-title mb-0 py-0">
-      <a href="./">Advanced GI &amp; Fernerkundung</a>
-        <div class="sidebar-tools-main">
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
-</div>
-    </div>
-      </div>
-    <div class="sidebar-menu-container">
+    <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
-  <div class="sidebar-item-container">
+  <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text">Start und Kursverlauf</span></a>
   </div>
 </li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container">
-  <a href="./pages/kapitel/burgwald-daten.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Burgwald · Daten und Vegetationssignale</span></a>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./pages/kapitel/burgwald-daten.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Block 1 · Daten und Vegetation</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./pages/entwuerfe/block1_sitzung01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 · Projekt und Datenprüfung</span></a>
   </div>
 </li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container">
-  <a href="./pages/kapitel/burgwald-regionen.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Burgwald · Landschaftsmuster und Regionen</span></a>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./pages/ws/ws-02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 · Sentinel und NDVI</span></a>
   </div>
 </li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container">
-  <a href="./pages/kapitel/lai-vorhersage.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">LAI · Vorhersage und Gültigkeit</span></a>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./pages/ws/ws-02-zusatz.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Zusatz · Datenabdeckung</span></a>
   </div>
 </li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container">
-  <a href="./pages/kapitel/veraenderung-transfer.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Veränderung und Transfer</span></a>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./pages/ws/ws-03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 · Vegetationssignale</span></a>
   </div>
 </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./pages/kapitel/burgwald-regionen.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Block 2 · Muster und Regionen</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./pages/ws/ws-04-nachtrag.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Kennwerte und Signaturen</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./pages/ws/mustersuche-skalen.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mustersuche und Skaligkeit</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./pages/ws/sentinel-muster.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Kontinuierliche Muster</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./pages/ws/ws-04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 · Landschaftsregionen</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./pages/ws/ws-05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5 · NDVI regionalisieren</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./pages/ws/ws-06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6 · Abgrenzungen prüfen</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./pages/kapitel/lai-vorhersage.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Block 3 · LAI und Gültigkeit</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./pages/ws/ws-07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7 · LAI schätzen</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./pages/ws/ws-08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8 · Räumlich validieren</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./pages/ws/ws-09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9 · Anwendungsbereich</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./pages/kapitel/veraenderung-transfer.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Block 4 · Veränderung und Transfer</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./pages/ws/ws-10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10 · Veränderung prüfen</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./pages/ws/ws-11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11 · R und OTB</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./pages/ws/ws-12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">12 · Eigenständig übertragen</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
     </ul>
     </div>
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-
+    
 <!-- main -->
-<main class="content" id="quarto-document-content">
-
-
-<header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<h1 class="title d-none d-lg-block">Advanced GI &amp; Fernerkundung</h1>
-<p class="subtitle lead">Räumliche Muster, Regionalisierung und belastbare Auswertungen</p>
-</div>
-
-
-
-<div class="quarto-title-meta">
+<main class="content quarto-banner-title-block" id="quarto-document-content">
 
 
 
 
-  </div>
-
-
-
-</header>
 
 
 <section id="zielsetzung" class="level2">
@@ -341,12 +481,12 @@ ul.task-list li input[type="checkbox"] {
 <section id="arbeitsweise" class="level2">
 <h2 class="anchored" data-anchor-id="arbeitsweise">Arbeitsweise</h2>
 <p>Das <a href="./pages/microclimate_warmup_reader.html">Mikroklima-Warmup</a> bietet vorab einen Einstieg für Studierende ohne Programmiererfahrung: Projekt öffnen, vorhandenes Skript blockweise ausführen und Ergebnisse ansehen. Es setzt keine selbstständige Programmierung voraus.</p>
-<p>Die zwölf Sitzungen sind in vier Kapitel gegliedert. Jedes Kapitel enthält die zugehörigen Arbeitsaufträge. Das Inhaltsverzeichnis führt zu den einzelnen Sitzungen und Ergänzungen.</p>
+<p>Die zwölf Sitzungen sind in vier Blöcke gegliedert. Jede Blockübersicht nennt die Sitzungen und verlinkt das Projektpaket. Jede Sitzung hat eine eigene Seite mit Lehrmaterial und Arbeitsaufträgen; sie ist direkt über das Hauptmenü erreichbar.</p>
 <p>Sie nutzen Code aus den Kursmaterialien, Dokumentation und KI-Unterstützung. Dazu gehört, Eingaben und Parameter zu verstehen, Änderungen festzuhalten und Ausgaben zu kontrollieren. Sie müssen keine Algorithmen selbst entwickeln. Sie sollen jedoch erklären können, was Ihr Skript verarbeitet und woran Sie ein plausibles Ergebnis erkennen.</p>
 <p>Im Verlauf des Kurses entsteht ein Projektordner mit Datenquellen, Skripten, Parametern und ausgewählten Ergebnissen. Ihre Interpretationen unterscheiden zwischen Beobachtung, möglicher Erklärung und verbleibender Unsicherheit.</p>
 </section>
-<section id="burgwald-daten-und-vegetationssignale" class="level2">
-<h2 class="anchored" data-anchor-id="burgwald-daten-und-vegetationssignale"><a href="./pages/kapitel/burgwald-daten.html">Burgwald · Daten und Vegetationssignale</a></h2>
+<section id="block-1-daten-und-vegetationssignale" class="level2">
+<h2 class="anchored" data-anchor-id="block-1-daten-und-vegetationssignale"><a href="./pages/kapitel/burgwald-daten.html">Block 1 · Daten und Vegetationssignale</a></h2>
 <p>Sie richten einen reproduzierbaren Arbeitsablauf ein und beschaffen Sentinel-2-Daten für den Burgwald. Sie lernen, eine automatisierte Bildauswahl zu kontrollieren und Vegetationsindizes anhand konkreter Flächen zu interpretieren. Der Vergleich unterschiedlicher Aufnahmetermine zeigt, wie stark Datenqualität und zeitlicher Bezug die Aussage beeinflussen.</p>
 <p><a href="assets/block1_daten_vegetation.zip">Burgwald-Beispielprojekt für Block 1</a> mit fünf Sentinel-Aufnahmen, Skripten und Ergebnissen.</p>
 <table class="caption-top table">
@@ -361,24 +501,24 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td>1 · Skripte handhaben</td>
 <td>Ein vorhandenes Skript übernehmen, Pfade und Parameter anpassen, Fehler mit Dokumentation oder KI bearbeiten und den Ablauf erneut ausführen.</td>
-<td><a href="./pages/kapitel/burgwald-daten.html#sitzung-01">Sitzung 1</a></td>
+<td><a href="./pages/entwuerfe/block1_sitzung01.html">Sitzung 1</a></td>
 </tr>
 <tr class="even">
 <td>2 · Satellitendaten beschaffen</td>
 <td>Sentinel-2-Aufnahmen über den CDSE-Workflow abrufen; Abdeckung, Wolken, Schatten und Aufnahmedaten prüfen.</td>
-<td><a href="./pages/kapitel/burgwald-daten.html#sitzung-02">Sitzung 2</a></td>
+<td><a href="./pages/ws/ws-02.html">Sitzung 2</a></td>
 </tr>
 <tr class="odd">
 <td>3 · Vegetationssignale interpretieren</td>
 <td>NDVI und kNDVI an Wald-, Offenland- und auffälligen Vergleichsflächen untersuchen; Unterschiede zwischen Vegetationssignal und Aufnahmebedingungen erkennen.</td>
-<td><a href="./pages/kapitel/burgwald-daten.html#sitzung-03">Sitzung 3</a></td>
+<td><a href="./pages/ws/ws-03.html">Sitzung 3</a></td>
 </tr>
 </tbody>
 </table>
 </section>
-<section id="burgwald-landschaftsmuster-und-regionen" class="level2">
-<h2 class="anchored" data-anchor-id="burgwald-landschaftsmuster-und-regionen"><a href="./pages/kapitel/burgwald-regionen.html">Burgwald · Landschaftsmuster und Regionen</a></h2>
-<p>Die <a href="./pages/kapitel/burgwald-regionen.html#landscape-metrics">Einführung nach Jakub Nowosad</a> vergleicht kategoriale CORINE- und kontinuierliche Sentinel-Daten im 10 × 10 km großen Burgwald-Kontext. Im Burgwald untersuchen wir dann, wo Wald-Offenland-Übergänge gehäuft auftreten und wo Waldflächen ähnliche NDVI-Änderungen zeigen. Auf denselben Waldpixeln prüfen wir, was sich mit den unterschiedlichen Grenzen für eine Kartierung ableiten lässt.</p>
+<section id="block-2-landschaftsmuster-und-regionen" class="level2">
+<h2 class="anchored" data-anchor-id="block-2-landschaftsmuster-und-regionen"><a href="./pages/kapitel/burgwald-regionen.html">Block 2 · Landschaftsmuster und Regionen</a></h2>
+<p>Die <a href="./pages/ws/ws-04-nachtrag.html">Einführung nach Jakub Nowosad</a> vergleicht kategoriale CORINE- und kontinuierliche Sentinel-Daten im 10 × 10 km großen Burgwald-Kontext. Im Burgwald untersuchen wir dann, wo Wald-Offenland-Übergänge gehäuft auftreten und wo Waldflächen ähnliche NDVI-Änderungen zeigen. Auf denselben Waldpixeln prüfen wir, was sich mit den unterschiedlichen Grenzen für eine Kartierung ableiten lässt.</p>
 <p><a href="assets/block2_landschaftsmuster.zip">RStudio-Projekt für Block 2</a> mit dem 10×10-km-Mustervergleich, den Originalübungen, den Daten für WS04–06 und berechneten Ergebnissen.</p>
 <table class="caption-top table">
 <thead>
@@ -392,23 +532,23 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td>4 · Landbedeckungsmuster regionalisieren</td>
 <td>Waldanteil und Waldranddichte vergleichen und Teilräume für die Kartierung von Übergängen bilden.</td>
-<td><a href="./pages/kapitel/burgwald-regionen.html#sitzung-04">Sitzung 4</a></td>
+<td><a href="./pages/ws/ws-04.html">Sitzung 4</a></td>
 </tr>
 <tr class="even">
 <td>5 · Kontinuierliche Daten regionalisieren</td>
 <td>Ähnliche NDVI-Verläufe räumlich gruppieren und prüfen, welche Grenzen vom Niveau oder vom Verlauf geprägt sind.</td>
-<td><a href="./pages/kapitel/burgwald-regionen.html#sitzung-05">Sitzung 5</a></td>
+<td><a href="./pages/ws/ws-05.html">Sitzung 5</a></td>
 </tr>
 <tr class="odd">
 <td>6 · Grenzen und Veränderung vergleichen</td>
 <td>Dieselbe NDVI-Differenz auf gemeinsamen Waldpixeln auswerten und eine Stelle für die Prüfung im Originalbild auswählen.</td>
-<td><a href="./pages/kapitel/burgwald-regionen.html#sitzung-06">Sitzung 6</a></td>
+<td><a href="./pages/ws/ws-06.html">Sitzung 6</a></td>
 </tr>
 </tbody>
 </table>
 </section>
-<section id="lai-vorhersage-und-gültigkeit" class="level2">
-<h2 class="anchored" data-anchor-id="lai-vorhersage-und-gültigkeit"><a href="./pages/kapitel/lai-vorhersage.html">LAI · Vorhersage und Gültigkeit</a></h2>
+<section id="block-3-lai-und-gültigkeit" class="level2">
+<h2 class="anchored" data-anchor-id="block-3-lai-und-gültigkeit"><a href="./pages/kapitel/lai-vorhersage.html">Block 3 · LAI und Gültigkeit</a></h2>
 <p>Am LAI-Beispiel aus den EON-Materialien verfolgen Sie den Weg von punktuellen Referenzwerten zur flächenhaften Schätzung. Sie prüfen den räumlichen und zeitlichen Bezug der Daten und vergleichen unterschiedliche Validierungsansätze. Mit der Area of Applicability untersuchen Sie anschließend, wo die Prädiktorbedingungen durch die Trainingsdaten abgedeckt sind.</p>
 <table class="caption-top table">
 <thead>
@@ -422,24 +562,24 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td>7 · Referenzdaten und Schätzung</td>
 <td>LAI-Referenzen und Satellitendaten zusammenführen; ein einfaches Modell anwenden und dessen Datengrundlage, Residuen und Voraussetzungen beurteilen.</td>
-<td><a href="./pages/kapitel/lai-vorhersage.html#sitzung-07">Sitzung 7</a></td>
+<td><a href="./pages/ws/ws-07.html">Sitzung 7</a></td>
 </tr>
 <tr class="even">
 <td>8 · Räumlich validieren</td>
 <td>Einen Random Forest mit zufälligen und räumlichen Prüffaltungen vergleichen; bei gleichen Prädiktoren und Modelleinstellungen die Bedeutung der Prüfsituation erkennen.</td>
-<td><a href="./pages/kapitel/lai-vorhersage.html#sitzung-08">Sitzung 8</a></td>
+<td><a href="./pages/ws/ws-08.html">Sitzung 8</a></td>
 </tr>
 <tr class="odd">
 <td>9 · Anwendungsbereich prüfen</td>
 <td>Vorhersage und AOA gemeinsam interpretieren; untersuchen, wie eine Änderung der Prädiktorauswahl Modellgüte und Anwendungsbereich beeinflusst.</td>
-<td><a href="./pages/kapitel/lai-vorhersage.html#sitzung-09">Sitzung 9</a></td>
+<td><a href="./pages/ws/ws-09.html">Sitzung 9</a></td>
 </tr>
 </tbody>
 </table>
 <p><a href="assets/block3_lai.zip">RStudio-Projekt für Block 3 herunterladen</a> mit Daten, Skripten und Lehrmaterial.</p>
 </section>
-<section id="veränderung-und-transfer" class="level2">
-<h2 class="anchored" data-anchor-id="veränderung-und-transfer"><a href="./pages/kapitel/veraenderung-transfer.html">Veränderung und Transfer</a></h2>
+<section id="block-4-veränderung-und-transfer" class="level2">
+<h2 class="anchored" data-anchor-id="block-4-veränderung-und-transfer"><a href="./pages/kapitel/veraenderung-transfer.html">Block 4 · Veränderung und Transfer</a></h2>
 <p>Sie greifen die Sentinel-Daten erneut auf und untersuchen zeitliche Veränderungen. Zusätzliche Beobachtungen helfen, auffällige Signale zu überprüfen. An einem begrenzten R–OTB-Beispiel lernen Sie, einen Verarbeitungsschritt über Werkzeuggrenzen hinweg nachzuvollziehen. Abschließend übertragen Sie einen erprobten Ansatz auf eine eigene räumliche Frage.</p>
 <table class="caption-top table">
 <thead>
@@ -453,17 +593,17 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td>10 · Veränderungen untersuchen</td>
 <td>Sommeraufnahmen mehrerer Jahre vergleichen; Veränderungskandidaten anhand der Originalbilder und einer zusätzlichen Aufnahme prüfen.</td>
-<td><a href="./pages/kapitel/veraenderung-transfer.html#sitzung-10">Sitzung 10</a></td>
+<td><a href="./pages/ws/ws-10.html">Sitzung 10</a></td>
 </tr>
 <tr class="even">
 <td>11 · Werkzeuge verbinden</td>
 <td>Eine bandweise Standardisierung über R, <code>link2GI</code> und OTB ausführen; Werte, Georeferenzierung und Übergabe zwischen den Werkzeugen kontrollieren.</td>
-<td><a href="./pages/kapitel/veraenderung-transfer.html#sitzung-11">Sitzung 11</a></td>
+<td><a href="./pages/ws/ws-11.html">Sitzung 11</a></td>
 </tr>
 <tr class="odd">
 <td>12 · Eigenständig übertragen</td>
 <td>Eine begrenzte Frage zu Landschaftsmustern, Klimaregionalisierung oder zeitlicher Veränderung für einen eigenen Ausschnitt bearbeiten und den Ablauf durch eine andere Gruppe nachvollziehen lassen.</td>
-<td><a href="./pages/kapitel/veraenderung-transfer.html#sitzung-12">Sitzung 12</a></td>
+<td><a href="./pages/ws/ws-12.html">Sitzung 12</a></td>
 </tr>
 </tbody>
 </table>
@@ -485,6 +625,11 @@ ul.task-list li input[type="checkbox"] {
 </section>
 
 </main> <!-- /main -->
+<footer class="footer-banner" aria-label="Kurs und Impressum">
+  <a href="https://gisma-courses.github.io/gc/">GISMA · 2026</a>
+  <span aria-hidden="true">·</span>
+  <a href="https://www.uni-marburg.de/de/impressum">Impressum der Universität Marburg</a>
+</footer>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -509,7 +654,7 @@ ul.task-list li input[type="checkbox"] {
     anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
-        if (clz.startsWith('code-annotation-')) {
+        if (clz.startsWith('code-annotation-')) {                     
           return true;
         }
       }
@@ -529,11 +674,11 @@ ul.task-list li input[type="checkbox"] {
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
         button.setAttribute("data-bs-title", "Copied!");
-        tooltip = new bootstrap.Tooltip(button,
-          { trigger: "manual",
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
             offset: [0, -8]});
-        tooltip.show();
+        tooltip.show();    
       }
       setTimeout(function() {
         if (tooltip) {
@@ -615,7 +760,7 @@ ul.task-list li input[type="checkbox"] {
       if (onUntriggerFn) {
         config.onUntrigger = onUntriggerFn;
       }
-      window.tippy(el, config);
+      window.tippy(el, config); 
     }
     const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
     for (var i=0; i<noterefs.length; i++) {
@@ -690,7 +835,7 @@ ul.task-list li input[type="checkbox"] {
       tippyHover(xref, undefined, function(instance) {
         instance.disable();
         let url = xref.getAttribute('href');
-        let hash = undefined;
+        let hash = undefined; 
         if (url.startsWith('#')) {
           hash = url;
         } else {
@@ -718,7 +863,7 @@ ul.task-list li input[type="checkbox"] {
               if (note !== null) {
                 const html = processXRef(id, note);
                 instance.setContent(html);
-              }
+              } 
             }).finally(() => {
               instance.enable();
               instance.show();
@@ -742,7 +887,7 @@ ul.task-list li input[type="checkbox"] {
               }
               const html = processXRef(null, note);
               instance.setContent(html);
-            }
+            } 
           }).finally(() => {
             instance.enable();
             instance.show();
@@ -782,7 +927,7 @@ ul.task-list li input[type="checkbox"] {
               height = bottom - top;
             }
             if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it
+              // cook up a div (if necessary) and position it 
               let div = window.document.getElementById("code-annotation-line-highlight");
               if (div === null) {
                 div = window.document.createElement("div");
@@ -907,8 +1052,8 @@ ul.task-list li input[type="checkbox"] {
   <div class="nav-page nav-page-previous">
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./pages/kapitel/burgwald-daten.html" class="pagination-link" aria-label="Burgwald · Daten und Vegetationssignale">
-        <span class="nav-page-text">Burgwald · Daten und Vegetationssignale</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./pages/kapitel/burgwald-daten.html" class="pagination-link" aria-label="Block 1 · Daten und Vegetation">
+        <span class="nav-page-text">Block 1 · Daten und Vegetation</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

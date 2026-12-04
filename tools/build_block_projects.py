@@ -19,6 +19,12 @@ BLOCKS = {
     3: ('block3_lai', 'lai-vorhersage', 'LAI · Vorhersage und Gültigkeit'),
     4: ('block4_veraenderung', 'veraenderung-transfer', 'Veränderung und Transfer'),
 }
+BLOCK_LESSONS = {
+    'burgwald-daten': ('01', '02', '02-zusatz', '03'),
+    'burgwald-regionen': ('04-nachtrag', '04', '05', '06'),
+    'lai-vorhersage': ('07', '08', '09'),
+    'veraenderung-transfer': ('10', '11', '12'),
+}
 B1 = sorted(p.name for p in (ROOT/'scripts').glob('block1_*.R'))
 B2 = sorted(p.name for p in (ROOT/'scripts').glob('block2_*.R'))
 B3 = sorted(p.name for p in (ROOT/'scripts').glob('block3_*.R'))
@@ -84,6 +90,12 @@ def start_file(path, scripts, packages):
 def material(project, chapter, title):
     source = ROOT/'pages/kapitel'/f'{chapter}.qmd'
     body = read_source(source).split('---', 2)[2]
+    # Website block pages are short overviews. Offline block handouts still
+    # contain the lessons, whose relative paths share the overview directory.
+    body += '\n\n' + '\n\n'.join(
+        read_source(source.parent/f'_ws-{lesson}.qmd')
+        for lesson in BLOCK_LESSONS[chapter]
+    )
     folder = project/'material'; folder.mkdir(exist_ok=True)
 
     def link(match):

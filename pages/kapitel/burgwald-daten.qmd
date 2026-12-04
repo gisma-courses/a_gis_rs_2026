@@ -1,8 +1,9 @@
 ---
-title: "Burgwald · Daten und Vegetationssignale"
+title: "Block 1 · Daten und Vegetation"
 format-links: [html, pdf, docx]
 format:
   html:
+    title-block-banner: /images/banner-block1-daten.png
     toc: true
     toc-depth: 2
     code-fold: false
@@ -21,16 +22,18 @@ execute:
 [**Block 1 als RStudio-Projekt herunterladen**](../../assets/block1_daten_vegetation.zip). ZIP vollständig entpacken, `block1_daten_vegetation.Rproj` öffnen und `01_start.R` ausführen. Daten, Skripte und berechnete Ergebnisse liegen im Projekt.
 
 
-Die Sitzungen 1–3 führen vom R-Projekt über den Sentinel-Abruf zum Flächenvergleich. Die Aufgaben werden im selben Burgwald-Projekt bearbeitet.
+Die Sitzungen 1–3 führen vom R-Projekt über den Sentinel-Abruf zum Flächenvergleich. Ab Sitzung 2 arbeiten Sie im oben verlinkten Burgwald-Projekt.
 
 Zum Skripteinstieg stehen das [Mikroklima-Warmup](../microclimate_warmup_reader.qmd) und die [zugehörigen Folien](../../slides/microclimate_warmup_models_revealjs.qmd) bereit.
 
-{{< include _ws-01.qmd >}}
+## Sitzungen
 
-{{< include _ws-02.qmd >}}
+| Sitzung | Schwerpunkt |
+|---|---|
+| [1 · Projekt und Datenprüfung](../entwuerfe/block1_sitzung01.qmd) · Entwurf | Untersuchungsgebiet prüfen, Skript ausführen und Puffer vergleichen. |
+| [2 · Sentinel und NDVI](../ws/ws-02.qmd) | Aufnahmen beschaffen, Qualitätsmasken anwenden und NDVI berechnen. |
+| [3 · Vegetationssignale](../ws/ws-03.qmd) | NDVI und kNDVI an Vergleichsflächen beurteilen. |
 
-{{< include _ws-02-zusatz.qmd >}}
-
-{{< include _ws-03.qmd >}}
+Für Sitzung 1 steht ein [separates Prüfprojekt](../../assets/entwurf_block1_sitzung01.zip) bereit. [Datenabdeckung und Zeitreihe](../ws/ws-02-zusatz.qmd) ergänzen Sitzung 2.
 
 [Rückblick und Anschluss als Folien](../../slides/block1_recap_revealjs.qmd) · [Weiter zu Landschaftsmustern und Regionen](burgwald-regionen.qmd)

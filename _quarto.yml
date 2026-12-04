@@ -13,6 +13,11 @@ project:
     - "assets/burgwald_regionalisierung.zip"
     - "assets/burgwald_muster_10km.zip"
     - "assets/muster_10km/*.png"
+    - "assets/sitzung01/*"
+    - "assets/entwurf_block1_sitzung01.zip"
+    - "entwuerfe/sitzung01/scripts/*.R"
+    - "css/*.css"
+    - "images/*.png"
     - "tools/prepare_muster_10km.py"
     - "scripts/*.R"
     - "scripts/*.r"
@@ -43,21 +48,61 @@ website:
 
   comments: false
 
+  navbar:
+    title: "Advanced GI & Fernerkundung"
+
   sidebar:
     - title: "Advanced GI & Fernerkundung"
       style: "docked"
       pinned: true
+      collapse-level: 1
       contents:
         - href: index.qmd
           text: Start und Kursverlauf
-        - href: pages/kapitel/burgwald-daten.qmd
-          text: "Burgwald · Daten und Vegetationssignale"
-        - href: pages/kapitel/burgwald-regionen.qmd
-          text: "Burgwald · Landschaftsmuster und Regionen"
-        - href: pages/kapitel/lai-vorhersage.qmd
-          text: "LAI · Vorhersage und Gültigkeit"
-        - href: pages/kapitel/veraenderung-transfer.qmd
-          text: Veränderung und Transfer
+        - section: "Block 1 · Daten und Vegetation"
+          href: pages/kapitel/burgwald-daten.qmd
+          contents:
+            - href: pages/entwuerfe/block1_sitzung01.qmd
+              text: "1 · Projekt und Datenprüfung"
+            - href: pages/ws/ws-02.qmd
+              text: "2 · Sentinel und NDVI"
+            - href: pages/ws/ws-02-zusatz.qmd
+              text: "Zusatz · Datenabdeckung"
+            - href: pages/ws/ws-03.qmd
+              text: "3 · Vegetationssignale"
+        - section: "Block 2 · Muster und Regionen"
+          href: pages/kapitel/burgwald-regionen.qmd
+          contents:
+            - href: pages/ws/ws-04-nachtrag.qmd
+              text: "Kennwerte und Signaturen"
+            - href: pages/ws/mustersuche-skalen.qmd
+              text: "Mustersuche und Skaligkeit"
+            - href: pages/ws/sentinel-muster.qmd
+              text: "Kontinuierliche Muster"
+            - href: pages/ws/ws-04.qmd
+              text: "4 · Landschaftsregionen"
+            - href: pages/ws/ws-05.qmd
+              text: "5 · NDVI regionalisieren"
+            - href: pages/ws/ws-06.qmd
+              text: "6 · Abgrenzungen prüfen"
+        - section: "Block 3 · LAI und Gültigkeit"
+          href: pages/kapitel/lai-vorhersage.qmd
+          contents:
+            - href: pages/ws/ws-07.qmd
+              text: "7 · LAI schätzen"
+            - href: pages/ws/ws-08.qmd
+              text: "8 · Räumlich validieren"
+            - href: pages/ws/ws-09.qmd
+              text: "9 · Anwendungsbereich"
+        - section: "Block 4 · Veränderung und Transfer"
+          href: pages/kapitel/veraenderung-transfer.qmd
+          contents:
+            - href: pages/ws/ws-10.qmd
+              text: "10 · Veränderung prüfen"
+            - href: pages/ws/ws-11.qmd
+              text: "11 · R und OTB"
+            - href: pages/ws/ws-12.qmd
+              text: "12 · Eigenständig übertragen"
 
 execute:
   freeze: false
@@ -68,13 +113,17 @@ execute:
 
 format:
   html:
+    title-block-banner: /images/banner-block1-daten.png
+    title-block-banner-color: "#183747"
+    include-after-body: css/banner-footer.html
     code-overflow: wrap
     toc-title: "Inhalt"
     number-sections: false
     highlight-style: github
     theme:
       light: cerulean
-      dark: lumen
+      dark: [lumen, css/theme-dark.scss]
+    css: css/styles.css
     code-copy: true
     toc: true
     link-external-icon: false

@@ -1,6 +1,6 @@
 ## Sitzung 5 · NDVI-Verläufe regionalisieren {#sitzung-05}
 
-Verwenden Sie das [Burgwald-RStudio-Projekt](../../assets/block2_landschaftsmuster.zip) aus [Worksheet 04](../kapitel/burgwald-regionen.qmd#sitzung-04). Die fünf NDVI-Bänder mit Datumstabelle stammen aus Block 1. `output/ndvi_segmente/` enthält die berechneten Grenzen, Tabellen und Verläufe. Die Reihen enthalten fünf ausgewählte Juni- und Augusttermine von 2018 bis 2022.
+Verwenden Sie das [Burgwald-RStudio-Projekt](../../assets/block2_landschaftsmuster.zip) aus [Worksheet 04](../ws/ws-04.qmd). Die fünf NDVI-Bänder mit Datumstabelle stammen aus Block 1. `output/ndvi_segmente/` enthält die berechneten Grenzen, Tabellen und Verläufe. Die Reihen enthalten fünf ausgewählte Juni- und Augusttermine von 2018 bis 2022.
 
 ### Wo verhält sich das Vegetationssignal räumlich ähnlich?
 
@@ -20,4 +20,4 @@ ndvi_segmentieren(abgrenzung = "start")
 
 Der erste Aufruf erzeugt `niveau_alle`. Je Abgrenzung berechnet das Skript drei Varianten: 25 bzw. 50 Zielsegmente mit Kompaktheit 0,1 und 25 mit Kompaktheit 0,5. `variantenvergleich.csv` dokumentiert die tatsächliche Segmentzahl und innere NDVI-Varianz. Mehr oder kleinere Regionen können die innere Varianz senken. Für einen Parametertest variieren Sie Zielzahl oder Kompaktheit einzeln.
 
-[Weiter zum Vergleich auf gemeinsamen Waldpixeln](../kapitel/burgwald-regionen.qmd#sitzung-06) · [Alternative mit Temperaturjahresgängen](../ws/ws-05-klima.qmd)
+[Weiter zum Vergleich auf gemeinsamen Waldpixeln](../ws/ws-06.qmd) · [Alternative mit Temperaturjahresgängen](../ws/ws-05-klima.qmd)

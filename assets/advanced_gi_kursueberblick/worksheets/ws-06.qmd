@@ -1,14 +1,12 @@
 ---
-title: "Worksheet 06 · Abgrenzungen am NDVI-Signal prüfen"
+title: "Block 2 · Sitzung 6"
 subtitle: "Waldstruktur und Vegetationssignal im Burgwald"
 order: 6
 format-links: [html, pdf, docx]
 format:
   html:
+    title-block-banner: /images/banner-block2-muster.png
     toc: false
-    include-in-header:
-      text: |
-        <meta http-equiv="refresh" content="0; url=../kapitel/burgwald-regionen.html#sitzung-06">
     code-fold: false
   pdf:
     pdf-engine: lualatex
@@ -16,14 +14,14 @@ format:
 execute:
   eval: false
   echo: true
-search: false
+search: true
 ---
 
-[Zum Kapitelabschnitt „Sitzung 6 · Abgrenzungen am NDVI-Signal prüfen“](../kapitel/burgwald-regionen.qmd#sitzung-06).
+[Zur Übersicht von Block 2](../kapitel/burgwald-regionen.qmd).
 
 ## Sitzung 6 · Abgrenzungen am NDVI-Signal prüfen {#sitzung-06}
 
-Die Landschaftsregionen aus [Worksheet 04](../kapitel/burgwald-regionen.qmd#sitzung-04) beschreiben Waldanteil und Waldranddichte. Die NDVI-Regionen aus [Worksheet 05](../kapitel/burgwald-regionen.qmd#sitzung-05) gruppieren ähnliche Beobachtungen. Jetzt vergleichen wir, welche der Grenzen einen NDVI-Unterschied im Wald räumlich erfasst.
+Die Landschaftsregionen aus [Worksheet 04](../ws/ws-04.qmd) beschreiben Waldanteil und Waldranddichte. Die NDVI-Regionen aus [Worksheet 05](../ws/ws-05.qmd) gruppieren ähnliche Beobachtungen. Jetzt vergleichen wir, welche der Grenzen einen NDVI-Unterschied im Wald räumlich erfasst.
 
 ### Vergleich am selben Kalendertag
 

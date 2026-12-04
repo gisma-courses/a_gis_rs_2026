@@ -1,8 +1,9 @@
 ---
-title: "LAI · Vorhersage und Gültigkeit"
+title: "Block 3 · LAI und Gültigkeit"
 format-links: [html, pdf, docx]
 format:
   html:
+    title-block-banner: /images/banner-block3-lai.png
     toc: true
     toc-depth: 2
     code-fold: false
@@ -23,10 +24,12 @@ execute:
 
 Die Sitzungen 7–9 führen von den LAI-Referenzen über die räumliche Prüfung eines Modells zu seinem Anwendungsbereich. Die Ergebnisse jedes Schritts werden im folgenden Schritt weiterverwendet.
 
-{{< include _ws-07.qmd >}}
+## Sitzungen
 
-{{< include _ws-08.qmd >}}
-
-{{< include _ws-09.qmd >}}
+| Sitzung | Schwerpunkt |
+|---|---|
+| [7 · LAI schätzen](../ws/ws-07.qmd) | Referenzdaten und Satellitenwerte verbinden und ein Modell anpassen. |
+| [8 · Räumlich validieren](../ws/ws-08.qmd) | Zufällige und räumliche Prüffaltungen vergleichen. |
+| [9 · Anwendungsbereich](../ws/ws-09.qmd) | Vorhersage und Abdeckung der Prädiktorbedingungen beurteilen. |
 
 [Weiter zu Veränderung und Transfer](veraenderung-transfer.qmd)

@@ -1,9 +1,10 @@
 ---
-title: "Burgwald · Landschaftsmuster und Regionen"
+title: "Block 2 · Muster und Regionen"
 lang: de
 format-links: [html, pdf, docx]
 format:
   html:
+    title-block-banner: /images/banner-block2-muster.png
     toc: true
     toc-depth: 2
     code-fold: false
@@ -21,16 +22,21 @@ execute:
 
 [**Block 2 als RStudio-Projekt herunterladen**](../../assets/block2_landschaftsmuster.zip). ZIP vollständig entpacken, `block2_landschaftsmuster.Rproj` öffnen und `01_start.R` ausführen. Daten, Skripte und berechnete Ergebnisse liegen im Projekt.
 
+Der Block beginnt mit kategorialen und kontinuierlichen Mustern im 10 × 10 km großen Burgwald-Kontext. Die Beispiele nach Jakub Nowosad verbinden Karten, Szenen und XY-Plots. Die Sitzungen 4–6 schließen mit der Regionalisierung an.
 
-Das Kapitel beginnt mit kategorialen und kontinuierlichen Mustern im 10 × 10 km großen Burgwald-Kontext. Die Beispiele nach Jakub Nowosad verbinden Karten, Szenen und XY-Plots. Die Sitzungen 4–6 schließen mit der Regionalisierung an.
+## Einstieg
 
-{{< include _ws-04-nachtrag.qmd >}}
+1. [Kennwerte und Signaturen](../ws/ws-04-nachtrag.qmd)
+2. [Mustersuche und Skaligkeit](../ws/mustersuche-skalen.qmd)
+3. [Kontinuierliche Muster](../ws/sentinel-muster.qmd)
 
-{{< include _ws-04.qmd >}}
+## Sitzungen
 
-{{< include _ws-05.qmd >}}
-
-{{< include _ws-06.qmd >}}
+| Sitzung | Schwerpunkt |
+|---|---|
+| [4 · Landschaftsregionen](../ws/ws-04.qmd) | Waldanteil und Waldranddichte vergleichen und Regionen bilden. |
+| [5 · NDVI regionalisieren](../ws/ws-05.qmd) | Ähnliche Vegetationssignale räumlich gruppieren. |
+| [6 · Abgrenzungen prüfen](../ws/ws-06.qmd) | Grenzen auf gemeinsamen Waldpixeln vergleichen. |
 
 ## Vertiefung mit Klimadaten
 

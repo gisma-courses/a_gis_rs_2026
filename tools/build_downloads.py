@@ -56,7 +56,9 @@ for name in ('ws-02.qmd', 'ws-03.qmd', 'ws-02-zusatz.qmd'):
 
 source_paths = [ROOT/'_quarto.yml', ROOT/'index.qmd',
                 *sorted(ROOT.glob('pages/**/*.qmd')),
-                *sorted((ROOT/'slides').glob('*.qmd')), *sorted((ROOT/'scripts').glob('*.R'))]
+                *sorted((ROOT/'slides').glob('*.qmd')), *sorted((ROOT/'scripts').glob('*.R')),
+                *sorted((ROOT/'css').glob('*')), *sorted((ROOT/'images').glob('*.png')),
+                *sorted((ROOT/'images').glob('*.json'))]
 with zipfile.ZipFile(ROOT/'assets/advanced_gi_kursueberblick.zip', 'w', zipfile.ZIP_DEFLATED) as z:
     for path in source_paths:
         write_member(z, str(path.relative_to(ROOT)), path.read_bytes())

@@ -1,0 +1,79 @@
+#### CORINE-Signaturen mit Jensen–Shannon vergleichen {#corine-suche}
+
+Jetzt vergleichen wir die vollständigen 28 Komponenten. Die erste zufällig gezogene Szene, ID 18, bleibt die Referenz. Jede der übrigen 99 Szenen erhält einen Abstand zu dieser Referenz. Das entspricht Nowosads Mustersuche mit normierten Kookkurrenzvektoren. [Mustersuche mit motif](https://jakubnowosad.com/motif/reference/lsp_to_dist.html)
+
+Für zwei Signaturen $p$ und $q$ bildet $m=(p+q)/2$ ihre gemeinsame Mitte. Die **Jensen–Shannon-Divergenz** misst, wie stark beide Vektoren von dieser Mitte abweichen.
+
+$$
+D_{\mathrm{JS}}(p,q)=\frac{1}{2}\sum_{i:p_i>0}p_i\log_2\frac{p_i}{m_i}
+ +\frac{1}{2}\sum_{i:q_i>0}q_i\log_2\frac{q_i}{m_i}.
+$$
+
+Für die **Jensen–Shannon-Distanz** ziehen wir die Quadratwurzel.
+
+$$
+d_{\mathrm{JS}}(p,q)=\sqrt{D_{\mathrm{JS}}(p,q)}.
+$$
+
+Nowosads `motif` verwendet dafür `philentropy`. Dessen Verfahren `jensen-shannon` liefert die Divergenz. Hier werden beide Größen ausdrücklich unterschieden und als `js_divergenz` und `js_distanz` gespeichert. Ihre Rangfolgen sind gleich, ihre Zahlenwerte unterscheiden sich. [Definition und Unterscheidung](https://drostlab.github.io/philentropy/reference/JSD.html)
+
+Mit gleichen Gewichten und Logarithmen zur Basis 2 liegen beide Größen zwischen 0 und 1. Null bedeutet identische Signaturen. Eins wird erreicht, wenn die beiden Signaturen kein besetztes Klassenpaar gemeinsam haben. Fehlende Klassenpaare dürfen den Anteil null behalten. Die Berechnung verwendet die positiven Anteile in den Summen und benötigt keine künstlich hinzugefügten Häufigkeiten.
+
+[Suchskript](../../scripts/block2_03_corine_mustersuche.R) liest die Signaturen aus Signaturskript. Die kurze Funktion in [block2_hilfsfunktionen.R](../../scripts/block2_hilfsfunktionen.R) setzt die Formel unmittelbar um. Nach dem Startskript kann eine einzelne Distanz so nachgerechnet werden.
+
+```{r}
+p <- signaturmatrix["18", ]
+q <- signaturmatrix["25", ]
+js_distanz(p, q)
+```
+
+`corine_js_suche.csv` enthält die geordnete Suche mit Referenz-ID, Divergenz und Distanz. Die Referenz selbst hat Rang 0. Für die übrigen Szenen werden bei numerisch gleichen Distanzen die IDs aufsteigend geordnet. `corine_js_matrix.csv` enthält zusätzlich die Abstände aller 100 Szenen zueinander. In `corine_js_beitraege.csv` lässt sich für jedes Klassenpaar nachlesen, welchen Beitrag es zur Divergenz gegenüber Szene 18 leistet. Diese Beiträge summieren sich zur Divergenz. Ihre Quadratwurzel ergibt die Distanz.
+
+Ein großer Abstand beschreibt unterschiedliche Landbedeckungsmuster innerhalb der gewählten Fenster. Die CORINE-Karte stammt aus einem einzigen Bezugsjahr. Aus dem Abstand folgt weder ein zeitlicher Veränderungsnachweis noch eine Aussage über Trockenstress.
+
+#### Suchergebnisse an Karte und Klassenpaaren erklären
+
+![Links die Jensen–Shannon-Distanz aller 100 Szenen zur Referenz 18. Die Karte behält das 1-km-Szenengitter. Rechts die Rangfolge der 99 weiteren Szenen. Szene 8 ist der nächste Treffer; Szene 14 steht beispielhaft für einen maximalen Abstand.](../../assets/muster_10km/corine_js_suche.png){#fig-muster-js-suche fig-pos="H"}
+
+| Szene | JS-Distanz zu 18 | Befund |
+|---|---:|---|
+| 18 | 0 | Referenz, vollständig aus Waldklassen. |
+| 8 | 0,052 | Nächster Treffer, ebenfalls vollständig Wald. |
+| 65 | 0,726 | Vollständig Wald, überwiegend andere Waldtypen als in der Referenz. |
+| 25 | 0,740 | Vollständig Wald, hoher Anteil von Nadelwald–Nadelwald-Paaren. |
+| 14 | 1 | Siedlung, Ackerland, Grünland und Mischwald, ohne ein besetztes Klassenpaar mit der Referenz zu teilen. |
+
+Die drei Ausschnitte in @fig-muster-js-beispiele werden aus dem Suchergebnis bestimmt. Neben der Referenz erscheinen der nächste Treffer und eine Szene mit maximalem Abstand. Bei mehreren maximalen Abständen wird die kleinste ID gezeigt. Diese Auswahl dient der Ergebnisinterpretation. Die sechs zu Beginn zufällig gezogenen Beispiele bleiben davon unberührt.
+
+![Referenz 18, nächster Treffer 8 und Szene 14 mit maximalem Abstand. Alle Ausschnitte umfassen 1 km². Farben und CORINE-Codes behalten ihre Bedeutung. Die Flächenanteile und Nachbarschaften lassen sich damit unmittelbar zur berechneten Distanz in Beziehung setzen.](../../assets/muster_10km/corine_js_beispiele.png){#fig-muster-js-beispiele fig-pos="H"}
+
+In Szene 18 entfallen 90 % der Paare auf Laubwald–Laubwald, in Szene 8 sind es 93,33 %. Die Anteile von Nadelwald–Nadelwald betragen 4,44 und 2,78 %, die gemischten Laubwald–Nadelwald-Paare 5,56 und 3,89 %. Alle drei besetzten Komponenten liegen nahe beieinander. Daraus entsteht die geringe Distanz von 0,052.
+
+Szene 14 enthält Siedlung, Ackerland, Grünland und Mischwald. Das Paar Laubwald–Laubwald fehlt dort vollständig. Allein diese Komponente trägt 0,45 zur Divergenz von insgesamt 1 bei. Grünland–Grünland trägt weitere 0,164 bei. Die Datei `corine_js_beitraege.csv` macht diese Beiträge nachlesbar. Trotz vorhandenen Mischwalds teilt Szene 14 kein besetztes Klassenpaar mit der Referenz. Die Codes gehen als getrennte Kategorien ein. Eine ökologische Nähe verschiedener Waldtypen erhält dabei keine Sondergewichtung.
+
+**Die Suche berücksichtigt die Klassenidentität.** Ein Nadelwaldmosaik kann deshalb trotz hoher räumlicher Bündelung weit von einer Laubwaldreferenz entfernt liegen. Für die fachliche Frage müssen wir zusätzlich prüfen, wie viel der Rangfolge bereits durch die Klassenanteile erklärt wird. Der anschließende Vergleich stellt dafür Zusammensetzung und Nachbarschaften gegenüber.
+
+#### Was tragen die Nachbarschaften zusätzlich bei?
+
+Wir rechnen dieselbe Suche zur Referenz 18 mit zwei Beschreibungen. Die **Zusammensetzungssignatur** enthält sieben Klassenanteile, berechnet aus den jeweils 100 Zellen. Die **Nachbarschaftssignatur** enthält die 28 Anteile der Klassenpaare. Beide werden mit derselben Jensen–Shannon-Formel verglichen. Nowosads `motif` führt diese Signaturtypen als `composition` und `cove`. [Signaturtypen](https://jakubnowosad.com/motif/reference/lsp_signature.html)
+
+[Vergleichsskript](../../scripts/block2_04_klassen_und_nachbarschaften.R) berechnet die Zusammensetzung aus `szenen_klassenanteile.csv` und stellt die beiden Suchen gegenüber. Die Werte 0 bis 1 beziehen sich auf unterschiedliche Verteilungen. Ihre Differenz ist deshalb kein isoliertes Maß für die räumliche Konfiguration. Aussagekräftiger sind die Rangfolge und ein Vergleich bei gleichen Klassenanteilen.
+
+![Links die beiden Abstände zur Referenz 18, rechts die zugehörigen Rangfolgen. Die Diagonale rechts markiert gleiche Ränge. Die Nachbarschaftssignatur enthält Klassenidentität und räumliche Kontakte gemeinsam.](../../assets/muster_10km/corine_komposition_xy.png){#fig-muster-komposition fig-pos="H"}
+
+Die Rangkorrelation nach Spearman beträgt **0,9993**. Beide Verfahren finden dieselben fünf nächsten Szenen, lediglich in etwas anderer Reihenfolge. In diesem Ausschnitt und für diese Referenz wird die Suche somit fast vollständig von der Zusammensetzung bestimmt. Daraus folgt keine allgemeine Gleichwertigkeit der beiden Beschreibungen. CORINE ist stark generalisiert, und Szene 18 wird von Laubwald dominiert.
+
+Für einen gezielten Gegenvergleich sucht das Skript unter allen 4.950 Szenenpaaren nach **identischen Klassenanteilen** und wählt darunter das Paar mit der größten verbleibenden Nachbarschaftsdistanz. Das sind Szene 46 und 48. Die Auswahl erfolgt nach dem erklärten Kriterium und ergänzt die sechs zufälligen Beispiele.
+
+![Szene 46 und 48 enthalten jeweils sieben Laubwald- und 93 Nadelwaldzellen. Rechts die Häufigkeiten ihrer drei besetzten Klassenpaare. Die Klassenanteile stimmen überein, die Nachbarschaften unterscheiden sich geringfügig. Die hellgrünen Zellen sind Laubwald, die dunkelgrünen Nadelwald.](../../assets/muster_10km/corine_gleiche_anteile.png){#fig-muster-gleiche-anteile fig-pos="H"}
+
+| Merkmal | Szene 46 | Szene 48 |
+|---|---:|---:|
+| Anteil Laubwald / Nadelwald | 7 % / 93 % | 7 % / 93 % |
+| Laubwald–Laubwald-Paare | 6 | 7 |
+| Laubwald–Nadelwald-Paare | 10 | 8 |
+| Nadelwald–Nadelwald-Paare | 164 | 165 |
+
+Die JS-Distanz der Klassenanteile beträgt hier **0**, die der Nachbarschaften **0,0246**. Auch SHDI und H stimmen überein. U unterscheidet sich mit 0,273 und 0,369. Die Nachbarschaftssignatur erfasst also einen zusätzlichen, hier kleinen Unterschied in der Anordnung. Sie macht daraus keinen großen Landschaftskontrast. Die sieben Laubwaldzellen beschreiben den Anteil innerhalb des Fensters. An seinen Grenzen abgeschnittene Flächen können außerhalb weiterlaufen.
+
+**Auswertung.** Vergleichen Sie in `corine_komposition_vergleich.csv` die beiden Ränge für Szene 25 und 65. Prüfen Sie anschließend am Paar 46/48, welche unterschiedlichen Kontakte trotz gleicher Klassenanteile bestehen. Begründen Sie aus diesen beiden Befunden, ob für die gewählte Referenz bereits die Zusammensetzung genügt oder ob die Nachbarschaftssignatur die Suche wesentlich verändert.

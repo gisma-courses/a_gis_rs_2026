@@ -2,7 +2,7 @@
 
 ### Zeitliche Veränderungen eingrenzen
 
-Verwenden Sie die selbst abgerufenen Sentinel-Aufnahmen aus Worksheet 02 und den Flächenvergleich aus Worksheet 03. Die [Hausaufgabe zu Datenabdeckung und Zeitreihe](../kapitel/burgwald-daten.qmd#datenabdeckung) enthält Skripte für Pixelzählung, gemeinsame Datenabdeckung, Differenzkarte und beschreibende Trendprüfung. Führen Sie diese für die dokumentierte Auswahl aus, sofern die Ergebnisse noch nicht vorliegen.
+Verwenden Sie die selbst abgerufenen Sentinel-Aufnahmen aus Worksheet 02 und den Flächenvergleich aus Worksheet 03. Die [Hausaufgabe zu Datenabdeckung und Zeitreihe](../ws/ws-02-zusatz.qmd) enthält Skripte für Pixelzählung, gemeinsame Datenabdeckung, Differenzkarte und beschreibende Trendprüfung. Führen Sie diese für die dokumentierte Auswahl aus, sofern die Ergebnisse noch nicht vorliegen.
 
 ### Einen Veränderungskandidaten prüfen
 

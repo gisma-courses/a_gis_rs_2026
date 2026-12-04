@@ -1,14 +1,12 @@
 ---
-title: "Worksheet 07 · Referenzdaten und LAI-Schätzung"
+title: "Block 3 · Sitzung 7"
 subtitle: "Punktwerte, Satellitenprädiktoren und Residuen zusammenführen"
 order: 7
 format-links: [html, pdf, docx]
 format:
   html:
+    title-block-banner: /images/banner-block3-lai.png
     toc: false
-    include-in-header:
-      text: |
-        <meta http-equiv="refresh" content="0; url=../kapitel/lai-vorhersage.html#sitzung-07">
     code-fold: false
   pdf:
     pdf-engine: lualatex
@@ -16,9 +14,9 @@ format:
 execute:
   eval: false
   echo: true
-search: false
+search: true
 ---
 
-[Zum Kapitelabschnitt „Sitzung 7 · Referenzdaten und LAI-Schätzung“](../kapitel/lai-vorhersage.qmd#sitzung-07).
+[Zur Übersicht von Block 3](../kapitel/lai-vorhersage.qmd).
 
 {{< include ../kapitel/_ws-07.qmd >}}

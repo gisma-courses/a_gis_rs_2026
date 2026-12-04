@@ -1,0 +1,139 @@
+Der Hauptreiter verwendet die im Projekt enthaltenen Ausschnitte. Dieser Reiter dokumentiert, wie sie vorbereitet wurden und wie sich die Auswertung vollständig wiederholen lässt. Die Vorbereitung steht in [prepare_muster_10km.py](../../tools/prepare_muster_10km.py). Das Projekt-ZIP enthält dasselbe Skript unter `tools/`.
+
+#### 1 · Projekt und Software
+
+Die Auswertung benötigt R mit `terra`, `landscapemetrics`, `jsonlite` und Nowosads Paket `comat` für die Kookkurrenztabellen und -vektoren. Die Datenvorbereitung verwendet Python 3 mit den GDAL-Python-Bindings. Beide Schritte beziehen relative Pfade auf den Projektordner.
+
+```r
+install.packages(c("terra", "landscapemetrics", "jsonlite", "comat"))
+```
+
+Für die erneute Datenvorbereitung prüfen Sie in der verwendeten Python-Umgebung, ob GDAL verfügbar ist.
+
+```bash
+python3 -c "from osgeo import gdal; print(gdal.VersionInfo())"
+```
+
+Python mit GDAL steht beispielsweise in einer eingerichteten GIS-Umgebung zur Verfügung. Der Name des Python-Aufrufs kann dort `python` statt `python3` lauten. Für die Auswertung aus den bereitgestellten Daten genügt die R-Umgebung.
+
+#### 2 · CORINE-Ausgangsraster und Ausschnitt
+
+Ausgangspunkt ist das vorhandene europäische Raster **U2018_CLC2018_V2020_20u1.tif**. Es gehört zum CORINE-Produkt 2018, Version 2020_20u1, und hat 100 m Rasterweite im Bezugssystem EPSG:3035. Das Produkt ist auf der [Copernicus-Produktseite](https://land.copernicus.eu/en/products/corine-land-cover/clc2018) beschrieben. Die verwendete Originaldatei stammt aus dem vorhandenen Lehrdatenbestand.
+
+Das europäische Ausgangsraster wird außerhalb des Git-Repositories gespeichert. Das Vorbereitungsskript erzeugt daraus die kleine Datei `data/muster_10km/corine_2018_100m.tif`. Die Grenzen des gemeinsamen Untersuchungsraums sind festgelegt.
+
+| Parameter | Wert |
+|---|---|
+| Zielbezugssystem | EPSG:32632, WGS 84 / UTM 32N |
+| West / Ost | 481000 / 491000 m |
+| Süd / Nord | 5639000 / 5649000 m |
+| CORINE-Ausgabe | 100 × 100 Zellen mit 100 m Rasterweite |
+| Resampling | Nächster Nachbar |
+
+Der Rasterzuschnitt und die Reprojektion werden mit `gdal.Warp()` ausgeführt. Die Methode übernimmt vorhandene Klassenwerte in das Zielgitter. Die 100-m-Rasterweite und die 25-ha-Mindestkartierfläche des Produkts gelten weiterhin. Die Datei enthält Klassen-Indizes wie 24 für CLC 312. `clc_legende.csv` hält diese Zuordnung explizit fest. Das R-Skript verwendet die dreistelligen CLC-Codes für die Analyse.
+
+#### 3 · Sentinel-Auswahl und Metadaten
+
+Die Auswahl übernimmt die fünf Aufnahmetermine aus Block 1. Für diesen Abschnitt werden deren Ausschnitte auf den größeren Kontext erweitert. Verwendet werden folgende Earth-Search-Items.
+
+| Aufnahme | Item-ID |
+|---|---|
+| 29.06.2018 | `S2B_32UMB_20180629_1_L2A` |
+| 29.06.2019 | `S2A_32UMB_20190629_1_L2A` |
+| 07.08.2020 | `S2B_32UMB_20200807_1_L2A` |
+| 13.06.2021 | `S2B_32UMB_20210613_1_L2A` |
+| 12.08.2022 | `S2A_32UMB_20220812_0_L2A` |
+
+`stac_auswahl.json` enthält die vollständigen Item-Metadaten. Dazu gehören die Zeitpunkte, Prozessierungsangaben und HTTPS-Adressen der einzelnen Bänder. Die Auswahl ist dadurch auch dann nachvollziehbar, wenn eine spätere Katalogsuche andere Vorschläge liefert. Das Vorbereitungsskript liest diese festgehaltene Auswahl und schneidet die angegebenen COG-Dateien zu.
+
+Eine eigene Katalogsuche kann mit dem parallel dokumentierten [Earth-Search-Abruf aus Sitzung 2](../ws/ws-02.qmd) durchgeführt werden. Für die Reproduktion dieser Lehreinheit gelten die oben aufgeführten Items. Die Kandidatenauswahl und die Reproduktion einer gespeicherten Auswahl sind zwei unterschiedliche Arbeitsschritte.
+
+#### 4 · Vorbereitung aufrufen
+
+Öffnen Sie ein Terminal im entpackten Projektordner. Setzen Sie beim folgenden Aufruf den Pfad zu Ihrer vorhandenen CORINE-Originaldatei ein.
+
+```bash
+python3 tools/prepare_muster_10km.py \
+  --corine-raster "/Pfad/zum/U2018_CLC2018_V2020_20u1.tif" \
+  --auswahl data/muster_10km/stac_auswahl.json
+```
+
+Der Ablauf umfasst folgende Verarbeitung.
+
+1. CORINE wird unmittelbar aus dem Raster auf die festgelegten Grenzen zugeschnitten und nach UTM 32N übertragen.
+2. Für jeden ausgewählten Tag werden Rot, NIR und SCL über ihre öffentlichen COG-Adressen gelesen. Blau und Grün des ersten Tages werden zusätzlich für die RGB-Abbildung übernommen.
+3. GDAL liest die benötigten Rasterfenster über HTTP-Range-Zugriffe. Es schreibt Rot und NIR als 1000 × 1000 Zellen mit 10 m Rasterweite. SCL behält beim Zuschnitt 500 × 500 Zellen mit 20 m Rasterweite.
+4. Die Sentinel-Eingaben behalten ihre gespeicherten Rohwerte. Das Skript kontrolliert durch vollständiges Lesen der Ausschnitte, ob die übertragenen Datenblöcke verfügbar sind. Fehlgeschlagene Übertragungen werden wiederholt. Ein neuer Ausschnitt wird erst nach erfolgreichem Lesen als Eingabedatei übernommen.
+5. `herkunft.json` hält Grenzen, Bezugssystem, Termine und das CORINE-Produkt mit Dateiname fest. `DATENQUELLEN.txt` erläutert die Verarbeitung und Quellen.
+
+Vorhandene Sentinel-Ausschnitte werden nach Prüfung von Abmessungen, Rastergitter und gespeicherter Quellenkennung erneut verwendet. Für einen vollständigen Neuabruf kann der Ordner `data/muster_10km/sentinel/` in einer Projektkopie archiviert werden. Der anschließende Aufruf lädt die festgehaltene Auswahl erneut.
+
+#### 5 · Skalierung und Qualitätsmaske
+
+Die NDVI-Berechnung erfolgt erst im R-Skript. Es liest die Skalierung des jeweiligen Rot-/NIR-Assets aus den STAC-Metadaten. Zunächst werden etwaige automatische TIFF-Skalierungen zurückgesetzt. Anschließend wird die dokumentierte Skalierung genau einmal angewandt.
+
+Die ausgewählten Items melden `earthsearch:boa_offset_applied = true`. Deshalb wird der BOA-Offset bei diesen Dateien als bereits berücksichtigt behandelt. Der gespeicherte STAC-Faktor von 0,0001 wandelt die Rohwerte in Reflexionswerte um. SCL wird als kategoriales Band mit nächstem Nachbarn auf das 10-m-Gitter übertragen.
+
+Für den NDVI bleiben SCL 4, 5, 6 und 7 erhalten. Rot plus NIR muss positiv sein. Das ergibt je Termin ein qualitätsmaskiertes NDVI-Raster. Danach wird die Schnittmenge der an allen fünf Tagen gültigen Pixel gebildet. Jedes Szenenprofil verwendet diese gleichbleibende Zellmenge.
+
+| Ausgabe beziehungsweise Feld | Bedeutung |
+|---|---|
+| `gemeinsame_pixel.tif` | Kennzeichnet die an allen fünf Tagen gültigen Zellen. |
+| `n_gemeinsam` | Anzahl dieser Zellen je Szene. |
+| `anteil_gueltig` | `n_gemeinsam / 10000`. |
+
+Die Mindestabdeckung von 90 % ist eine dokumentierte Arbeitsentscheidung. Im bereitgestellten Datensatz erfüllen alle 100 Szenen diese Bedingung. Die automatische SCL-Maske bleibt zusammen mit den RGB-Bildern auf erkennbare Wolken- und Schattenreste zu prüfen.
+
+#### 6 · Auswertung erneut ausführen
+
+Öffnen Sie `block2_landschaftsmuster.Rproj` in RStudio. Prüfen Sie mit `getwd()`, dass der Projektordner das Arbeitsverzeichnis ist. Führen Sie anschließend `01_start.R` oder die Analyseskripte in dieser Reihenfolge aus.
+
+```r
+source("scripts/block2_01_muster_und_ndvi.R")
+source("scripts/block2_02_corine_signaturen.R")
+source("scripts/block2_03_corine_mustersuche.R")
+source("scripts/block2_04_klassen_und_nachbarschaften.R")
+source("scripts/block2_05_skalen_vergleichen.R")
+```
+
+Das Skript umkodiert die CORINE-Klassen anhand der Legendentabelle, berechnet die fünf NDVI-Raster und bildet das gemeinsame Szenengitter. Für jede Szene werden SHDI, AI, H, U, Waldanteil, Datenabdeckung und die fünf NDVI-Mittel gespeichert. Die Zufallsauswahl mit `set.seed(42)` wird vor diesen Vergleichen gezogen.
+
+Die PCA wird aus den fünf Szenenmittelwerten gebildet. Alle Werte haben dieselbe Einheit. Das Skript zentriert die Spalten und verwendet `scale. = FALSE`. Für die euklidische Suche dient die erste zufällig gezogene Szene, ID 18, als Referenz. Das Skript speichert außerdem die verwendeten R- und Paketversionen in `sessionInfo.txt`.
+
+Signaturskript liest das lokale CORINE-Eingangsraster unabhängig von der Sentinel-Aufbereitung. Es zählt innerhalb derselben 100 Fenster die Vierer-Nachbarschaften mit `comat::get_coma()`. `classes = codes` legt die sieben Klassen für jedes Fenster fest. Daraus erzeugt `get_cove(ordered = FALSE, normalization = "pdf")` jeweils die 28 Komponenten der Signatur. Die CSV-Ausgaben enthalten auch alle Nulleinträge. Die ursprüngliche Tabelle und die normierten Vektoren bleiben dadurch getrennt nachlesbar.
+
+Suchskript verwendet die gespeicherten Signaturen und berechnet die Jensen–Shannon-Distanz in Basis-R. Die Hilfsfunktionen stehen in `scripts/block2_hilfsfunktionen.R`. Numerisch gleiche Abstände werden für die Rangfolge auf zwölf Nachkommastellen zusammengefasst. Die gespeicherten Abstände behalten ihre Genauigkeit.
+
+| Datei unter `output/muster_10km/` | Inhalt |
+|---|---|
+| `corine_100m.tif`, `szenen_ids.tif` | CORINE mit CLC-Codes und IDs der 100 Szenen. |
+| `NDVI_*.tif`, `banddaten.csv` | Fünf datierte NDVI-Raster und ihre Zuordnung. |
+| `szenen_kennwerte.csv` | Kennzahlen, Abdeckung und NDVI-Mittel je Szene. |
+| `szenen_klassenanteile.csv` | Klassenhäufigkeiten und Anteile innerhalb jeder Szene. |
+| `corine_nachbarschaften.csv` | Alle 49 Einträge der symmetrischen Kookkurrenzmatrix je Szene mit Häufigkeit und gemeinsamem Anteil. |
+| `corine_signaturen.csv` | Alle 28 ungeordneten Klassenpaare je Szene mit Anzahl und normiertem Anteil. |
+| `corine_signaturen_breit.csv` | Eine Zeile je Szene, feste Spalten für die 28 Signaturkomponenten. |
+| `corine_signatur_kontrolle.csv` | Paarzahl, Signatursumme, Anteil gleichartiger Paare sowie aus der Tabelle rekonstruierte H- und U-Werte. |
+| `corine_js_suche.csv`, `corine_js_matrix.csv` | Distanz und Divergenz zur Referenz 18 sowie Distanzmatrix aller Szenen. |
+| `corine_js_distanz.tif`, `corine_js_beispiele.csv` | Suchkarte im ursprünglichen Szenengitter und die nach dem Ergebnis ausgewählten Belege. |
+| `corine_js_beitraege.csv` | Beitrag jedes Klassenpaares zur Divergenz gegenüber der Referenz. |
+| `corine_komposition_signaturen.csv` | Sieben Klassenanteile je Szene als eigenständige Signatur. |
+| `corine_komposition_vergleich.csv`, `corine_komposition_befund.csv` | Beide Suchränge, Rangkorrelation und Überschneidung der fünf nächsten Treffer. |
+| `corine_komposition_paar.csv` | Nach dem dokumentierten Kriterium gewähltes Paar mit gleichen Klassenanteilen. |
+| `corine_skalen_suche.csv` | Distanzen, Ränge, Zell- und Paarzahlen sowie Überlappung mit der jeweiligen Referenz für alle drei Fenstergrößen. |
+| `corine_skalen_signaturen.csv`, `corine_skalen_klassen.csv` | Neu berechnete Paar- und Klassenanteile der 108 Fenster. |
+| `corine_skalen_fenster.csv` | Grenzen und Mittelpunkte aller Auswertungsfenster in EPSG:32632. |
+| `corine_skalen_rangwechsel.csv`, `corine_skalen_beispiele.csv` | Rangverschiebungen sowie festgehaltene Referenz und Belegauswahl. |
+| `corine_js_1km.tif`, `corine_js_2km.tif`, `corine_js_5km.tif` | Suchkarten an denselben 36 Mittelpunkten. |
+| `beispielszenen.csv` | Die sechs zufällig gezogenen Beispiele mit ihren Werten. |
+| `pca_szenen.csv`, `pca_ladungen.csv`, `pca_varianz.csv` | Punktkoordinaten, Ladungen und erklärte Varianz. |
+| `aehnlichkeit.csv` | Nach euklidischer Distanz zur Referenz geordnete Szenen. |
+| `*.png` | Die im Hauptreiter erläuterten Abbildungen. |
+
+#### 7 · Ergebnisse kontrollieren
+
+Die Flächengrundlage lässt sich unmittelbar an den Ausgaben prüfen. `szenen_kennwerte.csv` enthält 100 Zeilen mit eindeutigen IDs. Jede Zeile weist 100 CORINE-Zellen und 10 000 Sentinel-Zellen aus. Die Zufallsauswahl umfasst die IDs 18, 25, 49, 65, 74 und 100. In `aehnlichkeit.csv` hat Szene 18 die Distanz null.
+
+Für CORINE prüft Signaturskript die Symmetrie der Nachbarschaftstabelle, ihre Summe von 360, die 180 ungeordneten Paare und die Signatursumme 1. Es kontrolliert die explizite Umrechnung der Matrix gegen `get_cove()`. Wenn die Kennwerttabelle aus Kennwerte- und NDVI-Skript vorliegt, müssen auch die daraus unabhängig rekonstruierten Werte H und U übereinstimmen.
+
+Vergleichen Sie nach einer erneuten Ausführung die Szenen-IDs, Rastergitter und Tabellenwerte mit den mitgelieferten Ergebnissen. Die verwendeten R- und Paketversionen stehen in den Dateien `sessionInfo*.txt`.

@@ -1,0 +1,52 @@
+Eine Landschaft lässt sich als Karte betrachten und durch Zahlen beschreiben. Jakub Nowosad führt diesen Übergang in seinen EON-Materialien von Landschaftskennzahlen über informationstheoretische Maße zum Vergleich räumlicher Muster. Hier übertragen wir seine Beispiele auf den Burgwald. Jeder Punkt in den folgenden XY-Plots steht für einen geografisch festgelegten Ausschnitt. Die Zahl am Punkt bezeichnet dieselbe Szene in Karte, Tabelle und Skript. [Nowosad, EON Summer School 2024](https://jakubnowosad.com/eon2024/)
+
+[**RStudio-Projekt mit Daten, Skripten und berechneten Abbildungen**](../../assets/block2_landschaftsmuster.zip). Entpacken Sie das ZIP, öffnen Sie `block2_landschaftsmuster.Rproj` und führen Sie `01_start.R` aus. Die Ergebnisse stehen bereits unter `output/muster_10km/`. [Kennwerte- und NDVI-Skript](../../scripts/block2_01_muster_und_ndvi.R) berechnet Kennwerte und NDVI-Vergleiche, [Signaturskript](../../scripts/block2_02_corine_signaturen.R) die CORINE-Nachbarschaftstabellen und Signaturen. [Suchskript](../../scripts/block2_03_corine_mustersuche.R) vergleicht sie mit Jensen–Shannon.
+
+#### Untersuchungsraum und Datengrundlage
+
+Der Kontextausschnitt umfasst genau **10 × 10 km** um den bisherigen Burgwald-Ausschnitt. Er ist in 100 gleich große Rasterfenster von **1 × 1 km** unterteilt. Diese Fenster nennen wir im Folgenden Szenen. Eine Szene ist hier eine Auswertungseinheit innerhalb des Untersuchungsraums.
+
+| Eingabe | Produkt und Zeitbezug | Auflösung und Verarbeitung |
+|---|---|---|
+| Landbedeckung | CORINE Land Cover 2018, Version V2020_20u1 | Vorhandenes 100-m-Raster, auf den Kontextausschnitt begrenzt und mit nächstem Nachbarn nach UTM 32N übertragen. Die Mindestkartierfläche des Produkts beträgt 25 ha. |
+| Vegetationssignal | Sentinel-2 L2A, fünf Aufnahmen von 2018–2022 | Rot und NIR mit 10 m Rasterweite. NDVI wird lokal aus den Reflexionswerten berechnet. |
+| Qualitätsinformation | SCL derselben Sentinel-Aufnahmen | Ursprünglich 20 m, mit nächstem Nachbarn auf das Sentinel-Gitter übertragen. |
+
+Die sieben vorhandenen CORINE-Klassen behalten ihre Bedeutung. Die Datei `clc_legende.csv` ordnet die gespeicherten Rasterwerte den dreistelligen CLC-Codes zu. Eine CORINE-Zelle umfasst einen Hektar. Jedes Szenenfenster enthält deshalb 100 CORINE-Zellen und 10 000 Sentinel-Zellen. Der räumliche Bezug ist derselbe, die Detailauflösung unterscheidet sich. Kleine Lichtungen und schmale Strukturen können im Sentinel-Bild sichtbar sein, während CORINE sie durch seine Generalisierung einem größeren Zusammenhang zuordnet. [CORINE-Produktbeschreibung](https://land.copernicus.eu/en/products/corine-land-cover/clc2018)
+
+Die Sentinel-Ausschnitte stammen aus den öffentlich bereitgestellten COGs von Earth Search / Element 84. Das Projekt enthält die ursprünglichen Rot-/NIR-Werte, SCL, die RGB-Bänder des ersten Termins und die STAC-Metadaten mit Szenen-IDs, Bandadressen und Skalierungsangaben. Diese Herkunft und die Zuschritte stehen in `data/muster_10km/DATENQUELLEN.txt`. Die Reflexionswerte werden anhand der Metadaten genau einmal skaliert. [Sentinel-Datenangebot](https://registry.opendata.aws/sentinel-2-l2a-cogs/)
+
+![CORINE und Sentinel-RGB zeigen denselben 10 × 10 km großen Ausschnitt. Die Gitterlinien begrenzen die 1-km²-Szenen. Norden liegt oben. Das RGB-Bild vom 29.06.2018 wird mit einer festen Reflexionsspanne von 0 bis 0,3 dargestellt. Die Zahlen markieren die sechs zufällig gezogenen Beispiele.](../../assets/muster_10km/gebiet.png){#fig-muster-gebiet}
+
+#### Sechs Szenen zufällig auswählen
+
+Wie bei Nowosads Szenenübersichten betrachten wir einige Ausschnitte neben ihren Kennwerten. Die Beispiele werden vor dem Kennwertvergleich aus den 100 IDs gezogen. Mit dem festen Zufallsstart lässt sich die Auswahl wiederholen.
+
+```{r}
+set.seed(42)
+beispiele <- sort(sample.int(100, 6))
+# 18 25 49 65 74 100
+```
+
+Die sechs Beispiele bleiben für alle Darstellungen gleich. Ihre räumliche Lage zeigt @fig-muster-gebiet. Die Auswahl wurde unabhängig von den Kennwerten und den NDVI-Unterschieden getroffen.
+
+![Die sechs zufällig gezogenen CORINE-Szenen. Jedes Bild zeigt 1 km² mit 10 × 10 Rasterzellen. Klassenfarben und Codes entsprechen der gemeinsamen Legende in der Übersicht.](../../assets/muster_10km/szenen_corine.png){#fig-muster-szenen}
+
+#### Kategoriale Daten im Merkmalsraum
+
+CORINE ordnet jeder Zelle eine Landbedeckungsklasse zu. Zwei Szenen können dieselben Klassenanteile besitzen und dennoch unterschiedliche Nachbarschaften zeigen. Nowosads Darstellung verbindet deshalb Kennwerte für Zusammensetzung und Anordnung. [Landschaftskennzahlen und informationstheoretische Maße](https://jakubnowosad.com/eon2024/)
+
+| Kennwert | Bedeutung im Vergleich |
+|---|---|
+| SHDI | Shannon-Diversität der Klassenanteile. Der Wert steigt mit einer vielfältigeren Verteilung auf die Klassen. |
+| AI | Aggregation Index. Gleichartige Zellnachbarschaften werden auf das klassenweise mögliche Maximum bezogen und über die Klassen gewichtet. |
+| Marginale Entropie H | Thematische Vielfalt, berechnet aus den Randhäufigkeiten einer Nachbarschaftstabelle. Hier werden vier direkte Nachbarn und Logarithmen zur Basis 2 verwendet. |
+| Relative gegenseitige Information U | Gegenseitige Information benachbarter Klassen, auf die marginale Entropie bezogen. Sie beschreibt, wie stark die Kenntnis einer Klasse die Unsicherheit über ihre Nachbarklasse vermindert. |
+
+SHDI verwendet die Anteile der Rasterzellen. H beruht auf den Nachbarschaftspaaren, in denen Randzellen seltener vertreten sind. Die beiden Werte haben deshalb unterschiedliche Grundlagen und Einheiten. Bei H = 0 ist die Normierung für U unbestimmt. Das Skript weist solche Szenen mit `NA` aus. [SHDI](https://r-spatialecology.github.io/landscapemetrics/reference/lsm_l_shdi.html), [AI](https://r-spatialecology.github.io/landscapemetrics/reference/lsm_l_ai.html), [H](https://r-spatialecology.github.io/landscapemetrics/reference/lsm_l_ent.html), [U](https://r-spatialecology.github.io/landscapemetrics/reference/lsm_l_relmutinf.html)
+
+![Jeder Punkt bezeichnet eine der 100 Szenen. Links stehen SHDI und AI, rechts H und U. Die sechs Beispiele sind farbig markiert und nummeriert. Elf einklassige Szenen liegen links übereinander bei SHDI = 0 und AI = 100. Rechts fehlt für sie U.](../../assets/muster_10km/kategorien_xy.png){#fig-muster-kategorien}
+
+**Szene 25 und Szene 65 zeigen den Nutzen des Vergleichs.** Beide bestehen in CORINE vollständig aus Waldklassen. Ihre SHDI-Werte liegen mit 0,57 und 0,49 relativ nahe beieinander. AI unterscheidet sich dagegen deutlich mit 96,98 und 86,88 %. Auch U unterscheidet sich mit 0,47 und 0,20. In @fig-muster-szenen liegen die Waldtypen in Szene 25 stärker gebündelt. Szene 65 enthält häufiger wechselnde Nachbarschaften. Waldanteil, Vielfalt der Waldtypen und deren räumliche Anordnung sind damit drei unterschiedliche Beschreibungen desselben Ausschnitts.
+
+Die Lage im XY-Plot fasst die Szene durch zwei Zahlen zusammen. Nahe Punkte können unterschiedliche Klassen enthalten. Die Szenenbilder und die Tabelle `szenen_klassenanteile.csv` geben den Zahlen ihre räumliche und thematische Bedeutung.

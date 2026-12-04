@@ -1,6 +1,6 @@
 ## Sitzung 6 · Abgrenzungen am NDVI-Signal prüfen {#sitzung-06}
 
-Die Landschaftsregionen aus [Worksheet 04](../kapitel/burgwald-regionen.qmd#sitzung-04) beschreiben Waldanteil und Waldranddichte. Die NDVI-Regionen aus [Worksheet 05](../kapitel/burgwald-regionen.qmd#sitzung-05) gruppieren ähnliche Beobachtungen. Jetzt vergleichen wir, welche der Grenzen einen NDVI-Unterschied im Wald räumlich erfasst.
+Die Landschaftsregionen aus [Worksheet 04](../ws/ws-04.qmd) beschreiben Waldanteil und Waldranddichte. Die NDVI-Regionen aus [Worksheet 05](../ws/ws-05.qmd) gruppieren ähnliche Beobachtungen. Jetzt vergleichen wir, welche der Grenzen einen NDVI-Unterschied im Wald räumlich erfasst.
 
 ### Vergleich am selben Kalendertag
 

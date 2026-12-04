@@ -1,14 +1,12 @@
 ---
-title: "Zusatz zu Worksheet 02 · Datenabdeckung und Zeitreihe"
+title: "Block 1 · Zusatz zur Datenabdeckung"
 subtitle: "Zwei Exkurse mit den Ergebnissen aus Worksheet 02"
 order: 3
 format-links: [html, pdf, docx]
 format:
   html:
+    title-block-banner: /images/banner-block1-daten.png
     toc: false
-    include-in-header:
-      text: |
-        <meta http-equiv="refresh" content="0; url=../kapitel/burgwald-daten.html#datenabdeckung">
     code-fold: false
     number-sections: false
   pdf:
@@ -19,16 +17,16 @@ execute:
   echo: true
   warning: false
   message: false
-search: false
+search: true
 ---
 
-[Zum Kapitelabschnitt „Zusatz · Datenabdeckung und Zeitreihe“](../kapitel/burgwald-daten.qmd#datenabdeckung).
+[Zur Übersicht von Block 1](../kapitel/burgwald-daten.qmd).
 
 ## Zusatz · Datenabdeckung und Zeitreihe {#datenabdeckung}
 
 ### Hausaufgabe
 
-Bearbeiten Sie nach [Worksheet 02](../kapitel/burgwald-daten.qmd#sitzung-02) die beiden folgenden Exkurse. Verwenden Sie Ihr bestehendes Projekt und dieselbe Aufnahmekombination. Ein weiterer Download von Satellitendaten ist dafür nicht erforderlich.
+Bearbeiten Sie nach [Worksheet 02](../ws/ws-02.qmd) die beiden folgenden Exkurse. Verwenden Sie Ihr bestehendes Projekt und dieselbe Aufnahmekombination. Ein weiterer Download von Satellitendaten ist dafür nicht erforderlich.
 
 **Reihenfolge:** zuerst `block1_05_datenabdeckung_pruefen.R`, dann `block1_06_zeitreihe_beschreiben.R`. Beide lesen die vorbereiteten Sentinel-Ergebnisse aus `output/`.
 

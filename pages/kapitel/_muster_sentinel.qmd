@@ -1,0 +1,39 @@
+#### Kontinuierliche Daten als Wertevektoren {#sentinel-muster}
+
+Bei Sentinel arbeiten wir mit kontinuierlichen NDVI-Werten. Nowosad zeigt mit `spquery`, wie sich Raster durch Merkmalsvektoren und deren Distanzen vergleichen lassen. Im ursprünglichen Beispiel besteht der Vektor aus Klimawerten. Hier verwenden wir fünf NDVI-Beobachtungen derselben Szene. [Euklidische Suche mit spquery](https://jakubnowosad.com/spquery/reference/spq_search.html)
+
+Die Vektorkomponenten sind die NDVI-Mittel vom **29.06.2018, 29.06.2019, 07.08.2020, 13.06.2021 und 12.08.2022**. Für jede Szene werden nur Pixel verwendet, die an allen fünf Tagen nach der gemeinsamen Qualitätsmaske gültig sind. Ihre Zahl steht in `szenen_kennwerte.csv`. Im vorliegenden Datensatz bleiben je Szene mindestens 99,48 % der Pixel erhalten. Alle 100 Szenen erfüllen die im Skript festgelegte Mindestabdeckung von 90 %.
+
+![Die fünf NDVI-Komponenten der sechs Beispielszenen auf einer gemeinsamen Zeitachse. Verbindungslinien erleichtern das Lesen. Zwischen den ausgewählten Aufnahmen liegen weitere, hier unberücksichtigte Beobachtungen.](../../assets/muster_10km/sentinel_profile.png){#fig-muster-profile}
+
+Szene 18 besitzt an allen fünf Terminen ein hohes mittleres Vegetationssignal zwischen 0,89 und 0,90. Szene 100 enthält in CORINE nur 26 % Wald und zeigt deutlich größere Unterschiede zwischen den ausgewählten Tagen. Ihr Mittel reicht von 0,53 bis 0,83. Die Juni- und Augustaufnahmen erfassen unterschiedliche Sommerphasen. Landbedeckung, Nutzung und Aufnahmezeit wirken gemeinsam auf das Szenenmittel.
+
+#### Zwei Ansichten auf dieselben kontinuierlichen Daten
+
+Links in @fig-muster-kontinuierlich werden die beiden ersten Komponenten direkt gegeneinander aufgetragen. Ein Punkt auf der Diagonalen hat denselben mittleren NDVI am 29. Juni 2018 und 2019. Szene 18 liegt fast auf dieser Linie. Szene 100 liegt darüber, mit einem Mittel von 0,68 im Jahr 2018 und 0,73 im Jahr 2019.
+
+Rechts projiziert eine Hauptkomponentenanalyse die fünf Werte auf zwei Achsen. Nowosad verwendet PCA in seinen Materialien zur Verdichtung mehrdimensionaler Daten. Hier wird sie auf die Szenenvektoren übertragen. Die fünf Komponenten besitzen dieselbe Einheit. Das Skript zentriert die Spalten und führt die PCA ohne zusätzliche Standardisierung durch. [PCA in den Kursmaterialien](https://jakubnowosad.com/eon2024/)
+
+![Links der direkte Vergleich zweier NDVI-Komponenten, rechts die PCA der fünf Szenenmittelwerte. Dieselben Szenen-IDs verbinden beide Darstellungen mit den Karten und den Profilen.](../../assets/muster_10km/sentinel_xy.png){#fig-muster-kontinuierlich}
+
+PC1 erklärt hier 96,26 % der Variation zwischen den Szenen, PC2 weitere 2,11 %. Die Ladungen auf PC1 haben für alle fünf Termine dasselbe Vorzeichen. Die Hauptachse ordnet damit überwiegend nach dem allgemeinen NDVI-Niveau. PC2 hebt besonders die Aufnahme vom Juni 2021 gegenüber den beiden Augustaufnahmen hervor. Die Ladungen stehen in `pca_ladungen.csv`. Eine geringe Distanz im PCA-Plot muss anhand der ursprünglichen fünf Werte geprüft werden, weil die Projektion einen Teil der Variation ausblendet.
+
+#### Ähnliche kontinuierliche Szenen suchen
+
+Die erste zufällig gezogene Szene, ID 18, dient als Referenz. Entsprechend Nowosads euklidischer Suche wird ihr Fünfervektor mit allen Szenenvektoren verglichen. Das Skript setzt die Distanzberechnung unmittelbar in Basis-R um.
+
+$$
+d(a,b)=\sqrt{\sum_{t=1}^{5}(a_t-b_t)^2}.
+$$
+
+Die Suche gewichtet alle fünf Beobachtungen gleich. Nahe Werte zeigen ähnliche NDVI-Niveaus an diesen Terminen. Durch die Mittelung innerhalb einer Szene geht die Lage der hohen und niedrigen Pixel verloren. Die euklidische Distanz der Szenenmittel beschreibt daher eine andere Eigenschaft als die kategoriale Nachbarschaftsanalyse.
+
+![Euklidische Distanz der fünf NDVI-Mittelwerte zur Szene 18. Die Referenz besitzt Distanz null. Die Farbskala stellt die berechneten Distanzen dar. Die nummerierten Szenen entsprechen der Zufallsauswahl.](../../assets/muster_10km/sentinel_suche.png){#fig-muster-suche}
+
+Szene 8 ist mit einer Distanz von 0,016 die ähnlichste weitere Szene zur Referenz. Die Rangfolge aller Szenen steht in `aehnlichkeit.csv`. Für einen eigenen Vergleich kann im Skript eine andere `referenz_id` gesetzt werden. Anhand der fünf Komponenten lässt sich anschließend erklären, wodurch eine nahe oder entfernte Szene ihren Abstand erhält.
+
+#### Vom Kennwert zum weiteren Mustervergleich
+
+Bei CORINE vergleichen wir die normierten Nachbarschaftssignaturen mit Jensen–Shannon. Bei Sentinel vergleichen wir die fünf kontinuierlichen Szenenmittel mit der euklidischen Distanz. Beide Suchen verwenden dieselben 1-km²-Fenster und die Referenzszene 18. Sie beschreiben unterschiedliche Eigenschaften des Gebiets. Die Karten bleiben für die Interpretation erforderlich.
+
+Die [Originalübungen mit Lösungen](../../assets/landscape_metrics_2024_original.zip) bleiben als Quellenmaterial der letzten Sitzung verfügbar. [Herkunft des Originalprojekts](../../assets/landscape_metrics_2024_quelle.txt)

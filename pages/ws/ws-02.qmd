@@ -1,14 +1,12 @@
 ---
-title: "Worksheet 02 · Sentinel-Daten beschaffen und eine NDVI-Reihe berechnen"
+title: "Block 1 · Sitzung 2"
 subtitle: "Datensouveränität - Untersuchungsfläche, ausgewählte Aufnahmen und reproduzierbare Ergebnisse"
 order: 2
 format-links: [html, pdf, docx]
 format:
   html:
+    title-block-banner: /images/banner-block1-daten.png
     toc: false
-    include-in-header:
-      text: |
-        <meta http-equiv="refresh" content="0; url=../kapitel/burgwald-daten.html#sitzung-02">
     code-fold: false
     number-sections: false
   pdf:
@@ -19,9 +17,9 @@ execute:
   echo: true
   warning: false
   message: false
-search: false
+search: true
 ---
 
-[Zum Kapitelabschnitt „Sitzung 2 · Sentinel-Daten und NDVI-Reihe“](../kapitel/burgwald-daten.qmd#sitzung-02).
+[Zur Übersicht von Block 1](../kapitel/burgwald-daten.qmd).
 
 {{< include ../kapitel/_ws-02.qmd >}}

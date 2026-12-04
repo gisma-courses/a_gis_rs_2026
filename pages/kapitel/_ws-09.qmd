@@ -2,7 +2,7 @@
 
 ### AOA zum räumlich geprüften Modell berechnen
 
-Verwenden Sie das räumlich geprüfte Random-Forest-Modell aus [Worksheet 08](../kapitel/lai-vorhersage.qmd#sitzung-08), seine gespeicherten Faltungen und denselben Prädiktorstack. Der [AOA-Abschnitt der EON-Vorlage](https://github.com/earth-observation-network/EON2026/blob/main/block4_machineLearning/ML_AOA.qmd) verwendet `CAST::aoa()`.
+Verwenden Sie das räumlich geprüfte Random-Forest-Modell aus [Worksheet 08](../ws/ws-08.qmd), seine gespeicherten Faltungen und denselben Prädiktorstack. Der [AOA-Abschnitt der EON-Vorlage](https://github.com/earth-observation-network/EON2026/blob/main/block4_machineLearning/ML_AOA.qmd) verwendet `CAST::aoa()`.
 
 1. Erzeugen Sie die LAI-Vorhersage und die AOA mit genau den beim Training verwendeten Prädiktoren. Speichern Sie Vorhersage, Dissimilarity Index und binäre AOA.
 2. Stellen Sie LAI und AOA gemeinsam dar. Berechnen Sie den Flächenanteil innerhalb der AOA bezogen auf Zellen mit vollständigen Eingabeprädiktoren. NoData wird nicht als außerhalb der AOA gezählt.
