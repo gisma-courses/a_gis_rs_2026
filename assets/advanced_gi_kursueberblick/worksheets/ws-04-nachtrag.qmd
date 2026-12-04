@@ -6,7 +6,7 @@ order: 4
 format-links: [html, pdf, docx]
 format:
   html:
-    title-block-banner: /images/banner-block2-muster.png
+    title-block-banner: ../../images/banner-block2-muster.png
     toc: false
     code-fold: false
   pdf:
@@ -142,7 +142,7 @@ Szene 65 enthält mit 16,11 % deutlich mehr Laubwald–Nadelwald-Paare als Szene
 
 H und U lassen sich aus derselben Nachbarschaftstabelle berechnen. Die Randanteile `rowSums(C) / sum(C)` liefern die Grundlage für H. U beschreibt den Zusammenhang zwischen den beiden Klassen eines Nachbarschaftspaares. Signaturskript rechnet beide Werte aus `C` nach und vergleicht sie mit den Kennwerten aus Kennwerte- und NDVI-Skript. Die Paarhäufigkeiten bleiben in der Signatur einzeln erhalten.
 
-Auch eine einklassige Szene besitzt eine gültige Signatur. Ihr einziges vorhandenes Klassenpaar hat den Anteil 1, alle übrigen Paare den Anteil 0. Das bisherige Problem der unbestimmten Normierung von U bei H = 0 tritt beim Aufbau der Signatur somit nicht auf.
+Auch eine einklassige Szene besitzt eine gültige Signatur. Ihr einziges vorhandenes Klassenpaar hat den Anteil 1, alle übrigen Paare den Anteil 0. Diese Signatur bleibt auch bei H = 0 definiert; die Normierung von U ist in diesem Fall unbestimmt.
 
 Die Signatur fasst die Nachbarschaften des gesamten Fensters zusammen. Sie hält beispielsweise die elf Laubwald–Nadelwald-Kontakte der Szene 25 fest, speichert aber weder deren Lage noch die Zugehörigkeit zu einzelnen Waldflächen. Eine Drehung des Fensters um 90° lässt die hier verwendeten Paarhäufigkeiten unverändert. Flächenformen beeinflussen die Häufigkeiten, lassen sich daraus aber nicht eindeutig rekonstruieren. Unterschiedliche Karten können dieselbe Signatur besitzen. Wir suchen damit Szenen mit ähnlichen Klassen und Nachbarschaften. Ob ein Waldkorridor zusammenhängend verläuft, muss zusätzlich an der Karte untersucht werden. Bei CORINE gilt die Beschreibung für das generalisierte 100-m-Raster.
 
@@ -172,7 +172,7 @@ Python mit GDAL steht beispielsweise in einer eingerichteten GIS-Umgebung zur Ve
 
 Ausgangspunkt ist das vorhandene europäische Raster **U2018_CLC2018_V2020_20u1.tif**. Es gehört zum CORINE-Produkt 2018, Version 2020_20u1, und hat 100 m Rasterweite im Bezugssystem EPSG:3035. Das Produkt ist auf der [Copernicus-Produktseite](https://land.copernicus.eu/en/products/corine-land-cover/clc2018) beschrieben. Die verwendete Originaldatei stammt aus dem vorhandenen Lehrdatenbestand.
 
-Das europäische Ausgangsraster wird außerhalb des Git-Repositories gespeichert. Das Vorbereitungsskript erzeugt daraus die kleine Datei `data/muster_10km/corine_2018_100m.tif`. Die Grenzen des gemeinsamen Untersuchungsraums sind festgelegt.
+Speichern Sie das europäische Ausgangsraster in einem eigenen Datenordner und übergeben Sie dessen Pfad beim Aufruf. Das Vorbereitungsskript erzeugt daraus die kleine Datei `data/muster_10km/corine_2018_100m.tif`. Die Grenzen des gemeinsamen Untersuchungsraums sind festgelegt.
 
 | Parameter | Wert |
 |---|---|

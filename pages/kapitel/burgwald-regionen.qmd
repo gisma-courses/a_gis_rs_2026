@@ -4,7 +4,7 @@ lang: de
 format-links: [html, pdf, docx]
 format:
   html:
-    title-block-banner: /images/banner-block2-muster.png
+    title-block-banner: ../../images/banner-block2-muster.png
     toc: true
     toc-depth: 2
     code-fold: false

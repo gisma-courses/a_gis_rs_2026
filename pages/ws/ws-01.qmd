@@ -1,11 +1,11 @@
 ---
-title: "Worksheet 01 · Ein kleines R-Projekt"
-subtitle: "Verzeichnisse, Skriptstruktur und kontrollierte Änderungen"
+title: "Block 1 · Sitzung 1"
+subtitle: "Räumliche Daten prüfen und ein vorhandenes Skript ausführen"
 order: 1
 format-links: [html, pdf, docx]
 format:
   html:
-    title-block-banner: /images/banner-block1-daten.png
+    title-block-banner: ../../images/banner-block1-daten.png
     toc: false
     code-fold: false
     number-sections: false
@@ -17,7 +17,7 @@ execute:
   echo: true
   warning: false
   message: false
-search: false
+search: true
 ---
 
 [Zur Übersicht von Block 1](../kapitel/burgwald-daten.qmd).

@@ -477,9 +477,9 @@ Der RMSE gibt an, wie groß der typische Vorhersagefehler bei dieser Rückschät
 
 Für die Interpretation des flächenhaften Ergebnisses reicht das aber nicht. Der RMSE bewertet Punktvorhersagen an bekannten Stationsorten. Er sagt nicht automatisch, ob die gesamte Ergebnisfläche fachlich plausibel modelliert wurde. Besonders bei wenigen und räumlich eng liegenden Punkten muss das Ergebnis zusätzlich nach seiner Modelllogik gelesen werden.
 
-# Technische Minimalleistung des basalen Skripts
+# Ablauf der Auswertung
 
-Das Skript ersetzt keinen vollständigen Forschungsworkflow. Es zeigt die kleinste sinnvolle Kette, mit der aus Messpunkten, einem Höhenraster und einfachen Modellannahmen räumliche Ergebnisdatensätze entstehen. Genau deshalb eignet es sich als Trainingsskript: Die Studierenden können den Arbeitsweg nachvollziehen, ohne dass Rohdatenimport, Paketmanagement, Fehlerbehandlung oder ein vollständiger Analyseviewer den Kern überdecken.
+Sie laden Messpunkte und ein Höhenraster, berechnen räumliche Vorhersagen mit unterschiedlichen Modellannahmen und prüfen die Ergebnisse. Die folgenden Schritte zeigen den Ablauf und die dafür verwendeten Codeabschnitte.
 
 ## 1. Daten laden
 

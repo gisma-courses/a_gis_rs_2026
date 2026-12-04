@@ -17,6 +17,7 @@ vorhandener Downloadarchive geführt.
 Nach Änderungen an Materialien oder Skripten:
 
 ```sh
+python3 tools/build_sitzung01.py
 python3 tools/build_block_projects.py --migrate-legacy --block 1
 python3 tools/build_muster_10km.py
 python3 tools/build_downloads.py

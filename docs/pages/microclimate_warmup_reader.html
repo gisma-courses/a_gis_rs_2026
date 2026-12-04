@@ -119,7 +119,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
       .quarto-title-block .quarto-title-banner {
         color: #183747;
-background: /images/banner-block1-daten.png;
+background-image: url(../images/banner-block1-daten.png);
+background-size: cover;
       }
 </style>
 
@@ -852,9 +853,9 @@ RMSE =
 <p>Der RMSE gibt an, wie groß der typische Vorhersagefehler bei dieser Rückschätzung ist. Ein kleinerer RMSE bedeutet, dass die ausgelassenen Stationen im Durchschnitt besser getroffen wurden.</p>
 <p>Für die Interpretation des flächenhaften Ergebnisses reicht das aber nicht. Der RMSE bewertet Punktvorhersagen an bekannten Stationsorten. Er sagt nicht automatisch, ob die gesamte Ergebnisfläche fachlich plausibel modelliert wurde. Besonders bei wenigen und räumlich eng liegenden Punkten muss das Ergebnis zusätzlich nach seiner Modelllogik gelesen werden.</p>
 </section>
-<section id="technische-minimalleistung-des-basalen-skripts" class="level1">
-<h1>Technische Minimalleistung des basalen Skripts</h1>
-<p>Das Skript ersetzt keinen vollständigen Forschungsworkflow. Es zeigt die kleinste sinnvolle Kette, mit der aus Messpunkten, einem Höhenraster und einfachen Modellannahmen räumliche Ergebnisdatensätze entstehen. Genau deshalb eignet es sich als Trainingsskript: Die Studierenden können den Arbeitsweg nachvollziehen, ohne dass Rohdatenimport, Paketmanagement, Fehlerbehandlung oder ein vollständiger Analyseviewer den Kern überdecken.</p>
+<section id="ablauf-der-auswertung" class="level1">
+<h1>Ablauf der Auswertung</h1>
+<p>Sie laden Messpunkte und ein Höhenraster, berechnen räumliche Vorhersagen mit unterschiedlichen Modellannahmen und prüfen die Ergebnisse. Die folgenden Schritte zeigen den Ablauf und die dafür verwendeten Codeabschnitte.</p>
 <section id="daten-laden" class="level2">
 <h2 class="anchored" data-anchor-id="daten-laden">1. Daten laden</h2>
 <p>Benötigt werden zwei Dateien: <code>data/climdata.rds</code> und <code>data/DEM1.tif</code>. <code>climdata.rds</code> enthält die Messstationen mit Geometrie und Temperaturspalten. <code>DEM1.tif</code> enthält die Höhe als Raster.</p>

@@ -3,7 +3,7 @@ title: "Block 3 · LAI und Gültigkeit"
 format-links: [html, pdf, docx]
 format:
   html:
-    title-block-banner: /images/banner-block3-lai.png
+    title-block-banner: ../../images/banner-block3-lai.png
     toc: true
     toc-depth: 2
     code-fold: false

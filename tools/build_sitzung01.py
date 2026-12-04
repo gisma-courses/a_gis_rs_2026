@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the separate, unapproved Session 1 example without replacing course projects."""
+"""Build the self-contained RStudio project for Session 1."""
 from pathlib import Path
 import os
 import shutil
@@ -9,7 +9,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 NAME = 'block1_sitzung01'
-TARGET = ROOT/'assets/entwurf_block1_sitzung01.zip'
+TARGET = ROOT/'assets/block1_sitzung01.zip'
 
 def build():
     with tempfile.TemporaryDirectory(prefix='sitzung01-') as tmp:
@@ -17,10 +17,10 @@ def build():
         (project/'data').mkdir(parents=True)
         (project/'scripts').mkdir()
         shutil.copyfile(ROOT/'data/block1_beispiel/aoi.gpkg', project/'data/aoi.gpkg')
-        shutil.copyfile(ROOT/'entwuerfe/sitzung01/scripts/block1_01_gebiet_und_puffer.R',
+        shutil.copyfile(ROOT/'scripts/block1_01_gebiet_und_puffer.R',
                         project/'scripts/block1_01_gebiet_und_puffer.R')
         (project/f'{NAME}.Rproj').write_text('Version: 1.0\nRestoreWorkspace: No\nSaveWorkspace: No\nAlwaysSaveHistory: No\nEncoding: UTF-8\n')
-        (project/'README.md').write_text('''# Block 1 · Sitzung 1 · Entwurf zur Abnahme
+        (project/'README.md').write_text('''# Block 1 · Sitzung 1 · Projekt und Datenprüfung
 
 Projekt vollständig entpacken und block1_sitzung01.Rproj öffnen.
 Bei Bedarf sf mit install.packages("sf") installieren.
@@ -31,10 +31,6 @@ Die beiden berechneten Varianten liegen bereits unter output/.
 data/aoi.gpkg ist das vorhandene gültige Untersuchungsgebiet des Burgwald-
 Projekts. Es ist eine Arbeitsfläche, keine kartierte Waldgrenze.
 Es enthält ein Polygon in EPSG:32632 mit 16,302175 km² Fläche.
-Die alte burgwald_hull.GPKG wird für die Berechnung nicht verwendet.
-
-Dies ist der getrennte Entwurf von Sitzung 1. Die bisherigen Blockarchive
-werden erst nach der Abnahme dieser Sitzung fachlich angepasst.
 ''')
         runner = '''p <- "scripts/block1_01_gebiet_und_puffer.R"
 source(p)
@@ -56,7 +52,7 @@ eval(parse(text = code))
         if staged.stat().st_size >= 100*1024**2:
             raise RuntimeError('Project exceeds GitHub file limit')
         staged.replace(TARGET)
-        print('Separate session draft executed and packed:', TARGET.name)
+        print('Session project executed and packed:', TARGET.name)
 
 if __name__ == '__main__':
     build()

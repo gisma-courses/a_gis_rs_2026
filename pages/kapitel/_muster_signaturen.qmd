@@ -61,7 +61,7 @@ Szene 65 enthält mit 16,11 % deutlich mehr Laubwald–Nadelwald-Paare als Szene
 
 H und U lassen sich aus derselben Nachbarschaftstabelle berechnen. Die Randanteile `rowSums(C) / sum(C)` liefern die Grundlage für H. U beschreibt den Zusammenhang zwischen den beiden Klassen eines Nachbarschaftspaares. Signaturskript rechnet beide Werte aus `C` nach und vergleicht sie mit den Kennwerten aus Kennwerte- und NDVI-Skript. Die Paarhäufigkeiten bleiben in der Signatur einzeln erhalten.
 
-Auch eine einklassige Szene besitzt eine gültige Signatur. Ihr einziges vorhandenes Klassenpaar hat den Anteil 1, alle übrigen Paare den Anteil 0. Das bisherige Problem der unbestimmten Normierung von U bei H = 0 tritt beim Aufbau der Signatur somit nicht auf.
+Auch eine einklassige Szene besitzt eine gültige Signatur. Ihr einziges vorhandenes Klassenpaar hat den Anteil 1, alle übrigen Paare den Anteil 0. Diese Signatur bleibt auch bei H = 0 definiert; die Normierung von U ist in diesem Fall unbestimmt.
 
 Die Signatur fasst die Nachbarschaften des gesamten Fensters zusammen. Sie hält beispielsweise die elf Laubwald–Nadelwald-Kontakte der Szene 25 fest, speichert aber weder deren Lage noch die Zugehörigkeit zu einzelnen Waldflächen. Eine Drehung des Fensters um 90° lässt die hier verwendeten Paarhäufigkeiten unverändert. Flächenformen beeinflussen die Häufigkeiten, lassen sich daraus aber nicht eindeutig rekonstruieren. Unterschiedliche Karten können dieselbe Signatur besitzen. Wir suchen damit Szenen mit ähnlichen Klassen und Nachbarschaften. Ob ein Waldkorridor zusammenhängend verläuft, muss zusätzlich an der Karte untersucht werden. Bei CORINE gilt die Beschreibung für das generalisierte 100-m-Raster.
 

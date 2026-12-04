@@ -5,7 +5,7 @@ order: 2
 format-links: [html, pdf, docx]
 format:
   html:
-    title-block-banner: /images/banner-block1-daten.png
+    title-block-banner: ../../images/banner-block1-daten.png
     toc: false
     code-fold: false
     number-sections: false

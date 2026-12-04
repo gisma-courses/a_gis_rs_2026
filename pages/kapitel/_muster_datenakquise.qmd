@@ -20,7 +20,7 @@ Python mit GDAL steht beispielsweise in einer eingerichteten GIS-Umgebung zur Ve
 
 Ausgangspunkt ist das vorhandene europäische Raster **U2018_CLC2018_V2020_20u1.tif**. Es gehört zum CORINE-Produkt 2018, Version 2020_20u1, und hat 100 m Rasterweite im Bezugssystem EPSG:3035. Das Produkt ist auf der [Copernicus-Produktseite](https://land.copernicus.eu/en/products/corine-land-cover/clc2018) beschrieben. Die verwendete Originaldatei stammt aus dem vorhandenen Lehrdatenbestand.
 
-Das europäische Ausgangsraster wird außerhalb des Git-Repositories gespeichert. Das Vorbereitungsskript erzeugt daraus die kleine Datei `data/muster_10km/corine_2018_100m.tif`. Die Grenzen des gemeinsamen Untersuchungsraums sind festgelegt.
+Speichern Sie das europäische Ausgangsraster in einem eigenen Datenordner und übergeben Sie dessen Pfad beim Aufruf. Das Vorbereitungsskript erzeugt daraus die kleine Datei `data/muster_10km/corine_2018_100m.tif`. Die Grenzen des gemeinsamen Untersuchungsraums sind festgelegt.
 
 | Parameter | Wert |
 |---|---|

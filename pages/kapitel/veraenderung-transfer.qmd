@@ -3,7 +3,7 @@ title: "Block 4 · Veränderung und Transfer"
 format-links: [html, pdf, docx]
 format:
   html:
-    title-block-banner: /images/banner-block4-veraenderung.png
+    title-block-banner: ../../images/banner-block4-veraenderung.png
     toc: true
     toc-depth: 2
     code-fold: false

@@ -27,10 +27,8 @@ def build(regionalisierung=False):
                      'block1_06_zeitreihe_beschreiben.R', 'block1_05_datenabdeckung_pruefen.R', 'block1_07_ndvi_kndvi_vergleichen.R',
                      'block2_07_ndvi_regionen.R'):
             shutil.copy2(ROOT/'scripts'/name, project/'scripts'/name)
-        blocks = re.findall(r'```\{r[^}]*\}\s*\n(.*?)\n```',
-                            read_source(ROOT/'pages/ws/ws-01.qmd'), re.S)
-        buffer_script = next(x for x in blocks if 'puffer_m <- 100' in x and 'st_write' in x)
-        (project/'scripts/block1_01_gebiet_und_puffer.R').write_text(buffer_script+'\n')
+        shutil.copy2(ROOT/'scripts/block1_01_gebiet_und_puffer.R',
+                     project/'scripts/block1_01_gebiet_und_puffer.R')
         (project/f'{project_name}.Rproj').write_text(
             'Version: 1.0\nRestoreWorkspace: No\nSaveWorkspace: No\nAlwaysSaveHistory: No\n'
             'Encoding: UTF-8\nUseSpacesForTab: Yes\nNumSpacesForTab: 2\n')

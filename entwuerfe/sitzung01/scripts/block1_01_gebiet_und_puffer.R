@@ -1,5 +1,5 @@
 # Block 1 · Sitzung 1 · Untersuchungsgebiet prüfen und puffern
-# Geprüfte Fassung zur Abnahme. Start im RStudio-Projektordner.
+# Start: RStudio-Projekt öffnen; Arbeitsverzeichnis ist der Projektordner.
 # Eingabe: gültige Kurs-AOI in data/aoi.gpkg (EPSG:32632).
 # Ergebnisse: GeoPackage, Karte und Flächentabelle je Pufferabstand.
 library(sf)

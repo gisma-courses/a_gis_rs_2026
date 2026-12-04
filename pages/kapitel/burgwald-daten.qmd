@@ -3,7 +3,7 @@ title: "Block 1 · Daten und Vegetation"
 format-links: [html, pdf, docx]
 format:
   html:
-    title-block-banner: /images/banner-block1-daten.png
+    title-block-banner: ../../images/banner-block1-daten.png
     toc: true
     toc-depth: 2
     code-fold: false
@@ -30,10 +30,10 @@ Zum Skripteinstieg stehen das [Mikroklima-Warmup](../microclimate_warmup_reader.
 
 | Sitzung | Schwerpunkt |
 |---|---|
-| [1 · Projekt und Datenprüfung](../entwuerfe/block1_sitzung01.qmd) · Entwurf | Untersuchungsgebiet prüfen, Skript ausführen und Puffer vergleichen. |
+| [1 · Projekt und Datenprüfung](../ws/ws-01.qmd) | Untersuchungsgebiet prüfen, Skript ausführen und Puffer vergleichen. |
 | [2 · Sentinel und NDVI](../ws/ws-02.qmd) | Aufnahmen beschaffen, Qualitätsmasken anwenden und NDVI berechnen. |
 | [3 · Vegetationssignale](../ws/ws-03.qmd) | NDVI und kNDVI an Vergleichsflächen beurteilen. |
 
-Für Sitzung 1 steht ein [separates Prüfprojekt](../../assets/entwurf_block1_sitzung01.zip) bereit. [Datenabdeckung und Zeitreihe](../ws/ws-02-zusatz.qmd) ergänzen Sitzung 2.
+Für Sitzung 1 steht ein [RStudio-Projekt](../../assets/block1_sitzung01.zip) bereit. [Datenabdeckung und Zeitreihe](../ws/ws-02-zusatz.qmd) ergänzen Sitzung 2.
 
 [Rückblick und Anschluss als Folien](../../slides/block1_recap_revealjs.qmd) · [Weiter zu Landschaftsmustern und Regionen](burgwald-regionen.qmd)

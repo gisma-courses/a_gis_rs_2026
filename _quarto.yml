@@ -13,9 +13,8 @@ project:
     - "assets/burgwald_regionalisierung.zip"
     - "assets/burgwald_muster_10km.zip"
     - "assets/muster_10km/*.png"
-    - "assets/sitzung01/*"
-    - "assets/entwurf_block1_sitzung01.zip"
-    - "entwuerfe/sitzung01/scripts/*.R"
+    - "assets/sitzung01/*.png"
+    - "assets/block1_sitzung01.zip"
     - "css/*.css"
     - "images/*.png"
     - "tools/prepare_muster_10km.py"
@@ -62,7 +61,7 @@ website:
         - section: "Block 1 · Daten und Vegetation"
           href: pages/kapitel/burgwald-daten.qmd
           contents:
-            - href: pages/entwuerfe/block1_sitzung01.qmd
+            - href: pages/ws/ws-01.qmd
               text: "1 · Projekt und Datenprüfung"
             - href: pages/ws/ws-02.qmd
               text: "2 · Sentinel und NDVI"
@@ -113,7 +112,7 @@ execute:
 
 format:
   html:
-    title-block-banner: /images/banner-block1-daten.png
+    title-block-banner: images/banner-block1-daten.png
     title-block-banner-color: "#183747"
     include-after-body: css/banner-footer.html
     code-overflow: wrap

@@ -45,7 +45,7 @@ Sie richten einen reproduzierbaren Arbeitsablauf ein und beschaffen Sentinel-2-D
 
 | Sitzung | Inhalt und Lernziel | Arbeitsauftrag |
 |---|---|---|
-| 1 · Skripte handhaben | Ein vorhandenes Skript übernehmen, Pfade und Parameter anpassen, Fehler mit Dokumentation oder KI bearbeiten und den Ablauf erneut ausführen. | [Sitzung 1](pages/entwuerfe/block1_sitzung01.qmd) |
+| 1 · Skripte handhaben | Ein vorhandenes Skript übernehmen, Pfade und Parameter anpassen, Fehler mit Dokumentation oder KI bearbeiten und den Ablauf erneut ausführen. | [Sitzung 1](pages/ws/ws-01.qmd) |
 | 2 · Satellitendaten beschaffen | Sentinel-2-Aufnahmen über den CDSE-Workflow abrufen; Abdeckung, Wolken, Schatten und Aufnahmedaten prüfen. | [Sitzung 2](pages/ws/ws-02.qmd) |
 | 3 · Vegetationssignale interpretieren | NDVI und kNDVI an Wald-, Offenland- und auffälligen Vergleichsflächen untersuchen; Unterschiede zwischen Vegetationssignal und Aufnahmebedingungen erkennen. | [Sitzung 3](pages/ws/ws-03.qmd) |
 

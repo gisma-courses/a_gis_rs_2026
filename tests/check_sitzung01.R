@@ -1,6 +1,6 @@
 library(sf)
 root <- getwd()
-script <- readLines("entwuerfe/sitzung01/scripts/block1_01_gebiet_und_puffer.R", encoding = "UTF-8")
+script <- readLines("scripts/block1_01_gebiet_und_puffer.R", encoding = "UTF-8")
 z <- tempfile("sitzung01-"); dir.create(z); dir.create(file.path(z, "data"))
 file.copy("data/block1_beispiel/aoi.gpkg", file.path(z, "data/aoi.gpkg"))
 pruefen <- function() {

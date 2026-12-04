@@ -22,7 +22,7 @@ Die vorbereiteten Ausschnitte im Burgwald-Projekt wurden über Earth Search / El
 
 Installation: [00_kurspakete_installieren.R](../../scripts/00_kurspakete_installieren.R).
 
-Die technische Grundlage ist der [CDSE-Abruf aus dem aktuellen Kursrepository](https://github.com/gisma/LV-19-d19-006-25-R/blob/main/src/S1_observation/01-2_get_cdse-sentinel-data.R). Die Lehrfassung übernimmt STAC-Suche und CDSE-Abruf, verwendet Ihr eigenes Gebiet und berechnet den NDVI anschließend lokal. Der große Projekt-Setup des Repositories wird dafür nicht benötigt.
+Der Ablauf verwendet eine STAC-Suche und den CDSE-Abruf für Ihr Untersuchungsgebiet. Anschließend berechnen Sie den NDVI lokal. [Weiterführendes CDSE-Abrufbeispiel](https://github.com/gisma/LV-19-d19-006-25-R/blob/main/src/S1_observation/01-2_get_cdse-sentinel-data.R).
 
 Laden Sie beide Skripte in den Ordner `scripts/` Ihres bestehenden RStudio-Projekts:
 

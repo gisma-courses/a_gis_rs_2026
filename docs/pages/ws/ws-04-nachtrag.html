@@ -121,7 +121,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
       .quarto-title-block .quarto-title-banner {
         color: #183747;
-background: /images/banner-block2-muster.png;
+background-image: url(../../images/banner-block2-muster.png);
+background-size: cover;
       }
 </style>
 
@@ -371,7 +372,7 @@ background: /images/banner-block2-muster.png;
       <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../pages/entwuerfe/block1_sitzung01.html" class="sidebar-item-text sidebar-link">
+  <a href="../../pages/ws/ws-01.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">1 · Projekt und Datenprüfung</span></a>
   </div>
 </li>
@@ -783,7 +784,7 @@ Abbildung&nbsp;5: Die vollständigen Signaturen der sechs zufällig gezogenen Sz
 </figure>
 </div>
 <p>H und U lassen sich aus derselben Nachbarschaftstabelle berechnen. Die Randanteile <code>rowSums(C) / sum(C)</code> liefern die Grundlage für H. U beschreibt den Zusammenhang zwischen den beiden Klassen eines Nachbarschaftspaares. Signaturskript rechnet beide Werte aus <code>C</code> nach und vergleicht sie mit den Kennwerten aus Kennwerte- und NDVI-Skript. Die Paarhäufigkeiten bleiben in der Signatur einzeln erhalten.</p>
-<p>Auch eine einklassige Szene besitzt eine gültige Signatur. Ihr einziges vorhandenes Klassenpaar hat den Anteil 1, alle übrigen Paare den Anteil 0. Das bisherige Problem der unbestimmten Normierung von U bei H = 0 tritt beim Aufbau der Signatur somit nicht auf.</p>
+<p>Auch eine einklassige Szene besitzt eine gültige Signatur. Ihr einziges vorhandenes Klassenpaar hat den Anteil 1, alle übrigen Paare den Anteil 0. Diese Signatur bleibt auch bei H = 0 definiert; die Normierung von U ist in diesem Fall unbestimmt.</p>
 <p>Die Signatur fasst die Nachbarschaften des gesamten Fensters zusammen. Sie hält beispielsweise die elf Laubwald–Nadelwald-Kontakte der Szene 25 fest, speichert aber weder deren Lage noch die Zugehörigkeit zu einzelnen Waldflächen. Eine Drehung des Fensters um 90° lässt die hier verwendeten Paarhäufigkeiten unverändert. Flächenformen beeinflussen die Häufigkeiten, lassen sich daraus aber nicht eindeutig rekonstruieren. Unterschiedliche Karten können dieselbe Signatur besitzen. Wir suchen damit Szenen mit ähnlichen Klassen und Nachbarschaften. Ob ein Waldkorridor zusammenhängend verläuft, muss zusätzlich an der Karte untersucht werden. Bei CORINE gilt die Beschreibung für das generalisierte 100-m-Raster.</p>
 <p><strong>Nachvollziehen am Datensatz.</strong> Rufen Sie in <code>corine_signaturen.csv</code> das Paar 311/312 für Szene 25 und 65 auf und berechnen Sie die beiden Anteile aus den Häufigkeiten. Vergleichen Sie die betroffenen Nachbarschaften in den Rasterausschnitten. Wählen Sie anschließend anhand von <code>corine_signatur_kontrolle.csv</code> eine Szene mit H = 0 und bestimmen Sie das einzige besetzte Klassenpaar. Damit ist die Grundlage für den anschließenden Distanzvergleich gelegt.</p>
 </section>
@@ -801,7 +802,7 @@ Abbildung&nbsp;5: Die vollständigen Signaturen der sechs zufällig gezogenen Sz
 <section id="corine-ausgangsraster-und-ausschnitt" class="level4">
 <h4 class="anchored" data-anchor-id="corine-ausgangsraster-und-ausschnitt">2 · CORINE-Ausgangsraster und Ausschnitt</h4>
 <p>Ausgangspunkt ist das vorhandene europäische Raster <strong>U2018_CLC2018_V2020_20u1.tif</strong>. Es gehört zum CORINE-Produkt 2018, Version 2020_20u1, und hat 100 m Rasterweite im Bezugssystem EPSG:3035. Das Produkt ist auf der <a href="https://land.copernicus.eu/en/products/corine-land-cover/clc2018">Copernicus-Produktseite</a> beschrieben. Die verwendete Originaldatei stammt aus dem vorhandenen Lehrdatenbestand.</p>
-<p>Das europäische Ausgangsraster wird außerhalb des Git-Repositories gespeichert. Das Vorbereitungsskript erzeugt daraus die kleine Datei <code>data/muster_10km/corine_2018_100m.tif</code>. Die Grenzen des gemeinsamen Untersuchungsraums sind festgelegt.</p>
+<p>Speichern Sie das europäische Ausgangsraster in einem eigenen Datenordner und übergeben Sie dessen Pfad beim Aufruf. Das Vorbereitungsskript erzeugt daraus die kleine Datei <code>data/muster_10km/corine_2018_100m.tif</code>. Die Grenzen des gemeinsamen Untersuchungsraums sind festgelegt.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">

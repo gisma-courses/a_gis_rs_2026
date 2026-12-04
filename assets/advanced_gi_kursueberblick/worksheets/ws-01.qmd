@@ -1,11 +1,11 @@
 ---
-title: "Worksheet 01 · Ein kleines R-Projekt"
-subtitle: "Verzeichnisse, Skriptstruktur und kontrollierte Änderungen"
+title: "Block 1 · Sitzung 1"
+subtitle: "Räumliche Daten prüfen und ein vorhandenes Skript ausführen"
 order: 1
 format-links: [html, pdf, docx]
 format:
   html:
-    title-block-banner: /images/banner-block1-daten.png
+    title-block-banner: ../../images/banner-block1-daten.png
     toc: false
     code-fold: false
     number-sections: false
@@ -17,155 +17,186 @@ execute:
   echo: true
   warning: false
   message: false
-search: false
+search: true
 ---
 
 [Zur Übersicht von Block 1](../kapitel/burgwald-daten.qmd).
 
-## Sitzung 1 · Ein kleines R-Projekt {#sitzung-01}
+## Sitzung 1 · Projekt und Datenprüfung {#sitzung-01}
 
-::: {.callout-important}
-Die hier bisher verwendete `burgwald_hull.GPKG` enthält 40 ungültige Polygone mit Fläche null. Die folgende alte Fassung ist deshalb zur Überarbeitung zurückgestellt. Der [geprüfte Entwurf für Sitzung 1](../entwuerfe/block1_sitzung01.qmd) verwendet die vorhandene gültige AOI und steht zur einzelnen Abnahme bereit.
-:::
+Wir beginnen mit dem Untersuchungsgebiet für die späteren Sentinel-Auswertungen. Ein vorhandenes R-Skript liest die Fläche, prüft ihre Geometrie, erweitert sie um einen einstellbaren Abstand und speichert das Ergebnis. An diesem kleinen Ablauf lassen sich Pfade, Parameter, Koordinatensystem und räumliches Ergebnis gemeinsam kontrollieren.
 
-### Ziel
+**Ergebnis der Sitzung:** Sie können das Skript abschnittsweise lesen, mit 100 und 500 m ausführen und die Wirkung anhand von Karte und Flächenwerten belegen. Die Eingabedatei bleibt dabei unverändert.
 
-Sie richten ein kleines R-Projekt ein, trennen Eingangsdaten, Skripte und Ergebnisse und führen einen überschaubaren Analyseablauf aus. Anschließend verändern Sie einen Parameter und prüfen die Wirkung. Sie nutzen dabei relative Pfade, einen aussagekräftigen Skriptkopf und kurze Kommentare.
+:::: {.panel-tabset}
 
-**Beispiel:** Sie laden die Gebietsgrenze des Burgwalds, erzeugen einen Puffer und speichern eine Karte sowie die berechnete Geometrie. Die Daten stammen aus dem [Kursrepository LV-19-d19-006-25-R](https://github.com/gisma/LV-19-d19-006-25-R). Die Pufferberechnung dient hier als einfache Übung zur Skriptnutzung.
+## 1 · Daten und Ergebnis
 
-### 1 · Das Projekt anlegen
+### Der Burgwald-Ausschnitt
 
-Öffnen Sie in RStudio **File → New Project → New Directory → New Project**. Nennen Sie das Projekt `burgwald-mini` und wählen Sie einen Speicherort. Öffnen Sie es künftig über `burgwald-mini.Rproj`.
+`aoi.gpkg` enthält ein gültiges Polygon in **WGS 84 / UTM 32N, EPSG:32632**. Seine Fläche beträgt **16,3022 km²**. Es legt den Untersuchungsraum fest, innerhalb dessen wir ab Sitzung 2 Satellitendaten auswerten. Die Fläche umfasst Wald, Offenland und weitere Landbedeckungen; sie ist keine kartierte Waldgrenze.
 
-Legen Sie über den Reiter **Files → New Folder** drei Unterordner an:
+![Das Untersuchungsgebiet im Sentinel-2-Bild vom 29.06.2018. Die helle, dunkel umrandete Linie zeigt die AOI aus dem Kursprojekt. Norden liegt oben; der Maßstabsbalken entspricht 1 km. Das RGB-Bild verwendet Rot, Grün und Blau mit einer festen Darstellungsspanne von 0 bis 0,2.](../../assets/sitzung01/untersuchungsgebiet.png){#fig-s01-gebiet fig-pos="H"}
 
-| Ort im Projekt | Inhalt |
-|---|---|
-| `burgwald-mini.Rproj` | Öffnet das Projekt mit dem Projektordner als Arbeitsverzeichnis. |
-| `data/` | Heruntergeladene Eingangsdaten; diese werden nicht überschrieben. |
-| `scripts/` | Ihre R-Skripte. |
-| `output/` | Berechnete Daten und Abbildungen; diese lassen sich erneut erzeugen. |
+Die AOI stammt aus dem vorhandenen Burgwald-Projekt. Das Bild zeigt Copernicus-Sentinel-2-L2A-Daten aus dem öffentlichen Earth-Search-Angebot von Element 84. Datum, Bänder, Skalierung und Herkunft sind im Block-1-Projekt dokumentiert. [Datengrundlage herunterladen](../../assets/block1_daten_vegetation.zip)
 
-Prüfen Sie in der **Konsole**:
+### Ein Parameter verändert den räumlichen Bezug
 
-```{r}
+`st_buffer()` erweitert die Fläche um den gewählten Abstand. Hier vergleichen wir **100 und 500 m**. Beide Werte sind Einstellungen für diese Skriptübung. Eine fachlich begründete Wirkungszone, etwa für Waldrandeffekte, ist damit nicht festgelegt.
+
+![Dasselbe Untersuchungsgebiet mit 100 und 500 m Puffer. Beide Karten verwenden dieselben Grenzen und denselben Maßstab. Grün zeigt die Eingabefläche, Hellblau die Erweiterung. Die Achsen geben UTM-Koordinaten in Kilometern an.](../../assets/sitzung01/puffervergleich.png){#fig-s01-puffer fig-pos="H"}
+
+| Einstellung | Gesamte Fläche | Zusätzlich zur AOI |
+|---|---:|---:|
+| Ausgangsgebiet | 16,3022 km² | — |
+| 100 m Puffer | 17,9553 km² | 1,6531 km² |
+| 500 m Puffer | 25,1959 km² | 8,8937 km² |
+
+Die zusätzliche Fläche entsteht entlang der Kontur und an den abgerundeten Ecken. Der fünfmal größere Abstand erzeugt hier rund 5,38-mal so viel zusätzliche Fläche. **Abstand und Fläche sind unterschiedliche Größen.** Das Skript muss deshalb sowohl die Einstellung in Metern als auch die daraus entstandene Fläche ausgeben.
+
+Die Ergebnisse werden unter `output/` abgelegt. `data/aoi.gpkg` bleibt der unveränderte Untersuchungsraum für die folgenden Sitzungen. Ein anderer Pufferabstand schreibt eine weitere Ergebnisvariante und ändert die AOI nicht automatisch.
+
+## 2 · Ablauf und Skript
+
+### Vom Projekt zur Ergebnisdatei
+
+Das [RStudio-Projekt für diese Sitzung](../../assets/block1_sitzung01.zip) enthält die AOI, das Skript und beide berechneten Puffer. Entpacken Sie es vollständig und öffnen Sie `block1_sitzung01.Rproj` in RStudio.
+
+```text
+block1_sitzung01/
+├── block1_sitzung01.Rproj
+├── data/aoi.gpkg
+├── scripts/block1_01_gebiet_und_puffer.R
+└── output/
+    ├── puffer_100m.gpkg
+    ├── puffer_100m.png
+    ├── puffer_100m_flaechen.csv
+    ├── puffer_500m.gpkg
+    ├── puffer_500m.png
+    └── puffer_500m_flaechen.csv
+```
+
+**Die Projektdatei bestimmt den Ausgangspunkt der relativen Pfade.** `data/aoi.gpkg` wird vom Projektordner aus gelesen, auch wenn das Skript unter `scripts/` liegt. Kontrollieren Sie in der Konsole:
+
+```r
 getwd()
-list.files()
+file.exists("data/aoi.gpkg")
 ```
 
-Das Arbeitsverzeichnis muss Ihr Ordner `burgwald-mini` sein. Die drei Unterordner und die Projektdatei sollten angezeigt werden. Alle folgenden Pfade beziehen sich auf diesen Projektordner, auch wenn das Skript in `scripts/` liegt. Ein zusätzliches `setwd()` ist nicht erforderlich.
+Die zweite Zeile muss `TRUE` ergeben. Das Skript benötigt `sf`; falls das Paket fehlt, installieren Sie es einmal mit `install.packages("sf")`.
 
-Installieren Sie das benötigte Paket einmalig in der Konsole, falls es noch fehlt:
+### Drei Stellen im Code gemeinsam nachvollziehen
 
-```{r}
-install.packages("sf")
-```
+**Einstellungen.** Hier werden Eingabe und gewünschter Abstand festgelegt. Der Parameter geht zugleich in den Ausgabenamen ein.
 
-### 2 · Ein übersichtliches Skript anlegen
-
-Erstellen Sie über **File → New File → R Script** ein Skript und speichern Sie es als `scripts/block1_01_gebiet_und_puffer.R`. Übernehmen Sie den folgenden Code und ergänzen Sie Name und Datum im Kopf.
-
-Der Aufbau bleibt einfach: **Header → Paket → Einstellungen → Daten → Verarbeitung → Ausgabe → Kontrolle.** Änderungen an Pfaden oder Parametern erfolgen gesammelt im Abschnitt „Einstellungen“.
-
-```{r}
-# ------------------------------------------------------------
-# Titel:   Burgwald – Gebietsgrenze puffern
-# Autor:   Ihr Name
-# Datum:   JJJJ-MM-TT
-# Zweck:   Gebietsgrenze laden, puffern und Ergebnisse speichern
-# Quelle:  https://github.com/gisma/LV-19-d19-006-25-R
-# Eingabe: data/burgwald_hull.GPKG
-# Ausgabe: Puffer als GeoPackage und Karte unter output/
-# Start:   RStudio-Projekt burgwald-mini.Rproj öffnen
-# ------------------------------------------------------------
-
-# 1. Paket ---------------------------------------------------
-library(sf)
-
-# 2. Einstellungen -------------------------------------------
+```r
 puffer_m <- 100
-
-daten_url <- paste0(
-  "https://raw.githubusercontent.com/",
-  "gisma/LV-19-d19-006-25-R/main/burgwald_hull.GPKG"
-)
-eingabe <- file.path("data", "burgwald_hull.GPKG")
+eingabe <- file.path("data", "aoi.gpkg")
 ausgabe <- file.path("output", paste0("puffer_", puffer_m, "m"))
+```
 
-# 3. Daten laden ---------------------------------------------
-# Der Download erfolgt nur, wenn die Eingabedatei noch fehlt.
-if (!file.exists(eingabe)) {
-  download.file(daten_url, destfile = eingabe, mode = "wb")
-}
-gebiet <- st_read(eingabe, quiet = TRUE)
+**Datenprüfung und Verarbeitung.** Das vollständige Skript prüft zuerst Geometrietyp, Gültigkeit und positiven Flächeninhalt. Anschließend wird der Abstand im metrischen Koordinatensystem berechnet.
 
-# 4. Verarbeiten ---------------------------------------------
-# UTM 32N verwendet Meter: Der Pufferabstand ist damit eindeutig.
-gebiet <- st_transform(gebiet, 25832)
+```r
+gebiet <- st_transform(gebiet, 32632)
 puffer <- st_buffer(gebiet, dist = puffer_m)
+```
 
-# 5. Ergebnisse speichern ------------------------------------
-# Nur die gleichnamige Ergebnisdatei wird beim Wiederholen ersetzt.
+**Ausgabe und Kontrolle.** Das GeoPackage enthält die neue Geometrie. Die CSV-Datei enthält Abstand, ursprüngliche Fläche, Pufferfläche und Flächenzuwachs. Der Dateiname hält die Variante fest.
+
+```r
 st_write(puffer, paste0(ausgabe, ".gpkg"),
          delete_dsn = TRUE, quiet = TRUE)
+```
 
-png(paste0(ausgabe, ".png"), width = 1000, height = 800)
-plot(st_geometry(puffer), col = "lightblue",
-     main = paste("Burgwald – Puffer", puffer_m, "m"))
-plot(st_geometry(gebiet), col = "darkgreen", add = TRUE)
-legend("topright", legend = c("Gebiet", "Puffer"),
-       fill = c("darkgreen", "lightblue"), bty = "n")
+Ein erneuter Lauf ersetzt die gleichnamige Ergebnisdatei. Eine andere Einstellung erzeugt wegen des anderen Namens eine zweite Variante. Ein- und Ausgabe bleiben getrennt.
+
+::: {.callout-note collapse="true" title="Vollständiges Skript"}
+
+[R-Datei herunterladen](../../scripts/block1_01_gebiet_und_puffer.R)
+
+```r
+# Block 1 · Sitzung 1 · Untersuchungsgebiet prüfen und puffern
+# Start: RStudio-Projekt öffnen; Arbeitsverzeichnis ist der Projektordner.
+# Eingabe: gültige Kurs-AOI in data/aoi.gpkg (EPSG:32632).
+# Ergebnisse: GeoPackage, Karte und Flächentabelle je Pufferabstand.
+library(sf)
+
+# 1. Einstellungen
+puffer_m <- 100
+eingabe <- file.path("data", "aoi.gpkg")
+dir.create("output", showWarnings = FALSE)
+ausgabe <- file.path("output", paste0("puffer_", puffer_m, "m"))
+
+# 2. Eingabe und räumlichen Bezug prüfen
+if (!file.exists(eingabe)) stop("data/aoi.gpkg fehlt. Projektordner und Arbeitsverzeichnis prüfen.")
+gebiet <- st_read(eingabe, quiet = TRUE)
+if (is.na(st_crs(gebiet))) stop("Der Eingabe fehlt ein Koordinatensystem.")
+if (!all(st_geometry_type(gebiet) %in% c("POLYGON", "MULTIPOLYGON"))) {
+  stop("Als Untersuchungsgebiet werden Flächen benötigt.")
+}
+if (any(st_is_empty(gebiet)) || !all(st_is_valid(gebiet))) {
+  stop("Die Eingabe enthält leere oder ungültige Geometrien. Datenherkunft und Geometrie prüfen.")
+}
+gebiet <- st_transform(gebiet, 32632)
+if (any(as.numeric(st_area(gebiet)) <= 0)) stop("Die Eingabe enthält Flächen ohne positiven Flächeninhalt.")
+stopifnot(length(puffer_m) == 1, is.finite(puffer_m), puffer_m > 0)
+
+# 3. Im metrischen Koordinatensystem puffern
+puffer <- st_buffer(gebiet, dist = puffer_m)
+stopifnot(all(st_is_valid(puffer)), all(lengths(st_covered_by(gebiet, puffer)) > 0))
+
+# 4. Ergebnisse getrennt von den Eingangsdaten speichern
+st_write(puffer, paste0(ausgabe, ".gpkg"), delete_dsn = TRUE, quiet = TRUE)
+kennwerte <- data.frame(
+  puffer_m = puffer_m,
+  gebiet_km2 = as.numeric(st_area(st_union(gebiet))) / 1e6,
+  puffer_km2 = as.numeric(st_area(st_union(puffer))) / 1e6
+)
+kennwerte$zusaetzlich_km2 <- kennwerte$puffer_km2 - kennwerte$gebiet_km2
+write.csv(kennwerte, paste0(ausgabe, "_flaechen.csv"), row.names = FALSE)
+png(paste0(ausgabe, ".png"), width = 1200, height = 1000, res = 150)
+par(mar = c(3, 3, 3, 1))
+plot(st_geometry(puffer), col = "#D6EAF8", border = "#0077BB",
+     main = paste("Untersuchungsgebiet mit", puffer_m, "m Puffer"), axes = TRUE)
+plot(st_geometry(gebiet), col = "#228833", border = "#12551D", add = TRUE)
+legend("bottomleft", c("Untersuchungsgebiet", "Gepuffertes Gebiet"),
+       fill = c("#228833", "#D6EAF8"), bty = "n", cex = 0.8)
 dev.off()
 
-# 6. Kontrollieren -------------------------------------------
+# 5. Tatsächlich erzeugte Ergebnisse kontrollieren
 print(st_crs(gebiet)$epsg)
-print(data.frame(
-  gebiet_km2 = as.numeric(st_area(gebiet)) / 1e6,
-  puffer_km2 = as.numeric(st_area(puffer)) / 1e6
-))
-print(list.files("output"))
+print(kennwerte)
+print(list.files("output", pattern = paste0("puffer_", puffer_m, "m")))
 ```
 
-Führen Sie das Skript zunächst abschnittsweise mit **Ctrl+Enter** aus. Prüfen Sie anschließend die PNG-Datei im Ordner `output`. Öffnen Sie das erzeugte GeoPackage in QGIS und vergleichen Sie es mit der Eingabedatei.
+:::
 
-**Kontrolle:** Vergleichen Sie Gebiets- und Pufferfläche in der Konsole. Prüfen Sie in QGIS, dass der Puffer die Gebietsgrenze vollständig umschließt und die Ausgabedateien unter `output/` liegen.
+## 3 · Ausführen und belegen
 
-### 3 · Einen Parameter gezielt ändern
+### Die beiden Varianten nachvollziehen
 
-Ändern Sie ausschließlich `puffer_m <- 100` zu `puffer_m <- 500`. Schreiben Sie davor einen kurzen Kommentar, warum Sie den Parameter verändern. Führen Sie das gesamte Skript mit **Source** erneut aus.
+1. Öffnen Sie das Skript im Projekt. Führen Sie die Abschnitte mit **Ctrl+Enter** aus. Lesen Sie insbesondere die Geometrieprüfungen, bevor Sie den Puffer berechnen.
+2. Führen Sie das vollständige Skript mit `puffer_m <- 100` aus. Vergleichen Sie die ausgegebene EPSG-Nummer und die beiden Flächenwerte mit dem ersten Reiter. Öffnen Sie Eingabe und Ergebnis gemeinsam in QGIS.
+3. Ändern Sie ausschließlich den Abstand auf `puffer_m <- 500`. Führen Sie das Skript erneut aus. Zeigen Sie in der Karte die hinzugekommene Fläche und lesen Sie den Flächenzuwachs aus der CSV-Datei ab.
+4. Starten Sie R über **Session → Restart R** neu und führen Sie das Skript vollständig aus. Es muss seine Eingabe selbst lesen und das Ergebnis ohne vorher gespeicherte R-Objekte erzeugen.
 
-Vergleichen Sie die beiden Karten und die ausgegebenen Flächen. Prüfen Sie außerdem, ob beide Ergebnisvarianten unter `output/` liegen und die Eingabedatei unter `data/` unverändert geblieben ist.
+### Was am Ergebnis nachzuweisen ist
 
-**Dokumentieren Sie:** Pufferabstand in Metern, beide berechneten Flächen und die Dateinamen der 100-m- und 500-m-Variante.
+Der Puffer muss die AOI vollständig enthalten. Beide Varianten müssen im selben Koordinatensystem liegen. Die Datei unter `data/` bleibt erhalten; die Ergebnisnamen unterscheiden die Abstände.
 
-### 4 · Einen Pfadfehler verstehen
+Geben Sie das Skript mit einem ergänzten Kopf, die zwei GeoPackages, die Flächentabellen und eine gemeinsame Kartenansicht weiter. In einer kurzen `README.md` reichen die Projektdatei, die Ausführungsreihenfolge, das Paket `sf` sowie Ihr belegter Parametervergleich. Die andere Person soll den Ablauf aus einer frischen R-Sitzung ausführen können.
 
-Ändern Sie vorübergehend die Definition von `eingabe` zu:
+::: {.callout-note collapse="true" title="Bei einem Pfad- oder Datenfehler"}
 
-```{r}
-eingabe <- file.path("daten", "burgwald_hull.GPKG")
-```
+Prüfen Sie zuerst `getwd()` und `file.exists("data/aoi.gpkg")`. Ein fehlender Pfad und eine ungültige Geometrie sind unterschiedliche Probleme. Die Meldung zur Eingabe soll angeben, welcher Fall vorliegt.
 
-Führen Sie das Skript erneut aus. Lesen Sie die Fehlermeldung und prüfen Sie mit `getwd()` und `dir.exists("daten")`, worauf der Pfad verweist. Stellen Sie anschließend den richtigen Pfad wieder her.
+Wenn Sie Dokumentation oder KI verwenden, übergeben Sie die genaue Meldung, die betroffenen Codezeilen und die tatsächliche Ordnerstruktur. Kontrollieren Sie die vorgeschlagene Korrektur anschließend am Datensatz. Ein vollständiger Neustart mit anschließendem Skriptlauf prüft, ob die Lösung vom bisherigen R-Arbeitszustand unabhängig ist.
 
-Nutzen Sie bei Bedarf die Dokumentation oder KI. Ein passender Auftrag lautet:
+:::
 
-> Mein RStudio-Projekt enthält die Ordner data, scripts und output. Erkläre diese Fehlermeldung und nenne die kleinste notwendige Korrektur. Ändere keine weiteren Teile des Skripts: [Fehlermeldung und betroffene Codezeilen einfügen].
+### Anschluss an Sitzung 2
 
-Halten Sie in einem Kommentar fest, was falsch war und wie Sie die Korrektur geprüft haben. Kommentare sollen den Zweck oder eine Entscheidung erklären, beispielsweise die Wahl eines metrischen Koordinatensystems.
+Die geprüfte AOI wird dort für die Auswahl und Auswertung von Sentinel-Aufnahmen verwendet. Neu kommen Aufnahmezeitpunkt, räumliche Abdeckung und Qualitätsmaske hinzu. Der hier geübte Ablauf bleibt erhalten: Eingabe prüfen, Einstellungen festlegen, berechnen und Ergebnis räumlich kontrollieren.
 
-### 5 · Ohne gespeicherte Objekte erneut ausführen
-
-Starten Sie R über **Session → Restart R** neu. Führen Sie das Skript anschließend vollständig mit **Source** aus. Es muss seine Daten selbst einlesen und alle benötigten Objekte erneut erzeugen können.
-
-### Ergebnis
-
-Geben Sie Ihren Projektordner mit dem kommentierten Skript und den beiden Ergebnisvarianten weiter. Ergänzen Sie eine kurze Datei `README.md` im Projektordner mit vier Angaben:
-
-- Projektdatei öffnen und anschließend `scripts/block1_01_gebiet_und_puffer.R` ausführen.
-- Benötigtes Paket: `sf`; Internetzugang für den ersten Datenabruf.
-- Datenquelle und eigenes Abrufdatum.
-- Ihre Änderung, deren beobachtete Wirkung und gegebenenfalls verwendete KI-Hilfe.
-
-**Erfolgskriterium:** Eine andere Person erkennt, welche Dateien Eingangsdaten, Skripte und Ergebnisse sind, und kann den Ablauf aus einer frischen R-Sitzung erneut ausführen.
+::::
