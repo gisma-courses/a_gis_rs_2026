@@ -1484,8 +1484,8 @@
     "objectID": "slides/block2_recap_revealjs.html#arbeitsfolge-für-die-eigene-auswertung",
     "href": "slides/block2_recap_revealjs.html#arbeitsfolge-für-die-eigene-auswertung",
     "title": "Block 2 · Rückblick und nächste Schritte",
-    "section": "Arbeitsfolge für die eigene Auswertung",
-    "text": "Arbeitsfolge für die eigene Auswertung\n\nGebiet und Tage festlegen: Welche Fläche und welche Aufnahmen gehören zur Frage?\nDieselben Pixel vergleichen: Welche Zellen sind an allen benötigten Terminen gültig?\nFenster oder Polygone festlegen: Auf welcher Fläche werden die Werte zusammengefasst?\nMerkmale auswählen: Klassenanteile, Nachbarschaften oder NDVI-Werte?\nVergleich ausführen: Eine Referenz suchen oder benachbarte Flächen zu Regionen zusammenfassen.\nErgebnis in der Karte erklären: Welche Klassen, Kontakte oder Tageswerte erklären den Abstand beziehungsweise die Grenze?\nEine Einstellung prüfen: Nur eine benannte Einstellung ändern und den Unterschied an derselben Stelle untersuchen.",
+    "section": "3 · Arbeitsfolge für die eigene Auswertung",
+    "text": "3 · Arbeitsfolge für die eigene Auswertung\n\nGebiet und Tage festlegen: Welche Fläche und welche Aufnahmen gehören zur Frage?\nVergleich vereinheitlichen: Dieselben gültigen Pixel und feste Fenster oder Polygone verwenden.\nMerkmale wählen: Klassenanteile, Nachbarschaften oder NDVI-Verläufe – was soll verglichen werden?\nEine Einstellung ändern: Den Unterschied an derselben Stelle in Karte und Tabelle erklären.\n\nDas sollte erklärbar sein: Anteil versus Anordnung, Zellgröße versus Fenstergröße und NDVI-Niveau versus Verlauf.\nNächster Schritt: Beschriftete Referenzflächen hinzufügen und ein Modell zur Unterscheidung von Buche, Fichte und weiteren Klassen trainieren.",
     "crumbs": [
       "Block 2 · Muster und Regionen",
       "Rückblick · Folien"
@@ -1519,6 +1519,28 @@
     "title": "Block 2 · Rückblick und nächste Schritte",
     "section": "Anschluss: Regionen bilden und Klassen zuordnen",
     "text": "Anschluss: Regionen bilden und Klassen zuordnen\nBisher wurden ähnliche Flächen gesucht und benachbarte Pixel zu Regionen zusammengefasst. Die Regionen besitzen zunächst Nummern. Die Bezeichnung „Buche“ oder „Fichte“ folgt daraus noch nicht.\nIm nächsten Block kommen beschriftete Referenzflächen hinzu. An ihnen lernt ein Modell, welche Bandwerte mit den vorgegebenen Klassen zusammenhängen. Danach wird geprüft, wie oft es die Klassen an zurückgehaltenen Teststellen richtig zuordnet.\nWeiter zur Einführung mit Hannas Folien",
+    "crumbs": [
+      "Block 2 · Muster und Regionen",
+      "Rückblick · Folien"
+    ]
+  },
+  {
+    "objectID": "slides/block2_recap_revealjs.html#was-beschreibt-ein-räumliches-muster",
+    "href": "slides/block2_recap_revealjs.html#was-beschreibt-ein-räumliches-muster",
+    "title": "Block 2 · Rückblick und nächste Schritte",
+    "section": "1 · Was beschreibt ein räumliches Muster?",
+    "text": "1 · Was beschreibt ein räumliches Muster?\n\nKlassenanteile: Wie viel Laubwald, Nadelwald oder Offenland liegt im Ausschnitt?\nNachbarschaften: Welche Klassen grenzen wie häufig aneinander? Gleiche Anteile können unterschiedlich angeordnet sein.\nFenstergröße: Bei 1, 2 oder 5 km wird eine andere Umgebung zusammengefasst. Die CORINE-Zellen bleiben 100 m groß.\n\nDie Signatur fasst diese Merkmale zusammen. Ein kleiner Abstand bedeutet Ähnlichkeit in den gewählten Merkmalen. Die Karten zeigen, wodurch sie entsteht.",
+    "crumbs": [
+      "Block 2 · Muster und Regionen",
+      "Rückblick · Folien"
+    ]
+  },
+  {
+    "objectID": "slides/block2_recap_revealjs.html#welche-regionen-entstehen-daraus",
+    "href": "slides/block2_recap_revealjs.html#welche-regionen-entstehen-daraus",
+    "title": "Block 2 · Rückblick und nächste Schritte",
+    "section": "2 · Welche Regionen entstehen daraus?",
+    "text": "2 · Welche Regionen entstehen daraus?\n\nWaldanteil und Waldranddichte unterscheiden kompakte Waldflächen von Wald-Offenland-Mosaiken.\nNDVI-Werte gruppieren Pixel nach ihrem Niveau an fünf Terminen. Nach Abzug des jeweiligen Mittelwerts wird die Abfolge der Veränderungen stärker betont.\nAndere Merkmale oder Einstellungen ergeben andere Grenzen. Der Vergleich erfolgt auf denselben gültigen Waldpixeln; die Unterschiede werden im Originalbild geprüft.\n\nEine Regionsnummer benennt zunächst ein abgegrenztes Gebiet. Die Baumart folgt daraus noch nicht.",
     "crumbs": [
       "Block 2 · Muster und Regionen",
       "Rückblick · Folien"

@@ -121,9 +121,9 @@
     }
   </style>
 <meta property="og:title" content="Block 2 · Rückblick und nächste Schritte">
-<meta property="og:description" content="Klassenanteile, Nachbarschaften, Fenster und Regionen">
+<meta property="og:description" content="Muster beschreiben, Regionen bilden, Ergebnisse erklären">
 <meta name="twitter:title" content="Block 2 · Rückblick und nächste Schritte">
-<meta name="twitter:description" content="Klassenanteile, Nachbarschaften, Fenster und Regionen">
+<meta name="twitter:description" content="Muster beschreiben, Regionen bilden, Ergebnisse erklären">
 <meta name="twitter:creator" content="@gisma">
 <meta name="twitter:card" content="summary">
 </head>
@@ -133,117 +133,40 @@
 
 <section id="title-slide" class="quarto-title-block center">
   <h1 class="title">Block 2 · Rückblick und nächste Schritte</h1>
-  <p class="subtitle">Klassenanteile, Nachbarschaften, Fenster und Regionen</p>
+  <p class="subtitle">Muster beschreiben, Regionen bilden, Ergebnisse erklären</p>
 
 <div class="quarto-title-authors">
 </div>
 
 </section>
-<section id="was-ein-waldanteil-noch-nicht-zeigt" class="slide level2">
-<h2>Was ein Waldanteil noch nicht zeigt</h2>
-<p>Zwei Ausschnitte können denselben Anteil an Laub- und Nadelwald besitzen und trotzdem anders aussehen. In den Szenen 46 und 48 bestehen jeweils sieben von hundert CORINE-Zellen aus Laubwald und 93 aus Nadelwald. Die Klassenanteile sind gleich; die Zahl der Kontakte zwischen den beiden Waldtypen unterscheidet sich.</p>
-
-<img data-src="../assets/muster_10km/corine_gleiche_anteile.png" style="width:85.0%" class="r-stretch quarto-figure-center"><p class="caption">Szene 46 und 48: gleiche Klassenanteile, unterschiedliche Nachbarschaften. Die Zahlen und die Paarhäufigkeiten gehören zu den berechneten Beispielen aus Block 2.</p></section>
-<section id="von-der-karte-zur-signatur" class="slide level2">
-<h2>Von der Karte zur Signatur</h2>
-<p>Eine Zusammensetzungssignatur enthält die Anteile der Klassen. Eine Nachbarschaftssignatur enthält die Häufigkeiten ihrer Klassenpaare. Für die sieben CORINE-Klassen entstehen 28 ungeordnete Klassenpaare.</p>
-<p>Im 1-km-Fenster werden die direkten horizontalen und vertikalen Nachbarn der 100 CORINE-Zellen gezählt: insgesamt 180 Zellpaare. Die Paarzahlen werden durch ihre Summe geteilt. So kann jede Szene mit demselben Satz an Merkmalen verglichen werden.</p>
-</section>
-<section id="was-ähnlich-jeweils-bedeutet" class="slide level2">
-<h2>Was „ähnlich“ jeweils bedeutet</h2>
-<table class="caption-top">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Beschreibung</th>
-<th>Was nahe Ergebnisse gemeinsam haben</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>CORINE-Klassenanteile</td>
-<td>Ähnliche Anteile derselben Landbedeckungsklassen.</td>
-</tr>
-<tr class="even">
-<td>CORINE-Nachbarschaften</td>
-<td>Ähnliche Häufigkeiten derselben Klassenpaare.</td>
-</tr>
-<tr class="odd">
-<td>Fünf NDVI-Mittelwerte</td>
-<td>Ähnliche Vegetationssignale an den fünf ausgewählten Tagen.</td>
-</tr>
-</tbody>
-</table>
-<p>Die Jensen–Shannon-Distanz vergleicht die CORINE-Verteilungen. Die euklidische Distanz vergleicht die NDVI-Vektoren. Ein kleiner Abstand wird anschließend an den Kartenausschnitten und den einzelnen Werten erklärt.</p>
-</section>
-<section id="mehr-nachbarschaft-verändert-nicht-immer-die-suche" class="slide level2">
-<h2>Mehr Nachbarschaft verändert nicht immer die Suche</h2>
-<p>Bei der Suche zur Referenzszene 18 liefern Klassenanteile und Nachbarschaften dieselben fünf nächsten Treffer. Die Anordnung verändert hier hauptsächlich deren Reihenfolge.</p>
-<p>Am Paar 46/48 ist der Unterschied gezielt zu sehen: Die Distanz der Klassenanteile beträgt 0, die Distanz der Nachbarschaften 0,0246. Die zusätzliche Information ist vorhanden, ihr Einfluss ist in diesem Beispiel aber klein.</p>
-<p><strong>Frage:</strong> Wann genügen für Ihre Suche die Klassenanteile, und wann müssen die Nachbarschaften einbezogen werden?</p>
-</section>
-<section id="ein-größeres-fenster-ist-ein-anderer-landschaftsausschnitt" class="slide level2">
-<h2>Ein größeres Fenster ist ein anderer Landschaftsausschnitt</h2>
-<p>Beim Wechsel von 1 auf 2 oder 5 km Fensterbreite bleiben die CORINE-Zellen 100 m groß. Hinzu kommen weitere Flächen und deren Nachbarschaften.</p>
-<p>Szene 24 steigt gegenüber Referenz 25 vom Rang 33 beim 1-km-Fenster auf Rang 1 beim 5-km-Fenster. Gleichzeitig wächst die Überlappung beider Fenster von 0 auf 80 %. Bei 5 km enthalten die Signaturen zu einem großen Teil dieselbe Umgebung.</p>
-<p><strong>Frage:</strong> Welche Umgebung soll als „lokales Muster“ zählen, und wie viel Fläche teilen die verglichenen Fenster?</p>
-</section>
-<section id="die-fünf-ndvi-werte-lesen" class="slide level2">
-<h2>Die fünf NDVI-Werte lesen</h2>
-<p>Der NDVI-Vektor enthält je einen Mittelwert für fünf ausgewählte Aufnahmetage. Ein Vergleich kann das allgemeine Niveau oder die Unterschiede zwischen den Tagen betonen.</p>
+<section id="was-beschreibt-ein-räumliches-muster" class="slide level2">
+<h2>1 · Was beschreibt ein räumliches Muster?</h2>
 <ul>
-<li>Mit den ursprünglichen Werten werden auch hohe und niedrige NDVI-Niveaus unterschieden.</li>
-<li>Wird von jedem Vektor sein eigener Mittelwert abgezogen, steht die Abfolge der Abweichungen stärker im Vordergrund.</li>
-<li>Die PCA zeigt mehrere Merkmale auf wenigen Achsen. Zur Erklärung eines Treffers werden die ursprünglichen fünf Werte wieder herangezogen.</li>
+<li><strong>Klassenanteile:</strong> Wie viel Laubwald, Nadelwald oder Offenland liegt im Ausschnitt?</li>
+<li><strong>Nachbarschaften:</strong> Welche Klassen grenzen wie häufig aneinander? Gleiche Anteile können unterschiedlich angeordnet sein.</li>
+<li><strong>Fenstergröße:</strong> Bei 1, 2 oder 5 km wird eine andere Umgebung zusammengefasst. Die CORINE-Zellen bleiben 100 m groß.</li>
 </ul>
+<p>Die Signatur fasst diese Merkmale zusammen. Ein kleiner Abstand bedeutet Ähnlichkeit <strong>in den gewählten Merkmalen</strong>. Die Karten zeigen, wodurch sie entsteht.</p>
 </section>
-<section id="aus-merkmalen-werden-regionen" class="slide level2">
-<h2>Aus Merkmalen werden Regionen</h2>
-<p>In Sitzung 4 werden benachbarte 250-m-Fenster nach Waldanteil und Waldranddichte gruppiert. Die Waldranddichte ergänzt die Frage „Wie viel Wald?“ um die Frage „Wie viele Wald-Offenland-Kontakte?“.</p>
-<p>In Sitzung 5 entstehen Regionen aus fünf NDVI-Aufnahmen. Andere Merkmale oder andere Einstellungen können andere Grenzen ergeben. In Sitzung 6 werden diese Grenzen an derselben NDVI-Differenz auf denselben gültigen Waldpixeln verglichen.</p>
-<p><strong>Frage:</strong> Welche Grenze hilft, die auffällige Stelle im Originalbild oder im Gelände wiederzufinden?</p>
+<section id="welche-regionen-entstehen-daraus" class="slide level2">
+<h2>2 · Welche Regionen entstehen daraus?</h2>
+<ul>
+<li><strong>Waldanteil und Waldranddichte</strong> unterscheiden kompakte Waldflächen von Wald-Offenland-Mosaiken.</li>
+<li><strong>NDVI-Werte</strong> gruppieren Pixel nach ihrem Niveau an fünf Terminen. Nach Abzug des jeweiligen Mittelwerts wird die Abfolge der Veränderungen stärker betont.</li>
+<li><strong>Andere Merkmale oder Einstellungen ergeben andere Grenzen.</strong> Der Vergleich erfolgt auf denselben gültigen Waldpixeln; die Unterschiede werden im Originalbild geprüft.</li>
+</ul>
+<p>Eine Regionsnummer benennt zunächst ein abgegrenztes Gebiet. Die Baumart folgt daraus noch nicht.</p>
 </section>
 <section id="arbeitsfolge-für-die-eigene-auswertung" class="slide level2">
-<h2>Arbeitsfolge für die eigene Auswertung</h2>
+<h2>3 · Arbeitsfolge für die eigene Auswertung</h2>
 <ol type="1">
 <li><strong>Gebiet und Tage festlegen:</strong> Welche Fläche und welche Aufnahmen gehören zur Frage?</li>
-<li><strong>Dieselben Pixel vergleichen:</strong> Welche Zellen sind an allen benötigten Terminen gültig?</li>
-<li><strong>Fenster oder Polygone festlegen:</strong> Auf welcher Fläche werden die Werte zusammengefasst?</li>
-<li><strong>Merkmale auswählen:</strong> Klassenanteile, Nachbarschaften oder NDVI-Werte?</li>
-<li><strong>Vergleich ausführen:</strong> Eine Referenz suchen oder benachbarte Flächen zu Regionen zusammenfassen.</li>
-<li><strong>Ergebnis in der Karte erklären:</strong> Welche Klassen, Kontakte oder Tageswerte erklären den Abstand beziehungsweise die Grenze?</li>
-<li><strong>Eine Einstellung prüfen:</strong> Nur eine benannte Einstellung ändern und den Unterschied an derselben Stelle untersuchen.</li>
+<li><strong>Vergleich vereinheitlichen:</strong> Dieselben gültigen Pixel und feste Fenster oder Polygone verwenden.</li>
+<li><strong>Merkmale wählen:</strong> Klassenanteile, Nachbarschaften oder NDVI-Verläufe – was soll verglichen werden?</li>
+<li><strong>Eine Einstellung ändern:</strong> Den Unterschied an derselben Stelle in Karte und Tabelle erklären.</li>
 </ol>
-</section>
-<section id="das-sollte-nach-block-2-klar-sein" class="slide level2">
-<h2>Das sollte nach Block 2 klar sein</h2>
-<ul>
-<li>Warum können gleiche Waldanteile mit unterschiedlichen Nachbarschaften einhergehen?</li>
-<li>Was ist der Unterschied zwischen Rasterweite und Fenstergröße?</li>
-<li>Was beschreibt eine kleine Distanz zwischen zwei Signaturen?</li>
-<li>Was ändert sich, wenn die NDVI-Vektoren um ihren Mittelwert zentriert werden?</li>
-<li>Warum können andere Regionsgrenzen zu anderen Mittelwerten führen?</li>
-<li>Welche Bilder und Pixel wurden für einen zeitlichen Vergleich tatsächlich verwendet?</li>
-</ul>
-</section>
-<section id="kurzer-einstieg-zu-zweit" class="slide level2">
-<h2>Kurzer Einstieg zu zweit</h2>
-<p>Nehmen Sie Szene 46 und 48 oder eine verschobene Regionsgrenze aus Ihrer Auswertung. Besprechen Sie fünf Minuten lang:</p>
-<ol type="1">
-<li>Was ist in beiden Varianten gleich gehalten?</li>
-<li>Was unterscheidet sich konkret in der Karte?</li>
-<li>Welcher Kennwert beziehungsweise welche Einstellung erfasst diesen Unterschied?</li>
-<li>Welche der beiden Beschreibungen würden Sie für Ihre Frage verwenden, und weshalb?</li>
-</ol>
-</section>
-<section id="anschluss-regionen-bilden-und-klassen-zuordnen" class="slide level2">
-<h2>Anschluss: Regionen bilden und Klassen zuordnen</h2>
-<p>Bisher wurden ähnliche Flächen gesucht und benachbarte Pixel zu Regionen zusammengefasst. Die Regionen besitzen zunächst Nummern. Die Bezeichnung „Buche“ oder „Fichte“ folgt daraus noch nicht.</p>
-<p>Im nächsten Block kommen beschriftete Referenzflächen hinzu. An ihnen lernt ein Modell, welche Bandwerte mit den vorgegebenen Klassen zusammenhängen. Danach wird geprüft, wie oft es die Klassen an zurückgehaltenen Teststellen richtig zuordnet.</p>
-<p><a href="../pages/kapitel/wald-konzepte.html">Weiter zur Einführung mit Hannas Folien</a></p>
+<p><strong>Das sollte erklärbar sein:</strong> Anteil versus Anordnung, Zellgröße versus Fenstergröße und NDVI-Niveau versus Verlauf.</p>
+<p><strong>Nächster Schritt:</strong> Beschriftete Referenzflächen hinzufügen und ein Modell zur Unterscheidung von Buche, Fichte und weiteren Klassen trainieren.</p>
 
 
 </section>
