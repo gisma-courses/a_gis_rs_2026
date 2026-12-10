@@ -1483,7 +1483,7 @@
   {
     "objectID": "slides/block2_recap_revealjs.html#arbeitsfolge-für-die-eigene-auswertung",
     "href": "slides/block2_recap_revealjs.html#arbeitsfolge-für-die-eigene-auswertung",
-    "title": "Block 2 · Rückblick und nächste Schritte",
+    "title": "",
     "section": "3 · Arbeitsfolge für die eigene Auswertung",
     "text": "3 · Arbeitsfolge für die eigene Auswertung\n\nGebiet und Tage festlegen: Welche Fläche und welche Aufnahmen gehören zur Frage?\nVergleich vereinheitlichen: Dieselben gültigen Pixel und feste Fenster oder Polygone verwenden.\nMerkmale wählen: Klassenanteile, Nachbarschaften oder NDVI-Verläufe – was soll verglichen werden?\nEine Einstellung ändern: Den Unterschied an derselben Stelle in Karte und Tabelle erklären.\n\nDas sollte erklärbar sein: Anteil versus Anordnung, Zellgröße versus Fenstergröße und NDVI-Niveau versus Verlauf.\nNächster Schritt: Beschriftete Referenzflächen hinzufügen und ein Modell zur Unterscheidung von Buche, Fichte und weiteren Klassen trainieren.",
     "crumbs": [
@@ -1527,7 +1527,7 @@
   {
     "objectID": "slides/block2_recap_revealjs.html#was-beschreibt-ein-räumliches-muster",
     "href": "slides/block2_recap_revealjs.html#was-beschreibt-ein-räumliches-muster",
-    "title": "Block 2 · Rückblick und nächste Schritte",
+    "title": "",
     "section": "1 · Was beschreibt ein räumliches Muster?",
     "text": "1 · Was beschreibt ein räumliches Muster?\n\nKlassenanteile: Wie viel Laubwald, Nadelwald oder Offenland liegt im Ausschnitt?\nNachbarschaften: Welche Klassen grenzen wie häufig aneinander? Gleiche Anteile können unterschiedlich angeordnet sein.\nFenstergröße: Bei 1, 2 oder 5 km wird eine andere Umgebung zusammengefasst. Die CORINE-Zellen bleiben 100 m groß.\n\nDie Signatur fasst diese Merkmale zusammen. Ein kleiner Abstand bedeutet Ähnlichkeit in den gewählten Merkmalen. Die Karten zeigen, wodurch sie entsteht.",
     "crumbs": [
@@ -1538,7 +1538,7 @@
   {
     "objectID": "slides/block2_recap_revealjs.html#welche-regionen-entstehen-daraus",
     "href": "slides/block2_recap_revealjs.html#welche-regionen-entstehen-daraus",
-    "title": "Block 2 · Rückblick und nächste Schritte",
+    "title": "",
     "section": "2 · Welche Regionen entstehen daraus?",
     "text": "2 · Welche Regionen entstehen daraus?\n\nWaldanteil und Waldranddichte unterscheiden kompakte Waldflächen von Wald-Offenland-Mosaiken.\nNDVI-Werte gruppieren Pixel nach ihrem Niveau an fünf Terminen. Nach Abzug des jeweiligen Mittelwerts wird die Abfolge der Veränderungen stärker betont.\nAndere Merkmale oder Einstellungen ergeben andere Grenzen. Der Vergleich erfolgt auf denselben gültigen Waldpixeln; die Unterschiede werden im Originalbild geprüft.\n\nEine Regionsnummer benennt zunächst ein abgegrenztes Gebiet. Die Baumart folgt daraus noch nicht.",
     "crumbs": [
