@@ -1,0 +1,67 @@
+[Zur Übersicht von Block 3](../kapitel/waldzustand-veraenderung.qmd)
+
+## Auf einer Waldfläche sinkt der NDVI
+
+In den Burgwald-Daten gibt es eine kleine Vergleichsfläche mit der Bezeichnung `auffaellig`. Ihr mittlerer NDVI liegt am 29. Juni 2018 bei 0,796 und am 29. Juni 2019 bei 0,687. Auf der Vergleichsfläche `wald` steigt er im selben Zeitraum leicht an.
+
+Die Aufgabe ist, den Rückgang anhand der Bilder zu untersuchen und einen zweiten Termin zum Vergleich heranzuziehen. Die Frage lautet: **Ist der niedrigere NDVI auf der auffälligen Fläche auch in einer zusätzlichen Aufnahme zu erkennen?**
+
+Zeichnen Sie die Fläche `auffaellig` und die Vergleichsfläche `wald` auch in die Burgwald-Karten aus Sitzung 8 ein. Notieren Sie die vorhergesagte Klasse, die Lage innerhalb oder außerhalb der AOA und die lokale Trainingsdatendichte. So wird die Einordnung durch das Universitätswald-Modell mit dem zeitlichen Bildvergleich verbunden.
+
+## Was der Unterschied bisher aussagt
+
+Die Tabelle stammt aus `output/indices/flaechenvergleich.csv` des [Burgwald-Projekts](../../assets/burgwald_veraenderung.zip). Für jede Fläche wurden dieselben an allen fünf Ausgangsterminen gültigen Pixel verwendet. Die Zahlen sind gerundet.
+
+| Fläche | Berücksichtigte Pixel | NDVI 29.06.2018 | NDVI 29.06.2019 | Differenz 2019 minus 2018 |
+|---|---:|---:|---:|---:|
+| wald | 196 | 0,765 | 0,791 | +0,026 |
+| auffaellig | 210 | 0,796 | 0,687 | −0,109 |
+
+Die 210 berücksichtigten Pixel der auffälligen Fläche entsprechen bei 10 m Rasterweite rund 2,1 ha. Der Unterschied bezieht sich auf diese Pixel. Er beschreibt nicht automatisch den gesamten Burgwald und erklärt noch nicht, warum sich das Signal geändert hat.
+
+## Vegetationsänderung, Sommerphase oder Bildstörung?
+
+Der NDVI hängt von der Reflexion im roten und nahinfraroten Bereich ab. Ein Rückgang kann mit weniger grüner Vegetation zusammenhängen. Er kann aber auch durch unterschiedliche Vegetationsentwicklung, Schatten, Wolkenreste oder eine andere Zusammensetzung der ausgewerteten Pixel entstehen.
+
+Zwei Bilder vom gleichen Kalendertag erleichtern den Vergleich, weil sie in einer ähnlichen Phase des Jahres liegen. Wetter und Vegetationsentwicklung müssen trotzdem nicht übereinstimmen. Das RGB-Bild und die Qualitätsinformation SCL werden deshalb für beide Termine geprüft.
+
+Ein auffälliger Unterschied zwischen zwei Bildern ist zunächst eine Beobachtung. Eine wiederholt sichtbare Abnahme spricht stärker dafür, dass sich die Vegetation verändert hat. Eine konkrete Erklärung wie Trockenstress, Holzeinschlag oder Schädlingsbefall benötigt weitere Angaben, etwa zusätzliche Bilder, Wetterdaten, Bewirtschaftungsinformationen oder eine Geländebeobachtung.
+
+Dasselbe Problem besteht beim Vergleich zweier Klassenkarten: Ein Wechsel von „Buche“ zu „Wiese“ kann eine Veränderung der Fläche oder einen Klassifikationsfehler anzeigen. Die in Sitzung 8 untersuchten Verwechslungen dürfen deshalb bei einer zeitlichen Auswertung nicht übergangen werden.
+
+## Erst die Fläche festlegen, dann die Bilder vergleichen
+
+Öffnen Sie die Vergleichspolygone aus Block 1. Ihre Grenzen bleiben für alle drei Aufnahmen gleich. Eine Abgrenzung aus Block 2 kann ebenfalls verwendet werden, wenn sie vor dem Vergleich festgelegt und dokumentiert wurde.
+
+Wird ein Polygon erst um die stärksten NDVI-Abnahmen gezeichnet, ist ein deutlicher Rückgang in diesem Polygon zu erwarten. Diese Auswahl ist erlaubt, muss aber genannt werden. Sie stellt keine unabhängige Bestätigung der Veränderung dar.
+
+## Ein Zusatzbild auswählen
+
+Wählen Sie einen weiteren möglichst wolkenarmen Sommertag aus 2018 oder 2019. Überlegen Sie vor dem Abruf, welchen Vergleich das Bild ermöglicht. Ein Tag nahe am bisherigen Termin hilft beispielsweise zu prüfen, ob eine einzelne Aufnahme durch Wolkenreste oder ungewöhnliche Aufnahmebedingungen auffällt.
+
+Verwenden Sie den Datenabruf aus [Sitzung 2](../ws/ws-02.qmd) in einer Projektkopie. Speichern Sie Datum, Szenenkennung und Quelle. Die ursprüngliche Fünferauswahl und deren Ergebnisse bleiben erhalten.
+
+## Beide Vergleiche auf denselben Pixeln berechnen
+
+Angenommen, das Zusatzbild stammt aus 2019. Dann werden zwei Differenzen gebildet:
+
+- NDVI vom 29.06.2019 minus NDVI vom 29.06.2018;
+- NDVI des Zusatztermins 2019 minus NDVI vom 29.06.2018.
+
+Für beide Differenzen werden nur Pixel verwendet, die in **allen drei Bildern** gültig sind. Sonst könnten sich das Datum und die untersuchte Teilfläche gleichzeitig ändern. Die ursprüngliche Differenz wird deshalb ebenfalls auf dieser Dreiermaske neu berechnet. Ihre Pixelzahl kann von der Ausgangstabelle abweichen.
+
+Tragen Sie Datum und Pfad des Zusatzbilds in [`block4_03_zusatzaufnahme_vergleichen.R`](../../scripts/block4_03_zusatzaufnahme_vergleichen.R) ein. Das Skript berechnet die drei Flächenmittel und beide Differenzen. Die Ergebnisse stehen unter `output/zusatztermin/` in `flaechenvergleich.csv` und `ndvi_gemeinsam.tif`. Falls das Zusatzbild aus 2018 stammt, hält das Skript die Richtung „2019 minus 2018“ entsprechend bei.
+
+## Arbeitsauftrag
+
+1. Öffnen Sie die Fläche `auffaellig` und die Fläche `wald` in beiden Ausgangsbildern. Verwenden Sie für RGB und NDVI jeweils dieselbe Darstellung. Beschreiben Sie, was an der auffälligen Fläche im Bild zu erkennen ist.
+2. Prüfen Sie SCL, gültige Daten und den ausgewählten Zusatztermin. Notieren Sie erkennbare Wolken, Schatten oder fehlende Bildteile.
+3. Berechnen Sie beide Datumspaare auf der gemeinsamen Dreiermaske. Geben Sie je Fläche die Pixelzahl, die drei NDVI-Mittel und die beiden Differenzen an.
+4. Vergleichen Sie den Rückgang mit dem Ergebnis des Zusatztermins. Bleibt die Abnahme ähnlich groß, wird sie kleiner oder verschwindet sie? Beschreiben Sie getrennt, was auf der Waldvergleichsfläche passiert.
+5. Formulieren Sie, welche Erklärung zu den Beobachtungen passt und welche zusätzliche Information für eine Prüfung dieser Erklärung benötigt wird. Die Vergleichsfläche liefert Kontext, aber kein kontrolliertes Experiment zur Ursache.
+
+## Ergebnis
+
+Geben Sie drei gleich skalierte Bildausschnitte und die Vergleichstabelle ab. Erläutern Sie in fünf bis acht Sätzen, ob die NDVI-Abnahme mit dem Zusatzbild bestehen bleibt. Eine Trendgerade durch die fünf Ausgangstermine ersetzt diesen Bildvergleich nicht.
+
+[Zurück zu Sitzung 8](../ws/wald-08-gueltigkeit.qmd) · [Weiter zu Sitzung 10 · Eine Waldfläche im eigenen Gebiet untersuchen](../ws/wald-10-transfer.qmd)

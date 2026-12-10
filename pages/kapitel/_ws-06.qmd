@@ -18,4 +18,15 @@ Eine räumlich zusammenhängende NDVI-Abnahme ist ein Kandidat für eine Prüfun
 
 Prüfen Sie bei Bedarf in `fenster_wald.csv`, ob die beiden Fenster auch im Mittel ähnlich hoch liegen. Die Höhe `hoehe_wald_m` stammt aus einem Oberflächenmodell mit rund 30 m Rasterweite. Für eine weitergehende Hypothese wären zum Beispiel Hanglage und Bodeneigenschaften fachlich näher am Wasserhaushalt.
 
-Wer Waldanteil und Waldranddichte auf einer anderen Skala prüfen will, setzt in den Skripten zur Landschaftsregionalisierung und zum Regionenvergleich `fenster_m <- 500L`, führt beide Skripte erneut aus und vergleicht dieselbe Stelle. Für räumliche Textur jenseits der beiden Kennwerte lassen sich Nachbarschaftssignaturen auf gemeinsamen Bezugsflächen vergleichen. Das [Change-Detection-Beispiel](https://github.com/gisma-courses/gi-modules/tree/master/content/post/2022-02-16-change-detection-assessing-the-numbers) nutzt dafür zwei vergleichbar klassifizierte Karten. Die Jensen-Shannon-Distanz misst dort einen Unterschied zwischen Signaturen. [Alternative zur Prüfung von Klimaregionen](../ws/ws-06-klima.qmd)
+Wer Waldanteil und Waldranddichte auf einer anderen Skala prüfen will, setzt in den Skripten zur Landschaftsregionalisierung und zum Regionenvergleich `fenster_m <- 500L`, führt beide Skripte erneut aus und vergleicht dieselbe Stelle. Für räumliche Textur jenseits der beiden Kennwerte lassen sich Nachbarschaftssignaturen auf gemeinsamen Bezugsflächen vergleichen. Das [Change-Detection-Beispiel](https://github.com/gisma-courses/gi-modules/tree/master/content/post/2022-02-16-change-detection-assessing-the-numbers) nutzt dafür zwei vergleichbar klassifizierte Karten. Die Jensen-Shannon-Distanz misst dort einen Unterschied zwischen Signaturen. 
+
+[Weiter zu Block 3 · Waldkarten und Veränderung](../kapitel/waldzustand-veraenderung.qmd) · [Einführung mit Hannas Folien](../kapitel/wald-konzepte.qmd)
+
+[Rückblick nach Block 2 als Folien](../../slides/block2_recap_revealjs.qmd) · [Zusammenfassung und Arbeitsfolge](../kapitel/block2-rueckblick.qmd)
+
+
+:::: {#klima-pruefung .callout-note collapse="true" title="Zusatz · Klimaregionen vergleichen"}
+
+{{< include ../kapitel/_zusatz_klima06.qmd >}}
+
+::::

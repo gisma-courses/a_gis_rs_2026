@@ -1,0 +1,139 @@
+---
+title: "Sitzung 10 · Eine Waldfläche im eigenen Gebiet untersuchen"
+subtitle: "Den Einfluss eines anderen Aufnahmetags auf den NDVI-Vergleich prüfen"
+lang: de
+search: true
+format-links: [html, pdf]
+format:
+  html:
+    title-block-banner: ../../images/banner-block3-waldkarten-veraenderung.png
+    toc: true
+    toc-depth: 2
+    code-fold: false
+  pdf:
+    pdf-engine: lualatex
+execute:
+  eval: false
+  echo: true
+---
+
+[Zur Übersicht von Block 3](../kapitel/waldzustand-veraenderung.qmd)
+
+## Ist die Abnahme auch mit einem anderen Aufnahmetag zu sehen?
+
+In dieser Sitzung wird der Vergleich aus [Sitzung 9](../ws/wald-09-veraenderung.qmd) auf eine Waldfläche in Ihrem eigenen Ausschnitt aus Block 1 angewandt. Die Untersuchung umfasst eine auffällige Fläche, eine Waldvergleichsfläche und drei Satellitenaufnahmen.
+
+Eine geeignete Frage lautet: „Auf der markierten Waldfläche ist der mittlere NDVI zwischen den beiden Sommeraufnahmen gesunken. Ist die Abnahme auch zu sehen, wenn im zweiten Jahr ein anderer geeigneter Aufnahmetag verwendet wird?“ Ergänzen Sie die konkreten Daten und die Lage der Fläche.
+
+## Die Wahl der Fläche beeinflusst das Ergebnis
+
+Ein Mittelwert beschreibt die Pixel innerhalb eines Polygons. Werden unauffällige Nachbarbestände eingeschlossen, kann eine örtlich starke Abnahme im Mittel kleiner erscheinen. Wird das Polygon eng um die stärksten Abnahmen gezeichnet, wird sie dagegen hervorgehoben.
+
+Legen Sie die Fläche deshalb vor dem abschließenden Vergleich fest und verwenden Sie dieselbe Grenze für alle drei Bilder. Geben Sie an, ob Sie eine vorhandene Abgrenzung aus Block 2 übernommen oder die Fläche anhand des Bildunterschieds ausgewählt haben. Die Zahlen gelten zunächst für dieses Polygon.
+
+Wählen Sie außerdem eine weitere Waldfläche zum Vergleich. Sie zeigt, ob dort im selben Zeitraum ebenfalls eine Änderung des Signals auftritt. Eine solche Gegenüberstellung hilft beim Lesen der Bilder, beweist aber keine Ursache des Unterschieds.
+
+## Die Wahl des Datums beeinflusst das Ergebnis
+
+Ein Bild aus dem Juni und ein Bild aus dem August können verschiedene Phasen der Vegetationsentwicklung erfassen. Auch zwei wolkenarme Bilder sind daher nicht automatisch für jede zeitliche Aussage gleich geeignet.
+
+Wählen Sie zwei Sommeraufnahmen aus unterschiedlichen Jahren und einen zusätzlichen Tag aus einem dieser Jahre. Begründen Sie die Auswahl des Zusatztermins: Soll eine einzelne auffällige Aufnahme überprüft werden? Oder soll untersucht werden, wie stark das Ergebnis von der Lage des Termins innerhalb des Sommers abhängt?
+
+Im Vergleich wird **ein Aufnahmetag** ersetzt. Polygon, Qualitätskriterien und Rechenweg bleiben gleich. Beide Datumspaare werden auf den Pixeln ausgewertet, die an allen drei Tagen gültig sind. Diese Festlegung trennt den Einfluss der Tagesauswahl von einer Änderung der ausgewerteten Fläche.
+
+## Vorbereitung
+
+Nutzen Sie die bereits beschafften Bilder Ihrer AOI aus Block 1. Wählen Sie vor der Sitzung die beiden Ausgangstermine und das Zusatzbild und vervollständigen Sie fehlende Abrufe. Arbeiten Sie in einer Projektkopie.
+
+Speichern Sie die Flächen in `data/vergleichsflaechen.gpkg`. Das Vergleichsskript verwendet die Spalte `typ`, um die Zeilen der Ergebnistabelle zu benennen. Prüfen Sie, dass die Polygone innerhalb Ihrer AOI liegen und die Bilder dasselbe Rastergitter verwenden.
+
+Notieren Sie Quelle, Produkt, Szenenkennung, Aufnahmezeitpunkt, Rasterweite und Bezugssystem. Damit lässt sich später feststellen, welche Bilder tatsächlich verglichen wurden. Persönliche Zugangsdaten gehören nicht zum Projektarchiv.
+
+## Die Auswertung durchführen
+
+1. Zeigen Sie die auffällige Fläche und die Waldvergleichsfläche im Ausgangsbild. Beschreiben Sie, warum diese beiden Flächen ausgewählt wurden.
+2. Tragen Sie die drei Daten und Dateipfade in das Vergleichsskript aus Sitzung 9 ein. Prüfen Sie die Einträge anhand der gespeicherten Bildmetadaten und führen Sie den Ablauf aus einer frischen R-Sitzung aus.
+3. Lesen Sie Pixelzahl und NDVI-Mittel der drei Tage ab. Kontrollieren Sie die Richtung der Differenz, beispielsweise „2019 minus 2018“. Eine negative Zahl bedeutet bei dieser Richtung einen niedrigeren NDVI im Jahr 2019.
+4. Betrachten Sie die Fläche in RGB, SCL und NDVI für alle drei Tage. Prüfen Sie, ob die berechneten Unterschiede an derselben Stelle im Bild erkennbar sind.
+5. Geben Sie das Projekt mit den lokalen Eingaben an eine andere Gruppe. Diese Gruppe startet R neu und berechnet den Vergleich. Sie kontrolliert einen vereinbarten Zahlenwert, die Pixelzahl und die Lage des untersuchten Polygons.
+
+## Den Ergebnistext schreiben
+
+Der Text beantwortet die Frage vom Anfang. Verwenden Sie dazu die beiden tatsächlich berechneten Differenzen. Ein möglicher Aufbau ist:
+
+- Die Fläche liegt an … und umfasst … berücksichtigte Pixel.
+- Zwischen den Aufnahmen vom … und … beträgt die mittlere NDVI-Differenz … .
+- Mit dem Zusatztermin vom … beträgt sie auf denselben Pixeln … .
+- Im RGB-/SCL-Bild ist an dieser Stelle … zu erkennen.
+- Die Abnahme bleibt damit … . Als mögliche Erklärung kommt … infrage. Zur Prüfung dieser Erklärung wäre … erforderlich.
+
+Füllen Sie diese Sätze mit den Ergebnissen Ihres Gebiets. Falls der Rückgang mit dem Zusatztermin verschwindet oder die Daten keine eindeutige Aussage erlauben, wird genau das berichtet.
+
+## Welche Aussage wurde untersucht?
+
+Die eigene Auswertung zeigt, wo und wie stark sich der NDVI zwischen den ausgewählten Aufnahmen geändert hat. Beschreiben Sie dazu, welche Unterschiede an derselben Stelle im RGB-Bild zu sehen sind.
+
+Wenn Sie eine Erklärung wie Holzeinschlag oder Trockenstress vorschlagen, nennen Sie die passende zusätzliche Beobachtung: beispielsweise eine erkennbare Freifläche in weiteren Bildern, Angaben zur Bewirtschaftung oder Wetterdaten für den Zeitraum.
+
+## Abgabe
+
+Geben Sie den erneut ausführbaren Projektordner, eine Vergleichstabelle, höchstens drei Karten und eine Seite Ergebnistext ab. In der `README.md` stehen die Frage, die verwendeten Dateien, die Reihenfolge der Skripte und die eingestellten Termine.
+
+| Bestandteil | Was darin stehen muss |
+|---|---|
+| Karte | Lage und Grenze der auffälligen Fläche und der Vergleichsfläche. |
+| Datentabelle | Drei Aufnahmezeitpunkte und ihre Datenquellen. |
+| Vergleichstabelle | Gemeinsame Pixelzahl, drei NDVI-Mittel und beide Differenzen. |
+| Ergebnistext | Ob die Abnahme mit dem Zusatztermin bestehen bleibt und welche Beobachtung diese Aussage stützt. |
+| Gegenprüfung | Der von einer anderen Gruppe erneut berechnete Zahlenwert und die bestätigte Lage des Polygons. |
+
+:::: {#otb-zusatz .callout-note collapse="true" title="Zusatz · Rasterverarbeitung mit R und OTB vergleichen"}
+
+Dieser Zusatz zeigt die Übergabe derselben Rasterdaten an ein weiteres Werkzeug. Er benötigt eine OTB-Installation und kann nach dem eigenen Bildvergleich bearbeitet werden.
+
+#### Verarbeitung vorbereiten
+
+Verwenden Sie eine Sentinel-Aufnahme aus Worksheet 02. Installieren Sie [OTB](https://www.orfeo-toolbox.org/CookBook/Installation.html) und das R-Paket `link2GI`. Prüfen Sie mit `link2GI::linkOTB()`, ob die Installation gefunden wird. Verwenden Sie die vier Reflexionsbänder; SCL und dataMask werden nicht standardisiert.
+
+Maskieren Sie in R NoData und die in Worksheet 02 ausgeschlossenen SCL-Klassen. Schreiben Sie für diese Übung nur einen kleinen rechteckigen Ausschnitt, in dem alle Zellen der vier Reflexionsbänder gültig sind, als `output/otb/eingabe.tif`. So benötigt die folgende Übergabe keine zusätzliche NoData-Konvention. Verwenden Sie dieselbe Zellmenge für alle Bandstatistiken.
+
+#### Standardisierung ausführen
+
+Berechnen Sie pro Band Mittelwert und Stichprobenstandardabweichung. Für jedes Band gilt `z = (x - mittelwert) / standardabweichung`; konstante Bänder werden vor der Übergabe ausgeschlossen. Erzeugen Sie in R eine Referenzausgabe.
+
+```r
+library(terra)
+library(link2GI)
+x <- rast("output/otb/eingabe.tif")
+stopifnot(nlyr(x) == 4, all(is.finite(values(x))))
+mu <- global(x, "mean")[, 1]
+s <- global(x, "sd")[, 1]
+stopifnot(all(is.finite(s) & s > 0))
+z_r <- (x - mu) / s
+writeRaster(z_r, "output/otb/referenz_r.tif", overwrite = TRUE)
+# OTB-Ausdrücke verwenden einen Dezimalpunkt unabhängig von R-Ländereinstellungen.
+zahl <- function(v) format(v, digits = 17, scientific = TRUE, trim = TRUE, decimal.mark = ".")
+terme <- paste0("(im1b", seq_len(nlyr(x)), "-", zahl(mu), ")/", zahl(s))
+expr <- paste0("{", paste(terme, collapse = ","), "}")
+gili <- linkOTB()
+stopifnot(isTRUE(gili$exist))
+cmd <- parseOTBFunction(algo = "BandMathX", gili = gili)
+cmd$help <- NULL
+cmd$il <- normalizePath("output/otb/eingabe.tif")
+cmd$out <- c(file.path(normalizePath("output/otb"), "standardisiert.tif"), "float")
+cmd$exp <- expr
+runOTB(cmd, gili = gili)
+z_otb <- rast("output/otb/standardisiert.tif")
+stopifnot(compareGeom(z_r, z_otb))
+global(abs(z_r - z_otb), "max", na.rm = TRUE)
+```
+
+**Werkzeugreferenzen:** [BandMathX](https://www.orfeo-toolbox.org/CookBook/Applications/app_BandMathX.html), [link2GI](https://r-spatial.github.io/link2GI/).
+
+#### Ergebnis
+
+Speichern Sie Eingabedatei, Bandstatistiken, OTB-Ausdruck und die beiden Ausgaben. Vergleichen Sie CRS, Ausdehnung, Rasterweite, Bandzahl sowie den maximalen absoluten Wertunterschied pro Band. Die standardisierten Bänder sollen näherungsweise Mittelwert null und Standardabweichung eins haben. Kleine Unterschiede durch die Float-Ausgabe sind möglich; dokumentieren Sie die tatsächlich gemessene Abweichung.
+
+::::
+
+[Zurück zu Sitzung 9](../ws/wald-09-veraenderung.qmd) · [Zur Kursübersicht](../../index.qmd)

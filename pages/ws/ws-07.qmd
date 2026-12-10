@@ -1,22 +1,17 @@
 ---
-title: "Block 3 · Sitzung 7"
-subtitle: "Punktwerte, Satellitenprädiktoren und Residuen zusammenführen"
-order: 7
-format-links: [html, pdf, docx]
+title: "Sitzung 7 · Landbedeckung und Baumarten klassifizieren"
+lang: de
+search: false
 format:
   html:
-    title-block-banner: ../../images/banner-block3-lai.png
-    toc: false
-    code-fold: false
+    title-block-banner: ../../images/banner-block3-waldkarten-veraenderung.png
+    toc: true
+    toc-depth: 2
   pdf:
     pdf-engine: lualatex
-  docx: default
 execute:
   eval: false
   echo: true
-search: true
 ---
 
-[Zur Übersicht von Block 3](../kapitel/lai-vorhersage.qmd).
-
-{{< include ../kapitel/_ws-07.qmd >}}
+{{< include ../kapitel/_wald_07.qmd >}}

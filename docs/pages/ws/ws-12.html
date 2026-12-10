@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de"><head>
 
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.8.26">
@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Block 4 · Sitzung 12</title>
+<title>Sitzung 10 · Eine Waldfläche im eigenen Gebiet untersuchen</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -20,6 +20,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -29,7 +64,6 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
-<link href="../../pages/ws/ws-11.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
@@ -58,17 +92,17 @@ ul.task-list li input[type="checkbox"] {
     "s"
   ],
   "language": {
-    "search-no-results-text": "No results",
-    "search-matching-documents-text": "matching documents",
-    "search-copy-link-title": "Copy link to search",
-    "search-hide-matches-text": "Hide additional matches",
-    "search-more-match-text": "more match in this document",
-    "search-more-matches-text": "more matches in this document",
-    "search-clear-button-title": "Clear",
+    "search-no-results-text": "Keine Treffer",
+    "search-matching-documents-text": "Treffer",
+    "search-copy-link-title": "Link in die Suche kopieren",
+    "search-hide-matches-text": "Zusätzliche Treffer verbergen",
+    "search-more-match-text": "weitere Treffer in diesem Dokument",
+    "search-more-matches-text": "weitere Treffer in diesem Dokument",
+    "search-clear-button-title": "Zurücksetzen",
     "search-text-placeholder": "",
-    "search-detached-cancel-button-title": "Cancel",
-    "search-submit-button-title": "Submit",
-    "search-label": "Search"
+    "search-detached-cancel-button-title": "Abbrechen",
+    "search-submit-button-title": "Abschicken",
+    "search-label": "Suchen"
   }
 }</script>
 <style>
@@ -85,22 +119,22 @@ ul.task-list li input[type="checkbox"] {
 
       .quarto-title-block .quarto-title-banner {
         color: #183747;
-background-image: url(../../images/banner-block4-veraenderung.png);
+background-image: url(../../images/banner-block3-waldkarten-veraenderung.png);
 background-size: cover;
       }
 </style>
 
 
 <link rel="stylesheet" href="../../css/styles.css">
-<meta property="og:title" content="Block 4 · Sitzung 12">
-<meta property="og:description" content="Eigener Ausschnitt, begrenzte Frage und erneut ausführbarer Ablauf">
-<meta name="twitter:title" content="Block 4 · Sitzung 12">
-<meta name="twitter:description" content="Eigener Ausschnitt, begrenzte Frage und erneut ausführbarer Ablauf">
+<meta property="og:title" content="Sitzung 10 · Eine Waldfläche im eigenen Gebiet untersuchen">
+<meta property="og:description" content="">
+<meta name="twitter:title" content="Sitzung 10 · Eine Waldfläche im eigenen Gebiet untersuchen">
+<meta name="twitter:description" content="">
 <meta name="twitter:creator" content="@gisma">
 <meta name="twitter:card" content="summary">
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -274,28 +308,17 @@ background-size: cover;
     </a>
   </div>
         <div class="quarto-navbar-tools tools-end">
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Dunkelmodus umschalten"><i class="bi"></i></a>
 </div>
-          <div id="quarto-search" class="" title="Search"></div>
+          <div id="quarto-search" class="" title="Suchen"></div>
       </div> <!-- /container-fluid -->
     </nav>
-  <nav class="quarto-secondary-nav">
-    <div class="container-fluid d-flex">
-      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
-        <i class="bi bi-layout-text-sidebar-reverse"></i>
-      </button>
-        <a class="flex-grow-1 no-decor" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
-          <h1 class="quarto-secondary-nav-title">Block 4 · Sitzung 12</h1>
-        </a>     
-    </div>
-  </nav>
 </header>
 <!-- content -->
 <header id="title-block-header" class="quarto-title-block default page-columns page-full">
   <div class="quarto-title-banner page-columns page-full">
     <div class="quarto-title column-body">
-      <h1 class="title d-none d-lg-block">Block 4 · Sitzung 12</h1>
-            <p class="subtitle lead">Eigener Ausschnitt, begrenzte Frage und erneut ausführbarer Ablauf</p>
+      <h1 class="title">Sitzung 10 · Eine Waldfläche im eigenen Gebiet untersuchen</h1>
                       </div>
   </div>
     
@@ -310,162 +333,23 @@ background-size: cover;
   
   </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
-    <div class="sidebar-menu-container"> 
-    <ul class="list-unstyled mt-1">
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Start und Kursverlauf</span></a>
-  </div>
-</li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a href="../../pages/kapitel/burgwald-daten.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Block 1 · Daten und Vegetation</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../pages/ws/ws-01.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">1 · Projekt und Datenprüfung</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../pages/ws/ws-02.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">2 · Sentinel und NDVI</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../pages/ws/ws-02-zusatz.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Zusatz · Datenabdeckung</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../pages/ws/ws-03.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">3 · Vegetationssignale</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a href="../../pages/kapitel/burgwald-regionen.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Block 2 · Muster und Regionen</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../pages/ws/ws-04-nachtrag.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Kennwerte und Signaturen</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../pages/ws/mustersuche-skalen.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Mustersuche und Skaligkeit</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../pages/ws/sentinel-muster.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Kontinuierliche Muster</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../pages/ws/ws-04.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">4 · Landschaftsregionen</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../pages/ws/ws-05.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">5 · NDVI regionalisieren</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../pages/ws/ws-06.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">6 · Abgrenzungen prüfen</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a href="../../pages/kapitel/lai-vorhersage.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Block 3 · LAI und Gültigkeit</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../pages/ws/ws-07.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">7 · LAI schätzen</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../pages/ws/ws-08.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">8 · Räumlich validieren</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../pages/ws/ws-09.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">9 · Anwendungsbereich</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a href="../../pages/kapitel/veraenderung-transfer.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Block 4 · Veränderung und Transfer</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../pages/ws/ws-10.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">10 · Veränderung prüfen</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../pages/ws/ws-11.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">11 · R und OTB</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../pages/ws/ws-12.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">12 · Eigenständig übertragen</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-    </ul>
-    </div>
-</nav>
-<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-    <div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="ws-12.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li><li><a href="ws-12.docx"><i class="bi bi-file-word"></i>MS Word</a></li></ul></div></div>
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Inhalt</h2>
+   
+  <ul class="collapse">
+  <li><a href="#ist-die-abnahme-auch-mit-einem-anderen-aufnahmetag-zu-sehen" id="toc-ist-die-abnahme-auch-mit-einem-anderen-aufnahmetag-zu-sehen" class="nav-link active" data-scroll-target="#ist-die-abnahme-auch-mit-einem-anderen-aufnahmetag-zu-sehen">Ist die Abnahme auch mit einem anderen Aufnahmetag zu sehen?</a></li>
+  <li><a href="#die-wahl-der-fläche-beeinflusst-das-ergebnis" id="toc-die-wahl-der-fläche-beeinflusst-das-ergebnis" class="nav-link" data-scroll-target="#die-wahl-der-fläche-beeinflusst-das-ergebnis">Die Wahl der Fläche beeinflusst das Ergebnis</a></li>
+  <li><a href="#die-wahl-des-datums-beeinflusst-das-ergebnis" id="toc-die-wahl-des-datums-beeinflusst-das-ergebnis" class="nav-link" data-scroll-target="#die-wahl-des-datums-beeinflusst-das-ergebnis">Die Wahl des Datums beeinflusst das Ergebnis</a></li>
+  <li><a href="#vorbereitung" id="toc-vorbereitung" class="nav-link" data-scroll-target="#vorbereitung">Vorbereitung</a></li>
+  <li><a href="#die-auswertung-durchführen" id="toc-die-auswertung-durchführen" class="nav-link" data-scroll-target="#die-auswertung-durchführen">Die Auswertung durchführen</a></li>
+  <li><a href="#den-ergebnistext-schreiben" id="toc-den-ergebnistext-schreiben" class="nav-link" data-scroll-target="#den-ergebnistext-schreiben">Den Ergebnistext schreiben</a></li>
+  <li><a href="#welche-aussage-wurde-untersucht" id="toc-welche-aussage-wurde-untersucht" class="nav-link" data-scroll-target="#welche-aussage-wurde-untersucht">Welche Aussage wurde untersucht?</a></li>
+  <li><a href="#abgabe" id="toc-abgabe" class="nav-link" data-scroll-target="#abgabe">Abgabe</a></li>
+  </ul>
+<div class="toc-actions"><ul class="collapse"><li><a href="https://github.com/gisma-courses/a_gis_rs_2026/edit/main/pages/ws/ws-12.qmd" class="toc-action"><i class="bi bi-github"></i>Seite editieren</a></li><li><a href="https://github.com/gisma-courses/a_gis_rs_2026/issues/new" class="toc-action"><i class="bi empty"></i>Problem melden</a></li></ul></div><div class="quarto-alternate-formats"><h2>Andere Formate</h2><ul><li><a href="ws-12.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
+    </div>
 <!-- main -->
 <main class="content quarto-banner-title-block" id="quarto-document-content">
 
@@ -474,54 +358,151 @@ background-size: cover;
 
 
 
-<p><a href="../../pages/kapitel/veraenderung-transfer.html">Zur Übersicht von Block 4</a>.</p>
-<section id="sitzung-12" class="level2">
-<h2 class="anchored" data-anchor-id="sitzung-12">Sitzung 12 · Einen Ansatz übertragen</h2>
-<section id="einen-der-erprobten-ansätze-wählen" class="level3">
-<h3 class="anchored" data-anchor-id="einen-der-erprobten-ansätze-wählen">Einen der erprobten Ansätze wählen</h3>
+<p><a href="../../pages/kapitel/waldzustand-veraenderung.html">Zur Übersicht von Block 3</a></p>
+<section id="ist-die-abnahme-auch-mit-einem-anderen-aufnahmetag-zu-sehen" class="level2">
+<h2 class="anchored" data-anchor-id="ist-die-abnahme-auch-mit-einem-anderen-aufnahmetag-zu-sehen">Ist die Abnahme auch mit einem anderen Aufnahmetag zu sehen?</h2>
+<p>In dieser Sitzung wird der Vergleich aus <a href="../../pages/ws/wald-09-veraenderung.html">Sitzung 9</a> auf eine Waldfläche in Ihrem eigenen Ausschnitt aus Block 1 angewandt. Die Untersuchung umfasst eine auffällige Fläche, eine Waldvergleichsfläche und drei Satellitenaufnahmen.</p>
+<p>Eine geeignete Frage lautet: „Auf der markierten Waldfläche ist der mittlere NDVI zwischen den beiden Sommeraufnahmen gesunken. Ist die Abnahme auch zu sehen, wenn im zweiten Jahr ein anderer geeigneter Aufnahmetag verwendet wird?“ Ergänzen Sie die konkreten Daten und die Lage der Fläche.</p>
+</section>
+<section id="die-wahl-der-fläche-beeinflusst-das-ergebnis" class="level2">
+<h2 class="anchored" data-anchor-id="die-wahl-der-fläche-beeinflusst-das-ergebnis">Die Wahl der Fläche beeinflusst das Ergebnis</h2>
+<p>Ein Mittelwert beschreibt die Pixel innerhalb eines Polygons. Werden unauffällige Nachbarbestände eingeschlossen, kann eine örtlich starke Abnahme im Mittel kleiner erscheinen. Wird das Polygon eng um die stärksten Abnahmen gezeichnet, wird sie dagegen hervorgehoben.</p>
+<p>Legen Sie die Fläche deshalb vor dem abschließenden Vergleich fest und verwenden Sie dieselbe Grenze für alle drei Bilder. Geben Sie an, ob Sie eine vorhandene Abgrenzung aus Block 2 übernommen oder die Fläche anhand des Bildunterschieds ausgewählt haben. Die Zahlen gelten zunächst für dieses Polygon.</p>
+<p>Wählen Sie außerdem eine weitere Waldfläche zum Vergleich. Sie zeigt, ob dort im selben Zeitraum ebenfalls eine Änderung des Signals auftritt. Eine solche Gegenüberstellung hilft beim Lesen der Bilder, beweist aber keine Ursache des Unterschieds.</p>
+</section>
+<section id="die-wahl-des-datums-beeinflusst-das-ergebnis" class="level2">
+<h2 class="anchored" data-anchor-id="die-wahl-des-datums-beeinflusst-das-ergebnis">Die Wahl des Datums beeinflusst das Ergebnis</h2>
+<p>Ein Bild aus dem Juni und ein Bild aus dem August können verschiedene Phasen der Vegetationsentwicklung erfassen. Auch zwei wolkenarme Bilder sind daher nicht automatisch für jede zeitliche Aussage gleich geeignet.</p>
+<p>Wählen Sie zwei Sommeraufnahmen aus unterschiedlichen Jahren und einen zusätzlichen Tag aus einem dieser Jahre. Begründen Sie die Auswahl des Zusatztermins: Soll eine einzelne auffällige Aufnahme überprüft werden? Oder soll untersucht werden, wie stark das Ergebnis von der Lage des Termins innerhalb des Sommers abhängt?</p>
+<p>Im Vergleich wird <strong>ein Aufnahmetag</strong> ersetzt. Polygon, Qualitätskriterien und Rechenweg bleiben gleich. Beide Datumspaare werden auf den Pixeln ausgewertet, die an allen drei Tagen gültig sind. Diese Festlegung trennt den Einfluss der Tagesauswahl von einer Änderung der ausgewerteten Fläche.</p>
+</section>
+<section id="vorbereitung" class="level2">
+<h2 class="anchored" data-anchor-id="vorbereitung">Vorbereitung</h2>
+<p>Nutzen Sie die bereits beschafften Bilder Ihrer AOI aus Block 1. Wählen Sie vor der Sitzung die beiden Ausgangstermine und das Zusatzbild und vervollständigen Sie fehlende Abrufe. Arbeiten Sie in einer Projektkopie.</p>
+<p>Speichern Sie die Flächen in <code>data/vergleichsflaechen.gpkg</code>. Das Vergleichsskript verwendet die Spalte <code>typ</code>, um die Zeilen der Ergebnistabelle zu benennen. Prüfen Sie, dass die Polygone innerhalb Ihrer AOI liegen und die Bilder dasselbe Rastergitter verwenden.</p>
+<p>Notieren Sie Quelle, Produkt, Szenenkennung, Aufnahmezeitpunkt, Rasterweite und Bezugssystem. Damit lässt sich später feststellen, welche Bilder tatsächlich verglichen wurden. Persönliche Zugangsdaten gehören nicht zum Projektarchiv.</p>
+</section>
+<section id="die-auswertung-durchführen" class="level2">
+<h2 class="anchored" data-anchor-id="die-auswertung-durchführen">Die Auswertung durchführen</h2>
+<ol type="1">
+<li>Zeigen Sie die auffällige Fläche und die Waldvergleichsfläche im Ausgangsbild. Beschreiben Sie, warum diese beiden Flächen ausgewählt wurden.</li>
+<li>Tragen Sie die drei Daten und Dateipfade in das Vergleichsskript aus Sitzung 9 ein. Prüfen Sie die Einträge anhand der gespeicherten Bildmetadaten und führen Sie den Ablauf aus einer frischen R-Sitzung aus.</li>
+<li>Lesen Sie Pixelzahl und NDVI-Mittel der drei Tage ab. Kontrollieren Sie die Richtung der Differenz, beispielsweise „2019 minus 2018“. Eine negative Zahl bedeutet bei dieser Richtung einen niedrigeren NDVI im Jahr 2019.</li>
+<li>Betrachten Sie die Fläche in RGB, SCL und NDVI für alle drei Tage. Prüfen Sie, ob die berechneten Unterschiede an derselben Stelle im Bild erkennbar sind.</li>
+<li>Geben Sie das Projekt mit den lokalen Eingaben an eine andere Gruppe. Diese Gruppe startet R neu und berechnet den Vergleich. Sie kontrolliert einen vereinbarten Zahlenwert, die Pixelzahl und die Lage des untersuchten Polygons.</li>
+</ol>
+</section>
+<section id="den-ergebnistext-schreiben" class="level2">
+<h2 class="anchored" data-anchor-id="den-ergebnistext-schreiben">Den Ergebnistext schreiben</h2>
+<p>Der Text beantwortet die Frage vom Anfang. Verwenden Sie dazu die beiden tatsächlich berechneten Differenzen. Ein möglicher Aufbau ist:</p>
+<ul>
+<li>Die Fläche liegt an … und umfasst … berücksichtigte Pixel.</li>
+<li>Zwischen den Aufnahmen vom … und … beträgt die mittlere NDVI-Differenz … .</li>
+<li>Mit dem Zusatztermin vom … beträgt sie auf denselben Pixeln … .</li>
+<li>Im RGB-/SCL-Bild ist an dieser Stelle … zu erkennen.</li>
+<li>Die Abnahme bleibt damit … . Als mögliche Erklärung kommt … infrage. Zur Prüfung dieser Erklärung wäre … erforderlich.</li>
+</ul>
+<p>Füllen Sie diese Sätze mit den Ergebnissen Ihres Gebiets. Falls der Rückgang mit dem Zusatztermin verschwindet oder die Daten keine eindeutige Aussage erlauben, wird genau das berichtet.</p>
+</section>
+<section id="welche-aussage-wurde-untersucht" class="level2">
+<h2 class="anchored" data-anchor-id="welche-aussage-wurde-untersucht">Welche Aussage wurde untersucht?</h2>
+<p>Die eigene Auswertung zeigt, wo und wie stark sich der NDVI zwischen den ausgewählten Aufnahmen geändert hat. Beschreiben Sie dazu, welche Unterschiede an derselben Stelle im RGB-Bild zu sehen sind.</p>
+<p>Wenn Sie eine Erklärung wie Holzeinschlag oder Trockenstress vorschlagen, nennen Sie die passende zusätzliche Beobachtung: beispielsweise eine erkennbare Freifläche in weiteren Bildern, Angaben zur Bewirtschaftung oder Wetterdaten für den Zeitraum.</p>
+</section>
+<section id="abgabe" class="level2">
+<h2 class="anchored" data-anchor-id="abgabe">Abgabe</h2>
+<p>Geben Sie den erneut ausführbaren Projektordner, eine Vergleichstabelle, höchstens drei Karten und eine Seite Ergebnistext ab. In der <code>README.md</code> stehen die Frage, die verwendeten Dateien, die Reihenfolge der Skripte und die eingestellten Termine.</p>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
 <thead>
 <tr class="header">
-<th>Ansatz</th>
-<th>Räumliche Aufgabe</th>
-<th>Vergleich</th>
+<th>Bestandteil</th>
+<th>Was darin stehen muss</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Landschaftsregionen</td>
-<td>Wald-Offenland-Übergänge in einem eigenen Landbedeckungsausschnitt kartieren.</td>
-<td>Gebiete ähnlichen Waldanteils mit verschiedener Randdichte bei gleichen Klassen, Rasterweite und Fenstergröße. <a href="../../pages/ws/ws-04.html">Worksheet 04</a></td>
+<td>Karte</td>
+<td>Lage und Grenze der auffälligen Fläche und der Vergleichsfläche.</td>
 </tr>
 <tr class="even">
-<td>Kontinuierliche Regionalisierung</td>
-<td>NDVI-Verläufe in einer eigenen Sentinel-AOI oder Jahresgänge in einem Klimaausschnitt regionalisieren.</td>
-<td>Zwei Einstellungen mit gleicher Auswertungsmaske und Vergleich der inneren Streuung und benachbarter Regionen. <a href="../../pages/ws/ws-05.html">Worksheets 05</a> und <a href="../../pages/ws/ws-06.html">06</a> oder <a href="../../pages/ws/ws-05-klima.html">Klima-Zusatz</a></td>
+<td>Datentabelle</td>
+<td>Drei Aufnahmezeitpunkte und ihre Datenquellen.</td>
 </tr>
 <tr class="odd">
-<td>Zeitliche Veränderung</td>
-<td>Einen Veränderungskandidaten in einer eigenen Sentinel-AOI prüfen.</td>
-<td>Vergleichbare Sommertermine, gemeinsame gültige Pixel und eine zusätzliche Aufnahme.</td>
+<td>Vergleichstabelle</td>
+<td>Gemeinsame Pixelzahl, drei NDVI-Mittel und beide Differenzen.</td>
+</tr>
+<tr class="even">
+<td>Ergebnistext</td>
+<td>Ob die Abnahme mit dem Zusatztermin bestehen bleibt und welche Beobachtung diese Aussage stützt.</td>
+</tr>
+<tr class="odd">
+<td>Gegenprüfung</td>
+<td>Der von einer anderen Gruppe erneut berechnete Zahlenwert und die bestätigte Lage des Polygons.</td>
 </tr>
 </tbody>
 </table>
-<p>Formulieren Sie eine räumlich und zeitlich abgegrenzte Frage. Verwenden Sie für die zeitliche Veränderung den Ablauf aus <a href="../../pages/ws/ws-02.html">Worksheet 02</a>, <a href="../../pages/ws/ws-03.html">03</a> und <a href="../../pages/ws/ws-10.html">10</a>. Passen Sie Gebiet und Parameter an.</p>
+<div id="otb-zusatz" class="callout callout-style-default callout-note callout-titled" title="Zusatz · Rasterverarbeitung mit R und OTB vergleichen">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Zusatz · Rasterverarbeitung mit R und OTB vergleichen
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Dieser Zusatz zeigt die Übergabe derselben Rasterdaten an ein weiteres Werkzeug. Er benötigt eine OTB-Installation und kann nach dem eigenen Bildvergleich bearbeitet werden.</p>
+<section id="verarbeitung-vorbereiten" class="level4">
+<h4 class="anchored" data-anchor-id="verarbeitung-vorbereiten">Verarbeitung vorbereiten</h4>
+<p>Verwenden Sie eine Sentinel-Aufnahme aus Worksheet 02. Installieren Sie <a href="https://www.orfeo-toolbox.org/CookBook/Installation.html">OTB</a> und das R-Paket <code>link2GI</code>. Prüfen Sie mit <code>link2GI::linkOTB()</code>, ob die Installation gefunden wird. Verwenden Sie die vier Reflexionsbänder; SCL und dataMask werden nicht standardisiert.</p>
+<p>Maskieren Sie in R NoData und die in Worksheet 02 ausgeschlossenen SCL-Klassen. Schreiben Sie für diese Übung nur einen kleinen rechteckigen Ausschnitt, in dem alle Zellen der vier Reflexionsbänder gültig sind, als <code>output/otb/eingabe.tif</code>. So benötigt die folgende Übergabe keine zusätzliche NoData-Konvention. Verwenden Sie dieselbe Zellmenge für alle Bandstatistiken.</p>
 </section>
-<section id="projekt-ausführen-und-weitergeben" class="level3">
-<h3 class="anchored" data-anchor-id="projekt-ausführen-und-weitergeben">Projekt ausführen und weitergeben</h3>
-<ol type="1">
-<li>Beschaffen Sie die Eingangsdaten selbst. Speichern Sie Quelle, Produktstand, Abrufdatum, CRS, Rasterweite und zeitlichen Bezug in einer kurzen Datentabelle.</li>
-<li>Führen Sie den gewählten Ablauf aus. Vergleichen Sie zwei ausdrücklich benannte Varianten und halten Sie die übrigen Einstellungen konstant. Speichern Sie Parameter und die zugehörigen Ergebnisse getrennt.</li>
-<li>Geben Sie Projekt, Skripte und eine <code>README.md</code> mit Ausführungsreihenfolge an eine andere Gruppe. Zugangsdaten bleiben außerhalb des Projekts. Die andere Gruppe startet R neu und führt den Ablauf mit lokalen Eingangsdaten erneut aus.</li>
-<li>Protokollieren Sie Ausführungsfehler und korrigieren Sie Pfade oder fehlende Schritte. Vergleichen Sie mindestens einen Tabellenwert und Rastergitter beziehungsweise Segmentzahl mit dem ursprünglichen Ergebnis.</li>
-</ol>
+<section id="standardisierung-ausführen" class="level4">
+<h4 class="anchored" data-anchor-id="standardisierung-ausführen">Standardisierung ausführen</h4>
+<p>Berechnen Sie pro Band Mittelwert und Stichprobenstandardabweichung. Für jedes Band gilt <code>z = (x - mittelwert) / standardabweichung</code>; konstante Bänder werden vor der Übergabe ausgeschlossen. Erzeugen Sie in R eine Referenzausgabe.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(terra)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(link2GI)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">rast</span>(<span class="st">"output/otb/eingabe.tif"</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">nlyr</span>(x) <span class="sc">==</span> <span class="dv">4</span>, <span class="fu">all</span>(<span class="fu">is.finite</span>(<span class="fu">values</span>(x))))</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>mu <span class="ot">&lt;-</span> <span class="fu">global</span>(x, <span class="st">"mean"</span>)[, <span class="dv">1</span>]</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>s <span class="ot">&lt;-</span> <span class="fu">global</span>(x, <span class="st">"sd"</span>)[, <span class="dv">1</span>]</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">all</span>(<span class="fu">is.finite</span>(s) <span class="sc">&amp;</span> s <span class="sc">&gt;</span> <span class="dv">0</span>))</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>z_r <span class="ot">&lt;-</span> (x <span class="sc">-</span> mu) <span class="sc">/</span> s</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">writeRaster</span>(z_r, <span class="st">"output/otb/referenz_r.tif"</span>, <span class="at">overwrite =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># OTB-Ausdrücke verwenden einen Dezimalpunkt unabhängig von R-Ländereinstellungen.</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>zahl <span class="ot">&lt;-</span> <span class="cf">function</span>(v) <span class="fu">format</span>(v, <span class="at">digits =</span> <span class="dv">17</span>, <span class="at">scientific =</span> <span class="cn">TRUE</span>, <span class="at">trim =</span> <span class="cn">TRUE</span>, <span class="at">decimal.mark =</span> <span class="st">"."</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>terme <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"(im1b"</span>, <span class="fu">seq_len</span>(<span class="fu">nlyr</span>(x)), <span class="st">"-"</span>, <span class="fu">zahl</span>(mu), <span class="st">")/"</span>, <span class="fu">zahl</span>(s))</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>expr <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"{"</span>, <span class="fu">paste</span>(terme, <span class="at">collapse =</span> <span class="st">","</span>), <span class="st">"}"</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>gili <span class="ot">&lt;-</span> <span class="fu">linkOTB</span>()</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">isTRUE</span>(gili<span class="sc">$</span>exist))</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>cmd <span class="ot">&lt;-</span> <span class="fu">parseOTBFunction</span>(<span class="at">algo =</span> <span class="st">"BandMathX"</span>, <span class="at">gili =</span> gili)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>cmd<span class="sc">$</span>help <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>cmd<span class="sc">$</span>il <span class="ot">&lt;-</span> <span class="fu">normalizePath</span>(<span class="st">"output/otb/eingabe.tif"</span>)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>cmd<span class="sc">$</span>out <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">file.path</span>(<span class="fu">normalizePath</span>(<span class="st">"output/otb"</span>), <span class="st">"standardisiert.tif"</span>), <span class="st">"float"</span>)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>cmd<span class="sc">$</span>exp <span class="ot">&lt;-</span> expr</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="fu">runOTB</span>(cmd, <span class="at">gili =</span> gili)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>z_otb <span class="ot">&lt;-</span> <span class="fu">rast</span>(<span class="st">"output/otb/standardisiert.tif"</span>)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">compareGeom</span>(z_r, z_otb))</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="fu">global</span>(<span class="fu">abs</span>(z_r <span class="sc">-</span> z_otb), <span class="st">"max"</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Werkzeugreferenzen:</strong> <a href="https://www.orfeo-toolbox.org/CookBook/Applications/app_BandMathX.html">BandMathX</a>, <a href="https://r-spatial.github.io/link2GI/">link2GI</a>.</p>
 </section>
-<section id="abgabe" class="level3">
-<h3 class="anchored" data-anchor-id="abgabe">Abgabe</h3>
-<p>Geben Sie den erneut ausführbaren Projektordner, eine Vergleichstabelle, höchstens drei Karten und eine Seite Ergebnistext ab. Der Text enthält die abgegrenzte Frage, den zahlenmäßig belegten Variantenvergleich und die Grenze der räumlichen beziehungsweise zeitlichen Aussage. Die gewählte Datenbasis und die dokumentierten Parameter müssen zu den abgegebenen Karten und Tabellen passen.</p>
+<section id="ergebnis" class="level4">
+<h4 class="anchored" data-anchor-id="ergebnis">Ergebnis</h4>
+<p>Speichern Sie Eingabedatei, Bandstatistiken, OTB-Ausdruck und die beiden Ausgaben. Vergleichen Sie CRS, Ausdehnung, Rasterweite, Bandzahl sowie den maximalen absoluten Wertunterschied pro Band. Die standardisierten Bänder sollen näherungsweise Mittelwert null und Standardabweichung eins haben. Kleine Unterschiede durch die Float-Ausgabe sind möglich; dokumentieren Sie die tatsächlich gemessene Abweichung.</p>
+</section>
+</div>
+</div>
+</div>
+<p><a href="../../pages/ws/wald-09-veraenderung.html">Zurück zu Sitzung 9</a> · <a href="../../index.html">Zur Kursübersicht</a></p>
 
 
-</section>
 </section>
 
 </main> <!-- /main -->
@@ -568,12 +549,12 @@ background-size: cover;
       // flash "checked"
       button.classList.add('code-copy-button-checked');
       var currentTitle = button.getAttribute("title");
-      button.setAttribute("title", "Copied!");
+      button.setAttribute("title", "Kopiert");
       let tooltip;
       if (window.bootstrap) {
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
-        button.setAttribute("data-bs-title", "Copied!");
+        button.setAttribute("data-bs-title", "Kopiert");
         tooltip = new bootstrap.Tooltip(button, 
           { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
@@ -948,18 +929,9 @@ background-size: cover;
     }
   });
   </script>
-<nav class="page-navigation">
-  <div class="nav-page nav-page-previous">
-      <a href="../../pages/ws/ws-11.html" class="pagination-link" aria-label="11 · R und OTB">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">11 · R und OTB</span>
-      </a>          
-  </div>
-  <div class="nav-page nav-page-next">
-  </div>
-</nav>
 </div> <!-- /content -->
 
 
 
 
-<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions"><ul><li><a href="https://github.com/gisma-courses/a_gis_rs_2026/edit/main/pages/ws/ws-12.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/gisma-courses/a_gis_rs_2026/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/gisma-courses/a_gis_rs_2026/edit/main/pages/ws/ws-12.qmd" class="toc-action"><i class="bi bi-github"></i>Seite editieren</a></li><li><a href="https://github.com/gisma-courses/a_gis_rs_2026/issues/new" class="toc-action"><i class="bi empty"></i>Problem melden</a></li></ul></div></div></div></footer></body></html>

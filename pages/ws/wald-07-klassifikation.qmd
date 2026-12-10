@@ -1,0 +1,20 @@
+---
+title: "Sitzung 7 · Landbedeckung und Baumarten klassifizieren"
+subtitle: "Das CAST-Beispiel im Marburger Universitätswald"
+lang: de
+search: true
+format-links: [html, pdf]
+format:
+  html:
+    title-block-banner: ../../images/banner-block3-waldkarten-veraenderung.png
+    toc: true
+    toc-depth: 2
+    code-fold: false
+  pdf:
+    pdf-engine: lualatex
+execute:
+  eval: false
+  echo: true
+---
+
+{{< include ../kapitel/_wald_07.qmd >}}

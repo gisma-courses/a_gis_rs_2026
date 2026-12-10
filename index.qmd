@@ -31,7 +31,7 @@ Sie lernen, vorhandene Skripte gezielt anzupassen, methodische Entscheidungen zu
 
 Das [Mikroklima-Warmup](pages/microclimate_warmup_reader.qmd) bietet vorab einen Einstieg für Studierende ohne Programmiererfahrung: Projekt öffnen, vorhandenes Skript blockweise ausführen und Ergebnisse ansehen. Es setzt keine selbstständige Programmierung voraus.
 
-Die zwölf Sitzungen sind in vier Blöcke gegliedert. Jede Blockübersicht nennt die Sitzungen und verlinkt das Projektpaket. Jede Sitzung hat eine eigene Seite mit Lehrmaterial und Arbeitsaufträgen; sie ist direkt über das Hauptmenü erreichbar.
+Der Kurs umfasst zehn Sitzungen in drei Blöcken. Jede Blockübersicht nennt die Sitzungen und verlinkt das Projektpaket. Jede Sitzung hat eine eigene Seite mit Lehrmaterial und Arbeitsaufträgen; sie ist direkt über das Hauptmenü erreichbar.
 
 Sie nutzen Code aus den Kursmaterialien, Dokumentation und KI-Unterstützung. Dazu gehört, Eingaben und Parameter zu verstehen, Änderungen festzuhalten und Ausgaben zu kontrollieren. Sie müssen keine Algorithmen selbst entwickeln. Sie sollen jedoch erklären können, was Ihr Skript verarbeitet und woran Sie ein plausibles Ergebnis erkennen.
 
@@ -61,29 +61,22 @@ Die [Einführung nach Jakub Nowosad](pages/ws/ws-04-nachtrag.qmd) vergleicht kat
 | 5 · Kontinuierliche Daten regionalisieren | Ähnliche NDVI-Verläufe räumlich gruppieren und prüfen, welche Grenzen vom Niveau oder vom Verlauf geprägt sind. | [Sitzung 5](pages/ws/ws-05.qmd) |
 | 6 · Grenzen und Veränderung vergleichen | Dieselbe NDVI-Differenz auf gemeinsamen Waldpixeln auswerten und eine Stelle für die Prüfung im Originalbild auswählen. | [Sitzung 6](pages/ws/ws-06.qmd) |
 
-## [Block 3 · LAI und Gültigkeit](pages/kapitel/lai-vorhersage.qmd)
+[Rückblick auf Block 2 · Folien](slides/block2_recap_revealjs.qmd) · [Zum Nachlesen](pages/kapitel/block2-rueckblick.qmd)
 
-Am LAI-Beispiel aus den EON-Materialien verfolgen Sie den Weg von punktuellen Referenzwerten zur flächenhaften Schätzung. Sie prüfen den räumlichen und zeitlichen Bezug der Daten und vergleichen unterschiedliche Validierungsansätze. Mit der Area of Applicability untersuchen Sie anschließend, wo die Prädiktorbedingungen durch die Trainingsdaten abgedeckt sind.
+## [Block 3 · Waldkarten und Veränderung](pages/kapitel/waldzustand-veraenderung.qmd)
 
-| Sitzung | Inhalt und Lernziel | Arbeitsauftrag |
+Wie wird aus beschrifteten Buchen- und Fichtenflächen eine Baumartenkarte? Wie oft verwechselt das Modell die Klassen? Und zeigt eine auffällige Waldfläche auch in einem zusätzlichen Satellitenbild einen niedrigeren NDVI?
+
+Der Block beginnt mit [Hanna Meyers Einführung zum räumlichen Modellieren](pages/kapitel/wald-konzepte.qmd). Am Universitätswald wird ein Klassifikator trainiert und an Teststellen geprüft. Anschließend wird er auf den Burgwald übertragen. DI, AOA und lokale Trainingsdatendichte zeigen, welche Teile des Zielgebiets durch ähnliche Trainingsbeispiele vertreten sind. Dort wird danach ein zeitlicher NDVI-Unterschied mit einer zusätzlichen Aufnahme untersucht.
+
+| Sitzung | Inhalt | Arbeitsauftrag |
 |---|---|---|
-| 7 · Referenzdaten und Schätzung | LAI-Referenzen und Satellitendaten zusammenführen; ein einfaches Modell anwenden und dessen Datengrundlage, Residuen und Voraussetzungen beurteilen. | [Sitzung 7](pages/ws/ws-07.qmd) |
-| 8 · Räumlich validieren | Einen Random Forest mit zufälligen und räumlichen Prüffaltungen vergleichen; bei gleichen Prädiktoren und Modelleinstellungen die Bedeutung der Prüfsituation erkennen. | [Sitzung 8](pages/ws/ws-08.qmd) |
-| 9 · Anwendungsbereich prüfen | Vorhersage und AOA gemeinsam interpretieren; untersuchen, wie eine Änderung der Prädiktorauswahl Modellgüte und Anwendungsbereich beeinflusst. | [Sitzung 9](pages/ws/ws-09.qmd) |
+| 7 · Baumarten klassifizieren | Referenzpolygone mit Bandwerten verbinden und Buche, Fichte und weitere Klassen kartieren. | [Sitzung 7](pages/ws/wald-07-klassifikation.qmd) |
+| 8 · Vom Universitätswald in den Burgwald | Klassenfehler prüfen und mit DI, AOA und lokaler Trainingsdatendichte die Übertragung untersuchen. | [Sitzung 8](pages/ws/wald-08-gueltigkeit.qmd) |
+| 9 · NDVI-Rückgang überprüfen | Drei Bilder derselben Waldfläche auf Wolken, Schatten und NDVI-Unterschiede untersuchen. | [Sitzung 9](pages/ws/wald-09-veraenderung.qmd) |
+| 10 · Eine eigene Waldfläche untersuchen | Den Einfluss eines anderen Aufnahmetags auf den NDVI-Vergleich im eigenen Gebiet prüfen. | [Sitzung 10](pages/ws/wald-10-transfer.qmd) |
 
-[RStudio-Projekt für Block 3 herunterladen](assets/block3_lai.zip) mit Daten, Skripten und Lehrmaterial.
-
-## [Block 4 · Veränderung und Transfer](pages/kapitel/veraenderung-transfer.qmd)
-
-Sie greifen die Sentinel-Daten erneut auf und untersuchen zeitliche Veränderungen. Zusätzliche Beobachtungen helfen, auffällige Signale zu überprüfen. An einem begrenzten R–OTB-Beispiel lernen Sie, einen Verarbeitungsschritt über Werkzeuggrenzen hinweg nachzuvollziehen. Abschließend übertragen Sie einen erprobten Ansatz auf eine eigene räumliche Frage.
-
-| Sitzung | Inhalt und Lernziel | Arbeitsauftrag |
-|---|---|---|
-| 10 · Veränderungen untersuchen | Sommeraufnahmen mehrerer Jahre vergleichen; Veränderungskandidaten anhand der Originalbilder und einer zusätzlichen Aufnahme prüfen. | [Sitzung 10](pages/ws/ws-10.qmd) |
-| 11 · Werkzeuge verbinden | Eine bandweise Standardisierung über R, `link2GI` und OTB ausführen; Werte, Georeferenzierung und Übergabe zwischen den Werkzeugen kontrollieren. | [Sitzung 11](pages/ws/ws-11.qmd) |
-| 12 · Eigenständig übertragen | Eine begrenzte Frage zu Landschaftsmustern, Klimaregionalisierung oder zeitlicher Veränderung für einen eigenen Ausschnitt bearbeiten und den Ablauf durch eine andere Gruppe nachvollziehen lassen. | [Sitzung 12](pages/ws/ws-12.qmd) |
-
-[RStudio-Projekt für Block 4 herunterladen](assets/block4_veraenderung.zip) mit Daten, Skripten und Lehrmaterial.
+[Klassifikationsdaten und Originalübung](assets/waldklassifikation_daten.zip) · [Burgwald-Projekt für den Zeitvergleich](assets/burgwald_veraenderung.zip) · [Hanna Meyers Folien](assets/wald_konzepte/hanna_meyer_fernerkundung_ml.pdf) · [Literatur und CAST](pages/kapitel/wald-literatur.qmd)
 
 ## Was Sie am Ende können sollen
 

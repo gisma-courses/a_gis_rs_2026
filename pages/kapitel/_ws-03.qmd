@@ -20,7 +20,7 @@ Sie ist eine nichtlineare Transformation derselben Rot-/NIR-Beobachtung. Sie fü
 
 ### Ergebnis
 
-Geben Sie `flaechenvergleich.csv`, die Verlaufsgrafik mit beiden Indizes und eine RGB-Karte mit den drei Polygonen ab. Nennen Sie pro Fläche den größten Unterschied zwischen zwei ausgewählten Terminen, die zugehörigen Werte beider Indizes und die Zahl gemeinsamer Pixel. Prüfen Sie die auffällige Fläche in RGB und SCL für beide Termine. Halten Sie fest, ob der Unterschied trotz vergleichbarer Bildqualität besteht und ob die Aufnahmetage in derselben Sommerphase liegen. Eine Ursache wird erst mit zusätzlichen Beobachtungen geprüft; damit arbeiten Sie in Worksheet 10 weiter.
+Geben Sie `flaechenvergleich.csv`, die Verlaufsgrafik mit beiden Indizes und eine RGB-Karte mit den drei Polygonen ab. Nennen Sie pro Fläche den größten Unterschied zwischen zwei ausgewählten Terminen, die zugehörigen Werte beider Indizes und die Zahl gemeinsamer Pixel. Prüfen Sie die auffällige Fläche in RGB und SCL für beide Termine. Halten Sie fest, ob der Unterschied trotz vergleichbarer Bildqualität besteht und ob die Aufnahmetage in derselben Sommerphase liegen. Eine Ursache wird erst mit zusätzlichen Beobachtungen geprüft; damit arbeiten Sie in [Sitzung 9](../ws/wald-09-veraenderung.qmd) weiter.
 
 **Methodengrundlage:** [Camps-Valls et al. (2021), A unified vegetation index for quantifying the terrestrial biosphere](https://doi.org/10.1126/sciadv.abc7447).
 

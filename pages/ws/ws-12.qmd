@@ -1,22 +1,17 @@
 ---
-title: "Block 4 · Sitzung 12"
-subtitle: "Eigener Ausschnitt, begrenzte Frage und erneut ausführbarer Ablauf"
-order: 12
-format-links: [html, pdf, docx]
+title: "Sitzung 10 · Eine Waldfläche im eigenen Gebiet untersuchen"
+lang: de
+search: false
 format:
   html:
-    title-block-banner: ../../images/banner-block4-veraenderung.png
-    toc: false
-    code-fold: false
+    title-block-banner: ../../images/banner-block3-waldkarten-veraenderung.png
+    toc: true
+    toc-depth: 2
   pdf:
     pdf-engine: lualatex
-  docx: default
 execute:
   eval: false
   echo: true
-search: true
 ---
 
-[Zur Übersicht von Block 4](../kapitel/veraenderung-transfer.qmd).
-
-{{< include ../kapitel/_ws-12.qmd >}}
+{{< include ../kapitel/_wald_10.qmd >}}

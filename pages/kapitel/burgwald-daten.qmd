@@ -3,7 +3,7 @@ title: "Block 1 · Daten und Vegetation"
 format-links: [html, pdf, docx]
 format:
   html:
-    title-block-banner: ../../images/banner-block1-daten.png
+    title-block-banner: ../../images/banner-block1-satellitenbeobachtung.png
     toc: true
     toc-depth: 2
     code-fold: false

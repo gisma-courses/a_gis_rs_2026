@@ -4,7 +4,7 @@ lang: de
 format-links: [html, pdf, docx]
 format:
   html:
-    title-block-banner: ../../images/banner-block2-muster.png
+    title-block-banner: ../../images/banner-block2-raeumliche-muster.png
     toc: true
     toc-depth: 2
     code-fold: false
@@ -38,8 +38,12 @@ Der Block beginnt mit kategorialen und kontinuierlichen Mustern im 10 × 10 km g
 | [5 · NDVI regionalisieren](../ws/ws-05.qmd) | Ähnliche Vegetationssignale räumlich gruppieren. |
 | [6 · Abgrenzungen prüfen](../ws/ws-06.qmd) | Grenzen auf gemeinsamen Waldpixeln vergleichen. |
 
+## Rückblick nach Block 2
+
+[Vortragsfolien zum direkten Einstieg](../../slides/block2_recap_revealjs.qmd) · [Rückblick und Arbeitsfolge zum Nachlesen](block2-rueckblick.qmd)
+
 ## Vertiefung mit Klimadaten
 
-Die alternative Datengrundlage wird in [Klimadaten segmentieren](../ws/ws-05-klima.qmd) und [Klimaregionalisierungen beurteilen](../ws/ws-06-klima.qmd) bearbeitet.
+Die aufklappbaren Zusätze zu [Sitzung 5](../ws/ws-05.qmd#klima-regionalisieren) und [Sitzung 6](../ws/ws-06.qmd#klima-pruefung) verwenden Temperaturjahresgänge anstelle der Sentinel-Beobachtungen.
 
-[Weiter zu LAI, Vorhersage und Gültigkeit](lai-vorhersage.qmd)
+[Weiter zu Block 3 · Waldkarten und Veränderung](waldzustand-veraenderung.qmd)

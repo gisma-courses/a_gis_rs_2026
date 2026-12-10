@@ -1,36 +1,17 @@
 ---
-title: "Block 4 · Veränderung und Transfer"
-format-links: [html, pdf, docx]
+title: "Waldkarten und Veränderung"
+lang: de
+search: false
 format:
   html:
-    title-block-banner: ../../images/banner-block4-veraenderung.png
+    title-block-banner: ../../images/banner-block3-waldkarten-veraenderung.png
     toc: true
     toc-depth: 2
-    code-fold: false
   pdf:
     pdf-engine: lualatex
-    toc: true
-    toc-depth: 2
-  docx:
-    toc: true
-    toc-depth: 2
 execute:
   eval: false
   echo: true
 ---
 
-[**Block 4 als RStudio-Projekt herunterladen**](../../assets/block4_veraenderung.zip). ZIP vollständig entpacken, `block4_veraenderung.Rproj` öffnen und `01_start.R` ausführen. Daten, Skripte und berechnete Ergebnisse liegen im Projekt.
-Für den zusätzlichen Aufnahmetag in WS10 ist ein eigener Abruf vorgesehen. Die OTB-Ausführung in WS11 benötigt eine separate OTB-Installation.
-
-
-Die Sitzungen 10–12 greifen die Sentinel-Ergebnisse wieder auf, ergänzen die Werkzeugübergabe und führen zu einer eigenen räumlichen Untersuchung.
-
-## Sitzungen
-
-| Sitzung | Schwerpunkt |
-|---|---|
-| [10 · Veränderung prüfen](../ws/ws-10.qmd) | Zeitliche Unterschiede mit Originalbildern und zusätzlicher Aufnahme prüfen. |
-| [11 · R und OTB](../ws/ws-11.qmd) | Einen Verarbeitungsschritt zwischen R und OTB nachvollziehen. |
-| [12 · Eigenständig übertragen](../ws/ws-12.qmd) | Einen erprobten Ansatz auf eine eigene räumliche Frage übertragen. |
-
-[Zur Kursübersicht](../../index.qmd)
+{{< include _wald_uebersicht.qmd >}}

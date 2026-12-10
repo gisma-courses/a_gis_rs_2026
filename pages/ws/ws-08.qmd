@@ -1,22 +1,17 @@
 ---
-title: "Block 3 · Sitzung 8"
-subtitle: "Random Forest mit zufälligen und räumlichen Prüffaltungen"
-order: 8
-format-links: [html, pdf, docx]
+title: "Sitzung 8 · Vom Universitätswald in den Burgwald"
+lang: de
+search: false
 format:
   html:
-    title-block-banner: ../../images/banner-block3-lai.png
-    toc: false
-    code-fold: false
+    title-block-banner: ../../images/banner-block3-waldkarten-veraenderung.png
+    toc: true
+    toc-depth: 2
   pdf:
     pdf-engine: lualatex
-  docx: default
 execute:
   eval: false
   echo: true
-search: true
 ---
 
-[Zur Übersicht von Block 3](../kapitel/lai-vorhersage.qmd).
-
-{{< include ../kapitel/_ws-08.qmd >}}
+{{< include ../kapitel/_wald_08.qmd >}}

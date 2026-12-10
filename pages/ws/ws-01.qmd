@@ -5,7 +5,7 @@ order: 1
 format-links: [html, pdf, docx]
 format:
   html:
-    title-block-banner: ../../images/banner-block1-daten.png
+    title-block-banner: ../../images/banner-block1-satellitenbeobachtung.png
     toc: false
     code-fold: false
     number-sections: false

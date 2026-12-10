@@ -1,0 +1,84 @@
+[Zur Übersicht von Block 3](waldzustand-veraenderung.qmd)
+
+## Warum ein Satellitenbild noch keine Baumartenkarte ist {#satellitenbild}
+
+Sentinel-2 misst reflektierte Strahlung in mehreren Wellenlängenbereichen. Ein Buchenbestand und eine Wiese können beide einen hohen NDVI haben. Der Index zeigt einen Unterschied zwischen Rot- und Nahinfrarotwerten; er enthält keine direkte Angabe zur Baumart. Auch andere Größen, etwa Baumhöhe oder Blattfläche, stehen nicht als Messwert in einem optischen Satellitenpixel.
+
+Um aus Bandwerten eine fachliche Größe abzuleiten, werden zusätzliche Beobachtungen benötigt. Für eine Baumartenkarte sind das beispielsweise Flächen, deren Baumart bestimmt wurde. An diesen Stellen werden die Klassenbeschriftungen mit den Bandwerten verbunden. Das Modell beschreibt den Zusammenhang zwischen beiden und verwendet ihn anschließend für weitere Pixel.
+
+Hanna Meyer beginnt ihre [Vorlesung zu Fernerkundung und maschinellem Lernen](../../assets/wald_konzepte/hanna_meyer_fernerkundung_ml.pdf#page=2) mit genau diesem Übergang: von einzelnen Feldbeobachtungen zu einer Karte für das ganze Gebiet.
+
+![Feldbeobachtungen liefern die Zielgröße, Satellitendaten die Eingangsgrößen. Aus den zusammengeführten Daten wird ein Modell gelernt und auf weitere Pixel angewandt. Hanna Meyer (2026), Folie 12.](../../assets/wald_konzepte/feldbeobachtung_modell_karte.png){#fig-wald-modell}
+
+## Messwerte vorhersagen und Klassen unterscheiden {#regression-klassifikation}
+
+In Hannas erstem Beispiel wird ein gemessener Vegetationsdeckungsgrad mit dem NDVI verknüpft. Eine Regressionsgleichung liefert anschließend einen geschätzten Deckungsgrad für andere Pixel. Das Ergebnis ist eine Zahl, zum Beispiel ein Prozentwert.
+
+Bei der **Klassifikation** ist das Ergebnis dagegen eine Kategorie: Buche, Fichte, Wiese oder eine andere vorab festgelegte Klasse. Ein Modell wird anhand beschrifteter Beispiele darauf trainiert, die Klassen zu unterscheiden. Es kann nur Klassen ausgeben, die im Training vorkommen. Eine zusätzliche Baumart erhält daher nicht automatisch einen neuen Namen in der Karte.
+
+In der Übung sind die Eingangsgrößen neun spektrale Bänder und der NDVI. Das Attribut `Type` der Referenzpolygone enthält die Klasse. Beides wird an denselben Stellen ausgelesen. So entsteht eine Tabelle mit einer Zeile pro Stichprobenpunkt, den Bandwerten als Spalten und der zugehörigen Klasse.
+
+Ein **Random Forest** verbindet viele Entscheidungsbäume. Jeder Baum teilt die Trainingsbeispiele anhand von Bandwerten auf. Bei einer neuen Beobachtung stimmen die Bäume über die Klasse ab. Die Regeln entstehen aus den Trainingsbeispielen; sie sind keine botanische Bestimmung eines einzelnen Baums.
+
+## Was ein Trainingspolygon bedeutet {#trainingspolygone}
+
+Die Referenzdatei enthält Flächen mit Beschriftungen wie „Buche“. Werden aus einer solchen Fläche 50 Pixel entnommen, stammen alle 50 Klassenangaben aus derselben Polygonbeschriftung. Die Pixel können unterschiedliche Bandwerte haben, liefern aber keine 50 unabhängig erhobenen Nachweise für die Baumart.
+
+Das ist für die spätere Prüfung entscheidend. Ein zufällig ausgewählter Testpunkt kann direkt neben einem Trainingspunkt desselben Polygons liegen. Seine korrekte Zuordnung zeigt, dass das Modell eine bekannte Fläche wiedererkennt. Ob die Zuordnung auch zwischen den Trainingsflächen gelingt, wird damit nur eingeschränkt geprüft.
+
+## Warum eine gute Trefferquote nicht genügt {#kreuzvalidierung}
+
+Hanna stellt in den Folien 16 und 17 ein Beispiel gegenüber: Die statistische Auswertung bescheinigt dem Modell sehr gute Ergebnisse, während die Kartenansicht auffällige räumliche Fehler zeigt. Die Abbildung stammt aus diesem Vorlesungsbeispiel; sie ist kein Ergebnis der hier folgenden Übung.
+
+![Luftbild und vorhergesagte Landbedeckung aus Hannas Vorlesung. Das Beispiel zeigt, weshalb eine hohe Trefferquote zusätzlich an der räumlichen Verteilung der vorhergesagten Klassen geprüft werden muss. Hanna Meyer (2026), Folie 17, nach Meyer et al. (2019).](../../assets/wald_konzepte/fehler_in_der_karte.png){#fig-wald-fehler}
+
+Für die Prüfung werden Daten zurückgehalten: Das Modell wird ohne diese Beispiele trainiert und sagt anschließend deren Klassen voraus. Die Vorhersagen werden mit den bekannten Klassen verglichen. Das ist der Grundgedanke der **Kreuzvalidierung**. Mehrere Teilmengen werden nacheinander als Testdaten verwendet; diese Teilmengen heißen Faltungen.
+
+Die Aufteilung bestimmt, welche Aufgabe das Modell lösen muss. Liegen Test- und Trainingspunkte dicht beieinander, wird eine andere Situation geprüft als bei weit entfernten Testflächen. Für eine Karte interessiert besonders, wie gut die Lücken zwischen den bekannten Flächen vorhergesagt werden.
+
+![Zufällige und räumliche Aufteilungen der Testdaten erzeugen unterschiedliche Abstände zum Training. Sehr große Abstände können allerdings auch eine schwierigere Aufgabe erzeugen, als sie bei der eigentlichen Kartierung auftritt. Hanna Meyer (2026), Folie 20.](../../assets/wald_konzepte/raeumliche_pruefung.png){#fig-wald-pruefung}
+
+Deshalb genügt auch die Regel „möglichst weit getrennt testen“ nicht. In Folie 21 erläutert Hanna einen Vergleich der Entfernungen: Die Abstände zwischen Test- und Trainingsdaten sollen zu den Abständen passen, die bei der Vorhersage der Karte auftreten. Dieses Ziel verfolgt das Verfahren kNNDM in CAST.
+
+## Ein Modell kann den falschen Zusammenhang lernen {#abkuerzungen}
+
+Ein Beispiel: Alle bekannten Fichtenflächen liegen im oberen Teil eines Hangs, alle Buchenflächen im Tal. Ein Modell könnte die Klassen dann überwiegend nach der Höhe unterscheiden. Innerhalb dieser Stichprobe funktioniert das vielleicht gut. Bei Fichten im Tal oder Buchen am Hang kann die Regel scheitern.
+
+Hanna bezeichnet solche Abkürzungen als „Clever-Hans-Effekt“: Das Modell nutzt einen Zusammenhang, der in den Trainingsdaten vorhanden ist, die gesuchte Größe aber im neuen Gebiet nicht zuverlässig beschreibt. Ihre Folien 24–26 zeigen, warum deshalb sowohl die Wahl der Eingangsgrößen als auch die räumliche Prüfung wichtig sind.
+
+Die Bedeutung einer Variablen im Modell beweist keinen ursächlichen Zusammenhang. Ebenso lässt sich die Eignung eines Modells für einen anderen Wald nicht aus der Güte an seinen eigenen Trainingsstellen ableiten.
+
+## Wo kommen bisher unbekannte Bandwerte vor? {#aoa}
+
+Auch an einem nahen Ort können Bandwerte auftreten, für die das Modell kaum ähnliche Trainingsbeispiele gesehen hat. Umgekehrt können weiter entfernte Pixel ähnliche Werte haben. **Entfernung auf der Karte und Unterschied zwischen Bandwerten sind zwei verschiedene Vergleiche.**
+
+CAST berechnet dafür einen Dissimilarity Index, kurz DI. Er beschreibt, wie unähnlich die Kombination der Eingangsgrößen eines Pixels zu den Trainingsdaten ist. Ein daraus abgeleiteter Grenzwert trennt die **Area of Applicability**, kurz AOA, vom übrigen Gebiet. Bei der Berechnung werden auch die Testaufteilungen berücksichtigt.
+
+![Hanna erläutert die AOA an einer LAI-Schätzung, also einer Schätzung der Blattfläche je Bodenfläche. Von links nach rechts: Satellitendaten und Messstellen, Unterschiede zu den Trainingsdaten und Vorhersage innerhalb der AOA. In der Klassifikationsübung wird derselbe Gedanke auf die Bandwerte der Klassenkarte angewandt. Hanna Meyer (2026), Folie 33.](../../assets/wald_konzepte/anwendungsbereich.png){#fig-wald-aoa}
+
+Eine Stelle innerhalb der AOA ist damit nicht automatisch richtig klassifiziert. Die AOA prüft, ob die Eingangsgrößen durch ähnliche Trainingsbeispiele vertreten sind. Sie bestätigt weder die Klassenbeschriftung einer Referenzfläche noch die Übertragbarkeit auf ein anderes Aufnahmejahr.
+
+Fehlende Rasterwerte sind ein anderer Fall: Bei **NoData** fehlt eine benötigte Eingabe. Außerhalb der AOA können sämtliche Bandwerte vorhanden sein; sie unterscheiden sich jedoch zu stark von den Werten, auf deren Grundlage das Modell geprüft wurde.
+
+## Anwendung: Reicht das Training im Universitätswald für den Burgwald?
+
+Genau dieser Ortswechsel verbindet die beiden Projekte. Das Modell wird mit den Klassenflächen im Universitätswald trainiert und anschließend auf die Bandwerte des Burgwalds angewandt. Die Prüfung beginnt deshalb mit den Eingangsgrößen beider Gebiete: dieselben Bänder, dieselben Einheiten und dieselbe Berechnung des NDVI.
+
+Für jeden Burgwald-Pixel wird dann gefragt, ob es im Universitätswald ähnliche Trainingsbeispiele gibt. Der DI misst den Unterschied zum nächsten Beispiel im verwendeten Prädiktorraum. Die AOA vergleicht diesen Unterschied mit einem aus der Modellprüfung abgeleiteten Grenzwert. Die **Local Point Density (LPD)** beschreibt zusätzlich die Dichte ähnlicher Trainingsbeispiele. Zwei Stellen innerhalb der AOA können sich darin deutlich unterscheiden.
+
+Die geografischen Entfernungen beantworten eine weitere Frage: Wie weit liegt die neue Kartenfläche von den Trainingsstellen entfernt, und wurden während der Kreuzvalidierung vergleichbare Entfernungen geprüft? Die Testaufteilung wird am Burgwald als Zielgebiet ausgerichtet. Falls die dafür nötigen Abstände innerhalb des kleinen Referenzgebiets nicht erzeugt werden können, wird dies im Entfernungsvergleich sichtbar.
+
+Das Ergebnis ist eine Burgwald-Karte mit den vorhergesagten Klassen sowie Karten von DI, AOA und LPD. Daran lässt sich ablesen, wo das Training ähnliche Bedingungen enthält und wo weitere Referenzflächen besonders hilfreich wären. Ein tatsächlicher Klassenfehler im Burgwald wird mit dortigen Klassenreferenzen geprüft; diese Fehlerzählung ist eine andere Auswertung als der Vergleich der Eingangsgrößen.
+
+## Fragen zur Besprechung
+
+1. Warum reichen ein hoher NDVI und eine grüne Farbe im RGB-Bild nicht aus, um einen Bestand als Buche zu bestimmen?
+2. Was wird geprüft, wenn Trainings- und Testpunkte aus demselben Referenzpolygon stammen?
+3. Warum kann eine Prüfung mit sehr großen Trainings-Test-Abständen für eine konkrete Kartenfläche ebenfalls unpassend sein?
+4. Welche Teile des Burgwalds besitzen ähnliche Bandwerte wie die Trainingsstellen im Universitätswald? Was ergänzen AOA, lokale Trainingsdatendichte und geografische Entfernungen jeweils zu dieser Frage?
+
+**Quelle:** Hanna Meyer (2026), *Remote sensing and machine learning for (forest) ecosystem mapping: challenges and perspectives towards reliable maps*, insbesondere Folien 2–15, 16–22, 24–26 und 30–33. [Vollständige Folien](../../assets/wald_konzepte/hanna_meyer_fernerkundung_ml.pdf).
+
+[Weiter zu Sitzung 7 · Landbedeckung und Baumarten klassifizieren](../ws/wald-07-klassifikation.qmd)
+
+{{< include ../kapitel/_wald_literatur.qmd >}}

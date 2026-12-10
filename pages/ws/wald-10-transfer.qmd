@@ -1,0 +1,20 @@
+---
+title: "Sitzung 10 · Eine Waldfläche im eigenen Gebiet untersuchen"
+subtitle: "Den Einfluss eines anderen Aufnahmetags auf den NDVI-Vergleich prüfen"
+lang: de
+search: true
+format-links: [html, pdf]
+format:
+  html:
+    title-block-banner: ../../images/banner-block3-waldkarten-veraenderung.png
+    toc: true
+    toc-depth: 2
+    code-fold: false
+  pdf:
+    pdf-engine: lualatex
+execute:
+  eval: false
+  echo: true
+---
+
+{{< include ../kapitel/_wald_10.qmd >}}

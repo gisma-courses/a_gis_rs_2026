@@ -1,0 +1,118 @@
+---
+title: "Sitzung 8 · Vom Universitätswald in den Burgwald"
+subtitle: "Übertragung mit DI, AOA und lokaler Trainingsdatendichte prüfen"
+lang: de
+search: true
+format-links: [html, pdf]
+format:
+  html:
+    title-block-banner: ../../images/banner-block3-waldkarten-veraenderung.png
+    toc: true
+    toc-depth: 2
+    code-fold: false
+  pdf:
+    pdf-engine: lualatex
+execute:
+  eval: false
+  echo: true
+---
+
+[Blockübersicht](../kapitel/waldzustand-veraenderung.qmd) · [Einführung mit Hannas Folien](../kapitel/wald-konzepte.qmd)
+
+## Vom Universitätswald in den Burgwald
+
+In Sitzung 7 wurde der Klassifikator mit den beschrifteten Flächen des Universitätswalds trainiert. Jetzt wird er auf den Burgwald angewandt. **Für welche Teile des Burgwalds enthält dieses Training genügend ähnliche Beispiele?**
+
+Die Auswertung verbindet zwei Prüfungen. Die Klassenfehler werden an zurückgehaltenen Referenzen des Universitätswalds untersucht. Für die Übertragung auf den Burgwald werden die geografischen Entfernungen und die Unterschiede der Bandwerte zu den Trainingsdaten berechnet.
+
+Lesen Sie vorher die Abschnitte [Warum eine gute Trefferquote nicht genügt](../kapitel/wald-konzepte.qmd#kreuzvalidierung), [Wo kommen bisher unbekannte Bandwerte vor?](../kapitel/wald-konzepte.qmd#aoa) und die anschließende Anwendung auf den Burgwald. Dazu gehören die Folien 16–22 und 30–34 von Hanna Meyer.
+
+## Dieselben Eingangsgrößen in beiden Gebieten
+
+Der Klassifikator verwendet B02, B03, B04, B05, B06, B07, B08, B11, B12 und NDVI. Diese zehn Eingangsgrößen werden auch für den gewählten Burgwald-Termin benötigt. Die sechs Bänder des Abrufs aus Block 1 enthalten vier Spektralbänder, SCL und dataMask. Für diese Übertragung werden daher B05, B06, B07, B11 und B12 zusätzlich benötigt; Qualitätsbänder sind keine Modellprädiktoren.
+
+Vergleichen Sie vor der Anwendung Bandnamen, Skalierung, Offsets, Produktverarbeitung und Rastergitter. Reflexionswerte auf einer Skala von 0 bis 1 dürfen beispielsweise nicht unmittelbar mit auf 10.000 skalierten Werten verglichen werden. Andernfalls würde der DI vor allem unterschiedliche Einheiten erfassen. Speichern Sie die angeglichenen Burgwald-Eingangsgrößen als gemeinsamen Prädiktorstack.
+
+## Trainingsstellen und Teststellen trennen
+
+Das Modell soll die Klasse eines Testpunkts vorhersagen, ohne dessen Klassenangabe beim Training verwendet zu haben. Dazu werden die Stichprobenpunkte auf drei Teilmengen aufgeteilt. Nacheinander wird mit zwei Teilen trainiert und der dritte vorhergesagt. Am Ende liegt für jeden Punkt eine Vorhersage aus einem Modell vor, das ohne diesen Punkt trainiert wurde.
+
+Wenn andere Trainingspunkte aus demselben Polygon stammen, ist die Fläche dennoch teilweise bekannt. Deshalb gehört zur Prüfung auch die Frage: **Stammen Test- und Trainingspunkte aus denselben Referenzpolygonen?**
+
+Für die Kartierung zwischen bekannten Flächen sind zusätzlich die Entfernungen wichtig. Ein Testpunkt fünf Meter neben einer Trainingsstelle ist eine andere Aufgabe als eine Fläche mehrere hundert Meter vom nächsten bekannten Bestand entfernt. CASTs kNNDM-Verfahren versucht, die Entfernungen der Testpunkte an die Entfernungen anzupassen, die bei der Vorhersage der Burgwald-Karte auftreten. Verwenden Sie deshalb den Burgwald als Zielgebiet des Entfernungsvergleichs.
+
+## Zwei Aufteilungen vergleichen
+
+Verwenden Sie in beiden Prüfungen dieselben Punkte, dieselben Rasterbänder und dieselben Random-Forest-Einstellungen aus Sitzung 7. Geändert wird nur die Aufteilung in Training und Test.
+
+| Aufteilung | Was zu prüfen ist |
+|---|---|
+| Zufällige Faltungen | Wie nah liegen Testpunkte an Trainingspunkten? Wie oft stammen beide aus demselben Polygon? |
+| Räumliche Faltungen mit CAST | Ähneln die Trainings-Test-Abstände den Abständen zwischen Universitätswald-Trainingspunkten und Burgwald? Werden Polygone zwischen Training und Test geteilt? |
+
+Zeichnen Sie die Zuordnung der Punkte in die Karte ein und untersuchen Sie die Entfernungsgrafik aus `CAST::geodist()`. Eine räumliche Punktfaltung trennt nicht automatisch sämtliche Polygone. Soll die Fehlerangabe für bisher unbekannte Referenzflächen gelten, müssen ganze Polygone zurückgehalten werden. Punkte eines solchen Polygons dürfen in derselben Prüfung nicht zugleich im Training liegen.
+
+Kontrollieren Sie, welche Klassen in jedem Trainings- und Testteil vertreten sind. Mit nur vier Laerche-Polygonen sind Aufteilungen besonders eingeschränkt. Wenn eine Klasse in einem Testteil fehlt, kann für diesen Teil keine Erkennungsrate dieser Klasse berechnet werden. Wenn sie im Training fehlt, kann das Modell sie dort nicht lernen.
+
+## Eine Konfusionsmatrix lesen
+
+Die folgende kleine Tabelle ist ein **Rechenbeispiel**, kein Ergebnis der Universitätswald-Klassifikation. Die Spalten enthalten die bekannten Klassen der Testpunkte, die Zeilen die Vorhersagen.
+
+| Vorhersage | Referenz Buche | Referenz Fichte | Summe |
+|---|---:|---:|---:|
+| Buche | 8 | 3 | 11 |
+| Fichte | 2 | 7 | 9 |
+| Summe | 10 | 10 | 20 |
+
+15 von 20 Testpunkten wurden richtig zugeordnet. Die Gesamtgenauigkeit beträgt 75 %. Für einzelne Klassen ergeben sich jedoch unterschiedliche Fragen:
+
+- **Wie viele der bekannten Buchenpunkte wurden erkannt?** Acht von zehn, also 80 %. Das ist die Produzentengenauigkeit der Klasse Buche.
+- **Wie viele der als Buche vorhergesagten Punkte waren tatsächlich Buche?** Acht von elf, also rund 73 %. Das ist die Nutzergenauigkeit dieser Klasse.
+
+Die zweite Frage ist zum Beispiel wichtig, wenn anhand der Karte Buchenflächen für eine weitere Untersuchung ausgewählt werden sollen. Die erste zeigt, wie viele bekannte Buchenflächen die Klassifikation übersieht.
+
+Erstellen Sie diese Tabelle für beide Testaufteilungen und alle Klassen Ihrer Auswertung. Verwenden Sie nur die Vorhersagen zurückgehaltener Punkte. Eine hohe Gesamtgenauigkeit kann Fehler einer seltenen Klasse verdecken. Die Kennwerte beschreiben außerdem die getestete Stichprobe; sie sind ohne passendes Stichprobendesign keine flächengewichteten Genauigkeiten der gesamten Karte.
+
+## Fehler an den Teststellen ansehen
+
+Wählen Sie zwei häufige Verwechslungen aus der Tabelle. Öffnen Sie die betroffenen Teststellen in der Karte und im RGB-Bild. Prüfen Sie, ob sie an Bestandsrändern liegen, ob ähnliche Klassen betroffen sind und aus wie vielen verschiedenen Referenzpolygonen sie stammen.
+
+Vergleichen Sie die tatsächlichen Fehler beider Prüfungen. Ein höherer Fehler der räumlichen Prüfung ist möglich, aber kein vorgegebenes Ergebnis. Erklären Sie einen Unterschied anhand der Testaufteilung und der Entfernungen, nicht allein mit dem Namen des Verfahrens.
+
+## Die Burgwald-Karte und ihre Trainingsbeispiele
+
+Wenden Sie das mit allen verfügbaren Universitätswald-Referenzen trainierte Modell auf den angeglichenen Burgwald-Stack an. Die Klassenbezeichnungen und die Reihenfolge der Eingangsgrößen bleiben erhalten. Legen Sie die vorhergesagten Klassen über das RGB-Bild des ausgewählten Burgwald-Termins.
+
+Berechnen Sie mit `CAST::aoa()` den Dissimilarity Index, die AOA und mit `LPD = TRUE` zusätzlich die lokale Trainingsdatendichte. Verwenden Sie dasselbe Modell, dieselben Eingangsgrößen und die gespeicherten Testaufteilungen. Die Gewichtung und Skalierung der Prädiktoren werden aus dem Training abgeleitet und für den Burgwald beibehalten.
+
+| Maß | Frage an die Burgwald-Karte |
+|---|---|
+| Geografische Entfernung | Wie weit liegen die neuen Pixel von den Trainingsstellen entfernt? Kommen vergleichbare Entfernungen in den Testaufteilungen vor? |
+| Dissimilarity Index (DI) | Wie stark unterscheiden sich die Eingangsgrößen eines Burgwald-Pixels vom nächsten ähnlichen Trainingsbeispiel? |
+| Area of Applicability (AOA) | Liegt der DI unter dem aus der Modellprüfung abgeleiteten Grenzwert? |
+| Local Point Density (LPD) | Wie dicht sind ähnliche Trainingsbeispiele für diesen Pixel vertreten? |
+
+Die AOA teilt das Zielgebiet in Bereiche innerhalb und außerhalb dieses Grenzwerts. Die LPD unterscheidet zusätzlich zwischen dünn und dicht vertretenen Bedingungen. Eine niedrige LPD kann deshalb auch innerhalb der AOA auf wenige ähnliche Trainingsbeispiele hinweisen.
+
+Wählen Sie zwei Burgwald-Flächen innerhalb der AOA mit unterschiedlicher LPD und eine Fläche außerhalb der AOA. Vergleichen Sie die vorhergesagten Klassen, die Bandwerte und die jeweils ähnlichen Trainingsbeispiele. Prüfen Sie im RGB-Bild, ob die Zuordnung nachvollziehbar ist und welche zusätzlichen Referenzflächen für die nächste Kartierung besonders nützlich wären.
+
+Fehlende Rasterwerte werden getrennt dargestellt. Bei NoData fehlen Eingaben; außerhalb der AOA sind Werte vorhanden, die zu stark von den zum Trainieren und Prüfen verwendeten Werten abweichen. Die Fehlerzählung aus der Konfusionsmatrix und die Abdeckung durch Trainingsbeispiele werden getrennt berichtet.
+
+## Ergebnis
+
+Geben Sie die beiden Konfusionsmatrizen und den geografischen Entfernungsvergleich ab. Ergänzen Sie die vorhergesagte Burgwald-Klassenkarte um DI, AOA und LPD. Beschreiben Sie die drei untersuchten Flächen: Welche Klasse wurde zugeordnet, welche ähnlichen Trainingsbeispiele gibt es, und wo wären zusätzliche Referenzen am wichtigsten?
+
+In der folgenden Sitzung werden die auffällige Waldfläche und die Vergleichsfläche aus Block 1 in diese Karten eingezeichnet. Damit ist erkennbar, wie gut die Bedingungen dieser Flächen im Training vertreten sind, bevor ihre zeitlichen NDVI-Unterschiede untersucht werden.
+
+[Zurück zu Sitzung 7](../ws/wald-07-klassifikation.qmd) · [Weiter zu Sitzung 9 · Einen NDVI-Rückgang überprüfen](../ws/wald-09-veraenderung.qmd)
+
+## Literatur und CAST
+
+- **Klassifikation und räumliche Variablenauswahl:** Meyer, H., Reudenbach, C., Wöllauer, S. & Nauss, T. (2019). *Importance of spatial predictor variable selection in machine learning applications – Moving from data reproduction to spatial prediction.* Ecological Modelling, 411, 108815. [Artikel](https://doi.org/10.1016/j.ecolmodel.2019.108815) · [frei zugängliche Autorenfassung](https://arxiv.org/abs/1908.07805).
+- **Übertragung und Area of Applicability:** Meyer, H. & Pebesma, E. (2021). *Predicting into unknown space? Estimating the area of applicability of spatial prediction models.* Methods in Ecology and Evolution, 12, 1620–1633. [Artikel](https://doi.org/10.1111/2041-210X.13650).
+- **Was lässt sich über Kartenfehler außerhalb der Referenzgebiete sagen?** Meyer, H. & Pebesma, E. (2022). *Machine learning-based global maps of ecological variables and the challenge of assessing them.* Nature Communications, 13, 2208. [Artikel](https://doi.org/10.1038/s41467-022-29838-9).
+- **Testaufteilung für eine vorgegebene Kartenfläche:** Linnenbrink, J., Milà, C., Ludwig, M. & Meyer, H. (2024). *kNNDM CV: k-fold nearest-neighbour distance matching cross-validation for map accuracy estimation.* Geoscientific Model Development, 17, 5897–5912. [Artikel](https://doi.org/10.5194/gmd-17-5897-2024).
+- **Dichte ähnlicher Trainingsdaten:** Schumacher, F. L., Knoth, C., Ludwig, M. & Meyer, H. (2025). *Estimation of local training data point densities to support the assessment of spatial prediction uncertainty.* Geoscientific Model Development, 18. [Artikel](https://doi.org/10.5194/gmd-18-10185-2025).
+- **Software:** Meyer, H., Milà, C., Ludwig, M., Linnenbrink, J. & Schumacher, F. *CAST: 'caret' Applications for Spatial-Temporal Models.* [Paket und Softwarezitat](https://doi.org/10.32614/CRAN.package.CAST) · [Dokumentation](https://hannameyer.github.io/CAST/) · [AOA und LPD](https://hannameyer.github.io/CAST/reference/aoa.html) · [kNNDM](https://hannameyer.github.io/CAST/reference/knndm.html) · [Entfernungsvergleiche](https://hannameyer.github.io/CAST/reference/geodist.html).
+
+Die verwendete Paketversion und ihr vollständiges Zitat werden in R mit `packageVersion("CAST")` und `citation("CAST")` ausgegeben.

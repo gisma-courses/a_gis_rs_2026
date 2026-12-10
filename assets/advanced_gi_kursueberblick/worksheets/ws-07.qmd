@@ -1,39 +1,112 @@
 ---
-title: "Block 3 · Sitzung 7"
-subtitle: "Punktwerte, Satellitenprädiktoren und Residuen zusammenführen"
-order: 7
-format-links: [html, pdf, docx]
+title: "Sitzung 7 · Landbedeckung und Baumarten klassifizieren"
+lang: de
+search: false
 format:
   html:
-    title-block-banner: ../../images/banner-block3-lai.png
-    toc: false
-    code-fold: false
+    title-block-banner: ../../images/banner-block3-waldkarten-veraenderung.png
+    toc: true
+    toc-depth: 2
   pdf:
     pdf-engine: lualatex
-  docx: default
 execute:
   eval: false
   echo: true
-search: true
 ---
 
-[Zur Übersicht von Block 3](../kapitel/lai-vorhersage.qmd).
+[Blockübersicht](../kapitel/waldzustand-veraenderung.qmd) · [Einführung mit Hannas Folien](../kapitel/wald-konzepte.qmd)
 
-## Sitzung 7 · Referenzdaten und LAI-Schätzung {#sitzung-07}
+## Wie werden Buchen und Fichten im Satellitenbild unterschieden?
 
-### Daten übernehmen
+Im Bild des Marburger Universitätswalds sind helle und dunkle Bestände, Wiesen, Wege und Siedlungsflächen zu erkennen. Einzelne Baumarten lassen sich daraus nicht überall sicher ablesen. Für die Klassifikation werden deshalb Flächen verwendet, deren Klassen in einer Referenzdatei eingetragen sind.
 
-Das [Block-3-Projekt](../../assets/block3_lai.zip) enthält die originalen EON-Eingaben `trainingsites_LAI.gpkg` sowie `sentinel_uniwald.grd` und `sentinel_uniwald.gri` im Ordner `data/`. Öffnen Sie `block3_lai.Rproj`. Die Skripte `block3_01_lai_daten_und_modell.R`, `block3_02_lai_raeumlich_validieren.R` und `block3_03_lai_anwendungsbereich.R` führen die folgenden Arbeitsaufträge aus. Quelle ist [Case Study 2 der EON2026-Materialien](https://github.com/earth-observation-network/EON2026/tree/main/block4_machineLearning). Das Beispiel liegt im Marburger Universitätswald.
+Die Aufgabe dieser Sitzung ist, aus diesen Beispielen eine Karte der Landbedeckung und Baumarten zu erstellen. Anschließend werden zwei Stellen genauer betrachtet: eine, an der die Zuordnung mit der Referenz übereinstimmt, und eine, an der die Karte genauer geprüft werden sollte.
 
-Lesen Sie die LAI-Referenzen mit `sf`, den Prädiktorstack mit `terra`. Prüfen Sie CRS, räumliche Überdeckung, Zahl der Referenzen und verfügbare Prädiktorbänder. Halten Sie Mess- und Aufnahmezeitpunkt sowie die Messmethode fest, soweit sie im Quelldatensatz dokumentiert sind. Fehlende Angaben werden als fehlend ausgewiesen.
+## Vor dem Rechnen: Was wird gelernt?
 
-### Lineares Modell ausführen
+Lesen Sie zunächst die Abschnitte [Messwerte vorhersagen und Klassen unterscheiden](../kapitel/wald-konzepte.qmd#regression-klassifikation) und [Was ein Trainingspolygon bedeutet](../kapitel/wald-konzepte.qmd#trainingspolygone). Dazu passen die Folien 2–15 von Hanna Meyer.
 
-1. Transformieren Sie die Referenzgeometrien in das Raster-CRS. Extrahieren Sie die Prädiktoren an den Referenzen. Die `ID`-Spalte aus `terra::extract()` dient der Zuordnung zur Referenz; sie ist kein Prädiktor.
-2. Schließen Sie unvollständige NDVI-/LAI-Paare aus und protokollieren Sie deren Anzahl. Berechnen Sie `lm(LAI ~ NDVI, data = trainDat)` und erzeugen Sie die flächenhafte Schätzung mit dem Modellobjekt. Übernehmen Sie keine fest eingetragenen Regressionskoeffizienten aus der Vorlage.
-3. Speichern Sie die beobachteten und angepassten LAI-Werte sowie die Residuen. Zeichnen Sie Residuen gegen angepasste Werte und stellen Sie ihre Vorzeichen an den Referenzorten kartografisch dar.
-4. Markieren Sie Zellen, deren NDVI außerhalb des Trainingsbereichs liegt, und prüfen Sie die Karte auf negative LAI-Schätzungen.
+Die Zielvariable ist eine Klasse. Als Eingangsgrößen dienen neun spektrale Bänder und der NDVI. Ein Random Forest sucht in diesen Werten Unterschiede zwischen den Klassen. Er verwendet dazu einzelne Stichprobenpunkte aus den beschrifteten Polygonen. Die Klasse eines Punkts wird von dem Polygon übernommen, in dem er liegt.
 
-### Ergebnis
+Die Beschriftung „Buche“ bezieht sich auf eine Referenzfläche. Sie ist keine baumgenaue Kartierung. An einem Bestandsrand kann ein Satellitenpixel außerdem Kronen, Boden, Schatten und Nachbarbestände zugleich enthalten. Eine scharfe Klassengrenze in der fertigen Karte kann deshalb genauer aussehen, als es die Eingangsdaten erlauben.
 
-Geben Sie eine Datenübersicht, die Regressionsgleichung, ein Streudiagramm und eine LAI-Karte mit Referenzpunkten ab. Nennen Sie Zahl und Wertebereich der verwendeten Referenzen sowie erkennbare Residuenmuster. Der Fehler an den zum Fit verwendeten Punkten ist ein Anpassungsfehler; die Prüfung an ausgelassenen Referenzen folgt in [Worksheet 08](../ws/ws-08.qmd).
+## Die Referenzflächen des Universitätswalds
+
+Die Datei `trainingsites_LUC.gpkg` enthält 379 Polygone. Im Attribut `Type` stehen zehn Klassen. Die Schreibweisen aus der Datei sind in der Tabelle beibehalten.
+
+| Klasse | Referenzpolygone |
+|---|---:|
+| Buche | 35 |
+| Duglasie | 20 |
+| Eiche | 23 |
+| Felder | 44 |
+| Fichte | 14 |
+| Laerche | 4 |
+| Siedlung | 50 |
+| Strasse | 38 |
+| Wasser | 66 |
+| Wiese | 85 |
+
+Die Klassen sind unterschiedlich stark vertreten. Für Laerche stehen nur vier Polygone zur Verfügung. Selbst wenn daraus viele Pixel gezogen werden, bleibt die Zahl der bekannten Lärchenflächen vier. Die Zahl der Polygone sagt außerdem nichts über ihren Flächenanteil im Untersuchungsgebiet aus.
+
+Die Klassen mischen zwei Beschreibungen: Buche und Fichte sind Baumarten, Wasser und Siedlung sind Landbedeckungsklassen. Die fertige Karte sollte daher als Karte der **Landbedeckung und Baumarten** bezeichnet werden.
+
+## Daten öffnen und den zeitlichen Bezug feststellen
+
+Entpacken Sie das [Klassifikationsbeispiel](../../assets/waldklassifikation_daten.zip) und öffnen Sie `waldklassifikation.Rproj`. Die Datei `ML_AOA.qmd` enthält Hannas Originalübung. Für diese Sitzung wird **Case study 1: land cover classification** verwendet.
+
+```r
+library(terra)
+library(sf)
+mof_sen <- rast("data/sentinel_uniwald.grd")
+trainSites <- st_read("data/trainingsites_LUC.gpkg", quiet = TRUE)
+trainSites <- st_transform(trainSites, crs(mof_sen))
+trainSites$poly_id <- seq_len(nrow(trainSites))
+trainSites$Type <- factor(trainSites$Type)
+table(trainSites$Type)
+```
+
+Die Bandnamen nennen den 10. Mai 2017. Prüfen Sie diesen Eintrag und die Rasterweite. Untersuchen Sie anschließend die Attribute der Referenzdatei: Welche Information gibt es zur Klasse, welche zum Erfassungszeitpunkt? Eine aktuelle Hintergrundkarte kann zur Orientierung dienen. Sie bestätigt aber nicht, dass eine Fläche schon 2017 dieselbe Baumart oder Nutzung hatte.
+
+## Die Klassifikation ausführen
+
+Folgen Sie in der Originalübung den Abschnitten zur Stichprobenziehung, Extraktion der Rasterwerte und ersten Random-Forest-Klassifikation. Verwenden Sie für die Stichprobenziehung `set.seed(42)` und bewahren Sie die Polygonnummer `poly_id` bei der Zuordnung der Punkte auf.
+
+Die Stichprobentabelle soll pro Punkt die Bandwerte, die Klasse und die Herkunft aus einem Referenzpolygon enthalten. Als Modellprädiktoren werden ausdrücklich die Rasterbänder gewählt. `Type`, Polygonnummern und Punktnummern dürfen nicht versehentlich als Eingangsgrößen verwendet werden.
+
+Für die folgenden Vergleiche bleiben die Einstellungen des Random Forest fest: 500 Bäume und `mtry = 3`. Die Zahl 3 bedeutet, dass bei einer Aufteilung innerhalb eines Baums drei Eingangsgrößen zur Auswahl stehen. Eine Suche nach optimalen Einstellungen und die Variablenauswahl `ffs()` sind hier nicht Teil der Aufgabe.
+
+::: {.callout-note collapse="true" title="Modelleinstellungen im Code"}
+
+Nach der Stichprobenziehung und Extraktion liegen die Bandwerte und Klassen in `trainDat`. Der folgende Aufruf trainiert das Modell mit den festgelegten Einstellungen. Eine Testaufteilung wird erst in Sitzung 8 ergänzt.
+
+```r
+predictors <- names(mof_sen)
+set.seed(42)
+model <- caret::train(
+  x = trainDat[, predictors],
+  y = factor(trainDat$Type),
+  method = "rf",
+  ntree = 500,
+  tuneGrid = data.frame(mtry = 3),
+  trControl = caret::trainControl(method = "none"),
+  importance = TRUE
+)
+```
+
+:::
+
+## Die Karte lesen
+
+1. Stellen Sie Referenzpolygone und vorhergesagte Klassen mit derselben Legende dar. Suchen Sie zunächst die bekannte Waldfläche und eine Wiese. Stimmen die groben Grenzen mit dem RGB-Bild überein?
+2. Wählen Sie zwei Waldklassen, etwa Buche und Fichte. Betrachten Sie je eine Referenzfläche und einen Bereich außerhalb dieser Flächen. Welche Bandwerte und Bildmerkmale könnten zur Zuordnung beigetragen haben?
+3. Markieren Sie eine Stelle an einem Bestandsrand und eine im Inneren eines Bestands. Beschreiben Sie, was in den zugehörigen Pixeln zusammen erfasst wird. Eine andere Farbe in der Klassenkarte ist für sich genommen noch kein Beleg für einen tatsächlichen Baumartenwechsel.
+4. Zählen Sie, wie viele Stichprobenpunkte und wie viele unterschiedliche Polygone je Klasse verwendet wurden. Halten Sie beide Zahlen getrennt fest.
+
+## Ergebnis
+
+Geben Sie die Klassenkarte mit Referenzpolygonen, die Häufigkeitstabelle der Stichprobe und zwei kommentierte Kartenausschnitte ab. Der Kommentar nennt die vorhergesagte Klasse, die zugehörigen Referenzflächen und eine konkrete Beobachtung aus dem RGB-Bild.
+
+Die Übereinstimmung an Trainingsstellen ist noch keine unabhängige Fehlerprüfung. In der nächsten Sitzung werden dafür Beispiele zurückgehalten, deren Klassen beim jeweiligen Training nicht verwendet werden.
+
+[Weiter zu Sitzung 8 · Fehler der Waldkarte untersuchen](../ws/wald-08-gueltigkeit.qmd)

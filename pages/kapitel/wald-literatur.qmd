@@ -1,0 +1,17 @@
+---
+title: "Literatur und CAST"
+subtitle: "Methoden zur räumlichen Übertragung und Prüfung von Modellkarten"
+lang: de
+format:
+  html:
+    title-block-banner: ../../images/banner-block3-waldkarten-veraenderung.png
+    toc: false
+  pdf:
+    pdf-engine: lualatex
+execute:
+  eval: false
+---
+
+[Zur Übersicht von Block 3](waldzustand-veraenderung.qmd) · [Einführung mit Hannas Folien](wald-konzepte.qmd)
+
+{{< include _wald_literatur.qmd >}}

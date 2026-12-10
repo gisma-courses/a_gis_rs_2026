@@ -5,6 +5,9 @@ project:
     - "assets/block1_daten_vegetation.zip"
     - "assets/block2_landschaftsmuster.zip"
     - "assets/block3_lai.zip"
+    - "assets/waldklassifikation_daten.zip"
+    - "assets/burgwald_veraenderung.zip"
+    - "assets/wald_konzepte/*"
     - "assets/block4_veraenderung.zip"
     - "assets/Archive.zip"
     - "assets/landscape_metrics_2024_original.zip"
@@ -65,8 +68,6 @@ website:
               text: "1 · Projekt und Datenprüfung"
             - href: pages/ws/ws-02.qmd
               text: "2 · Sentinel und NDVI"
-            - href: pages/ws/ws-02-zusatz.qmd
-              text: "Zusatz · Datenabdeckung"
             - href: pages/ws/ws-03.qmd
               text: "3 · Vegetationssignale"
         - section: "Block 2 · Muster und Regionen"
@@ -84,24 +85,25 @@ website:
               text: "5 · NDVI regionalisieren"
             - href: pages/ws/ws-06.qmd
               text: "6 · Abgrenzungen prüfen"
-        - section: "Block 3 · LAI und Gültigkeit"
-          href: pages/kapitel/lai-vorhersage.qmd
+            - href: slides/block2_recap_revealjs.qmd
+              text: "Rückblick · Folien"
+            - href: pages/kapitel/block2-rueckblick.qmd
+              text: "Rückblick · Zum Nachlesen"
+        - section: "Block 3 · Waldkarten und Veränderung"
+          href: pages/kapitel/waldzustand-veraenderung.qmd
           contents:
-            - href: pages/ws/ws-07.qmd
-              text: "7 · LAI schätzen"
-            - href: pages/ws/ws-08.qmd
-              text: "8 · Räumlich validieren"
-            - href: pages/ws/ws-09.qmd
-              text: "9 · Anwendungsbereich"
-        - section: "Block 4 · Veränderung und Transfer"
-          href: pages/kapitel/veraenderung-transfer.qmd
-          contents:
-            - href: pages/ws/ws-10.qmd
-              text: "10 · Veränderung prüfen"
-            - href: pages/ws/ws-11.qmd
-              text: "11 · R und OTB"
-            - href: pages/ws/ws-12.qmd
-              text: "12 · Eigenständig übertragen"
+            - href: pages/kapitel/wald-konzepte.qmd
+              text: "Einstieg · Von Feldbeobachtungen zur Karte"
+            - href: pages/ws/wald-07-klassifikation.qmd
+              text: "7 · Baumarten klassifizieren"
+            - href: pages/ws/wald-08-gueltigkeit.qmd
+              text: "8 · Vom Universitätswald in den Burgwald"
+            - href: pages/ws/wald-09-veraenderung.qmd
+              text: "9 · NDVI-Rückgang überprüfen"
+            - href: pages/ws/wald-10-transfer.qmd
+              text: "10 · Eine eigene Waldfläche untersuchen"
+            - href: pages/kapitel/wald-literatur.qmd
+              text: "Literatur und CAST"
 
 execute:
   freeze: false
@@ -112,7 +114,7 @@ execute:
 
 format:
   html:
-    title-block-banner: images/banner-block1-daten.png
+    title-block-banner: images/banner-block1-satellitenbeobachtung.png
     title-block-banner-color: "#183747"
     include-after-body: css/banner-footer.html
     code-overflow: wrap

@@ -1,11 +1,11 @@
 ---
-title: "Block 4 · Sitzung 11"
+title: "Zusatz · R und OTB"
 subtitle: "Bandweise Standardisierung und Kontrolle der Werkzeugübergabe"
 order: 11
 format-links: [html, pdf, docx]
 format:
   html:
-    title-block-banner: ../../images/banner-block4-veraenderung.png
+    title-block-banner: ../../images/banner-block3-waldkarten-veraenderung.png
     toc: false
     code-fold: false
   pdf:
@@ -17,6 +17,6 @@ execute:
 search: true
 ---
 
-[Zur Übersicht von Block 4](../kapitel/veraenderung-transfer.qmd).
+[Zur Übersicht von Block 3](../kapitel/waldzustand-veraenderung.qmd).
 
 {{< include ../kapitel/_ws-11.qmd >}}

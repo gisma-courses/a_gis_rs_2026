@@ -20,4 +20,11 @@ ndvi_segmentieren(abgrenzung = "start")
 
 Der erste Aufruf erzeugt `niveau_alle`. Je Abgrenzung berechnet das Skript drei Varianten: 25 bzw. 50 Zielsegmente mit Kompaktheit 0,1 und 25 mit Kompaktheit 0,5. `variantenvergleich.csv` dokumentiert die tatsächliche Segmentzahl und innere NDVI-Varianz. Mehr oder kleinere Regionen können die innere Varianz senken. Für einen Parametertest variieren Sie Zielzahl oder Kompaktheit einzeln.
 
-[Weiter zum Vergleich auf gemeinsamen Waldpixeln](../ws/ws-06.qmd) · [Alternative mit Temperaturjahresgängen](../ws/ws-05-klima.qmd)
+[Weiter zum Vergleich auf gemeinsamen Waldpixeln](../ws/ws-06.qmd)
+
+
+:::: {#klima-regionalisieren .callout-note collapse="true" title="Zusatz · Klimadaten regionalisieren"}
+
+{{< include ../kapitel/_zusatz_klima05.qmd >}}
+
+::::

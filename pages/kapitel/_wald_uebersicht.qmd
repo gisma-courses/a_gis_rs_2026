@@ -1,0 +1,46 @@
+## Von der Baumartenkarte zum Vergleich zweier Aufnahmen
+
+Ein Satellitenbild zeigt Unterschiede zwischen Waldflächen. Daraus geht noch nicht hervor, wo Buchen, Fichten oder Eichen wachsen. In diesem Block entsteht zunächst eine Karte dieser Klassen. Anschließend wird an den Burgwald-Daten untersucht, ob ein Rückgang des NDVI auch in einer zusätzlichen Aufnahme erkennbar ist.
+
+Der erste Teil verwendet Hannas Klassifikationsbeispiel aus dem Marburger Universitätswald. Dort sind Flächen als Buche, Fichte, Wiese und weitere Klassen beschriftet. Ein Modell lernt aus den Bandwerten an diesen Stellen und ordnet die übrigen Pixel einer Klasse zu. Danach wird das Modell auf den Burgwald angewandt. DI, AOA und die Dichte ähnlicher Trainingsbeispiele zeigen, welche Teile des Burgwalds durch das Training im Universitätswald abgedeckt sind.
+
+Die auf den Burgwald übertragene Karte wird zusammen mit der AOA betrachtet. Anschließend wird eine auffällige Waldfläche aus Block 1 aufgegriffen. Der NDVI ist dort zwischen zwei Aufnahmen gesunken. RGB-Bilder, Qualitätsmasken und ein zusätzlicher Termin helfen zu unterscheiden, ob die Abnahme wiederholt zu sehen ist oder von der Bildauswahl abhängt.
+
+[Rückblick auf Block 2](block2-rueckblick.qmd) · [Vortragsfolien zum Rückblick](../../slides/block2_recap_revealjs.qmd)
+
+## Einstieg: Was eine Modellkarte zeigt
+
+Beginnen Sie mit [Von Feldbeobachtungen zur Karte](wald-konzepte.qmd). Der Text erläutert ausgewählte Folien von Hanna Meyer: Wie werden Messungen oder Klassenbeschriftungen mit Satellitendaten verbunden? Warum kann eine Karte trotz guter Trefferquote Fehler enthalten? Wie lassen sich Gebiete erkennen, deren Bandwerte im Training kaum vorkommen?
+
+Die [Folien von Hanna Meyer](../../assets/wald_konzepte/hanna_meyer_fernerkundung_ml.pdf) stehen auch als PDF bereit. Für Sitzung 7 sind besonders die Folien 2–15 wichtig, für Sitzung 8 die Folien 16–22 und 30–33.
+
+## Die vier Sitzungen
+
+| Sitzung | Frage | Was untersucht wird |
+|---|---|---|
+| [7 · Landbedeckung und Baumarten klassifizieren](../ws/wald-07-klassifikation.qmd) | Wie wird aus beschrifteten Flächen eine Klassenkarte? | Referenzpolygone, Bandwerte und die Zuordnung durch einen Random Forest. |
+| [8 · Vom Universitätswald in den Burgwald](../ws/wald-08-gueltigkeit.qmd) | Für welche Teile des Burgwalds gibt es ähnliche Trainingsbeispiele? | Testaufteilungen, Entfernungen, DI, AOA und lokale Trainingsdatendichte. |
+| [9 · Einen NDVI-Rückgang überprüfen](../ws/wald-09-veraenderung.qmd) | Zeigt eine zweite Aufnahme denselben Rückgang? | Zwei Datumspaare, RGB-Bilder und dieselben gültigen Pixel. |
+| [10 · Eine Waldfläche im eigenen Gebiet untersuchen](../ws/wald-10-transfer.qmd) | Bleibt die Abnahme bestehen, wenn ein anderer Sommertag verwendet wird? | Eine selbst gewählte Fläche, ein Zusatzbild und ein Vergleich mit unveränderten Flächengrenzen. |
+
+## Die beiden Gebiete
+
+**Universitätswald:** Die Sentinel-Bandnamen nennen den 10. Mai 2017. Die Referenzdatei enthält Landbedeckungs- und Baumartenklassen. Hier wird der Klassifikator trainiert. An zurückgehaltenen Beispielen werden die Klassenverwechslungen untersucht. [Daten und Originalübung herunterladen](../../assets/waldklassifikation_daten.zip).
+
+**Burgwald:** Die Aufnahmen von 2018 bis 2022 stammen aus Block 1. Die Vergleichsflächen und Abgrenzungen aus Block 2 können erneut verwendet werden. Dies ist das Zielgebiet für die Übertragung. Zuerst wird geprüft, wie gut seine Bandwerte durch die Trainingsdaten vertreten sind. Die übertragene Klassenkarte und die AOA helfen anschließend, die Flächen für den zeitlichen Vergleich einzuordnen. [Burgwald-Projekt für den Zeitvergleich herunterladen](../../assets/burgwald_veraenderung.zip).
+
+## Verbindung der beiden Gebiete
+
+Der Universitätswald liefert die beschrifteten Trainingsflächen. Der Burgwald ist die Fläche, für die das gelernte Modell weitere Vorhersagen erzeugt. Die zentrale Frage ist: **Wo kommen im Burgwald ähnliche Kombinationen der Bandwerte vor wie an den Trainingsstellen im Universitätswald?**
+
+Eine kleine Distanz im Prädiktorraum bedeutet, dass es ein ähnliches Trainingsbeispiel gibt. Die AOA grenzt daraus den Bereich ab, für den das Modell unter den gewählten Prüfbedingungen angewandt werden kann. Die lokale Trainingsdatendichte ergänzt, wie viele ähnliche Beispiele für einen Ort verfügbar sind. Der Vergleich geografischer Entfernungen zeigt, ob die Testaufteilung eine ähnliche räumliche Vorhersageaufgabe erzeugt.
+
+## Was zu den Ergebnissen gehört
+
+Zur Klassenkarte gehören die Klassenlegende, die Trainingsflächen und die Fehler an Teststellen. Ein Beispiel: Wie viele der als Buche vorhergesagten Testpunkte sind laut Referenz tatsächlich Buche? An welchen Stellen entstehen Verwechslungen mit Fichte?
+
+Zum Zeitvergleich gehören das Polygon der untersuchten Fläche, die drei Aufnahmetage, die Zahl der gemeinsam gültigen Pixel und die beiden berechneten NDVI-Differenzen. Der Ergebnistext erklärt, ob die Abnahme mit dem zusätzlichen Termin bestehen bleibt. Eine vermutete Ursache wird getrennt davon genannt, zusammen mit der Information, die zu ihrer Prüfung noch fehlt.
+
+[Literatur und CAST](wald-literatur.qmd)
+
+[Weiter zum Einstieg mit Hannas Folien](wald-konzepte.qmd) · [Zur Kursübersicht](../../index.qmd)

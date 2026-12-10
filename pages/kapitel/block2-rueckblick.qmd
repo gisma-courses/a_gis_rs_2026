@@ -1,0 +1,19 @@
+---
+title: "Block 2 · Rückblick und nächste Schritte"
+subtitle: "Die wichtigsten Begriffe und eine Arbeitsfolge für die eigene Auswertung"
+lang: de
+format-links: [html, pdf]
+format:
+  html:
+    title-block-banner: ../../images/banner-block2-raeumliche-muster.png
+    toc: true
+    toc-depth: 2
+  pdf:
+    pdf-engine: lualatex
+execute:
+  eval: false
+---
+
+[Vortragsfolien öffnen](../../slides/block2_recap_revealjs.qmd) · [Zur Übersicht von Block 2](burgwald-regionen.qmd)
+
+{{< include _block2_recap.qmd >}}

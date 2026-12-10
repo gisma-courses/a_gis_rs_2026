@@ -84,7 +84,7 @@ ul.task-list li input[type="checkbox"] {
 
       .quarto-title-block .quarto-title-banner {
         color: #183747;
-background-image: url(../../images/banner-block2-muster.png);
+background-image: url(../../images/banner-block2-raeumliche-muster.png);
 background-size: cover;
       }
 </style>
@@ -310,8 +310,8 @@ background-size: cover;
 
 
 
-<section id="gebiet-und-klimadaten" class="level2">
-<h2 class="anchored" data-anchor-id="gebiet-und-klimadaten">Gebiet und Klimadaten</h2>
+<section id="gebiet-und-klimadaten" class="level4">
+<h4 class="anchored" data-anchor-id="gebiet-und-klimadaten">Gebiet und Klimadaten</h4>
 <p>Installation: <a href="../../scripts/00_kurspakete_installieren.R">00_kurspakete_installieren.R</a>.</p>
 <p>Legen Sie in QGIS <code>data/klima_aoi.gpkg</code> mit einem Polygon in Hessen oder Nordrhein-Westfalen an. Wählen Sie einen zusammenhängenden Ausschnitt mit ungefähr 100 km Kantenlänge. Dieses Gebiet ist größer als die Sentinel-AOI aus Block 1; verwenden Sie eine eigene Datei.</p>
 <p>Laden Sie <a href="../../scripts/block2_09_klima_regionen.R">block2_09_klima_regionen.R</a> nach <code>scripts/</code>. Die Pakete installieren Sie mit <code>block &lt;- 2</code> in <code>00_kurspakete_installieren.R</code>. Führen Sie das Skript abschnittsweise aus:</p>
@@ -322,8 +322,8 @@ background-size: cover;
 </ol>
 <p>Die Monatsmittel sind ein klimatischer Jahresgang, keine Folge von Aufnahmen eines einzelnen Jahres. Die Reprojektion erzeugt keine zusätzliche räumliche Information. <code>data/temperatur_monate.tif</code> enthält Januar bis Dezember; Datenbezug und Abrufdatum stehen in <code>output/klima/datenbezug.csv</code>.</p>
 </section>
-<section id="parameter-vergleichen" class="level2">
-<h2 class="anchored" data-anchor-id="parameter-vergleichen">Parameter vergleichen</h2>
+<section id="parameter-vergleichen" class="level4">
+<h4 class="anchored" data-anchor-id="parameter-vergleichen">Parameter vergleichen</h4>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -353,8 +353,8 @@ background-size: cover;
 <p>Alle Varianten verwenden dieselben zwölf unstandardisierten Temperaturbänder und euklidische Distanz. Die Kompaktheit hängt von der Skalierung dieser Werte ab. Zwischen zwei Vergleichsläufen wird jeweils nur ein Parameter geändert. Die tatsächliche Segmentzahl kann von der angestrebten Zahl abweichen.</p>
 <p>Öffnen Sie die drei GeoPackages unter <code>output/klima/</code> in QGIS. Legen Sie ihre Grenzen über dieselbe Monatskarte. Die Tabelle <code>parameter.csv</code> enthält Segmentzahl und minimale, mediane sowie maximale Fläche.</p>
 </section>
-<section id="ergebnis" class="level2">
-<h2 class="anchored" data-anchor-id="ergebnis">Ergebnis</h2>
+<section id="ergebnis" class="level4">
+<h4 class="anchored" data-anchor-id="ergebnis">Ergebnis</h4>
 <p>Geben Sie drei vergleichbare Grenzkarten und die Parametertabelle ab. Markieren Sie einen Bereich mit deutlich verschobenen Grenzen. Im <a href="../../pages/ws/ws-06-klima.html">Klima-Zusatz zu Worksheet 06</a> prüfen Sie die Ähnlichkeit innerhalb der Segmente und Unterschiede zwischen benachbarten Jahresgängen.</p>
 <p><strong>Methode:</strong> <a href="https://jakubnowosad.com/supercells/">supercells</a>.</p>
 

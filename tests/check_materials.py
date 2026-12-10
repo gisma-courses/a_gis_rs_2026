@@ -5,6 +5,7 @@ import re
 import zipfile
 import sys
 import subprocess
+import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'tools'))
@@ -33,12 +34,33 @@ for path in source_files:
                     errors.append(f'{path.relative_to(ROOT)}:{number}: missing {target}')
     if 'Ersetze den Abschnitt' in text or 'Die SuS' in text:
         errors.append(f'{path}: editorial residue')
-for n in range(1, 13):
-    p = ROOT/f'pages/ws/ws-{n:02}.qmd'
-    body = p.read_text().split('---', 2)[2].strip()
-    if not body:
-        errors.append(f'{p}: empty worksheet')
 config = (ROOT/'_quarto.yml').read_text()
+navigation = yaml.safe_load(config)['website']['sidebar'][0]['contents']
+sections = [item for item in navigation if 'section' in item]
+if len(sections) != 3:
+    errors.append('Course navigation must contain three blocks')
+lessons = {}
+for section in sections:
+    for item in section['contents']:
+        number = re.match(r'^(\d+)\s*·', item.get('text', ''))
+        if number:
+            key = int(number[1])
+            if key in lessons:
+                errors.append(f'Duplicate session {key} in navigation')
+            lessons[key] = item['href']
+if set(lessons) != set(range(1, 11)):
+    errors.append('Course navigation must contain sessions 1–10 exactly once')
+for number, name in lessons.items():
+    p = ROOT/name
+    if not p.is_file() or not read_source(p).split('---', 2)[2].strip():
+        errors.append(f'Session {number}: missing or empty worksheet {name}')
+for number, slug in {7: 'klassifikation', 8: 'gueltigkeit',
+                     9: 'veraenderung', 10: 'transfer'}.items():
+    if lessons.get(number) != f'pages/ws/wald-{number:02}-{slug}.qmd':
+        errors.append(f'Session {number}: navigation points to an obsolete lesson')
+if not any(item.get('href') == 'pages/kapitel/wald-konzepte.qmd'
+           for section in sections for item in section['contents']):
+    errors.append('Missing conceptual introduction before the classification lessons')
 for target in re.findall(r'href: (\S+)', config):
     if not (ROOT/target.split('#')[0]).exists():
         errors.append(f'_quarto.yml: missing {target}')
@@ -86,7 +108,7 @@ for archive, project, additions in [
             path = f'{project}/{name}'
             if path not in z.namelist() or (source and z.read(path) != source.read_bytes()):
                 raise SystemExit(f'{archive}: missing or stale {path}')
-print('PASS: local links, navigation, 12 worksheets, editorial cleanup, download sources')
+print('PASS: local links, three blocks, ten sessions, conceptual introduction and download sources')
 
 with zipfile.ZipFile(ROOT/'assets/burgwald_muster_10km.zip') as z:
     import csv

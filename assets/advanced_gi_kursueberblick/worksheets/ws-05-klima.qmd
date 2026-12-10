@@ -5,7 +5,7 @@ order: 5
 format-links: [html, pdf, docx]
 format:
   html:
-    title-block-banner: ../../images/banner-block2-muster.png
+    title-block-banner: ../../images/banner-block2-raeumliche-muster.png
     toc: false
     code-fold: false
   pdf:
@@ -14,9 +14,10 @@ format:
 execute:
   eval: false
   echo: true
+search: false
 ---
 
-## Gebiet und Klimadaten
+#### Gebiet und Klimadaten
 
 Installation: [00_kurspakete_installieren.R](../../scripts/00_kurspakete_installieren.R).
 
@@ -30,7 +31,7 @@ Laden Sie [block2_09_klima_regionen.R](../../scripts/block2_09_klima_regionen.R)
 
 Die Monatsmittel sind ein klimatischer Jahresgang, keine Folge von Aufnahmen eines einzelnen Jahres. Die Reprojektion erzeugt keine zusätzliche räumliche Information. `data/temperatur_monate.tif` enthält Januar bis Dezember; Datenbezug und Abrufdatum stehen in `output/klima/datenbezug.csv`.
 
-## Parameter vergleichen
+#### Parameter vergleichen
 
 | Variante | Angestrebte Segmentzahl | Kompaktheit |
 |---|---:|---:|
@@ -42,9 +43,8 @@ Alle Varianten verwenden dieselben zwölf unstandardisierten Temperaturbänder u
 
 Öffnen Sie die drei GeoPackages unter `output/klima/` in QGIS. Legen Sie ihre Grenzen über dieselbe Monatskarte. Die Tabelle `parameter.csv` enthält Segmentzahl und minimale, mediane sowie maximale Fläche.
 
-## Ergebnis
+#### Ergebnis
 
-Geben Sie drei vergleichbare Grenzkarten und die Parametertabelle ab. Markieren Sie einen Bereich mit deutlich verschobenen Grenzen. Im [Klima-Zusatz zu Worksheet 06](ws-06-klima.qmd) prüfen Sie die Ähnlichkeit innerhalb der Segmente und Unterschiede zwischen benachbarten Jahresgängen.
+Geben Sie drei vergleichbare Grenzkarten und die Parametertabelle ab. Markieren Sie einen Bereich mit deutlich verschobenen Grenzen. Im [Klima-Zusatz zu Worksheet 06](../ws/ws-06-klima.qmd) prüfen Sie die Ähnlichkeit innerhalb der Segmente und Unterschiede zwischen benachbarten Jahresgängen.
 
 **Methode:** [supercells](https://jakubnowosad.com/supercells/).
-

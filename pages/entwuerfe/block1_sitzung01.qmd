@@ -6,7 +6,7 @@ search: false
 format-links: [html, pdf]
 format:
   html:
-    title-block-banner: ../../images/banner-block1-daten.png
+    title-block-banner: ../../images/banner-block1-satellitenbeobachtung.png
     toc: false
     code-overflow: wrap
   pdf:

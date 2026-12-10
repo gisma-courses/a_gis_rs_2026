@@ -1,35 +1,17 @@
 ---
-title: "Block 3 · LAI und Gültigkeit"
-format-links: [html, pdf, docx]
+title: "Waldkarten und Veränderung"
+lang: de
+search: false
 format:
   html:
-    title-block-banner: ../../images/banner-block3-lai.png
+    title-block-banner: ../../images/banner-block3-waldkarten-veraenderung.png
     toc: true
     toc-depth: 2
-    code-fold: false
   pdf:
     pdf-engine: lualatex
-    toc: true
-    toc-depth: 2
-  docx:
-    toc: true
-    toc-depth: 2
 execute:
   eval: false
   echo: true
 ---
 
-[**Block 3 als RStudio-Projekt herunterladen**](../../assets/block3_lai.zip). ZIP vollständig entpacken, `block3_lai.Rproj` öffnen und `01_start.R` ausführen. Daten, Skripte und berechnete Ergebnisse liegen im Projekt.
-
-
-Die Sitzungen 7–9 führen von den LAI-Referenzen über die räumliche Prüfung eines Modells zu seinem Anwendungsbereich. Die Ergebnisse jedes Schritts werden im folgenden Schritt weiterverwendet.
-
-## Sitzungen
-
-| Sitzung | Schwerpunkt |
-|---|---|
-| [7 · LAI schätzen](../ws/ws-07.qmd) | Referenzdaten und Satellitenwerte verbinden und ein Modell anpassen. |
-| [8 · Räumlich validieren](../ws/ws-08.qmd) | Zufällige und räumliche Prüffaltungen vergleichen. |
-| [9 · Anwendungsbereich](../ws/ws-09.qmd) | Vorhersage und Abdeckung der Prädiktorbedingungen beurteilen. |
-
-[Weiter zu Veränderung und Transfer](veraenderung-transfer.qmd)
+{{< include _wald_uebersicht.qmd >}}

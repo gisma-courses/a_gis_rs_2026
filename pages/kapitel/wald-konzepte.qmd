@@ -1,0 +1,20 @@
+---
+title: "Von Feldbeobachtungen zur Karte"
+subtitle: "Einführung nach den Vorlesungsfolien von Hanna Meyer"
+lang: de
+search: true
+format-links: [html, pdf]
+format:
+  html:
+    title-block-banner: ../../images/banner-block3-waldkarten-veraenderung.png
+    toc: true
+    toc-depth: 2
+    code-fold: false
+  pdf:
+    pdf-engine: lualatex
+execute:
+  eval: false
+  echo: true
+---
+
+{{< include _wald_konzepte.qmd >}}
