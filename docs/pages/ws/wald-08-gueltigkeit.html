@@ -509,6 +509,7 @@ background-size: cover;
   <li><a href="#dasselbe-modell-auf-den-burgwald-anwenden" id="toc-dasselbe-modell-auf-den-burgwald-anwenden" class="nav-link active" data-scroll-target="#dasselbe-modell-auf-den-burgwald-anwenden">Dasselbe Modell auf den Burgwald anwenden</a></li>
   <li><a href="#die-güte-gehört-zum-übernommenen-modell" id="toc-die-güte-gehört-zum-übernommenen-modell" class="nav-link" data-scroll-target="#die-güte-gehört-zum-übernommenen-modell">Die Güte gehört zum übernommenen Modell</a></li>
   <li><a href="#passende-eingangsgrößen-und-tatsächliche-vorhersage" id="toc-passende-eingangsgrößen-und-tatsächliche-vorhersage" class="nav-link" data-scroll-target="#passende-eingangsgrößen-und-tatsächliche-vorhersage">Passende Eingangsgrößen und tatsächliche Vorhersage</a></li>
+  <li><a href="#was-die-modellübernahme-im-burgwald-ergibt" id="toc-was-die-modellübernahme-im-burgwald-ergibt" class="nav-link" data-scroll-target="#was-die-modellübernahme-im-burgwald-ergibt">Was die Modellübernahme im Burgwald ergibt</a></li>
   <li><a href="#aoa-und-lpd-mit-derselben-modellprüfung-berechnen" id="toc-aoa-und-lpd-mit-derselben-modellprüfung-berechnen" class="nav-link" data-scroll-target="#aoa-und-lpd-mit-derselben-modellprüfung-berechnen">AOA und LPD mit derselben Modellprüfung berechnen</a></li>
   <li><a href="#was-die-räumliche-prüfung-noch-nicht-abdeckt" id="toc-was-die-räumliche-prüfung-noch-nicht-abdeckt" class="nav-link" data-scroll-target="#was-die-räumliche-prüfung-noch-nicht-abdeckt">Was die räumliche Prüfung noch nicht abdeckt</a></li>
   <li><a href="#wo-nachdigitalisieren-und-was-dort-beobachten" id="toc-wo-nachdigitalisieren-und-was-dort-beobachten" class="nav-link" data-scroll-target="#wo-nachdigitalisieren-und-was-dort-beobachten">Wo nachdigitalisieren – und was dort beobachten?</a></li>
@@ -556,7 +557,113 @@ background-size: cover;
 <figcaption>Anwendung des Universitätswald-Modells auf den Burgwald. Die Legende enthält die ursprünglichen Referenzklassen.</figcaption>
 </figure>
 </div>
-<p>Eine Farbe ist zunächst die Ausgabe des Klassifikators. Ob ein als Duglasie oder Fichte ausgegebener Bestand diese Baumart tatsächlich enthält, muss an Referenzen geprüft werden. Auch die unterschiedlichen Aufnahmezeitpunkte bleiben relevant: Vegetationsentwicklung, Witterung und zwischenzeitliche Veränderungen können die Bandwerte verschieben.</p>
+</section>
+<section id="was-die-modellübernahme-im-burgwald-ergibt" class="level2">
+<h2 class="anchored" data-anchor-id="was-die-modellübernahme-im-burgwald-ergibt">Was die Modellübernahme im Burgwald ergibt</h2>
+<p>Die vorhergesagte Karte wird von <strong>Duglasie und Fichte</strong> dominiert. Zusammen belegen diese beiden Modellklassen 69,0 % der gültigen Kartenfläche. Buche und Eiche erhalten zusammen nur rund 0,8 %, Laerche nur drei Pixel. Das ist zunächst die Zusammensetzung der Modellvorhersage; daraus lassen sich ohne Burgwald-Referenzen keine tatsächlichen Baumartenanteile ableiten.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 26%">
+<col style="width: 26%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Modellklasse</th>
+<th style="text-align: right;">Anteil gültiger Kartenpixel</th>
+<th style="text-align: right;">Zugeordnete Fläche</th>
+<th style="text-align: right;">Davon innerhalb der AOA</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Duglasie</td>
+<td style="text-align: right;">39,3 %</td>
+<td style="text-align: right;">641,3 ha</td>
+<td style="text-align: right;">99,2 %</td>
+</tr>
+<tr class="even">
+<td>Fichte</td>
+<td style="text-align: right;">29,7 %</td>
+<td style="text-align: right;">483,7 ha</td>
+<td style="text-align: right;">99,6 %</td>
+</tr>
+<tr class="odd">
+<td>Felder</td>
+<td style="text-align: right;">15,8 %</td>
+<td style="text-align: right;">257,1 ha</td>
+<td style="text-align: right;">84,1 %</td>
+</tr>
+<tr class="even">
+<td>Wasser</td>
+<td style="text-align: right;">6,9 %</td>
+<td style="text-align: right;">112,5 ha</td>
+<td style="text-align: right;">96,8 %</td>
+</tr>
+<tr class="odd">
+<td>Wiese</td>
+<td style="text-align: right;">6,4 %</td>
+<td style="text-align: right;">104,6 ha</td>
+<td style="text-align: right;">54,1 %</td>
+</tr>
+<tr class="even">
+<td>Übrige Klassen</td>
+<td style="text-align: right;">1,9 %</td>
+<td style="text-align: right;">31,1 ha</td>
+<td style="text-align: right;">unterschiedlich</td>
+</tr>
+</tbody>
+</table>
+<p>Die vollständige Tabelle steht in <code>output/burgwald/klassenverteilung.csv</code>. Besonders die 112,5 ha der Modellklasse Wasser müssen räumlich geprüft werden: Welche dieser Pixel sind tatsächlich Wasserflächen, welche liegen in dunklen Waldbeständen oder an Bestandsrändern? Die Klassifikation selbst beantwortet diese Frage nicht.</p>
+<section id="der-konkrete-konflikt-auf-den-drei-vergleichsflächen" class="level3">
+<h3 class="anchored" data-anchor-id="der-konkrete-konflikt-auf-den-drei-vergleichsflächen">Der konkrete Konflikt auf den drei Vergleichsflächen</h3>
+<p>Die in Block 1 gewählten Flächen erlauben eine gezielte Kontrolle. <code>vergleichsflaechen_klassen.csv</code> enthält ihre Klassenzusammensetzung; <code>vergleichsflaechen_block1.csv</code> enthält DI, AOA und LPD.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 21%">
+<col style="width: 28%">
+<col style="width: 28%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Vergleichsfläche aus Block 1</th>
+<th>Vorherrschende Modellzuordnung</th>
+<th style="text-align: right;">Innerhalb der AOA</th>
+<th style="text-align: right;">Mittlere LPD</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Wald</td>
+<td>Wasser 51,5 %; Fichte 21,4 %; Duglasie 13,8 %</td>
+<td style="text-align: right;">99,0 %</td>
+<td style="text-align: right;">34,5</td>
+</tr>
+<tr class="even">
+<td>Offenland</td>
+<td>Felder 52,9 %; Siedlung 20,5 %; Fichte 9,5 %</td>
+<td style="text-align: right;">38,1 %</td>
+<td style="text-align: right;">3,3</td>
+</tr>
+<tr class="odd">
+<td>Auffällige Waldfläche</td>
+<td>Fichte 90,0 %; Duglasie 7,1 %</td>
+<td style="text-align: right;">100,0 %</td>
+<td style="text-align: right;">34,8</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Die Wald-Vergleichsfläche ist der wichtigste Prüfhinweis:</strong> Mehr als die Hälfte ihrer Pixel wird als Wasser ausgegeben, obwohl fast die gesamte Fläche innerhalb der AOA liegt. Die Wahl als Waldfläche und die Modellzuordnung passen hier nicht zusammen. Die Flächenbezeichnung ersetzt zwar keine unabhängige Referenzkartierung; der Widerspruch verlangt aber eine Kontrolle der Lage, der Bildwerte und der Referenzbeschriftung. Untersuchen Sie im RGB-Bild insbesondere dunkle Kronen, Schatten und mögliche Mischpixel. Die AOA kann diesen Konflikt nicht entscheiden, weil sie die Ähnlichkeit der Eingangsgrößen prüft und keine tatsächlichen Burgwald-Klassen kennt.</p>
+<p>Die auffällige Waldfläche wird dagegen überwiegend als Fichte ausgegeben. Ihre vollständige AOA-Abdeckung und die mittlere LPD von 34,8 zeigen, dass ähnliche Bandkombinationen im Training vorkommen. Zur Klassengüte gehört weiterhin der Befund aus Sitzung 7: Das Modell erkannte nur 14 von 51 zurückgehaltenen Fichtenpunkten. Weder Baumart noch Schadursache sind damit an dieser Burgwald-Fläche bestätigt.</p>
+<p>Bei der Offenland-Kontrolle kommen beide Probleme zusammen: wenige ähnliche Trainingspunkte und eine uneinheitliche Klassenzuordnung. Für einen Vergleich von Wald- und Offenlandentwicklung muss diese Kontrollfläche deshalb überprüft, durch zusätzliche Referenzen abgesichert oder durch eine geeignetere Vergleichsfläche ersetzt werden.</p>
+</section>
+<section id="konsequenz-für-die-übernahme" class="level3">
+<h3 class="anchored" data-anchor-id="konsequenz-für-die-übernahme">Konsequenz für die Übernahme</h3>
+<p>Die Universitätswald-Daten decken einen großen Teil der Burgwald-Bandkombinationen ab. Die daraus übernommene Klassenentscheidung ist trotzdem an konkreten Stellen fragwürdig. Für die Waldfrage haben deshalb die als Wasser zugeordneten Waldpixel sowie die Unterscheidung von Fichte und Duglasie Vorrang bei der Nachkartierung – auch innerhalb der AOA. Dafür sind unabhängig beschriftete Burgwald-Testflächen und gegebenenfalls zusätzliche Trainingsbestände erforderlich.</p>
+<p>Prüfen Sie zuerst Datenlage und Referenzen. Bei korrekten Eingaben ergänzen Sie gezielt Beispiele der verwechselten Klassen; allein mehr benachbarte Pixel derselben bekannten Fläche helfen nicht. Auch die Aufnahmezeitpunkte bleiben unterschiedlich: Das Modell lernt aus Mai 2017 und wird auf Juni 2018 angewandt. Jahreszeit, Witterung und zwischenzeitliche Änderungen sind daher weitere mögliche Ursachen verschobener Bandwerte. Neue Trainingsreferenzen werden von den zur Fehlerprüfung vorgesehenen Testreferenzen getrennt gehalten.</p>
+</section>
 </section>
 <section id="aoa-und-lpd-mit-derselben-modellprüfung-berechnen" class="level2">
 <h2 class="anchored" data-anchor-id="aoa-und-lpd-mit-derselben-modellprüfung-berechnen">AOA und LPD mit derselben Modellprüfung berechnen</h2>
@@ -596,6 +703,7 @@ background-size: cover;
 </tbody>
 </table>
 <p>Im mitgelieferten Lauf liegen <strong>93,7 % der 163.022 gültigen Burgwald-Pixel innerhalb der AOA</strong>. Der DI-Grenzwert beträgt rund 0,258. <strong>93,7 % AOA-Abdeckung sind keine 93,7 % Kartengenauigkeit.</strong> Eine im Training schlecht erkannte Klasse kann auch innerhalb der AOA falsch zugeordnet werden.</p>
+<p>Die 10.289 Pixel außerhalb der AOA verteilen sich ungleich: 8.891 davon, also 86,4 %, gehören zu den Modellklassen Felder und Wiese. Die fehlende Abdeckung betrifft damit vor allem diese vorhergesagten Klassen. Für eine vollständige Landbedeckungskarte müssen diese Bedingungen zusätzlich vertreten sein. Für die Walduntersuchung ist der oben beschriebene Zuordnungskonflikt innerhalb der AOA mindestens ebenso wichtig.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../../assets/waldklassifikation/burgwald_aoa_di_lpd.png" class="img-fluid figure-img"></p>
@@ -624,9 +732,11 @@ background-size: cover;
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../../assets/waldklassifikation/geodist.png" class="img-fluid figure-img"></p>
-<figcaption>CAST-Entfernungsvergleich zwischen der polygonweisen Modellprüfung und der Burgwald-Anwendung.</figcaption>
+<figcaption>Kumulierte Entfernungsverteilungen für Punkt-CV, Polygon-CV und alle gültigen Burgwald-Pixel. Die gemeinsame Entfernungsachse ist logarithmisch; die gestrichelten Linien markieren die Mediane.</figcaption>
 </figure>
 </div>
+<p>Die Kurven geben an, welcher Anteil der Testpunkte beziehungsweise Burgwald-Pixel höchstens die jeweilige Entfernung zum nächsten Trainingspunkt hat. Gleiche Abstände auf der logarithmischen Achse stehen für gleiche Entfernungsverhältnisse. So bleiben sowohl die Unterschiede zwischen 10 und 67 m als auch der Abstand zur Burgwald-Verteilung sichtbar.</p>
+<p>Die geografischen Entfernungsbereiche überlappen sich nicht: Der größte Abstand der polygonweisen Prüfung beträgt rund 348 m; bereits der nächstgelegene Burgwald-Pixel liegt rund 11 km von den Trainingspunkten entfernt. Gleichzeitig liegen 93,7 % der Burgwald-Pixel innerhalb der AOA. Beides kann zusammen auftreten: ähnliche Spektralwerte bei großer geografischer Entfernung. Die Übernahme ist im Merkmalsraum weitgehend gestützt, ihre Fehler unter den geografischen und zeitlichen Bedingungen des Burgwalds wurden jedoch noch nicht gemessen.</p>
 <p>Eine andere Aufteilung innerhalb des kleinen Universitätswalds kann keine Testentfernungen von 14 km erzeugen. CASTs kNNDM-Verfahren dient dazu, Test- und Anwendungsentfernungen einander anzunähern; es kann fehlende geografische Referenzabdeckung nicht ersetzen. Deshalb werden die Universitätswald-Fehler hier zusammen mit AOA, LPD und Entfernungen gelesen. Für eine tatsächliche Burgwald-Fehlerprüfung werden dort neue, unabhängige Referenzen benötigt.</p>
 </section>
 <section id="wo-nachdigitalisieren-und-was-dort-beobachten" class="level2">

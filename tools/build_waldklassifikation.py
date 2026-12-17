@@ -26,6 +26,10 @@ def build(project):
         files[name] = (project/name).read_bytes()
     for script in SCRIPTS:
         files['scripts/'+script] = (ROOT/'scripts'/script).read_bytes()
+    lesson = (ROOT/'pages/kapitel/_wald_08.qmd').read_text()
+    analysis = lesson.split('## Was die Modellübernahme im Burgwald ergibt\n', 1)[1]
+    analysis = analysis.split('\n## AOA und LPD', 1)[0]
+    files['AUSWERTUNG_BURGWALD.md'] = ('# Modellübernahme im Burgwald\n'+analysis).encode()
     for p in (project/'output').rglob('*'):
         if p.is_file() and 'referenzpruefung' not in p.parts:
             files[str(p.relative_to(project))] = p.read_bytes()

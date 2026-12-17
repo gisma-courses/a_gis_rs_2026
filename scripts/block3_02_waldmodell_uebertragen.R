@@ -52,6 +52,20 @@ write.csv(data.frame(datum = bezug$datum[bezug$gebiet == "burgwald"],
                       lpd_median = median(lpd[valid], na.rm = TRUE)),
           file.path(z, "anwendungsbereich.csv"), row.names = FALSE)
 
+# Zusammensetzung der vorhergesagten Karte; keine gemessenen Baumartenanteile.
+klassen_id <- values(karte, mat = FALSE)
+klassenverteilung <- do.call(rbind, lapply(seq_along(klassen), function(i) {
+  j <- which(klassen_id == i)
+  data.frame(klasse = klassen[i], pixel = length(j),
+             anteil_prozent = 100 * length(j) / sum(valid),
+             flaeche_ha = length(j) * prod(res(x)) / 10000,
+             aoa_prozent = if (length(j)) 100 * mean(aoa[j] == 1) else NA_real_,
+             ausserhalb_aoa = sum(aoa[j] == 0),
+             di_median = if (length(j)) median(di[j]) else NA_real_,
+             lpd_median = if (length(j)) median(lpd[j]) else NA_real_)
+}))
+write.csv(klassenverteilung, file.path(z, "klassenverteilung.csv"), row.names = FALSE)
+
 # Geografische Übertragungsdistanz mit den Distanzen der Modellprüfung vergleichen.
 cv_distanzen <- function(m) {
   unlist(lapply(seq_along(m$control$indexOut), function(i) {
@@ -71,8 +85,34 @@ write.csv(distanz_tabelle, file.path(z, "entfernungsvergleich.csv"), row.names =
 gd <- CAST::geodist(punkte, modeldomain = x, CVtest = modell$control$indexOut,
                     CVtrain = modell$control$index, samplesize = 1000)
 saveRDS(gd, file.path(z, "geodist.rds"))
-png(file.path(z, "geodist.png"), width = 1300, height = 900)
-print(plot(gd)); dev.off()
+png(file.path(z, "geodist.png"), width = 1700, height = 1050, res = 170)
+par(mar = c(5.5, 5, 4, 1.5), las = 1)
+grenzen <- range(unlist(distanz), finite = TRUE)
+stopifnot(grenzen[1] > 0)
+x_grenzen <- c(grenzen[1] / 1.3, max(grenzen[2] * 1.15, 21000))
+plot(NA, xlim = x_grenzen, ylim = c(0, 100),
+     log = "x", xaxt = "n", xaxs = "i", yaxs = "i",
+     xlab = "Entfernung zum nächsten Trainingspunkt (logarithmische Achse)",
+     ylab = "Kumulierter Anteil (%)",
+     main = "Test im Universitätswald und Anwendung im Burgwald")
+ticks <- c(10, 30, 100, 300, 1000, 3000, 10000, 20000)
+axis(1, at = ticks, labels = c("10 m", "30 m", "100 m", "300 m", "1 km", "3 km", "10 km", "20 km"))
+abline(h = seq(0, 100, 25), col = "grey90")
+abline(v = ticks, col = "grey93")
+farben <- c("#0077BB", "#EE7733", "#009988")
+for (i in seq_along(distanz)) {
+  v <- distanz[[i]]
+  v <- v[is.finite(v)]
+  abstaende <- sort(unique(v))
+  lines(c(x_grenzen[1], abstaende, x_grenzen[2]),
+        c(0, 100 * ecdf(v)(abstaende), 100), type = "s", col = farben[i], lwd = 2.5)
+  segments(median(v), 0, median(v), 50, col = farben[i], lty = 3)
+}
+legend("center", bty = "n", lwd = 2.5, col = farben,
+       legend = c(paste0("Punkt-CV · Median ", round(median(distanz$punkt_cv)), " m"),
+                  paste0("Polygon-CV · Median ", round(median(distanz$polygon_cv)), " m"),
+                  paste0("Burgwald · Median ", format(round(median(distanz$burgwald) / 1000, 1), decimal.mark = ","), " km")))
+dev.off()
 
 # Beispiele für die Diskussion auswählen. Niedrig/hoch bezeichnet Quartile
 # der LPD innerhalb der AOA, keinen allgemeinen Grenzwert für Kartengenauigkeit.
@@ -161,6 +201,13 @@ if (file.exists("data/vergleichsflaechen.gpkg")) {
   werte <- extract(c(a$DI, a$AOA, a$LPD), vect(f), fun = mean, na.rm = TRUE)
   write.csv(data.frame(typ = f$typ, werte[, -1, drop = FALSE]),
             file.path(z, "vergleichsflaechen_block1.csv"), row.names = FALSE)
+  extrakt <- as.data.frame(extract(karte, vect(f), raw = TRUE))
+  flaechenklassen <- do.call(rbind, lapply(seq_len(nrow(f)), function(i) {
+    n <- tabulate(extrakt[extrakt$ID == i, 2], nbins = length(klassen))
+    data.frame(typ = f$typ[i], klasse = klassen, pixel = n,
+               anteil_prozent = if (sum(n)) 100 * n / sum(n) else NA_real_)
+  }))
+  write.csv(flaechenklassen, file.path(z, "vergleichsflaechen_klassen.csv"), row.names = FALSE)
 }
 print(read.csv(file.path(z, "anwendungsbereich.csv")))
 print(distanz_tabelle)
