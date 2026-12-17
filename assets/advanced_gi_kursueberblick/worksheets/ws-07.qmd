@@ -20,7 +20,7 @@ execute:
 
 Im Bild des Marburger Universitätswalds sind helle und dunkle Bestände, Wiesen, Wege und Siedlungsflächen zu erkennen. Einzelne Baumarten lassen sich daraus nicht überall sicher ablesen. Für die Klassifikation werden deshalb Flächen verwendet, deren Klassen in einer Referenzdatei eingetragen sind.
 
-Die Aufgabe dieser Sitzung ist, aus diesen Beispielen eine Karte der Landbedeckung und Baumarten zu erstellen. Anschließend werden zwei Stellen genauer betrachtet: eine, an der die Zuordnung mit der Referenz übereinstimmt, und eine, an der die Karte genauer geprüft werden sollte.
+Die Aufgabe dieser Sitzung ist, aus diesen Beispielen eine Karte der Landbedeckung und Baumarten zu erstellen. Zu jedem trainierten Modell gehören eine Konfusionsmatrix, Erkennungsraten je Klasse und eine Karte der Fehler an zurückgehaltenen Referenzen. Erst damit lässt sich beurteilen, welche Klassen die Karte brauchbar unterscheidet.
 
 ## Vor dem Rechnen: Was wird gelernt?
 
@@ -51,62 +51,121 @@ Die Klassen sind unterschiedlich stark vertreten. Für Laerche stehen nur vier P
 
 Die Klassen mischen zwei Beschreibungen: Buche und Fichte sind Baumarten, Wasser und Siedlung sind Landbedeckungsklassen. Die fertige Karte sollte daher als Karte der **Landbedeckung und Baumarten** bezeichnet werden.
 
-## Daten öffnen und den zeitlichen Bezug feststellen
+## Daten und ausführbares Projekt
 
-Entpacken Sie das [Klassifikationsbeispiel](../../assets/waldklassifikation_daten.zip) und öffnen Sie `waldklassifikation.Rproj`. Die Datei `ML_AOA.qmd` enthält Hannas Originalübung. Für diese Sitzung wird **Case study 1: land cover classification** verwendet.
+Entpacken Sie das [Klassifikationsprojekt](../../assets/waldklassifikation_daten.zip) und öffnen Sie `waldklassifikation.Rproj`. `ML_AOA.qmd` enthält Hannas Originalübung. Die Kursskripte setzen deren Klassifikationsbeispiel mit festen Modelleinstellungen und einer unmittelbar angeschlossenen Güteprüfung um.
+
+Für die Übertragung liegen vergleichbare **Sentinel-2-L2A-Eingaben in Reflexionseinheiten** vor: Universitätswald am **10.05.2017**, Burgwald am **29.06.2018**. Beide Stacks enthalten B02, B03, B04, B05, B06, B07, B08, B11, B12 und den daraus berechneten NDVI. Wolken und Schatten sind über SCL ausgeschlossen. Die gröberen Bänder werden auf ein gemeinsames 10-m-Gitter übertragen; dadurch erhalten sie keine zusätzliche räumliche Information.
+
+Hannas ursprünglicher, skalierter Rasterstack bleibt im Paket erhalten. Für Training und Übertragung werden die neu abgerufenen L2A-Stacks verwendet. So werden nicht unbemerkt unterschiedliche Produkte oder Zahlenskalen verglichen. Die beiden Termine bleiben unterschiedlich; jahreszeitliche und jährliche Unterschiede werden in Sitzung 8 mit untersucht.
+
+Die Eingaben sind bereits im ZIP enthalten. Ein erneuter Onlineabruf steht in [block3_00_walddaten_abrufen.R](../../scripts/block3_00_walddaten_abrufen.R) und benötigt den CDSE-Zugang aus Block 1. Datum, Einheit und Dateizuordnung stehen in `data/waldaufnahmen.csv`.
+
+## Modell und Güteprüfung zusammen ausführen
+
+Führen Sie [block3_01_waldmodell_trainieren.R](../../scripts/block3_01_waldmodell_trainieren.R) aus:
 
 ```r
-library(terra)
-library(sf)
-mof_sen <- rast("data/sentinel_uniwald.grd")
-trainSites <- st_read("data/trainingsites_LUC.gpkg", quiet = TRUE)
-trainSites <- st_transform(trainSites, crs(mof_sen))
-trainSites$poly_id <- seq_len(nrow(trainSites))
-trainSites$Type <- factor(trainSites$Type)
-table(trainSites$Type)
+source("scripts/block3_01_waldmodell_trainieren.R")
+read.csv("output/waldmodell/stichprobe.csv")
+read.csv("output/waldmodell/guetevergleich.csv")
 ```
 
-Die Bandnamen nennen den 10. Mai 2017. Prüfen Sie diesen Eintrag und die Rasterweite. Untersuchen Sie anschließend die Attribute der Referenzdatei: Welche Information gibt es zur Klasse, welche zum Erfassungszeitpunkt? Eine aktuelle Hintergrundkarte kann zur Orientierung dienen. Sie bestätigt aber nicht, dass eine Fläche schon 2017 dieselbe Baumart oder Nutzung hatte.
+Das Skript prüft die Referenzgeometrien, entnimmt je Polygon höchstens fünf eindeutige gültige Rasterzellen und speichert deren Polygonnummern. Drei Geometrien der Originaldatei enthalten Selbstüberschneidungen; sie werden für die Extraktion mit `st_make_valid()` repariert. Die Originaldatei bleibt erhalten. `referenzgeometrien.csv` und `referenzabdeckung.csv` halten fest, welche Polygone gültige Rasterzellen und Stichprobenpunkte liefern.
 
-## Die Klassifikation ausführen
+Die mitgelieferte Auswertung verwendet **1.219 Zellen aus 365 Referenzpolygonen**. Das sind weniger als die ursprünglich vorhandenen 379 Polygone: Nicht jede kleine oder maskierte Referenzfläche enthält eine geeignete, eindeutig zugeordnete 10-m-Zelle.
 
-Folgen Sie in der Originalübung den Abschnitten zur Stichprobenziehung, Extraktion der Rasterwerte und ersten Random-Forest-Klassifikation. Verwenden Sie für die Stichprobenziehung `set.seed(42)` und bewahren Sie die Polygonnummer `poly_id` bei der Zuordnung der Punkte auf.
+Der Random Forest verwendet 500 Bäume und `mtry = 3`. Nur die zehn Rastervariablen gehen als Prädiktoren ein. Klasse, Polygonnummer, Koordinaten und Zellnummer dienen der Zuordnung und Prüfung.
 
-Die Stichprobentabelle soll pro Punkt die Bandwerte, die Klasse und die Herkunft aus einem Referenzpolygon enthalten. Als Modellprädiktoren werden ausdrücklich die Rasterbänder gewählt. `Type`, Polygonnummern und Punktnummern dürfen nicht versehentlich als Eingangsgrößen verwendet werden.
+## Was darf der Test bereits kennen?
 
-Für die folgenden Vergleiche bleiben die Einstellungen des Random Forest fest: 500 Bäume und `mtry = 3`. Die Zahl 3 bedeutet, dass bei einer Aufteilung innerhalb eines Baums drei Eingangsgrößen zur Auswahl stehen. Eine Suche nach optimalen Einstellungen und die Variablenauswahl `ffs()` sind hier nicht Teil der Aufgabe.
+Das Skript berechnet zwei Prüfungen mit denselben Punkten und Modelleinstellungen:
 
-::: {.callout-note collapse="true" title="Modelleinstellungen im Code"}
+| Prüfung | Was wird zurückgehalten? | Was bleibt dem Modell bekannt? |
+|---|---|---|
+| `punkte` | Zufällig ausgewählte Punkte | Andere Punkte desselben Referenzpolygons können im Training bleiben. |
+| `polygone` | Sämtliche Punkte eines Referenzpolygons | Die Testfläche selbst bleibt vollständig unbekannt; andere Flächen derselben Klasse bleiben im Training. |
 
-Nach der Stichprobenziehung und Extraktion liegen die Bandwerte und Klassen in `trainDat`. Der folgende Aufruf trainiert das Modell mit den festgelegten Einstellungen. Eine Testaufteilung wird erst in Sitzung 8 ergänzt.
+Die Polygone werden je Klasse auf drei Testteile verteilt. Das ist eine Prüfung an anderen Referenzflächen innerhalb des Universitätswalds. Es ist noch keine Prüfung an Burgwald-Referenzen und auch keine Garantie großer räumlicher Trennung.
+
+Der folgende Kern steht im Trainingsskript. Er zeigt die entscheidende Kopplung: `train()` speichert Vorhersagen für zurückgehaltene Punkte; **genau diese** bilden die Konfusionsmatrix.
 
 ```r
-predictors <- names(mof_sen)
-set.seed(42)
-model <- caret::train(
-  x = trainDat[, predictors],
-  y = factor(trainDat$Type),
-  method = "rf",
-  ntree = 500,
-  tuneGrid = data.frame(mtry = 3),
-  trControl = caret::trainControl(method = "none"),
-  importance = TRUE
+library(caret)
+meta <- readRDS("output/waldmodell/modellbezug.rds")
+d <- read.csv("output/waldmodell/trainingsdaten.csv")
+d$Type <- factor(d$Type, levels = meta$klassen)
+falten <- readRDS("output/waldmodell/faltungen.rds")$polygone
+ctrl <- trainControl(
+  method = "cv", index = falten$train, indexOut = falten$test,
+  savePredictions = "final", classProbs = TRUE, allowParallel = FALSE
 )
+set.seed(42)
+modell <- train(
+  x = d[, meta$variablen], y = d$Type,
+  method = "rf", ntree = 500, tuneGrid = data.frame(mtry = 3),
+  importance = TRUE, trControl = ctrl
+)
+cv <- modell$pred
+guete <- confusionMatrix(cv$pred, cv$obs)
+print(guete$table)
+print(guete$overall[c("Accuracy", "Kappa")])
 ```
 
-:::
+Die Trefferquote an den Trainingspunkten wird dafür nicht verwendet. Auch der interne Out-of-bag-Fehler des Random Forest ersetzt keine Prüfung an vollständig zurückgehaltenen Polygonen.
 
-## Die Karte lesen
+## Die tatsächlich berechneten Fehler lesen
 
-1. Stellen Sie Referenzpolygone und vorhergesagte Klassen mit derselben Legende dar. Suchen Sie zunächst die bekannte Waldfläche und eine Wiese. Stimmen die groben Grenzen mit dem RGB-Bild überein?
-2. Wählen Sie zwei Waldklassen, etwa Buche und Fichte. Betrachten Sie je eine Referenzfläche und einen Bereich außerhalb dieser Flächen. Welche Bandwerte und Bildmerkmale könnten zur Zuordnung beigetragen haben?
-3. Markieren Sie eine Stelle an einem Bestandsrand und eine im Inneren eines Bestands. Beschreiben Sie, was in den zugehörigen Pixeln zusammen erfasst wird. Eine andere Farbe in der Klassenkarte ist für sich genommen noch kein Beleg für einen tatsächlichen Baumartenwechsel.
-4. Zählen Sie, wie viele Stichprobenpunkte und wie viele unterschiedliche Polygone je Klasse verwendet wurden. Halten Sie beide Zahlen getrennt fest.
+Im mitgelieferten Lauf ergeben sich:
 
-## Ergebnis
+| Prüfung | Testvorhersagen | Gesamtgenauigkeit |
+|---|---:|---:|
+| Zufällige Punkte | 1.219 | 76,6 % |
+| Ganze Referenzpolygone | 1.219 | 67,3 % |
 
-Geben Sie die Klassenkarte mit Referenzpolygonen, die Häufigkeitstabelle der Stichprobe und zwei kommentierte Kartenausschnitte ab. Der Kommentar nennt die vorhergesagte Klasse, die zugehörigen Referenzflächen und eine konkrete Beobachtung aus dem RGB-Bild.
+Der interne OOB-Vergleich des vollständigen Modells ergibt rund 79,9 % richtige Zuordnungen. Er fällt günstiger aus als die Prüfung an unbekannten Polygonen. Die mittlere Situation innerhalb bekannter Flächen ist leichter zu treffen als eine neue Referenzfläche.
 
-Die Übereinstimmung an Trainingsstellen ist noch keine unabhängige Fehlerprüfung. In der nächsten Sitzung werden dafür Beispiele zurückgehalten, deren Klassen beim jeweiligen Training nicht verwendet werden.
+Die Gesamtgenauigkeit reicht zur Beurteilung einer Baumartenkarte nicht aus. In der polygonweisen Prüfung gilt beispielsweise:
 
-[Weiter zu Sitzung 8 · Fehler der Waldkarte untersuchen](../ws/wald-08-gueltigkeit.qmd)
+| Klasse | Referenzpunkte | Richtig erkannt | Produzentengenauigkeit | Nutzergenauigkeit |
+|---|---:|---:|---:|---:|
+| Buche | 163 | 104 | 63,8 % | 55,3 % |
+| Fichte | 51 | 14 | 27,5 % | 66,7 % |
+| Laerche | 15 | 2 | 13,3 % | 40,0 % |
+
+**Produzentengenauigkeit:** Wie viele bekannte Punkte einer Klasse werden erkannt? Von 51 Fichtenpunkten sind es hier 14. **Nutzergenauigkeit:** Wie viele als Fichte vorhergesagte Punkte sind tatsächlich Fichte? Hier sind es 14 von 21. Die Karte übersieht damit viele Fichtenpunkte, obwohl ein größerer Teil der als Fichte ausgegebenen Punkte stimmt.
+
+Bei Eiche und Buche zeigt die Matrix eine konkrete Verwechslung: 50 von 108 Eichenpunkten werden als Buche ausgegeben; 36 Buchenpunkte werden als Eiche ausgegeben. Untersuchen Sie diese Stellen in `polygone/testfehler.gpkg`. Liegen sie an Bestandsrändern? Stammen viele Fehler aus wenigen Polygonen? Ist die Referenzbeschriftung anhand einer unabhängigen Quelle zeitlich und inhaltlich nachvollziehbar?
+
+![Konfusionsmatrix der polygonweise zurückgehaltenen Universitätswald-Referenzen. Spalten: Referenz; Zeilen: Vorhersage.](../../assets/waldklassifikation/konfusionsmatrix.png)
+
+Die Kennwerte gelten für diese Stichprobe. Sie sind keine flächengewichteten Genauigkeiten der gesamten Karte. Insbesondere machen 15 Lärchenpunkte aus vier Polygonen keine breit abgesicherte Lärchenkarte.
+
+## Was mit dem Modell gespeichert wird
+
+Unter `output/waldmodell/` gehören diese Dateien zusammen:
+
+| Datei | Inhalt |
+|---|---|
+| `modell.rds`, `modellbezug.rds` | Mit allen Stichproben trainierter RF, Eingangsgrößen, Klassen, Datenbezug und Testaufteilung |
+| `guetevergleich.csv` | Punktweise und polygonweise Gesamtgenauigkeit |
+| `polygone/konfusionsmatrix.csv`, `polygone/klassenguete.csv` | Verwechslungen und Kennwerte jeder Klasse |
+| `polygone/cv_vorhersagen.csv`, `polygone/testfehler.gpkg` | Einzelne zurückgehaltene Vorhersagen und ihre Lage |
+| `uniwald_klassen.tif` | Klassenkarte des Universitätswalds |
+
+Geben Sie die Klassenkarte **zusammen mit ihrer Güteprüfung** ab. Beschreiben Sie eine brauchbar erkannte Klasse und eine problematische Verwechslung anhand der Kennwerte und der betroffenen Referenzflächen.
+
+In Sitzung 8 wird genau das gespeicherte `modell.rds` auf den Burgwald angewandt.
+
+[Weiter zu Sitzung 8 · Vom Universitätswald in den Burgwald](../ws/wald-08-gueltigkeit.qmd)
+
+## Literatur und CAST
+
+- **Klassifikation und räumliche Variablenauswahl:** Meyer, H., Reudenbach, C., Wöllauer, S. & Nauss, T. (2019). *Importance of spatial predictor variable selection in machine learning applications – Moving from data reproduction to spatial prediction.* Ecological Modelling, 411, 108815. [Artikel](https://doi.org/10.1016/j.ecolmodel.2019.108815) · [frei zugängliche Autorenfassung](https://arxiv.org/abs/1908.07805).
+- **Übertragung und Area of Applicability:** Meyer, H. & Pebesma, E. (2021). *Predicting into unknown space? Estimating the area of applicability of spatial prediction models.* Methods in Ecology and Evolution, 12, 1620–1633. [Artikel](https://doi.org/10.1111/2041-210X.13650).
+- **Was lässt sich über Kartenfehler außerhalb der Referenzgebiete sagen?** Meyer, H. & Pebesma, E. (2022). *Machine learning-based global maps of ecological variables and the challenge of assessing them.* Nature Communications, 13, 2208. [Artikel](https://doi.org/10.1038/s41467-022-29838-9).
+- **Testaufteilung für eine vorgegebene Kartenfläche:** Linnenbrink, J., Milà, C., Ludwig, M. & Meyer, H. (2024). *kNNDM CV: k-fold nearest-neighbour distance matching cross-validation for map accuracy estimation.* Geoscientific Model Development, 17, 5897–5912. [Artikel](https://doi.org/10.5194/gmd-17-5897-2024).
+- **Dichte ähnlicher Trainingsdaten:** Schumacher, F. L., Knoth, C., Ludwig, M. & Meyer, H. (2025). *Estimation of local training data point densities to support the assessment of spatial prediction uncertainty.* Geoscientific Model Development, 18. [Artikel](https://doi.org/10.5194/gmd-18-10185-2025).
+- **Software:** Meyer, H., Milà, C., Ludwig, M., Linnenbrink, J. & Schumacher, F. *CAST: 'caret' Applications for Spatial-Temporal Models.* [Paket und Softwarezitat](https://doi.org/10.32614/CRAN.package.CAST) · [Dokumentation](https://hannameyer.github.io/CAST/) · [AOA und LPD](https://hannameyer.github.io/CAST/reference/aoa.html) · [kNNDM](https://hannameyer.github.io/CAST/reference/knndm.html) · [Entfernungsvergleiche](https://hannameyer.github.io/CAST/reference/geodist.html).
+
+Die verwendete Paketversion und ihr vollständiges Zitat werden in R mit `packageVersion("CAST")` und `citation("CAST")` ausgegeben.

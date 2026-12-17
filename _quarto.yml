@@ -6,6 +6,7 @@ project:
     - "assets/block2_landschaftsmuster.zip"
     - "assets/block3_lai.zip"
     - "assets/waldklassifikation_daten.zip"
+    - "assets/waldklassifikation/*.png"
     - "assets/burgwald_veraenderung.zip"
     - "assets/wald_konzepte/*"
     - "assets/block4_veraenderung.zip"

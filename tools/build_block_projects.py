@@ -27,7 +27,8 @@ BLOCK_LESSONS = {
 }
 B1 = sorted(p.name for p in (ROOT/'scripts').glob('block1_*.R'))
 B2 = sorted(p.name for p in (ROOT/'scripts').glob('block2_*.R'))
-B3 = sorted(p.name for p in (ROOT/'scripts').glob('block3_*.R'))
+B3 = sorted(p.name for p in (ROOT/'scripts').glob('block3_*.R')
+            if 'lai_' in p.name or p.name == 'block3_hilfsfunktionen.R')
 B4 = sorted(p.name for p in (ROOT/'scripts').glob('block4_*.R'))
 BASE = [
     'block1_01_gebiet_und_puffer.R', 'block1_04_ndvi_berechnen.R',

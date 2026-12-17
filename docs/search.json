@@ -369,7 +369,7 @@
     "href": "pages/ws/wald-07-klassifikation.html#wie-werden-buchen-und-fichten-im-satellitenbild-unterschieden",
     "title": "Sitzung 7 · Landbedeckung und Baumarten klassifizieren",
     "section": "Wie werden Buchen und Fichten im Satellitenbild unterschieden?",
-    "text": "Wie werden Buchen und Fichten im Satellitenbild unterschieden?\nIm Bild des Marburger Universitätswalds sind helle und dunkle Bestände, Wiesen, Wege und Siedlungsflächen zu erkennen. Einzelne Baumarten lassen sich daraus nicht überall sicher ablesen. Für die Klassifikation werden deshalb Flächen verwendet, deren Klassen in einer Referenzdatei eingetragen sind.\nDie Aufgabe dieser Sitzung ist, aus diesen Beispielen eine Karte der Landbedeckung und Baumarten zu erstellen. Anschließend werden zwei Stellen genauer betrachtet: eine, an der die Zuordnung mit der Referenz übereinstimmt, und eine, an der die Karte genauer geprüft werden sollte.",
+    "text": "Wie werden Buchen und Fichten im Satellitenbild unterschieden?\nIm Bild des Marburger Universitätswalds sind helle und dunkle Bestände, Wiesen, Wege und Siedlungsflächen zu erkennen. Einzelne Baumarten lassen sich daraus nicht überall sicher ablesen. Für die Klassifikation werden deshalb Flächen verwendet, deren Klassen in einer Referenzdatei eingetragen sind.\nDie Aufgabe dieser Sitzung ist, aus diesen Beispielen eine Karte der Landbedeckung und Baumarten zu erstellen. Zu jedem trainierten Modell gehören eine Konfusionsmatrix, Erkennungsraten je Klasse und eine Karte der Fehler an zurückgehaltenen Referenzen. Erst damit lässt sich beurteilen, welche Klassen die Karte brauchbar unterscheidet.",
     "crumbs": [
       "Block 3 · Waldkarten und Veränderung",
       "7 · Baumarten klassifizieren"
@@ -1174,7 +1174,7 @@
     "href": "pages/ws/wald-08-gueltigkeit.html#ergebnis",
     "title": "Sitzung 8 · Vom Universitätswald in den Burgwald",
     "section": "Ergebnis",
-    "text": "Ergebnis\nGeben Sie die beiden Konfusionsmatrizen und den geografischen Entfernungsvergleich ab. Ergänzen Sie die vorhergesagte Burgwald-Klassenkarte um DI, AOA und LPD. Beschreiben Sie die drei untersuchten Flächen: Welche Klasse wurde zugeordnet, welche ähnlichen Trainingsbeispiele gibt es, und wo wären zusätzliche Referenzen am wichtigsten?\nIn der folgenden Sitzung werden die auffällige Waldfläche und die Vergleichsfläche aus Block 1 in diese Karten eingezeichnet. Damit ist erkennbar, wie gut die Bedingungen dieser Flächen im Training vertreten sind, bevor ihre zeitlichen NDVI-Unterschiede untersucht werden.\nZurück zu Sitzung 7 · Weiter zu Sitzung 9 · Einen NDVI-Rückgang überprüfen",
+    "text": "Ergebnis\nGeben Sie die Burgwald-Klassenkarte zusammen mit der Universitätswald-Güte, DI, AOA, LPD und Entfernungsvergleich ab. Begründen Sie an den drei Stellen, ob zusätzliche Trainingsreferenzen nötig sind oder zuerst die Daten geprüft werden müssen. Berichten Sie eine Burgwald-Genauigkeit erst, wenn unabhängig beschriftete Burgwald-Testreferenzen ausgewertet wurden.\nZurück zu Sitzung 7 · Weiter zu Sitzung 9 · Einen NDVI-Rückgang überprüfen",
     "crumbs": [
       "Block 3 · Waldkarten und Veränderung",
       "8 · Vom Universitätswald in den Burgwald"
@@ -1544,6 +1544,160 @@
     "crumbs": [
       "Block 2 · Muster und Regionen",
       "Rückblick · Folien"
+    ]
+  },
+  {
+    "objectID": "pages/ws/wald-07-klassifikation.html#daten-und-ausführbares-projekt",
+    "href": "pages/ws/wald-07-klassifikation.html#daten-und-ausführbares-projekt",
+    "title": "Sitzung 7 · Landbedeckung und Baumarten klassifizieren",
+    "section": "Daten und ausführbares Projekt",
+    "text": "Daten und ausführbares Projekt\nEntpacken Sie das Klassifikationsprojekt und öffnen Sie waldklassifikation.Rproj. ML_AOA.qmd enthält Hannas Originalübung. Die Kursskripte setzen deren Klassifikationsbeispiel mit festen Modelleinstellungen und einer unmittelbar angeschlossenen Güteprüfung um.\nFür die Übertragung liegen vergleichbare Sentinel-2-L2A-Eingaben in Reflexionseinheiten vor: Universitätswald am 10.05.2017, Burgwald am 29.06.2018. Beide Stacks enthalten B02, B03, B04, B05, B06, B07, B08, B11, B12 und den daraus berechneten NDVI. Wolken und Schatten sind über SCL ausgeschlossen. Die gröberen Bänder werden auf ein gemeinsames 10-m-Gitter übertragen; dadurch erhalten sie keine zusätzliche räumliche Information.\nHannas ursprünglicher, skalierter Rasterstack bleibt im Paket erhalten. Für Training und Übertragung werden die neu abgerufenen L2A-Stacks verwendet. So werden nicht unbemerkt unterschiedliche Produkte oder Zahlenskalen verglichen. Die beiden Termine bleiben unterschiedlich; jahreszeitliche und jährliche Unterschiede werden in Sitzung 8 mit untersucht.\nDie Eingaben sind bereits im ZIP enthalten. Ein erneuter Onlineabruf steht in block3_00_walddaten_abrufen.R und benötigt den CDSE-Zugang aus Block 1. Datum, Einheit und Dateizuordnung stehen in data/waldaufnahmen.csv.",
+    "crumbs": [
+      "Block 3 · Waldkarten und Veränderung",
+      "7 · Baumarten klassifizieren"
+    ]
+  },
+  {
+    "objectID": "pages/ws/wald-07-klassifikation.html#modell-und-güteprüfung-zusammen-ausführen",
+    "href": "pages/ws/wald-07-klassifikation.html#modell-und-güteprüfung-zusammen-ausführen",
+    "title": "Sitzung 7 · Landbedeckung und Baumarten klassifizieren",
+    "section": "Modell und Güteprüfung zusammen ausführen",
+    "text": "Modell und Güteprüfung zusammen ausführen\nFühren Sie block3_01_waldmodell_trainieren.R aus:\nsource(\"scripts/block3_01_waldmodell_trainieren.R\")\nread.csv(\"output/waldmodell/stichprobe.csv\")\nread.csv(\"output/waldmodell/guetevergleich.csv\")\nDas Skript prüft die Referenzgeometrien, entnimmt je Polygon höchstens fünf eindeutige gültige Rasterzellen und speichert deren Polygonnummern. Drei Geometrien der Originaldatei enthalten Selbstüberschneidungen; sie werden für die Extraktion mit st_make_valid() repariert. Die Originaldatei bleibt erhalten. referenzgeometrien.csv und referenzabdeckung.csv halten fest, welche Polygone gültige Rasterzellen und Stichprobenpunkte liefern.\nDie mitgelieferte Auswertung verwendet 1.219 Zellen aus 365 Referenzpolygonen. Das sind weniger als die ursprünglich vorhandenen 379 Polygone: Nicht jede kleine oder maskierte Referenzfläche enthält eine geeignete, eindeutig zugeordnete 10-m-Zelle.\nDer Random Forest verwendet 500 Bäume und mtry = 3. Nur die zehn Rastervariablen gehen als Prädiktoren ein. Klasse, Polygonnummer, Koordinaten und Zellnummer dienen der Zuordnung und Prüfung.",
+    "crumbs": [
+      "Block 3 · Waldkarten und Veränderung",
+      "7 · Baumarten klassifizieren"
+    ]
+  },
+  {
+    "objectID": "pages/ws/wald-07-klassifikation.html#was-darf-der-test-bereits-kennen",
+    "href": "pages/ws/wald-07-klassifikation.html#was-darf-der-test-bereits-kennen",
+    "title": "Sitzung 7 · Landbedeckung und Baumarten klassifizieren",
+    "section": "Was darf der Test bereits kennen?",
+    "text": "Was darf der Test bereits kennen?\nDas Skript berechnet zwei Prüfungen mit denselben Punkten und Modelleinstellungen:\n\n\n\n\n\n\n\n\nPrüfung\nWas wird zurückgehalten?\nWas bleibt dem Modell bekannt?\n\n\n\n\npunkte\nZufällig ausgewählte Punkte\nAndere Punkte desselben Referenzpolygons können im Training bleiben.\n\n\npolygone\nSämtliche Punkte eines Referenzpolygons\nDie Testfläche selbst bleibt vollständig unbekannt; andere Flächen derselben Klasse bleiben im Training.\n\n\n\nDie Polygone werden je Klasse auf drei Testteile verteilt. Das ist eine Prüfung an anderen Referenzflächen innerhalb des Universitätswalds. Es ist noch keine Prüfung an Burgwald-Referenzen und auch keine Garantie großer räumlicher Trennung.\nDer folgende Kern steht im Trainingsskript. Er zeigt die entscheidende Kopplung: train() speichert Vorhersagen für zurückgehaltene Punkte; genau diese bilden die Konfusionsmatrix.\nlibrary(caret)\nmeta &lt;- readRDS(\"output/waldmodell/modellbezug.rds\")\nd &lt;- read.csv(\"output/waldmodell/trainingsdaten.csv\")\nd$Type &lt;- factor(d$Type, levels = meta$klassen)\nfalten &lt;- readRDS(\"output/waldmodell/faltungen.rds\")$polygone\nctrl &lt;- trainControl(\n  method = \"cv\", index = falten$train, indexOut = falten$test,\n  savePredictions = \"final\", classProbs = TRUE, allowParallel = FALSE\n)\nset.seed(42)\nmodell &lt;- train(\n  x = d[, meta$variablen], y = d$Type,\n  method = \"rf\", ntree = 500, tuneGrid = data.frame(mtry = 3),\n  importance = TRUE, trControl = ctrl\n)\ncv &lt;- modell$pred\nguete &lt;- confusionMatrix(cv$pred, cv$obs)\nprint(guete$table)\nprint(guete$overall[c(\"Accuracy\", \"Kappa\")])\nDie Trefferquote an den Trainingspunkten wird dafür nicht verwendet. Auch der interne Out-of-bag-Fehler des Random Forest ersetzt keine Prüfung an vollständig zurückgehaltenen Polygonen.",
+    "crumbs": [
+      "Block 3 · Waldkarten und Veränderung",
+      "7 · Baumarten klassifizieren"
+    ]
+  },
+  {
+    "objectID": "pages/ws/wald-07-klassifikation.html#die-tatsächlich-berechneten-fehler-lesen",
+    "href": "pages/ws/wald-07-klassifikation.html#die-tatsächlich-berechneten-fehler-lesen",
+    "title": "Sitzung 7 · Landbedeckung und Baumarten klassifizieren",
+    "section": "Die tatsächlich berechneten Fehler lesen",
+    "text": "Die tatsächlich berechneten Fehler lesen\nIm mitgelieferten Lauf ergeben sich:\n\n\n\nPrüfung\nTestvorhersagen\nGesamtgenauigkeit\n\n\n\n\nZufällige Punkte\n1.219\n76,6 %\n\n\nGanze Referenzpolygone\n1.219\n67,3 %\n\n\n\nDer interne OOB-Vergleich des vollständigen Modells ergibt rund 79,9 % richtige Zuordnungen. Er fällt günstiger aus als die Prüfung an unbekannten Polygonen. Die mittlere Situation innerhalb bekannter Flächen ist leichter zu treffen als eine neue Referenzfläche.\nDie Gesamtgenauigkeit reicht zur Beurteilung einer Baumartenkarte nicht aus. In der polygonweisen Prüfung gilt beispielsweise:\n\n\n\n\n\n\n\n\n\n\nKlasse\nReferenzpunkte\nRichtig erkannt\nProduzentengenauigkeit\nNutzergenauigkeit\n\n\n\n\nBuche\n163\n104\n63,8 %\n55,3 %\n\n\nFichte\n51\n14\n27,5 %\n66,7 %\n\n\nLaerche\n15\n2\n13,3 %\n40,0 %\n\n\n\nProduzentengenauigkeit: Wie viele bekannte Punkte einer Klasse werden erkannt? Von 51 Fichtenpunkten sind es hier 14. Nutzergenauigkeit: Wie viele als Fichte vorhergesagte Punkte sind tatsächlich Fichte? Hier sind es 14 von 21. Die Karte übersieht damit viele Fichtenpunkte, obwohl ein größerer Teil der als Fichte ausgegebenen Punkte stimmt.\nBei Eiche und Buche zeigt die Matrix eine konkrete Verwechslung: 50 von 108 Eichenpunkten werden als Buche ausgegeben; 36 Buchenpunkte werden als Eiche ausgegeben. Untersuchen Sie diese Stellen in polygone/testfehler.gpkg. Liegen sie an Bestandsrändern? Stammen viele Fehler aus wenigen Polygonen? Ist die Referenzbeschriftung anhand einer unabhängigen Quelle zeitlich und inhaltlich nachvollziehbar?\n\n\n\nKonfusionsmatrix der polygonweise zurückgehaltenen Universitätswald-Referenzen. Spalten: Referenz; Zeilen: Vorhersage.\n\n\nDie Kennwerte gelten für diese Stichprobe. Sie sind keine flächengewichteten Genauigkeiten der gesamten Karte. Insbesondere machen 15 Lärchenpunkte aus vier Polygonen keine breit abgesicherte Lärchenkarte.",
+    "crumbs": [
+      "Block 3 · Waldkarten und Veränderung",
+      "7 · Baumarten klassifizieren"
+    ]
+  },
+  {
+    "objectID": "pages/ws/wald-07-klassifikation.html#was-mit-dem-modell-gespeichert-wird",
+    "href": "pages/ws/wald-07-klassifikation.html#was-mit-dem-modell-gespeichert-wird",
+    "title": "Sitzung 7 · Landbedeckung und Baumarten klassifizieren",
+    "section": "Was mit dem Modell gespeichert wird",
+    "text": "Was mit dem Modell gespeichert wird\nUnter output/waldmodell/ gehören diese Dateien zusammen:\n\n\n\n\n\n\n\nDatei\nInhalt\n\n\n\n\nmodell.rds, modellbezug.rds\nMit allen Stichproben trainierter RF, Eingangsgrößen, Klassen, Datenbezug und Testaufteilung\n\n\nguetevergleich.csv\nPunktweise und polygonweise Gesamtgenauigkeit\n\n\npolygone/konfusionsmatrix.csv, polygone/klassenguete.csv\nVerwechslungen und Kennwerte jeder Klasse\n\n\npolygone/cv_vorhersagen.csv, polygone/testfehler.gpkg\nEinzelne zurückgehaltene Vorhersagen und ihre Lage\n\n\nuniwald_klassen.tif\nKlassenkarte des Universitätswalds\n\n\n\nGeben Sie die Klassenkarte zusammen mit ihrer Güteprüfung ab. Beschreiben Sie eine brauchbar erkannte Klasse und eine problematische Verwechslung anhand der Kennwerte und der betroffenen Referenzflächen.\nIn Sitzung 8 wird genau das gespeicherte modell.rds auf den Burgwald angewandt.\nWeiter zu Sitzung 8 · Vom Universitätswald in den Burgwald",
+    "crumbs": [
+      "Block 3 · Waldkarten und Veränderung",
+      "7 · Baumarten klassifizieren"
+    ]
+  },
+  {
+    "objectID": "pages/ws/wald-07-klassifikation.html#literatur-und-cast",
+    "href": "pages/ws/wald-07-klassifikation.html#literatur-und-cast",
+    "title": "Sitzung 7 · Landbedeckung und Baumarten klassifizieren",
+    "section": "Literatur und CAST",
+    "text": "Literatur und CAST\n\nKlassifikation und räumliche Variablenauswahl: Meyer, H., Reudenbach, C., Wöllauer, S. & Nauss, T. (2019). Importance of spatial predictor variable selection in machine learning applications – Moving from data reproduction to spatial prediction. Ecological Modelling, 411, 108815. Artikel · frei zugängliche Autorenfassung.\nÜbertragung und Area of Applicability: Meyer, H. & Pebesma, E. (2021). Predicting into unknown space? Estimating the area of applicability of spatial prediction models. Methods in Ecology and Evolution, 12, 1620–1633. Artikel.\nWas lässt sich über Kartenfehler außerhalb der Referenzgebiete sagen? Meyer, H. & Pebesma, E. (2022). Machine learning-based global maps of ecological variables and the challenge of assessing them. Nature Communications, 13, 2208. Artikel.\nTestaufteilung für eine vorgegebene Kartenfläche: Linnenbrink, J., Milà, C., Ludwig, M. & Meyer, H. (2024). kNNDM CV: k-fold nearest-neighbour distance matching cross-validation for map accuracy estimation. Geoscientific Model Development, 17, 5897–5912. Artikel.\nDichte ähnlicher Trainingsdaten: Schumacher, F. L., Knoth, C., Ludwig, M. & Meyer, H. (2025). Estimation of local training data point densities to support the assessment of spatial prediction uncertainty. Geoscientific Model Development, 18. Artikel.\nSoftware: Meyer, H., Milà, C., Ludwig, M., Linnenbrink, J. & Schumacher, F. CAST: ‘caret’ Applications for Spatial-Temporal Models. Paket und Softwarezitat · Dokumentation · AOA und LPD · kNNDM · Entfernungsvergleiche.\n\nDie verwendete Paketversion und ihr vollständiges Zitat werden in R mit packageVersion(\"CAST\") und citation(\"CAST\") ausgegeben.",
+    "crumbs": [
+      "Block 3 · Waldkarten und Veränderung",
+      "7 · Baumarten klassifizieren"
+    ]
+  },
+  {
+    "objectID": "pages/ws/wald-08-gueltigkeit.html#dasselbe-modell-auf-den-burgwald-anwenden",
+    "href": "pages/ws/wald-08-gueltigkeit.html#dasselbe-modell-auf-den-burgwald-anwenden",
+    "title": "Sitzung 8 · Vom Universitätswald in den Burgwald",
+    "section": "Dasselbe Modell auf den Burgwald anwenden",
+    "text": "Dasselbe Modell auf den Burgwald anwenden\nDas Modell aus Sitzung 7 unterscheidet die zehn Referenzklassen mit unterschiedlicher Zuverlässigkeit. Jetzt wird dieses gespeicherte Modell auf den Burgwald angewandt. Die Prüfung verbindet drei Fragen: Welche Klassen sagt es dort vorher? Sind die dortigen Bandkombinationen im Training vertreten? Welche zusätzlichen Referenzen werden benötigt, um die Karte zu prüfen oder zu verbessern?\nLesen Sie dazu Kreuzvalidierung und Area of Applicability. Hannas Folien 16–22 und 30–34 erläutern die Trennung von Modellfehler, räumlicher Übertragung und Abdeckung des Merkmalsraums.",
+    "crumbs": [
+      "Block 3 · Waldkarten und Veränderung",
+      "8 · Vom Universitätswald in den Burgwald"
+    ]
+  },
+  {
+    "objectID": "pages/ws/wald-08-gueltigkeit.html#die-güte-gehört-zum-übernommenen-modell",
+    "href": "pages/ws/wald-08-gueltigkeit.html#die-güte-gehört-zum-übernommenen-modell",
+    "title": "Sitzung 8 · Vom Universitätswald in den Burgwald",
+    "section": "Die Güte gehört zum übernommenen Modell",
+    "text": "Die Güte gehört zum übernommenen Modell\nÖffnen Sie vor der Übertragung output/waldmodell/guetevergleich.csv und polygone/klassenguete.csv. Im mitgelieferten Lauf beträgt die polygonweise Gesamtgenauigkeit 67,3 %. Fichte und Laerche werden deutlich seltener erkannt als manche anderen Klassen. Diese Einschränkungen verschwinden nicht, wenn das Modell für ein anderes Gebiet eine lückenlose Karte erzeugt.\nmodell &lt;- readRDS(\"output/waldmodell/modell.rds\")\nread.csv(\"output/waldmodell/guetevergleich.csv\")\nread.csv(\"output/waldmodell/polygone/klassenguete.csv\")\nDie 67,3 % beschreiben zurückgehaltene Referenzen des Universitätswalds. Eine gemessene Burgwald-Genauigkeit erfordert unabhängige Burgwald-Referenzen.",
+    "crumbs": [
+      "Block 3 · Waldkarten und Veränderung",
+      "8 · Vom Universitätswald in den Burgwald"
+    ]
+  },
+  {
+    "objectID": "pages/ws/wald-08-gueltigkeit.html#passende-eingangsgrößen-und-tatsächliche-vorhersage",
+    "href": "pages/ws/wald-08-gueltigkeit.html#passende-eingangsgrößen-und-tatsächliche-vorhersage",
+    "title": "Sitzung 8 · Vom Universitätswald in den Burgwald",
+    "section": "Passende Eingangsgrößen und tatsächliche Vorhersage",
+    "text": "Passende Eingangsgrößen und tatsächliche Vorhersage\nDas Projekt enthält data/burgwald_praediktoren.tif für den 29.06.2018 und die entsprechende L2A-Eingabe des Universitätswalds vom 10.05.2017. Beide verwenden dieselben neun Spektralbänder, denselben NDVI und Reflexionseinheiten. Der vierbandige Abruf aus Block 1 genügt dafür nicht; Skript 00 beschafft die zusätzlichen Bänder und behandelt SCL getrennt von den Prädiktoren.\nStarten Sie block3_02_waldmodell_uebertragen.R. Das Skript lädt das Modell aus Sitzung 7 und erzeugt Klassenkarte, DI, AOA, LPD und den Entfernungsvergleich. Es trainiert keinen neuen Klassifikator mit vermeintlichen Burgwald-Klassen.\nsource(\"scripts/block3_02_waldmodell_uebertragen.R\")\nlibrary(terra)\nklassen &lt;- rast(\"output/burgwald/klassen.tif\")\nplot(klassen)\nread.csv(\"output/burgwald/anwendungsbereich.csv\")\n\n\n\nAnwendung des Universitätswald-Modells auf den Burgwald. Die Legende enthält die ursprünglichen Referenzklassen.\n\n\nEine Farbe ist zunächst die Ausgabe des Klassifikators. Ob ein als Duglasie oder Fichte ausgegebener Bestand diese Baumart tatsächlich enthält, muss an Referenzen geprüft werden. Auch die unterschiedlichen Aufnahmezeitpunkte bleiben relevant: Vegetationsentwicklung, Witterung und zwischenzeitliche Veränderungen können die Bandwerte verschieben.",
+    "crumbs": [
+      "Block 3 · Waldkarten und Veränderung",
+      "8 · Vom Universitätswald in den Burgwald"
+    ]
+  },
+  {
+    "objectID": "pages/ws/wald-08-gueltigkeit.html#aoa-und-lpd-mit-derselben-modellprüfung-berechnen",
+    "href": "pages/ws/wald-08-gueltigkeit.html#aoa-und-lpd-mit-derselben-modellprüfung-berechnen",
+    "title": "Sitzung 8 · Vom Universitätswald in den Burgwald",
+    "section": "AOA und LPD mit derselben Modellprüfung berechnen",
+    "text": "AOA und LPD mit derselben Modellprüfung berechnen\nDer Dissimilarity Index vergleicht neue Bandkombinationen mit dem Universitätswald-Training. Skalierung und Gewichtung stammen aus diesem Training. Der AOA-Grenzwert wird unter Berücksichtigung der gespeicherten polygonweisen Testaufteilung bestimmt und für den Burgwald beibehalten.\n\n\n\n\n\n\n\nErgebnis\nBedeutung\n\n\n\n\nDI\nUnterschied zum nächsten Trainingsbeispiel im gewichteten, skalierten Merkmalsraum\n\n\nAOA = 1\nDI liegt innerhalb des aus dem Training abgeleiteten Grenzwerts\n\n\nAOA = 0\nEingaben sind vorhanden, liegen aber außerhalb dieses Grenzwerts\n\n\nLPD\nZahl der Trainingspunkte innerhalb dieses Ähnlichkeitsbereichs\n\n\nNoData\nMindestens eine benötigte Eingabe fehlt oder wurde durch die Qualitätsmaske ausgeschlossen\n\n\n\nIm mitgelieferten Lauf liegen 93,7 % der 163.022 gültigen Burgwald-Pixel innerhalb der AOA. Der DI-Grenzwert beträgt rund 0,258. 93,7 % AOA-Abdeckung sind keine 93,7 % Kartengenauigkeit. Eine im Training schlecht erkannte Klasse kann auch innerhalb der AOA falsch zugeordnet werden.\n\n\n\nDI, AOA und lokale Trainingsdatendichte für die Burgwald-Anwendung.\n\n\nDie drei Diskussionsstellen werden zusätzlich mit einem direkten CAST-Aufruf nachvollzogen:\nlibrary(CAST)\nlibrary(terra)\nmodell &lt;- readRDS(\"output/waldmodell/modell.rds\")\ntrain_di &lt;- readRDS(\"output/burgwald/trainDI.rds\")\nburgwald &lt;- rast(\"data/burgwald_praediktoren.tif\")\nstellen &lt;- read.csv(\"output/burgwald/diskussionsflaechen.csv\")\npunkte &lt;- vect(stellen, geom = c(\"x\", \"y\"), crs = crs(burgwald))\nwerte &lt;- extract(burgwald, punkte)[, -1, drop = FALSE]\npruefung &lt;- CAST::aoa(\n  werte, model = modell, trainDI = train_di,\n  LPD = TRUE, verbose = FALSE, algorithm = \"kd_tree\"\n)\ndata.frame(stellen$fall, DI = pruefung$DI, AOA = pruefung$AOA, LPD = pruefung$LPD)\nDas vollständige Raster wird im Skript blockweise berechnet. Die LPD zählt alle Trainingspunkte im selben CAST-Ähnlichkeitsbereich; ein Vergleich mit dem direkten CAST-Aufruf prüft die Übereinstimmung. Eine hohe LPD bedeutet viele ähnliche Trainingspunkte, nicht automatisch viele voneinander unabhängige Referenzbestände.",
+    "crumbs": [
+      "Block 3 · Waldkarten und Veränderung",
+      "8 · Vom Universitätswald in den Burgwald"
+    ]
+  },
+  {
+    "objectID": "pages/ws/wald-08-gueltigkeit.html#was-die-räumliche-prüfung-noch-nicht-abdeckt",
+    "href": "pages/ws/wald-08-gueltigkeit.html#was-die-räumliche-prüfung-noch-nicht-abdeckt",
+    "title": "Sitzung 8 · Vom Universitätswald in den Burgwald",
+    "section": "Was die räumliche Prüfung noch nicht abdeckt",
+    "text": "Was die räumliche Prüfung noch nicht abdeckt\noutput/burgwald/entfernungsvergleich.csv stellt die Abstände gegenüber. Bei zufälligen Testpunkten beträgt der Median rund 10 m, bei zurückgehaltenen Polygonen rund 67 m. Burgwald-Pixel liegen dagegen im Median rund 13,9 km von den Universitätswald-Trainingspunkten entfernt.\n\n\n\nCAST-Entfernungsvergleich zwischen der polygonweisen Modellprüfung und der Burgwald-Anwendung.\n\n\nEine andere Aufteilung innerhalb des kleinen Universitätswalds kann keine Testentfernungen von 14 km erzeugen. CASTs kNNDM-Verfahren dient dazu, Test- und Anwendungsentfernungen einander anzunähern; es kann fehlende geografische Referenzabdeckung nicht ersetzen. Deshalb werden die Universitätswald-Fehler hier zusammen mit AOA, LPD und Entfernungen gelesen. Für eine tatsächliche Burgwald-Fehlerprüfung werden dort neue, unabhängige Referenzen benötigt.",
+    "crumbs": [
+      "Block 3 · Waldkarten und Veränderung",
+      "8 · Vom Universitätswald in den Burgwald"
+    ]
+  },
+  {
+    "objectID": "pages/ws/wald-08-gueltigkeit.html#wo-nachdigitalisieren-und-was-dort-beobachten",
+    "href": "pages/ws/wald-08-gueltigkeit.html#wo-nachdigitalisieren-und-was-dort-beobachten",
+    "title": "Sitzung 8 · Vom Universitätswald in den Burgwald",
+    "section": "Wo nachdigitalisieren – und was dort beobachten?",
+    "text": "Wo nachdigitalisieren – und was dort beobachten?\nÖffnen Sie output/burgwald/diskussionsflaechen.csv, das RGB-Bild und nachdigitalisieren_vorlage.gpkg. Die Tabelle benennt eine Stelle innerhalb der AOA mit wenigen ähnlichen Trainingspunkten, eine mit vielen und eine außerhalb der AOA. Sie enthält außerdem die nächstgelegene Referenz im Merkmalsraum, deren Klasse und Polygonnummer.\nIm berechneten Beispiel stehen diese drei Fälle nebeneinander:\n\n\n\nStelle\nModellklasse\nDI\nAOA\nLPD\n\n\n\n\n1 · wenige ähnliche Punkte\nDuglasie\n0,154\ninnen\n18\n\n\n2 · viele ähnliche Punkte\nFichte\n0,097\ninnen\n54\n\n\n3 · unbekanntere Bandkombination\nFelder\n0,699\naußen\n0\n\n\n\nStelle 2 zeigt den Unterschied zwischen Trainingsabdeckung und Klassengüte: Die Bandkombination ist durch 54 ähnliche Trainingspunkte vertreten. Trotzdem erkannte das Modell bei der polygonweisen Prüfung nur 14 von 51 bekannten Fichtenpunkten. Die AOA behebt diese Klassenverwechslungen nicht. An Stelle 3 sind die Rasterwerte vorhanden; das Problem ist ihre geringe Ähnlichkeit zum Training. Hier sind Datenprüfung und gegebenenfalls zusätzliche Referenzflächen nötig.\n\n\n\nRGB-Bild mit den drei nummerierten Diskussionsstellen. Die gelben Rahmen dienen der Suche nach geeigneten Referenzbeständen.\n\n\n\nVergleichen Sie innerhalb der AOA die LPD und die Herkunft der ähnlichen Trainingspunkte. Beruht die Unterstützung auf mehreren verschiedenen Beständen oder auf vielen Punkten aus derselben Referenzfläche?\nVergleichen Sie die Modellklasse mit der Klasse des nächsten ähnlichen Trainingspunkts. Sie müssen nicht übereinstimmen: Der Random Forest ist kein Nächster-Nachbar-Klassifikator. Eine abweichende Zuordnung ist ein Anlass, die benachbarten Klassen und ihre Fehler aus Sitzung 7 anzusehen.\nUntersuchen Sie die Stelle außerhalb der AOA. Sind auffällige Bandwerte durch Landbedeckung, Aufnahmebedingungen, einen Bestandsrand oder ungeeignete Referenzen erklärbar? Prüfen Sie zuerst Daten und zeitlichen Bezug; zusätzliche Polygone lösen keinen falschen Dateneingang.\nEntscheiden Sie anschließend, wo neue Trainingsreferenzen nötig sind. Vorrang haben tatsächlich neue Bedingungen, dünn vertretene Klassen und die in der Konfusionsmatrix erkannten Verwechslungen. Sammeln Sie nicht lediglich weitere benachbarte Pixel derselben bekannten Fläche.\n\nDie 100-m-Rahmen der Vorlage sind Suchfenster, keine beschrifteten Referenzbestände. Digitalisieren Sie darin nach Möglichkeit homogene Bestandsflächen anhand einer unabhängigen, zeitlich passenden Quelle. modellklasse dokumentiert die Vorhersage; das Feld Type bleibt bis zur unabhängigen Beschriftung leer. Geben Sie Referenzquelle und Erhebungsdatum an. Bei unklarer Baumart wird keine sichere Klassenangabe erfunden.",
+    "crumbs": [
+      "Block 3 · Waldkarten und Veränderung",
+      "8 · Vom Universitätswald in den Burgwald"
+    ]
+  },
+  {
+    "objectID": "pages/ws/wald-08-gueltigkeit.html#unabhängige-burgwald-referenzen-tatsächlich-auswerten",
+    "href": "pages/ws/wald-08-gueltigkeit.html#unabhängige-burgwald-referenzen-tatsächlich-auswerten",
+    "title": "Sitzung 8 · Vom Universitätswald in den Burgwald",
+    "section": "Unabhängige Burgwald-Referenzen tatsächlich auswerten",
+    "text": "Unabhängige Burgwald-Referenzen tatsächlich auswerten\nFür die Güteprüfung liegt eine getrennte, zufällig gezogene Vorlage mit 60 Testpunkten vor: output/burgwald/testpunkte_vorlage.gpkg. Deren Klassenfelder sind leer. Diese Punkte werden nicht als neue Trainingsbeispiele verwendet.\nSpeichern Sie eine bearbeitete Kopie als data/burgwald_referenzen.gpkg. Die erforderlichen Felder sind Type, rolle, referenzquelle und referenzdatum. Unabhängige Testreferenzen tragen rolle = test; gezielt nachdigitalisierte Trainingsvorschläge tragen rolle = training.\nblock3_03_burgwald_referenzen_pruefen.R wertet ausschließlich die Testreferenzen aus. Es erzeugt eine Burgwald-Konfusionsmatrix und klassenspezifische Kennwerte, zusätzlich getrennt nach innerhalb und außerhalb der AOA. Ohne unabhängige Beschriftungen wird keine Burgwald-Genauigkeit ausgegeben.\nsource(\"scripts/block3_03_burgwald_referenzen_pruefen.R\")\nread.csv(\"output/burgwald/referenzpruefung/gesamt/klassenguete.csv\")\nEine schwache Klasse innerhalb der AOA verlangt bessere Klassenreferenzen oder andere Eingangsgrößen. Eine unbekannte Bandkombination außerhalb der AOA verlangt zunächst eine Klärung ihrer Ursache und gegebenenfalls zusätzliche Trainingsbestände. Neue Trainingsdaten und neue Testdaten erfüllen verschiedene Aufgaben und bleiben getrennt.",
+    "crumbs": [
+      "Block 3 · Waldkarten und Veränderung",
+      "8 · Vom Universitätswald in den Burgwald"
+    ]
+  },
+  {
+    "objectID": "pages/ws/wald-08-gueltigkeit.html#anschluss-an-die-veränderungsanalyse",
+    "href": "pages/ws/wald-08-gueltigkeit.html#anschluss-an-die-veränderungsanalyse",
+    "title": "Sitzung 8 · Vom Universitätswald in den Burgwald",
+    "section": "Anschluss an die Veränderungsanalyse",
+    "text": "Anschluss an die Veränderungsanalyse\noutput/burgwald/vergleichsflaechen_block1.csv legt die drei Vergleichsflächen aus Block 1 über DI, AOA und LPD. Im mitgelieferten Lauf liegt die auffällige Waldfläche vollständig innerhalb der AOA; die Offenland-Vergleichsfläche nur zu rund 38 %. Das betrifft die Abdeckung durch Trainingsbeispiele. Es bestätigt weder die zugeordnete Baumart noch eine Schadursache.\nEin Wechsel der vorhergesagten Klasse zwischen zwei Terminen kann ebenso ein Klassifikationsfehler sein. Deshalb werden in Sitzung 9 Bildqualität, gemeinsame gültige Pixel und ein zusätzlicher Vergleichstermin geprüft. Eine Veränderungskarte benötigt schließlich auch unabhängige Referenzen dazu, ob und welche Veränderung tatsächlich stattgefunden hat.",
+    "crumbs": [
+      "Block 3 · Waldkarten und Veränderung",
+      "8 · Vom Universitätswald in den Burgwald"
     ]
   }
 ]

@@ -130,10 +130,16 @@ background-size: cover;
 <link rel="stylesheet" href="../../css/styles.css">
 <meta property="og:title" content="Sitzung 7 · Landbedeckung und Baumarten klassifizieren">
 <meta property="og:description" content="Das CAST-Beispiel im Marburger Universitätswald">
+<meta property="og:image" content="https://gisma-courses.github.io/a_gis_rs_2026/assets/waldklassifikation/konfusionsmatrix.png">
+<meta property="og:image:height" content="1300">
+<meta property="og:image:width" content="1400">
 <meta name="twitter:title" content="Sitzung 7 · Landbedeckung und Baumarten klassifizieren">
 <meta name="twitter:description" content="Das CAST-Beispiel im Marburger Universitätswald">
+<meta name="twitter:image" content="https://gisma-courses.github.io/a_gis_rs_2026/assets/waldklassifikation/konfusionsmatrix.png">
 <meta name="twitter:creator" content="@gisma">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:image-height" content="1300">
+<meta name="twitter:image-width" content="1400">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 
 <body class="nav-sidebar docked nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
@@ -503,10 +509,12 @@ background-size: cover;
   <li><a href="#wie-werden-buchen-und-fichten-im-satellitenbild-unterschieden" id="toc-wie-werden-buchen-und-fichten-im-satellitenbild-unterschieden" class="nav-link active" data-scroll-target="#wie-werden-buchen-und-fichten-im-satellitenbild-unterschieden">Wie werden Buchen und Fichten im Satellitenbild unterschieden?</a></li>
   <li><a href="#vor-dem-rechnen-was-wird-gelernt" id="toc-vor-dem-rechnen-was-wird-gelernt" class="nav-link" data-scroll-target="#vor-dem-rechnen-was-wird-gelernt">Vor dem Rechnen: Was wird gelernt?</a></li>
   <li><a href="#die-referenzflächen-des-universitätswalds" id="toc-die-referenzflächen-des-universitätswalds" class="nav-link" data-scroll-target="#die-referenzflächen-des-universitätswalds">Die Referenzflächen des Universitätswalds</a></li>
-  <li><a href="#daten-öffnen-und-den-zeitlichen-bezug-feststellen" id="toc-daten-öffnen-und-den-zeitlichen-bezug-feststellen" class="nav-link" data-scroll-target="#daten-öffnen-und-den-zeitlichen-bezug-feststellen">Daten öffnen und den zeitlichen Bezug feststellen</a></li>
-  <li><a href="#die-klassifikation-ausführen" id="toc-die-klassifikation-ausführen" class="nav-link" data-scroll-target="#die-klassifikation-ausführen">Die Klassifikation ausführen</a></li>
-  <li><a href="#die-karte-lesen" id="toc-die-karte-lesen" class="nav-link" data-scroll-target="#die-karte-lesen">Die Karte lesen</a></li>
-  <li><a href="#ergebnis" id="toc-ergebnis" class="nav-link" data-scroll-target="#ergebnis">Ergebnis</a></li>
+  <li><a href="#daten-und-ausführbares-projekt" id="toc-daten-und-ausführbares-projekt" class="nav-link" data-scroll-target="#daten-und-ausführbares-projekt">Daten und ausführbares Projekt</a></li>
+  <li><a href="#modell-und-güteprüfung-zusammen-ausführen" id="toc-modell-und-güteprüfung-zusammen-ausführen" class="nav-link" data-scroll-target="#modell-und-güteprüfung-zusammen-ausführen">Modell und Güteprüfung zusammen ausführen</a></li>
+  <li><a href="#was-darf-der-test-bereits-kennen" id="toc-was-darf-der-test-bereits-kennen" class="nav-link" data-scroll-target="#was-darf-der-test-bereits-kennen">Was darf der Test bereits kennen?</a></li>
+  <li><a href="#die-tatsächlich-berechneten-fehler-lesen" id="toc-die-tatsächlich-berechneten-fehler-lesen" class="nav-link" data-scroll-target="#die-tatsächlich-berechneten-fehler-lesen">Die tatsächlich berechneten Fehler lesen</a></li>
+  <li><a href="#was-mit-dem-modell-gespeichert-wird" id="toc-was-mit-dem-modell-gespeichert-wird" class="nav-link" data-scroll-target="#was-mit-dem-modell-gespeichert-wird">Was mit dem Modell gespeichert wird</a></li>
+  <li><a href="#literatur-und-cast" id="toc-literatur-und-cast" class="nav-link" data-scroll-target="#literatur-und-cast">Literatur und CAST</a></li>
   </ul>
 <div class="toc-actions"><ul class="collapse"><li><a href="https://github.com/gisma-courses/a_gis_rs_2026/edit/main/pages/ws/wald-07-klassifikation.qmd" class="toc-action"><i class="bi bi-github"></i>Seite editieren</a></li><li><a href="https://github.com/gisma-courses/a_gis_rs_2026/issues/new" class="toc-action"><i class="bi empty"></i>Problem melden</a></li></ul></div><div class="quarto-alternate-formats"><h2>Andere Formate</h2><ul><li><a href="wald-07-klassifikation.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
     </div>
@@ -522,7 +530,7 @@ background-size: cover;
 <section id="wie-werden-buchen-und-fichten-im-satellitenbild-unterschieden" class="level2">
 <h2 class="anchored" data-anchor-id="wie-werden-buchen-und-fichten-im-satellitenbild-unterschieden">Wie werden Buchen und Fichten im Satellitenbild unterschieden?</h2>
 <p>Im Bild des Marburger Universitätswalds sind helle und dunkle Bestände, Wiesen, Wege und Siedlungsflächen zu erkennen. Einzelne Baumarten lassen sich daraus nicht überall sicher ablesen. Für die Klassifikation werden deshalb Flächen verwendet, deren Klassen in einer Referenzdatei eingetragen sind.</p>
-<p>Die Aufgabe dieser Sitzung ist, aus diesen Beispielen eine Karte der Landbedeckung und Baumarten zu erstellen. Anschließend werden zwei Stellen genauer betrachtet: eine, an der die Zuordnung mit der Referenz übereinstimmt, und eine, an der die Karte genauer geprüft werden sollte.</p>
+<p>Die Aufgabe dieser Sitzung ist, aus diesen Beispielen eine Karte der Landbedeckung und Baumarten zu erstellen. Zu jedem trainierten Modell gehören eine Konfusionsmatrix, Erkennungsraten je Klasse und eine Karte der Fehler an zurückgehaltenen Referenzen. Erst damit lässt sich beurteilen, welche Klassen die Karte brauchbar unterscheidet.</p>
 </section>
 <section id="vor-dem-rechnen-was-wird-gelernt" class="level2">
 <h2 class="anchored" data-anchor-id="vor-dem-rechnen-was-wird-gelernt">Vor dem Rechnen: Was wird gelernt?</h2>
@@ -586,66 +594,204 @@ background-size: cover;
 <p>Die Klassen sind unterschiedlich stark vertreten. Für Laerche stehen nur vier Polygone zur Verfügung. Selbst wenn daraus viele Pixel gezogen werden, bleibt die Zahl der bekannten Lärchenflächen vier. Die Zahl der Polygone sagt außerdem nichts über ihren Flächenanteil im Untersuchungsgebiet aus.</p>
 <p>Die Klassen mischen zwei Beschreibungen: Buche und Fichte sind Baumarten, Wasser und Siedlung sind Landbedeckungsklassen. Die fertige Karte sollte daher als Karte der <strong>Landbedeckung und Baumarten</strong> bezeichnet werden.</p>
 </section>
-<section id="daten-öffnen-und-den-zeitlichen-bezug-feststellen" class="level2">
-<h2 class="anchored" data-anchor-id="daten-öffnen-und-den-zeitlichen-bezug-feststellen">Daten öffnen und den zeitlichen Bezug feststellen</h2>
-<p>Entpacken Sie das <a href="../../assets/waldklassifikation_daten.zip">Klassifikationsbeispiel</a> und öffnen Sie <code>waldklassifikation.Rproj</code>. Die Datei <code>ML_AOA.qmd</code> enthält Hannas Originalübung. Für diese Sitzung wird <strong>Case study 1: land cover classification</strong> verwendet.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(terra)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sf)</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>mof_sen <span class="ot">&lt;-</span> <span class="fu">rast</span>(<span class="st">"data/sentinel_uniwald.grd"</span>)</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>trainSites <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="st">"data/trainingsites_LUC.gpkg"</span>, <span class="at">quiet =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>trainSites <span class="ot">&lt;-</span> <span class="fu">st_transform</span>(trainSites, <span class="fu">crs</span>(mof_sen))</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>trainSites<span class="sc">$</span>poly_id <span class="ot">&lt;-</span> <span class="fu">seq_len</span>(<span class="fu">nrow</span>(trainSites))</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>trainSites<span class="sc">$</span>Type <span class="ot">&lt;-</span> <span class="fu">factor</span>(trainSites<span class="sc">$</span>Type)</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(trainSites<span class="sc">$</span>Type)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Die Bandnamen nennen den 10. Mai 2017. Prüfen Sie diesen Eintrag und die Rasterweite. Untersuchen Sie anschließend die Attribute der Referenzdatei: Welche Information gibt es zur Klasse, welche zum Erfassungszeitpunkt? Eine aktuelle Hintergrundkarte kann zur Orientierung dienen. Sie bestätigt aber nicht, dass eine Fläche schon 2017 dieselbe Baumart oder Nutzung hatte.</p>
+<section id="daten-und-ausführbares-projekt" class="level2">
+<h2 class="anchored" data-anchor-id="daten-und-ausführbares-projekt">Daten und ausführbares Projekt</h2>
+<p>Entpacken Sie das <a href="../../assets/waldklassifikation_daten.zip">Klassifikationsprojekt</a> und öffnen Sie <code>waldklassifikation.Rproj</code>. <code>ML_AOA.qmd</code> enthält Hannas Originalübung. Die Kursskripte setzen deren Klassifikationsbeispiel mit festen Modelleinstellungen und einer unmittelbar angeschlossenen Güteprüfung um.</p>
+<p>Für die Übertragung liegen vergleichbare <strong>Sentinel-2-L2A-Eingaben in Reflexionseinheiten</strong> vor: Universitätswald am <strong>10.05.2017</strong>, Burgwald am <strong>29.06.2018</strong>. Beide Stacks enthalten B02, B03, B04, B05, B06, B07, B08, B11, B12 und den daraus berechneten NDVI. Wolken und Schatten sind über SCL ausgeschlossen. Die gröberen Bänder werden auf ein gemeinsames 10-m-Gitter übertragen; dadurch erhalten sie keine zusätzliche räumliche Information.</p>
+<p>Hannas ursprünglicher, skalierter Rasterstack bleibt im Paket erhalten. Für Training und Übertragung werden die neu abgerufenen L2A-Stacks verwendet. So werden nicht unbemerkt unterschiedliche Produkte oder Zahlenskalen verglichen. Die beiden Termine bleiben unterschiedlich; jahreszeitliche und jährliche Unterschiede werden in Sitzung 8 mit untersucht.</p>
+<p>Die Eingaben sind bereits im ZIP enthalten. Ein erneuter Onlineabruf steht in <a href="../../scripts/block3_00_walddaten_abrufen.R">block3_00_walddaten_abrufen.R</a> und benötigt den CDSE-Zugang aus Block 1. Datum, Einheit und Dateizuordnung stehen in <code>data/waldaufnahmen.csv</code>.</p>
 </section>
-<section id="die-klassifikation-ausführen" class="level2">
-<h2 class="anchored" data-anchor-id="die-klassifikation-ausführen">Die Klassifikation ausführen</h2>
-<p>Folgen Sie in der Originalübung den Abschnitten zur Stichprobenziehung, Extraktion der Rasterwerte und ersten Random-Forest-Klassifikation. Verwenden Sie für die Stichprobenziehung <code>set.seed(42)</code> und bewahren Sie die Polygonnummer <code>poly_id</code> bei der Zuordnung der Punkte auf.</p>
-<p>Die Stichprobentabelle soll pro Punkt die Bandwerte, die Klasse und die Herkunft aus einem Referenzpolygon enthalten. Als Modellprädiktoren werden ausdrücklich die Rasterbänder gewählt. <code>Type</code>, Polygonnummern und Punktnummern dürfen nicht versehentlich als Eingangsgrößen verwendet werden.</p>
-<p>Für die folgenden Vergleiche bleiben die Einstellungen des Random Forest fest: 500 Bäume und <code>mtry = 3</code>. Die Zahl 3 bedeutet, dass bei einer Aufteilung innerhalb eines Baums drei Eingangsgrößen zur Auswahl stehen. Eine Suche nach optimalen Einstellungen und die Variablenauswahl <code>ffs()</code> sind hier nicht Teil der Aufgabe.</p>
-<div class="callout callout-style-default callout-note callout-titled" title="Modelleinstellungen im Code">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Hinweis</span>Modelleinstellungen im Code
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Nach der Stichprobenziehung und Extraktion liegen die Bandwerte und Klassen in <code>trainDat</code>. Der folgende Aufruf trainiert das Modell mit den festgelegten Einstellungen. Eine Testaufteilung wird erst in Sitzung 8 ergänzt.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>predictors <span class="ot">&lt;-</span> <span class="fu">names</span>(mof_sen)</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>model <span class="ot">&lt;-</span> caret<span class="sc">::</span><span class="fu">train</span>(</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">x =</span> trainDat[, predictors],</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">y =</span> <span class="fu">factor</span>(trainDat<span class="sc">$</span>Type),</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">"rf"</span>,</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">ntree =</span> <span class="dv">500</span>,</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">tuneGrid =</span> <span class="fu">data.frame</span>(<span class="at">mtry =</span> <span class="dv">3</span>),</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">trControl =</span> caret<span class="sc">::</span><span class="fu">trainControl</span>(<span class="at">method =</span> <span class="st">"none"</span>),</span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">importance =</span> <span class="cn">TRUE</span></span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</div>
-</div>
+<section id="modell-und-güteprüfung-zusammen-ausführen" class="level2">
+<h2 class="anchored" data-anchor-id="modell-und-güteprüfung-zusammen-ausführen">Modell und Güteprüfung zusammen ausführen</h2>
+<p>Führen Sie <a href="../../scripts/block3_01_waldmodell_trainieren.R">block3_01_waldmodell_trainieren.R</a> aus:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"scripts/block3_01_waldmodell_trainieren.R"</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">read.csv</span>(<span class="st">"output/waldmodell/stichprobe.csv"</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">read.csv</span>(<span class="st">"output/waldmodell/guetevergleich.csv"</span>)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Das Skript prüft die Referenzgeometrien, entnimmt je Polygon höchstens fünf eindeutige gültige Rasterzellen und speichert deren Polygonnummern. Drei Geometrien der Originaldatei enthalten Selbstüberschneidungen; sie werden für die Extraktion mit <code>st_make_valid()</code> repariert. Die Originaldatei bleibt erhalten. <code>referenzgeometrien.csv</code> und <code>referenzabdeckung.csv</code> halten fest, welche Polygone gültige Rasterzellen und Stichprobenpunkte liefern.</p>
+<p>Die mitgelieferte Auswertung verwendet <strong>1.219 Zellen aus 365 Referenzpolygonen</strong>. Das sind weniger als die ursprünglich vorhandenen 379 Polygone: Nicht jede kleine oder maskierte Referenzfläche enthält eine geeignete, eindeutig zugeordnete 10-m-Zelle.</p>
+<p>Der Random Forest verwendet 500 Bäume und <code>mtry = 3</code>. Nur die zehn Rastervariablen gehen als Prädiktoren ein. Klasse, Polygonnummer, Koordinaten und Zellnummer dienen der Zuordnung und Prüfung.</p>
 </section>
-<section id="die-karte-lesen" class="level2">
-<h2 class="anchored" data-anchor-id="die-karte-lesen">Die Karte lesen</h2>
-<ol type="1">
-<li>Stellen Sie Referenzpolygone und vorhergesagte Klassen mit derselben Legende dar. Suchen Sie zunächst die bekannte Waldfläche und eine Wiese. Stimmen die groben Grenzen mit dem RGB-Bild überein?</li>
-<li>Wählen Sie zwei Waldklassen, etwa Buche und Fichte. Betrachten Sie je eine Referenzfläche und einen Bereich außerhalb dieser Flächen. Welche Bandwerte und Bildmerkmale könnten zur Zuordnung beigetragen haben?</li>
-<li>Markieren Sie eine Stelle an einem Bestandsrand und eine im Inneren eines Bestands. Beschreiben Sie, was in den zugehörigen Pixeln zusammen erfasst wird. Eine andere Farbe in der Klassenkarte ist für sich genommen noch kein Beleg für einen tatsächlichen Baumartenwechsel.</li>
-<li>Zählen Sie, wie viele Stichprobenpunkte und wie viele unterschiedliche Polygone je Klasse verwendet wurden. Halten Sie beide Zahlen getrennt fest.</li>
-</ol>
+<section id="was-darf-der-test-bereits-kennen" class="level2">
+<h2 class="anchored" data-anchor-id="was-darf-der-test-bereits-kennen">Was darf der Test bereits kennen?</h2>
+<p>Das Skript berechnet zwei Prüfungen mit denselben Punkten und Modelleinstellungen:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Prüfung</th>
+<th>Was wird zurückgehalten?</th>
+<th>Was bleibt dem Modell bekannt?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>punkte</code></td>
+<td>Zufällig ausgewählte Punkte</td>
+<td>Andere Punkte desselben Referenzpolygons können im Training bleiben.</td>
+</tr>
+<tr class="even">
+<td><code>polygone</code></td>
+<td>Sämtliche Punkte eines Referenzpolygons</td>
+<td>Die Testfläche selbst bleibt vollständig unbekannt; andere Flächen derselben Klasse bleiben im Training.</td>
+</tr>
+</tbody>
+</table>
+<p>Die Polygone werden je Klasse auf drei Testteile verteilt. Das ist eine Prüfung an anderen Referenzflächen innerhalb des Universitätswalds. Es ist noch keine Prüfung an Burgwald-Referenzen und auch keine Garantie großer räumlicher Trennung.</p>
+<p>Der folgende Kern steht im Trainingsskript. Er zeigt die entscheidende Kopplung: <code>train()</code> speichert Vorhersagen für zurückgehaltene Punkte; <strong>genau diese</strong> bilden die Konfusionsmatrix.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(caret)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>meta <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="st">"output/waldmodell/modellbezug.rds"</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"output/waldmodell/trainingsdaten.csv"</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>d<span class="sc">$</span>Type <span class="ot">&lt;-</span> <span class="fu">factor</span>(d<span class="sc">$</span>Type, <span class="at">levels =</span> meta<span class="sc">$</span>klassen)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>falten <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="st">"output/waldmodell/faltungen.rds"</span>)<span class="sc">$</span>polygone</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>ctrl <span class="ot">&lt;-</span> <span class="fu">trainControl</span>(</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">"cv"</span>, <span class="at">index =</span> falten<span class="sc">$</span>train, <span class="at">indexOut =</span> falten<span class="sc">$</span>test,</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">savePredictions =</span> <span class="st">"final"</span>, <span class="at">classProbs =</span> <span class="cn">TRUE</span>, <span class="at">allowParallel =</span> <span class="cn">FALSE</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>modell <span class="ot">&lt;-</span> <span class="fu">train</span>(</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">x =</span> d[, meta<span class="sc">$</span>variablen], <span class="at">y =</span> d<span class="sc">$</span>Type,</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">"rf"</span>, <span class="at">ntree =</span> <span class="dv">500</span>, <span class="at">tuneGrid =</span> <span class="fu">data.frame</span>(<span class="at">mtry =</span> <span class="dv">3</span>),</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">importance =</span> <span class="cn">TRUE</span>, <span class="at">trControl =</span> ctrl</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>cv <span class="ot">&lt;-</span> modell<span class="sc">$</span>pred</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>guete <span class="ot">&lt;-</span> <span class="fu">confusionMatrix</span>(cv<span class="sc">$</span>pred, cv<span class="sc">$</span>obs)</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(guete<span class="sc">$</span>table)</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(guete<span class="sc">$</span>overall[<span class="fu">c</span>(<span class="st">"Accuracy"</span>, <span class="st">"Kappa"</span>)])</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Die Trefferquote an den Trainingspunkten wird dafür nicht verwendet. Auch der interne Out-of-bag-Fehler des Random Forest ersetzt keine Prüfung an vollständig zurückgehaltenen Polygonen.</p>
 </section>
-<section id="ergebnis" class="level2">
-<h2 class="anchored" data-anchor-id="ergebnis">Ergebnis</h2>
-<p>Geben Sie die Klassenkarte mit Referenzpolygonen, die Häufigkeitstabelle der Stichprobe und zwei kommentierte Kartenausschnitte ab. Der Kommentar nennt die vorhergesagte Klasse, die zugehörigen Referenzflächen und eine konkrete Beobachtung aus dem RGB-Bild.</p>
-<p>Die Übereinstimmung an Trainingsstellen ist noch keine unabhängige Fehlerprüfung. In der nächsten Sitzung werden dafür Beispiele zurückgehalten, deren Klassen beim jeweiligen Training nicht verwendet werden.</p>
-<p><a href="../../pages/ws/wald-08-gueltigkeit.html">Weiter zu Sitzung 8 · Fehler der Waldkarte untersuchen</a></p>
+<section id="die-tatsächlich-berechneten-fehler-lesen" class="level2">
+<h2 class="anchored" data-anchor-id="die-tatsächlich-berechneten-fehler-lesen">Die tatsächlich berechneten Fehler lesen</h2>
+<p>Im mitgelieferten Lauf ergeben sich:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Prüfung</th>
+<th style="text-align: right;">Testvorhersagen</th>
+<th style="text-align: right;">Gesamtgenauigkeit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Zufällige Punkte</td>
+<td style="text-align: right;">1.219</td>
+<td style="text-align: right;">76,6 %</td>
+</tr>
+<tr class="even">
+<td>Ganze Referenzpolygone</td>
+<td style="text-align: right;">1.219</td>
+<td style="text-align: right;">67,3 %</td>
+</tr>
+</tbody>
+</table>
+<p>Der interne OOB-Vergleich des vollständigen Modells ergibt rund 79,9 % richtige Zuordnungen. Er fällt günstiger aus als die Prüfung an unbekannten Polygonen. Die mittlere Situation innerhalb bekannter Flächen ist leichter zu treffen als eine neue Referenzfläche.</p>
+<p>Die Gesamtgenauigkeit reicht zur Beurteilung einer Baumartenkarte nicht aus. In der polygonweisen Prüfung gilt beispielsweise:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 21%">
+<col style="width: 21%">
+<col style="width: 21%">
+<col style="width: 21%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Klasse</th>
+<th style="text-align: right;">Referenzpunkte</th>
+<th style="text-align: right;">Richtig erkannt</th>
+<th style="text-align: right;">Produzentengenauigkeit</th>
+<th style="text-align: right;">Nutzergenauigkeit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Buche</td>
+<td style="text-align: right;">163</td>
+<td style="text-align: right;">104</td>
+<td style="text-align: right;">63,8 %</td>
+<td style="text-align: right;">55,3 %</td>
+</tr>
+<tr class="even">
+<td>Fichte</td>
+<td style="text-align: right;">51</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">27,5 %</td>
+<td style="text-align: right;">66,7 %</td>
+</tr>
+<tr class="odd">
+<td>Laerche</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">13,3 %</td>
+<td style="text-align: right;">40,0 %</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Produzentengenauigkeit:</strong> Wie viele bekannte Punkte einer Klasse werden erkannt? Von 51 Fichtenpunkten sind es hier 14. <strong>Nutzergenauigkeit:</strong> Wie viele als Fichte vorhergesagte Punkte sind tatsächlich Fichte? Hier sind es 14 von 21. Die Karte übersieht damit viele Fichtenpunkte, obwohl ein größerer Teil der als Fichte ausgegebenen Punkte stimmt.</p>
+<p>Bei Eiche und Buche zeigt die Matrix eine konkrete Verwechslung: 50 von 108 Eichenpunkten werden als Buche ausgegeben; 36 Buchenpunkte werden als Eiche ausgegeben. Untersuchen Sie diese Stellen in <code>polygone/testfehler.gpkg</code>. Liegen sie an Bestandsrändern? Stammen viele Fehler aus wenigen Polygonen? Ist die Referenzbeschriftung anhand einer unabhängigen Quelle zeitlich und inhaltlich nachvollziehbar?</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../assets/waldklassifikation/konfusionsmatrix.png" class="img-fluid figure-img"></p>
+<figcaption>Konfusionsmatrix der polygonweise zurückgehaltenen Universitätswald-Referenzen. Spalten: Referenz; Zeilen: Vorhersage.</figcaption>
+</figure>
+</div>
+<p>Die Kennwerte gelten für diese Stichprobe. Sie sind keine flächengewichteten Genauigkeiten der gesamten Karte. Insbesondere machen 15 Lärchenpunkte aus vier Polygonen keine breit abgesicherte Lärchenkarte.</p>
+</section>
+<section id="was-mit-dem-modell-gespeichert-wird" class="level2">
+<h2 class="anchored" data-anchor-id="was-mit-dem-modell-gespeichert-wird">Was mit dem Modell gespeichert wird</h2>
+<p>Unter <code>output/waldmodell/</code> gehören diese Dateien zusammen:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Datei</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>modell.rds</code>, <code>modellbezug.rds</code></td>
+<td>Mit allen Stichproben trainierter RF, Eingangsgrößen, Klassen, Datenbezug und Testaufteilung</td>
+</tr>
+<tr class="even">
+<td><code>guetevergleich.csv</code></td>
+<td>Punktweise und polygonweise Gesamtgenauigkeit</td>
+</tr>
+<tr class="odd">
+<td><code>polygone/konfusionsmatrix.csv</code>, <code>polygone/klassenguete.csv</code></td>
+<td>Verwechslungen und Kennwerte jeder Klasse</td>
+</tr>
+<tr class="even">
+<td><code>polygone/cv_vorhersagen.csv</code>, <code>polygone/testfehler.gpkg</code></td>
+<td>Einzelne zurückgehaltene Vorhersagen und ihre Lage</td>
+</tr>
+<tr class="odd">
+<td><code>uniwald_klassen.tif</code></td>
+<td>Klassenkarte des Universitätswalds</td>
+</tr>
+</tbody>
+</table>
+<p>Geben Sie die Klassenkarte <strong>zusammen mit ihrer Güteprüfung</strong> ab. Beschreiben Sie eine brauchbar erkannte Klasse und eine problematische Verwechslung anhand der Kennwerte und der betroffenen Referenzflächen.</p>
+<p>In Sitzung 8 wird genau das gespeicherte <code>modell.rds</code> auf den Burgwald angewandt.</p>
+<p><a href="../../pages/ws/wald-08-gueltigkeit.html">Weiter zu Sitzung 8 · Vom Universitätswald in den Burgwald</a></p>
+</section>
+<section id="literatur-und-cast" class="level2">
+<h2 class="anchored" data-anchor-id="literatur-und-cast">Literatur und CAST</h2>
+<ul>
+<li><strong>Klassifikation und räumliche Variablenauswahl:</strong> Meyer, H., Reudenbach, C., Wöllauer, S. &amp; Nauss, T. (2019). <em>Importance of spatial predictor variable selection in machine learning applications – Moving from data reproduction to spatial prediction.</em> Ecological Modelling, 411, 108815. <a href="https://doi.org/10.1016/j.ecolmodel.2019.108815">Artikel</a> · <a href="https://arxiv.org/abs/1908.07805">frei zugängliche Autorenfassung</a>.</li>
+<li><strong>Übertragung und Area of Applicability:</strong> Meyer, H. &amp; Pebesma, E. (2021). <em>Predicting into unknown space? Estimating the area of applicability of spatial prediction models.</em> Methods in Ecology and Evolution, 12, 1620–1633. <a href="https://doi.org/10.1111/2041-210X.13650">Artikel</a>.</li>
+<li><strong>Was lässt sich über Kartenfehler außerhalb der Referenzgebiete sagen?</strong> Meyer, H. &amp; Pebesma, E. (2022). <em>Machine learning-based global maps of ecological variables and the challenge of assessing them.</em> Nature Communications, 13, 2208. <a href="https://doi.org/10.1038/s41467-022-29838-9">Artikel</a>.</li>
+<li><strong>Testaufteilung für eine vorgegebene Kartenfläche:</strong> Linnenbrink, J., Milà, C., Ludwig, M. &amp; Meyer, H. (2024). <em>kNNDM CV: k-fold nearest-neighbour distance matching cross-validation for map accuracy estimation.</em> Geoscientific Model Development, 17, 5897–5912. <a href="https://doi.org/10.5194/gmd-17-5897-2024">Artikel</a>.</li>
+<li><strong>Dichte ähnlicher Trainingsdaten:</strong> Schumacher, F. L., Knoth, C., Ludwig, M. &amp; Meyer, H. (2025). <em>Estimation of local training data point densities to support the assessment of spatial prediction uncertainty.</em> Geoscientific Model Development, 18. <a href="https://doi.org/10.5194/gmd-18-10185-2025">Artikel</a>.</li>
+<li><strong>Software:</strong> Meyer, H., Milà, C., Ludwig, M., Linnenbrink, J. &amp; Schumacher, F. <em>CAST: ‘caret’ Applications for Spatial-Temporal Models.</em> <a href="https://doi.org/10.32614/CRAN.package.CAST">Paket und Softwarezitat</a> · <a href="https://hannameyer.github.io/CAST/">Dokumentation</a> · <a href="https://hannameyer.github.io/CAST/reference/aoa.html">AOA und LPD</a> · <a href="https://hannameyer.github.io/CAST/reference/knndm.html">kNNDM</a> · <a href="https://hannameyer.github.io/CAST/reference/geodist.html">Entfernungsvergleiche</a>.</li>
+</ul>
+<p>Die verwendete Paketversion und ihr vollständiges Zitat werden in R mit <code>packageVersion("CAST")</code> und <code>citation("CAST")</code> ausgegeben.</p>
 
 
 </section>

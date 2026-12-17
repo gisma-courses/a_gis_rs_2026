@@ -16,90 +16,133 @@ execute:
 
 [Blockübersicht](../kapitel/waldzustand-veraenderung.qmd) · [Einführung mit Hannas Folien](../kapitel/wald-konzepte.qmd)
 
-## Vom Universitätswald in den Burgwald
+## Dasselbe Modell auf den Burgwald anwenden
 
-In Sitzung 7 wurde der Klassifikator mit den beschrifteten Flächen des Universitätswalds trainiert. Jetzt wird er auf den Burgwald angewandt. **Für welche Teile des Burgwalds enthält dieses Training genügend ähnliche Beispiele?**
+Das Modell aus Sitzung 7 unterscheidet die zehn Referenzklassen mit unterschiedlicher Zuverlässigkeit. Jetzt wird **dieses gespeicherte Modell** auf den Burgwald angewandt. Die Prüfung verbindet drei Fragen: Welche Klassen sagt es dort vorher? Sind die dortigen Bandkombinationen im Training vertreten? Welche zusätzlichen Referenzen werden benötigt, um die Karte zu prüfen oder zu verbessern?
 
-Die Auswertung verbindet zwei Prüfungen. Die Klassenfehler werden an zurückgehaltenen Referenzen des Universitätswalds untersucht. Für die Übertragung auf den Burgwald werden die geografischen Entfernungen und die Unterschiede der Bandwerte zu den Trainingsdaten berechnet.
+Lesen Sie dazu [Kreuzvalidierung](../kapitel/wald-konzepte.qmd#kreuzvalidierung) und [Area of Applicability](../kapitel/wald-konzepte.qmd#aoa). Hannas Folien 16–22 und 30–34 erläutern die Trennung von Modellfehler, räumlicher Übertragung und Abdeckung des Merkmalsraums.
 
-Lesen Sie vorher die Abschnitte [Warum eine gute Trefferquote nicht genügt](../kapitel/wald-konzepte.qmd#kreuzvalidierung), [Wo kommen bisher unbekannte Bandwerte vor?](../kapitel/wald-konzepte.qmd#aoa) und die anschließende Anwendung auf den Burgwald. Dazu gehören die Folien 16–22 und 30–34 von Hanna Meyer.
+## Die Güte gehört zum übernommenen Modell
 
-## Dieselben Eingangsgrößen in beiden Gebieten
+Öffnen Sie vor der Übertragung `output/waldmodell/guetevergleich.csv` und `polygone/klassenguete.csv`. Im mitgelieferten Lauf beträgt die polygonweise Gesamtgenauigkeit 67,3 %. Fichte und Laerche werden deutlich seltener erkannt als manche anderen Klassen. Diese Einschränkungen verschwinden nicht, wenn das Modell für ein anderes Gebiet eine lückenlose Karte erzeugt.
 
-Der Klassifikator verwendet B02, B03, B04, B05, B06, B07, B08, B11, B12 und NDVI. Diese zehn Eingangsgrößen werden auch für den gewählten Burgwald-Termin benötigt. Die sechs Bänder des Abrufs aus Block 1 enthalten vier Spektralbänder, SCL und dataMask. Für diese Übertragung werden daher B05, B06, B07, B11 und B12 zusätzlich benötigt; Qualitätsbänder sind keine Modellprädiktoren.
+```r
+modell <- readRDS("output/waldmodell/modell.rds")
+read.csv("output/waldmodell/guetevergleich.csv")
+read.csv("output/waldmodell/polygone/klassenguete.csv")
+```
 
-Vergleichen Sie vor der Anwendung Bandnamen, Skalierung, Offsets, Produktverarbeitung und Rastergitter. Reflexionswerte auf einer Skala von 0 bis 1 dürfen beispielsweise nicht unmittelbar mit auf 10.000 skalierten Werten verglichen werden. Andernfalls würde der DI vor allem unterschiedliche Einheiten erfassen. Speichern Sie die angeglichenen Burgwald-Eingangsgrößen als gemeinsamen Prädiktorstack.
+Die 67,3 % beschreiben zurückgehaltene Referenzen des **Universitätswalds**. Eine gemessene Burgwald-Genauigkeit erfordert unabhängige Burgwald-Referenzen.
 
-## Trainingsstellen und Teststellen trennen
+## Passende Eingangsgrößen und tatsächliche Vorhersage
 
-Das Modell soll die Klasse eines Testpunkts vorhersagen, ohne dessen Klassenangabe beim Training verwendet zu haben. Dazu werden die Stichprobenpunkte auf drei Teilmengen aufgeteilt. Nacheinander wird mit zwei Teilen trainiert und der dritte vorhergesagt. Am Ende liegt für jeden Punkt eine Vorhersage aus einem Modell vor, das ohne diesen Punkt trainiert wurde.
+Das Projekt enthält `data/burgwald_praediktoren.tif` für den 29.06.2018 und die entsprechende L2A-Eingabe des Universitätswalds vom 10.05.2017. Beide verwenden dieselben neun Spektralbänder, denselben NDVI und Reflexionseinheiten. Der vierbandige Abruf aus Block 1 genügt dafür nicht; [Skript 00](../../scripts/block3_00_walddaten_abrufen.R) beschafft die zusätzlichen Bänder und behandelt SCL getrennt von den Prädiktoren.
 
-Wenn andere Trainingspunkte aus demselben Polygon stammen, ist die Fläche dennoch teilweise bekannt. Deshalb gehört zur Prüfung auch die Frage: **Stammen Test- und Trainingspunkte aus denselben Referenzpolygonen?**
+Starten Sie [block3_02_waldmodell_uebertragen.R](../../scripts/block3_02_waldmodell_uebertragen.R). Das Skript lädt das Modell aus Sitzung 7 und erzeugt Klassenkarte, DI, AOA, LPD und den Entfernungsvergleich. Es trainiert keinen neuen Klassifikator mit vermeintlichen Burgwald-Klassen.
 
-Für die Kartierung zwischen bekannten Flächen sind zusätzlich die Entfernungen wichtig. Ein Testpunkt fünf Meter neben einer Trainingsstelle ist eine andere Aufgabe als eine Fläche mehrere hundert Meter vom nächsten bekannten Bestand entfernt. CASTs kNNDM-Verfahren versucht, die Entfernungen der Testpunkte an die Entfernungen anzupassen, die bei der Vorhersage der Burgwald-Karte auftreten. Verwenden Sie deshalb den Burgwald als Zielgebiet des Entfernungsvergleichs.
+```r
+source("scripts/block3_02_waldmodell_uebertragen.R")
+library(terra)
+klassen <- rast("output/burgwald/klassen.tif")
+plot(klassen)
+read.csv("output/burgwald/anwendungsbereich.csv")
+```
 
-## Zwei Aufteilungen vergleichen
+![Anwendung des Universitätswald-Modells auf den Burgwald. Die Legende enthält die ursprünglichen Referenzklassen.](../../assets/waldklassifikation/burgwald_klassen.png)
 
-Verwenden Sie in beiden Prüfungen dieselben Punkte, dieselben Rasterbänder und dieselben Random-Forest-Einstellungen aus Sitzung 7. Geändert wird nur die Aufteilung in Training und Test.
+Eine Farbe ist zunächst die Ausgabe des Klassifikators. Ob ein als Duglasie oder Fichte ausgegebener Bestand diese Baumart tatsächlich enthält, muss an Referenzen geprüft werden. Auch die unterschiedlichen Aufnahmezeitpunkte bleiben relevant: Vegetationsentwicklung, Witterung und zwischenzeitliche Veränderungen können die Bandwerte verschieben.
 
-| Aufteilung | Was zu prüfen ist |
+## AOA und LPD mit derselben Modellprüfung berechnen
+
+Der Dissimilarity Index vergleicht neue Bandkombinationen mit dem Universitätswald-Training. Skalierung und Gewichtung stammen aus diesem Training. Der AOA-Grenzwert wird unter Berücksichtigung der gespeicherten polygonweisen Testaufteilung bestimmt und für den Burgwald beibehalten.
+
+| Ergebnis | Bedeutung |
 |---|---|
-| Zufällige Faltungen | Wie nah liegen Testpunkte an Trainingspunkten? Wie oft stammen beide aus demselben Polygon? |
-| Räumliche Faltungen mit CAST | Ähneln die Trainings-Test-Abstände den Abständen zwischen Universitätswald-Trainingspunkten und Burgwald? Werden Polygone zwischen Training und Test geteilt? |
+| DI | Unterschied zum nächsten Trainingsbeispiel im gewichteten, skalierten Merkmalsraum |
+| AOA = 1 | DI liegt innerhalb des aus dem Training abgeleiteten Grenzwerts |
+| AOA = 0 | Eingaben sind vorhanden, liegen aber außerhalb dieses Grenzwerts |
+| LPD | Zahl der Trainingspunkte innerhalb dieses Ähnlichkeitsbereichs |
+| NoData | Mindestens eine benötigte Eingabe fehlt oder wurde durch die Qualitätsmaske ausgeschlossen |
 
-Zeichnen Sie die Zuordnung der Punkte in die Karte ein und untersuchen Sie die Entfernungsgrafik aus `CAST::geodist()`. Eine räumliche Punktfaltung trennt nicht automatisch sämtliche Polygone. Soll die Fehlerangabe für bisher unbekannte Referenzflächen gelten, müssen ganze Polygone zurückgehalten werden. Punkte eines solchen Polygons dürfen in derselben Prüfung nicht zugleich im Training liegen.
+Im mitgelieferten Lauf liegen **93,7 % der 163.022 gültigen Burgwald-Pixel innerhalb der AOA**. Der DI-Grenzwert beträgt rund 0,258. **93,7 % AOA-Abdeckung sind keine 93,7 % Kartengenauigkeit.** Eine im Training schlecht erkannte Klasse kann auch innerhalb der AOA falsch zugeordnet werden.
 
-Kontrollieren Sie, welche Klassen in jedem Trainings- und Testteil vertreten sind. Mit nur vier Laerche-Polygonen sind Aufteilungen besonders eingeschränkt. Wenn eine Klasse in einem Testteil fehlt, kann für diesen Teil keine Erkennungsrate dieser Klasse berechnet werden. Wenn sie im Training fehlt, kann das Modell sie dort nicht lernen.
+![DI, AOA und lokale Trainingsdatendichte für die Burgwald-Anwendung.](../../assets/waldklassifikation/burgwald_aoa_di_lpd.png)
 
-## Eine Konfusionsmatrix lesen
+Die drei Diskussionsstellen werden zusätzlich mit einem direkten CAST-Aufruf nachvollzogen:
 
-Die folgende kleine Tabelle ist ein **Rechenbeispiel**, kein Ergebnis der Universitätswald-Klassifikation. Die Spalten enthalten die bekannten Klassen der Testpunkte, die Zeilen die Vorhersagen.
+```r
+library(CAST)
+library(terra)
+modell <- readRDS("output/waldmodell/modell.rds")
+train_di <- readRDS("output/burgwald/trainDI.rds")
+burgwald <- rast("data/burgwald_praediktoren.tif")
+stellen <- read.csv("output/burgwald/diskussionsflaechen.csv")
+punkte <- vect(stellen, geom = c("x", "y"), crs = crs(burgwald))
+werte <- extract(burgwald, punkte)[, -1, drop = FALSE]
+pruefung <- CAST::aoa(
+  werte, model = modell, trainDI = train_di,
+  LPD = TRUE, verbose = FALSE, algorithm = "kd_tree"
+)
+data.frame(stellen$fall, DI = pruefung$DI, AOA = pruefung$AOA, LPD = pruefung$LPD)
+```
 
-| Vorhersage | Referenz Buche | Referenz Fichte | Summe |
-|---|---:|---:|---:|
-| Buche | 8 | 3 | 11 |
-| Fichte | 2 | 7 | 9 |
-| Summe | 10 | 10 | 20 |
+Das vollständige Raster wird im Skript blockweise berechnet. Die LPD zählt alle Trainingspunkte im selben CAST-Ähnlichkeitsbereich; ein Vergleich mit dem direkten CAST-Aufruf prüft die Übereinstimmung. Eine hohe LPD bedeutet viele ähnliche Trainingspunkte, nicht automatisch viele voneinander unabhängige Referenzbestände.
 
-15 von 20 Testpunkten wurden richtig zugeordnet. Die Gesamtgenauigkeit beträgt 75 %. Für einzelne Klassen ergeben sich jedoch unterschiedliche Fragen:
+## Was die räumliche Prüfung noch nicht abdeckt
 
-- **Wie viele der bekannten Buchenpunkte wurden erkannt?** Acht von zehn, also 80 %. Das ist die Produzentengenauigkeit der Klasse Buche.
-- **Wie viele der als Buche vorhergesagten Punkte waren tatsächlich Buche?** Acht von elf, also rund 73 %. Das ist die Nutzergenauigkeit dieser Klasse.
+`output/burgwald/entfernungsvergleich.csv` stellt die Abstände gegenüber. Bei zufälligen Testpunkten beträgt der Median rund **10 m**, bei zurückgehaltenen Polygonen rund **67 m**. Burgwald-Pixel liegen dagegen im Median rund **13,9 km** von den Universitätswald-Trainingspunkten entfernt.
 
-Die zweite Frage ist zum Beispiel wichtig, wenn anhand der Karte Buchenflächen für eine weitere Untersuchung ausgewählt werden sollen. Die erste zeigt, wie viele bekannte Buchenflächen die Klassifikation übersieht.
+![CAST-Entfernungsvergleich zwischen der polygonweisen Modellprüfung und der Burgwald-Anwendung.](../../assets/waldklassifikation/geodist.png)
 
-Erstellen Sie diese Tabelle für beide Testaufteilungen und alle Klassen Ihrer Auswertung. Verwenden Sie nur die Vorhersagen zurückgehaltener Punkte. Eine hohe Gesamtgenauigkeit kann Fehler einer seltenen Klasse verdecken. Die Kennwerte beschreiben außerdem die getestete Stichprobe; sie sind ohne passendes Stichprobendesign keine flächengewichteten Genauigkeiten der gesamten Karte.
+Eine andere Aufteilung innerhalb des kleinen Universitätswalds kann keine Testentfernungen von 14 km erzeugen. CASTs kNNDM-Verfahren dient dazu, Test- und Anwendungsentfernungen einander anzunähern; es kann fehlende geografische Referenzabdeckung nicht ersetzen. Deshalb werden die Universitätswald-Fehler hier zusammen mit AOA, LPD und Entfernungen gelesen. Für eine tatsächliche Burgwald-Fehlerprüfung werden dort neue, unabhängige Referenzen benötigt.
 
-## Fehler an den Teststellen ansehen
+## Wo nachdigitalisieren – und was dort beobachten?
 
-Wählen Sie zwei häufige Verwechslungen aus der Tabelle. Öffnen Sie die betroffenen Teststellen in der Karte und im RGB-Bild. Prüfen Sie, ob sie an Bestandsrändern liegen, ob ähnliche Klassen betroffen sind und aus wie vielen verschiedenen Referenzpolygonen sie stammen.
+Öffnen Sie `output/burgwald/diskussionsflaechen.csv`, das RGB-Bild und `nachdigitalisieren_vorlage.gpkg`. Die Tabelle benennt eine Stelle innerhalb der AOA mit wenigen ähnlichen Trainingspunkten, eine mit vielen und eine außerhalb der AOA. Sie enthält außerdem die nächstgelegene Referenz im **Merkmalsraum**, deren Klasse und Polygonnummer.
 
-Vergleichen Sie die tatsächlichen Fehler beider Prüfungen. Ein höherer Fehler der räumlichen Prüfung ist möglich, aber kein vorgegebenes Ergebnis. Erklären Sie einen Unterschied anhand der Testaufteilung und der Entfernungen, nicht allein mit dem Namen des Verfahrens.
+Im berechneten Beispiel stehen diese drei Fälle nebeneinander:
 
-## Die Burgwald-Karte und ihre Trainingsbeispiele
+| Stelle | Modellklasse | DI | AOA | LPD |
+|---|---|---:|---|---:|
+| 1 · wenige ähnliche Punkte | Duglasie | 0,154 | innen | 18 |
+| 2 · viele ähnliche Punkte | Fichte | 0,097 | innen | 54 |
+| 3 · unbekanntere Bandkombination | Felder | 0,699 | außen | 0 |
 
-Wenden Sie das mit allen verfügbaren Universitätswald-Referenzen trainierte Modell auf den angeglichenen Burgwald-Stack an. Die Klassenbezeichnungen und die Reihenfolge der Eingangsgrößen bleiben erhalten. Legen Sie die vorhergesagten Klassen über das RGB-Bild des ausgewählten Burgwald-Termins.
+Stelle 2 zeigt den Unterschied zwischen Trainingsabdeckung und Klassengüte: Die Bandkombination ist durch 54 ähnliche Trainingspunkte vertreten. Trotzdem erkannte das Modell bei der polygonweisen Prüfung nur 14 von 51 bekannten Fichtenpunkten. Die AOA behebt diese Klassenverwechslungen nicht. An Stelle 3 sind die Rasterwerte vorhanden; das Problem ist ihre geringe Ähnlichkeit zum Training. Hier sind Datenprüfung und gegebenenfalls zusätzliche Referenzflächen nötig.
 
-Berechnen Sie mit `CAST::aoa()` den Dissimilarity Index, die AOA und mit `LPD = TRUE` zusätzlich die lokale Trainingsdatendichte. Verwenden Sie dasselbe Modell, dieselben Eingangsgrößen und die gespeicherten Testaufteilungen. Die Gewichtung und Skalierung der Prädiktoren werden aus dem Training abgeleitet und für den Burgwald beibehalten.
+![RGB-Bild mit den drei nummerierten Diskussionsstellen. Die gelben Rahmen dienen der Suche nach geeigneten Referenzbeständen.](../../assets/waldklassifikation/burgwald_rgb_diskussion.png)
 
-| Maß | Frage an die Burgwald-Karte |
-|---|---|
-| Geografische Entfernung | Wie weit liegen die neuen Pixel von den Trainingsstellen entfernt? Kommen vergleichbare Entfernungen in den Testaufteilungen vor? |
-| Dissimilarity Index (DI) | Wie stark unterscheiden sich die Eingangsgrößen eines Burgwald-Pixels vom nächsten ähnlichen Trainingsbeispiel? |
-| Area of Applicability (AOA) | Liegt der DI unter dem aus der Modellprüfung abgeleiteten Grenzwert? |
-| Local Point Density (LPD) | Wie dicht sind ähnliche Trainingsbeispiele für diesen Pixel vertreten? |
+1. Vergleichen Sie innerhalb der AOA die LPD und die Herkunft der ähnlichen Trainingspunkte. Beruht die Unterstützung auf mehreren verschiedenen Beständen oder auf vielen Punkten aus derselben Referenzfläche?
+2. Vergleichen Sie die Modellklasse mit der Klasse des nächsten ähnlichen Trainingspunkts. Sie müssen nicht übereinstimmen: Der Random Forest ist kein Nächster-Nachbar-Klassifikator. Eine abweichende Zuordnung ist ein Anlass, die benachbarten Klassen und ihre Fehler aus Sitzung 7 anzusehen.
+3. Untersuchen Sie die Stelle außerhalb der AOA. Sind auffällige Bandwerte durch Landbedeckung, Aufnahmebedingungen, einen Bestandsrand oder ungeeignete Referenzen erklärbar? Prüfen Sie zuerst Daten und zeitlichen Bezug; zusätzliche Polygone lösen keinen falschen Dateneingang.
+4. Entscheiden Sie anschließend, wo neue Trainingsreferenzen nötig sind. Vorrang haben tatsächlich neue Bedingungen, dünn vertretene Klassen und die in der Konfusionsmatrix erkannten Verwechslungen. Sammeln Sie nicht lediglich weitere benachbarte Pixel derselben bekannten Fläche.
 
-Die AOA teilt das Zielgebiet in Bereiche innerhalb und außerhalb dieses Grenzwerts. Die LPD unterscheidet zusätzlich zwischen dünn und dicht vertretenen Bedingungen. Eine niedrige LPD kann deshalb auch innerhalb der AOA auf wenige ähnliche Trainingsbeispiele hinweisen.
+Die 100-m-Rahmen der Vorlage sind **Suchfenster**, keine beschrifteten Referenzbestände. Digitalisieren Sie darin nach Möglichkeit homogene Bestandsflächen anhand einer unabhängigen, zeitlich passenden Quelle. `modellklasse` dokumentiert die Vorhersage; das Feld `Type` bleibt bis zur unabhängigen Beschriftung leer. Geben Sie Referenzquelle und Erhebungsdatum an. Bei unklarer Baumart wird keine sichere Klassenangabe erfunden.
 
-Wählen Sie zwei Burgwald-Flächen innerhalb der AOA mit unterschiedlicher LPD und eine Fläche außerhalb der AOA. Vergleichen Sie die vorhergesagten Klassen, die Bandwerte und die jeweils ähnlichen Trainingsbeispiele. Prüfen Sie im RGB-Bild, ob die Zuordnung nachvollziehbar ist und welche zusätzlichen Referenzflächen für die nächste Kartierung besonders nützlich wären.
+## Unabhängige Burgwald-Referenzen tatsächlich auswerten
 
-Fehlende Rasterwerte werden getrennt dargestellt. Bei NoData fehlen Eingaben; außerhalb der AOA sind Werte vorhanden, die zu stark von den zum Trainieren und Prüfen verwendeten Werten abweichen. Die Fehlerzählung aus der Konfusionsmatrix und die Abdeckung durch Trainingsbeispiele werden getrennt berichtet.
+Für die Güteprüfung liegt eine getrennte, zufällig gezogene Vorlage mit 60 Testpunkten vor: `output/burgwald/testpunkte_vorlage.gpkg`. Deren Klassenfelder sind leer. Diese Punkte werden nicht als neue Trainingsbeispiele verwendet.
+
+Speichern Sie eine bearbeitete Kopie als `data/burgwald_referenzen.gpkg`. Die erforderlichen Felder sind `Type`, `rolle`, `referenzquelle` und `referenzdatum`. Unabhängige Testreferenzen tragen `rolle = test`; gezielt nachdigitalisierte Trainingsvorschläge tragen `rolle = training`.
+
+[block3_03_burgwald_referenzen_pruefen.R](../../scripts/block3_03_burgwald_referenzen_pruefen.R) wertet ausschließlich die Testreferenzen aus. Es erzeugt eine Burgwald-Konfusionsmatrix und klassenspezifische Kennwerte, zusätzlich getrennt nach innerhalb und außerhalb der AOA. Ohne unabhängige Beschriftungen wird keine Burgwald-Genauigkeit ausgegeben.
+
+```r
+source("scripts/block3_03_burgwald_referenzen_pruefen.R")
+read.csv("output/burgwald/referenzpruefung/gesamt/klassenguete.csv")
+```
+
+Eine schwache Klasse innerhalb der AOA verlangt bessere Klassenreferenzen oder andere Eingangsgrößen. Eine unbekannte Bandkombination außerhalb der AOA verlangt zunächst eine Klärung ihrer Ursache und gegebenenfalls zusätzliche Trainingsbestände. Neue Trainingsdaten und neue Testdaten erfüllen verschiedene Aufgaben und bleiben getrennt.
+
+## Anschluss an die Veränderungsanalyse
+
+`output/burgwald/vergleichsflaechen_block1.csv` legt die drei Vergleichsflächen aus Block 1 über DI, AOA und LPD. Im mitgelieferten Lauf liegt die auffällige Waldfläche vollständig innerhalb der AOA; die Offenland-Vergleichsfläche nur zu rund 38 %. Das betrifft die Abdeckung durch Trainingsbeispiele. Es bestätigt weder die zugeordnete Baumart noch eine Schadursache.
+
+Ein Wechsel der vorhergesagten Klasse zwischen zwei Terminen kann ebenso ein Klassifikationsfehler sein. Deshalb werden in Sitzung 9 Bildqualität, gemeinsame gültige Pixel und ein zusätzlicher Vergleichstermin geprüft. Eine Veränderungskarte benötigt schließlich auch unabhängige Referenzen dazu, ob und welche Veränderung tatsächlich stattgefunden hat.
 
 ## Ergebnis
 
-Geben Sie die beiden Konfusionsmatrizen und den geografischen Entfernungsvergleich ab. Ergänzen Sie die vorhergesagte Burgwald-Klassenkarte um DI, AOA und LPD. Beschreiben Sie die drei untersuchten Flächen: Welche Klasse wurde zugeordnet, welche ähnlichen Trainingsbeispiele gibt es, und wo wären zusätzliche Referenzen am wichtigsten?
-
-In der folgenden Sitzung werden die auffällige Waldfläche und die Vergleichsfläche aus Block 1 in diese Karten eingezeichnet. Damit ist erkennbar, wie gut die Bedingungen dieser Flächen im Training vertreten sind, bevor ihre zeitlichen NDVI-Unterschiede untersucht werden.
+Geben Sie die Burgwald-Klassenkarte zusammen mit der Universitätswald-Güte, DI, AOA, LPD und Entfernungsvergleich ab. Begründen Sie an den drei Stellen, ob zusätzliche Trainingsreferenzen nötig sind oder zuerst die Daten geprüft werden müssen. Berichten Sie eine Burgwald-Genauigkeit erst, wenn unabhängig beschriftete Burgwald-Testreferenzen ausgewertet wurden.
 
 [Zurück zu Sitzung 7](../ws/wald-07-klassifikation.qmd) · [Weiter zu Sitzung 9 · Einen NDVI-Rückgang überprüfen](../ws/wald-09-veraenderung.qmd)
 
