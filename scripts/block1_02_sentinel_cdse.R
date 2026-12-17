@@ -45,7 +45,9 @@ treffer <- rstac::stac("https://stac.dataspace.copernicus.eu/v1/") |>
   rstac::stac_search(
     collections = "sentinel-2-l2a",
     bbox = as.numeric(st_bbox(st_transform(aoi, 4326))),
-    datetime = zeitraum, limit = 500
+    # CDSE erlaubt ohne Feldauswahl höchstens 100 Treffer pro Seite.
+    # items_fetch() lädt anschließend alle weiteren Seiten.
+    datetime = zeitraum, limit = 100
   ) |>
   rstac::post_request() |>
   rstac::items_fetch()
