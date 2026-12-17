@@ -20,5 +20,9 @@ stopifnot(identical(f$count[f$variante == 'original'], f$count[f$variante == 'um
 # For projected, equal-area raster cells ED must equal TE / valid area in hectares.
 ha <- a$n_pixel * prod(res(x)) / 10000
 stopifnot(abs(a$ed_m_pro_ha - a$te_m / ha) < 1e-8)
+# Die zweite Originallösung muss sf selbst laden, ohne vorher solutions1.R.
+source('solutions2.R')
+stopifnot(inherits(my_polygons, 'sf'),
+          all(c('ent', 'relmutinf', 'ai', 'shdi') %in% names(my_polygons)))
 cat('PASS: Original ZIP/Rproj, real examples, eight variants, shuffle invariants and edge-density units\n')
 cat('Test outputs:', tmp, '\n')

@@ -2,7 +2,9 @@
 
 ### Verarbeitung vorbereiten
 
-Verwenden Sie eine Sentinel-Aufnahme aus Worksheet 02. Installieren Sie [OTB](https://www.orfeo-toolbox.org/CookBook/Installation.html) und das R-Paket `link2GI`. Prüfen Sie mit `link2GI::linkOTB()`, ob die Installation gefunden wird. Verwenden Sie die vier Reflexionsbänder; SCL und dataMask werden nicht standardisiert.
+Verwenden Sie eine Sentinel-Aufnahme aus Worksheet 02. Benötigt werden OTB und das R-Paket `link2GI`. Verwenden Sie die vier Reflexionsbänder; SCL und dataMask werden nicht standardisiert.
+
+{{< include ../kapitel/_otb_installation.qmd >}}
 
 Maskieren Sie in R NoData und die in Worksheet 02 ausgeschlossenen SCL-Klassen. Schreiben Sie für diese Übung nur einen kleinen rechteckigen Ausschnitt, in dem alle Zellen der vier Reflexionsbänder gültig sind, als `output/otb/eingabe.tif`. So benötigt die folgende Übergabe keine zusätzliche NoData-Konvention. Verwenden Sie dieselbe Zellmenge für alle Bandstatistiken.
 
@@ -24,14 +26,22 @@ writeRaster(z_r, "output/otb/referenz_r.tif", overwrite = TRUE)
 zahl <- function(v) format(v, digits = 17, scientific = TRUE, trim = TRUE, decimal.mark = ".")
 terme <- paste0("(im1b", seq_len(nlyr(x)), "-", zahl(mu), ")/", zahl(s))
 expr <- paste0("{", paste(terme, collapse = ","), "}")
-gili <- linkOTB()
+otb_root <- path.expand(Sys.getenv("OTB_ROOT"))
+gili <- if (nzchar(otb_root)) {
+  linkOTB(bin_OTB = file.path(otb_root, "bin"), root_OTB = otb_root)
+} else {
+  linkOTB()
+}
 stopifnot(isTRUE(gili$exist))
 cmd <- parseOTBFunction(algo = "BandMathX", gili = gili)
 cmd$help <- NULL
-cmd$il <- normalizePath("output/otb/eingabe.tif")
-cmd$out <- c(file.path(normalizePath("output/otb"), "standardisiert.tif"), "float")
-cmd$exp <- expr
-runOTB(cmd, gili = gili)
+cmd$il <- shQuote(normalizePath("output/otb/eingabe.tif"))
+cmd$out <- c(shQuote(file.path(normalizePath("output/otb"), "standardisiert.tif")), "float")
+cmd$exp <- shQuote(expr)
+status <- runOTB(cmd, gili = gili)
+if (is.numeric(status) && length(status) == 1 && status != 0) {
+  stop("BandMathX ist fehlgeschlagen. OTB-Ausgabe prüfen.")
+}
 z_otb <- rast("output/otb/standardisiert.tif")
 stopifnot(compareGeom(z_r, z_otb))
 global(abs(z_r - z_otb), "max", na.rm = TRUE)

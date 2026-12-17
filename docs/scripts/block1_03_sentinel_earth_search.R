@@ -35,7 +35,9 @@ bbox_wgs84 <- as.numeric(st_bbox(st_transform(aoi, 4326)))
 zeitraum <- paste0(min(jahre), "-01-01T00:00:00Z/", max(jahre), "-12-31T23:59:59Z")
 treffer <- stac(katalog) |>
   stac_search(collections = kollektion, bbox = bbox_wgs84,
-              datetime = zeitraum, limit = 500) |>
+              # Kleine Seiten vermeiden zu große Serverantworten.
+              # items_fetch() lädt sämtliche Folgeseiten der Suche.
+              datetime = zeitraum, limit = 100) |>
   post_request() |>
   items_fetch()
 saveRDS(treffer, "data/stac_treffer_earthsearch.rds")

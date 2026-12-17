@@ -38,7 +38,8 @@ ndvi_segmentieren <- function(zentrieren = FALSE, abgrenzung = "alle") {
   # 2. Segmentieren; alle Varianten anhand der ursprünglichen NDVI-Werte bewerten.
   for (i in seq_len(nrow(parameter))) {
     name <- parameter$variante[i]
-    s <- supercells(merkmale, k = parameter$k[i], compactness = parameter$compactness[i])
+    # Leere Rasterränder entfernen; die gemeinsame Zellmenge bleibt erhalten.
+    s <- supercells(trim(merkmale), k = parameter$k[i], compactness = parameter$compactness[i])
     s$segment_id <- seq_len(nrow(s))
     ids <- rasterize(vect(s), x[[1]], field = "segment_id", background = NA, touches = FALSE)
     id <- values(ids, mat = FALSE)

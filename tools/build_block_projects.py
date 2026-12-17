@@ -222,6 +222,8 @@ WorldClim-Abruf. Sie wird nicht beim normalen Projektstart ausgeführt.
             extra = '''
 01_start.R berechnet die Sentinel-Basis und die R-Referenz für WS11.
 02_otb_ausfuehren.R benötigt zusätzlich eine separat installierte OTB-Version.
+Der Installationsordner wird in R mit OTB_ROOT angegeben. Installation und
+Einbindung stehen im aufklappbaren OTB-Abschnitt des HTML-Lehrmaterials.
 Für WS10 wird ein zusätzlicher Aufnahmetag selbst abgerufen. Die fünf
 bereitgestellten Aufnahmen bleiben die Ausgangsauswahl. Der zusätzliche
 6-Band-Ausschnitt wird unter data/sentinel_zusatz/ abgelegt und in

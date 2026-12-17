@@ -90,7 +90,63 @@ Dieser Zusatz zeigt die Übergabe derselben Rasterdaten an ein weiteres Werkzeug
 
 #### Verarbeitung vorbereiten
 
-Verwenden Sie eine Sentinel-Aufnahme aus Worksheet 02. Installieren Sie [OTB](https://www.orfeo-toolbox.org/CookBook/Installation.html) und das R-Paket `link2GI`. Prüfen Sie mit `link2GI::linkOTB()`, ob die Installation gefunden wird. Verwenden Sie die vier Reflexionsbänder; SCL und dataMask werden nicht standardisiert.
+Verwenden Sie eine Sentinel-Aufnahme aus Worksheet 02. Benötigt werden OTB und das R-Paket `link2GI`. Verwenden Sie die vier Reflexionsbänder; SCL und dataMask werden nicht standardisiert.
+
+::: {#otb-installation .callout-note collapse="true" title="OTB installieren und mit R verbinden"}
+
+**1. OTB und das R-Paket installieren**
+
+Laden Sie auf der [OTB-Downloadseite](https://www.orfeo-toolbox.org/download/) das vollständige Paket für Ihr Betriebssystem herunter. Entpacken Sie es in einen eigenen Ordner, beispielsweise `~/Programme/OTB` unter Linux oder `C:/OTB` unter Windows. Der Installationsordner enthält `bin/`, `lib/` und das Startskript `otbenv.profile` beziehungsweise `otbenv.ps1`. Das R-Paket `link2GI` wird zusätzlich benötigt:
+
+```r
+install.packages("link2GI", repos = "https://cloud.r-project.org")
+```
+
+Unter Linux öffnen Sie ein Terminal und aktivieren die entpackte Installation. Ersetzen Sie den Beispielpfad durch Ihren tatsächlichen Installationsordner:
+
+```bash
+source "$HOME/Programme/OTB/otbenv.profile"
+"$HOME/Programme/OTB/bin/otbcli" BandMathX -help
+```
+
+Unter Windows folgen Sie dem Abschnitt [Windows der OTB-Installationsanleitung](https://www.orfeo-toolbox.org/CookBook/Installation.html#windows) und öffnen die mitgelieferte OTB-Umgebung. Prüfen Sie dort ebenfalls den Aufruf von `BandMathX` mit `-help`. Verwenden Sie für die folgenden R-Pfade Schrägstriche, beispielsweise `C:/OTB`.
+
+Auf macOS steht für aktuelle OTB-Versionen kein natives Paket bereit. Verwenden Sie für diese Übung einen Linux-Kursrechner oder eine Linux-VM mit R und OTB. Die offizielle Anleitung beschreibt außerdem den [Betrieb mit Docker](https://www.orfeo-toolbox.org/CookBook/Installation.html#docker-image); eine Installation im Container wird von einer R-Sitzung außerhalb des Containers nicht als lokales Programm gefunden.
+
+**2. Den Installationsordner in R angeben**
+
+Öffnen Sie das Kursprojekt in RStudio. Setzen Sie `OTB_ROOT` auf den Ordner **oberhalb von `bin/`**. Dieser Pfad wird auch vom Kursskript eingelesen:
+
+```r
+Sys.setenv(OTB_ROOT = "~/Programme/OTB")  # Windows beispielsweise: "C:/OTB"
+otb_root <- path.expand(Sys.getenv("OTB_ROOT"))
+gili <- link2GI::linkOTB(
+  bin_OTB = file.path(otb_root, "bin"),
+  root_OTB = otb_root,
+  quiet = FALSE
+)
+stopifnot(isTRUE(gili$exist))
+cmd <- link2GI::parseOTBFunction(algo = "BandMathX", gili = gili)
+print(cmd)
+```
+
+`gili$exist` muss `TRUE` sein; anschließend muss die Parameterliste von `BandMathX` erscheinen. Bleibt die Suche erfolglos, prüfen Sie zuerst den Ordner: `OTB_ROOT` darf weder auf `bin/` noch auf die heruntergeladene Archivdatei zeigen. Wenn schon der Terminalaufruf scheitert, muss zunächst die OTB-Installation einschließlich ihrer Bibliotheken funktionieren.
+
+Damit der Pfad nach einem Neustart von R erhalten bleibt, können Sie ihn in Ihrer persönlichen `.Renviron` speichern, beispielsweise als `OTB_ROOT=C:/OTB`. Starten Sie R danach neu.
+
+**3. Die Kursdaten an OTB übergeben**
+
+```r
+source("scripts/block4_01_otb_eingabe_vorbereiten.R")
+source("scripts/block4_02_otb_ausfuehren.R")
+read.csv("output/otb/vergleich.csv")
+```
+
+Das erste Skript erzeugt den gültigen Ausschnitt, die Bandstatistiken und die R-Referenz. Das zweite liest `OTB_ROOT`, führt `BandMathX` aus und speichert den bandweisen Unterschied zur R-Ausgabe in `output/otb/vergleich.csv`.
+
+**Referenzen:** [OTB installieren](https://www.orfeo-toolbox.org/CookBook/Installation.html) · [OTB in link2GI einbinden](https://r-spatial.github.io/link2GI/reference/linkOTB.html).
+
+:::
 
 Maskieren Sie in R NoData und die in Worksheet 02 ausgeschlossenen SCL-Klassen. Schreiben Sie für diese Übung nur einen kleinen rechteckigen Ausschnitt, in dem alle Zellen der vier Reflexionsbänder gültig sind, als `output/otb/eingabe.tif`. So benötigt die folgende Übergabe keine zusätzliche NoData-Konvention. Verwenden Sie dieselbe Zellmenge für alle Bandstatistiken.
 
@@ -112,14 +168,22 @@ writeRaster(z_r, "output/otb/referenz_r.tif", overwrite = TRUE)
 zahl <- function(v) format(v, digits = 17, scientific = TRUE, trim = TRUE, decimal.mark = ".")
 terme <- paste0("(im1b", seq_len(nlyr(x)), "-", zahl(mu), ")/", zahl(s))
 expr <- paste0("{", paste(terme, collapse = ","), "}")
-gili <- linkOTB()
+otb_root <- path.expand(Sys.getenv("OTB_ROOT"))
+gili <- if (nzchar(otb_root)) {
+  linkOTB(bin_OTB = file.path(otb_root, "bin"), root_OTB = otb_root)
+} else {
+  linkOTB()
+}
 stopifnot(isTRUE(gili$exist))
 cmd <- parseOTBFunction(algo = "BandMathX", gili = gili)
 cmd$help <- NULL
-cmd$il <- normalizePath("output/otb/eingabe.tif")
-cmd$out <- c(file.path(normalizePath("output/otb"), "standardisiert.tif"), "float")
-cmd$exp <- expr
-runOTB(cmd, gili = gili)
+cmd$il <- shQuote(normalizePath("output/otb/eingabe.tif"))
+cmd$out <- c(shQuote(file.path(normalizePath("output/otb"), "standardisiert.tif")), "float")
+cmd$exp <- shQuote(expr)
+status <- runOTB(cmd, gili = gili)
+if (is.numeric(status) && length(status) == 1 && status != 0) {
+  stop("BandMathX ist fehlgeschlagen. OTB-Ausgabe prüfen.")
+}
 z_otb <- rast("output/otb/standardisiert.tif")
 stopifnot(compareGeom(z_r, z_otb))
 global(abs(z_r - z_otb), "max", na.rm = TRUE)

@@ -608,7 +608,7 @@ background-size: cover;
 </tbody>
 </table>
 <div id="otb-zusatz" class="callout callout-style-default callout-note callout-titled" title="Zusatz · Rasterverarbeitung mit R und OTB vergleichen">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -617,41 +617,92 @@ background-size: cover;
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Dieser Zusatz zeigt die Übergabe derselben Rasterdaten an ein weiteres Werkzeug. Er benötigt eine OTB-Installation und kann nach dem eigenen Bildvergleich bearbeitet werden.</p>
 <section id="verarbeitung-vorbereiten" class="level4">
 <h4 class="anchored" data-anchor-id="verarbeitung-vorbereiten">Verarbeitung vorbereiten</h4>
-<p>Verwenden Sie eine Sentinel-Aufnahme aus Worksheet 02. Installieren Sie <a href="https://www.orfeo-toolbox.org/CookBook/Installation.html">OTB</a> und das R-Paket <code>link2GI</code>. Prüfen Sie mit <code>link2GI::linkOTB()</code>, ob die Installation gefunden wird. Verwenden Sie die vier Reflexionsbänder; SCL und dataMask werden nicht standardisiert.</p>
+<p>Verwenden Sie eine Sentinel-Aufnahme aus Worksheet 02. Benötigt werden OTB und das R-Paket <code>link2GI</code>. Verwenden Sie die vier Reflexionsbänder; SCL und dataMask werden nicht standardisiert.</p>
+<div id="otb-installation" class="callout callout-style-default callout-note callout-titled" title="OTB installieren und mit R verbinden">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>OTB installieren und mit R verbinden
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>1. OTB und das R-Paket installieren</strong></p>
+<p>Laden Sie auf der <a href="https://www.orfeo-toolbox.org/download/">OTB-Downloadseite</a> das vollständige Paket für Ihr Betriebssystem herunter. Entpacken Sie es in einen eigenen Ordner, beispielsweise <code>~/Programme/OTB</code> unter Linux oder <code>C:/OTB</code> unter Windows. Der Installationsordner enthält <code>bin/</code>, <code>lib/</code> und das Startskript <code>otbenv.profile</code> beziehungsweise <code>otbenv.ps1</code>. Das R-Paket <code>link2GI</code> wird zusätzlich benötigt:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"link2GI"</span>, <span class="at">repos =</span> <span class="st">"https://cloud.r-project.org"</span>)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Unter Linux öffnen Sie ein Terminal und aktivieren die entpackte Installation. Ersetzen Sie den Beispielpfad durch Ihren tatsächlichen Installationsordner:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> <span class="st">"</span><span class="va">$HOME</span><span class="st">/Programme/OTB/otbenv.profile"</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="st">"</span><span class="va">$HOME</span><span class="st">/Programme/OTB/bin/otbcli"</span> BandMathX <span class="at">-help</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Unter Windows folgen Sie dem Abschnitt <a href="https://www.orfeo-toolbox.org/CookBook/Installation.html#windows">Windows der OTB-Installationsanleitung</a> und öffnen die mitgelieferte OTB-Umgebung. Prüfen Sie dort ebenfalls den Aufruf von <code>BandMathX</code> mit <code>-help</code>. Verwenden Sie für die folgenden R-Pfade Schrägstriche, beispielsweise <code>C:/OTB</code>.</p>
+<p>Auf macOS steht für aktuelle OTB-Versionen kein natives Paket bereit. Verwenden Sie für diese Übung einen Linux-Kursrechner oder eine Linux-VM mit R und OTB. Die offizielle Anleitung beschreibt außerdem den <a href="https://www.orfeo-toolbox.org/CookBook/Installation.html#docker-image">Betrieb mit Docker</a>; eine Installation im Container wird von einer R-Sitzung außerhalb des Containers nicht als lokales Programm gefunden.</p>
+<p><strong>2. Den Installationsordner in R angeben</strong></p>
+<p>Öffnen Sie das Kursprojekt in RStudio. Setzen Sie <code>OTB_ROOT</code> auf den Ordner <strong>oberhalb von <code>bin/</code></strong>. Dieser Pfad wird auch vom Kursskript eingelesen:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">Sys.setenv</span>(<span class="at">OTB_ROOT =</span> <span class="st">"~/Programme/OTB"</span>)  <span class="co"># Windows beispielsweise: "C:/OTB"</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>otb_root <span class="ot">&lt;-</span> <span class="fu">path.expand</span>(<span class="fu">Sys.getenv</span>(<span class="st">"OTB_ROOT"</span>))</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>gili <span class="ot">&lt;-</span> link2GI<span class="sc">::</span><span class="fu">linkOTB</span>(</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">bin_OTB =</span> <span class="fu">file.path</span>(otb_root, <span class="st">"bin"</span>),</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">root_OTB =</span> otb_root,</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">quiet =</span> <span class="cn">FALSE</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">isTRUE</span>(gili<span class="sc">$</span>exist))</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>cmd <span class="ot">&lt;-</span> link2GI<span class="sc">::</span><span class="fu">parseOTBFunction</span>(<span class="at">algo =</span> <span class="st">"BandMathX"</span>, <span class="at">gili =</span> gili)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(cmd)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>gili$exist</code> muss <code>TRUE</code> sein; anschließend muss die Parameterliste von <code>BandMathX</code> erscheinen. Bleibt die Suche erfolglos, prüfen Sie zuerst den Ordner: <code>OTB_ROOT</code> darf weder auf <code>bin/</code> noch auf die heruntergeladene Archivdatei zeigen. Wenn schon der Terminalaufruf scheitert, muss zunächst die OTB-Installation einschließlich ihrer Bibliotheken funktionieren.</p>
+<p>Damit der Pfad nach einem Neustart von R erhalten bleibt, können Sie ihn in Ihrer persönlichen <code>.Renviron</code> speichern, beispielsweise als <code>OTB_ROOT=C:/OTB</code>. Starten Sie R danach neu.</p>
+<p><strong>3. Die Kursdaten an OTB übergeben</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"scripts/block4_01_otb_eingabe_vorbereiten.R"</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"scripts/block4_02_otb_ausfuehren.R"</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">read.csv</span>(<span class="st">"output/otb/vergleich.csv"</span>)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Das erste Skript erzeugt den gültigen Ausschnitt, die Bandstatistiken und die R-Referenz. Das zweite liest <code>OTB_ROOT</code>, führt <code>BandMathX</code> aus und speichert den bandweisen Unterschied zur R-Ausgabe in <code>output/otb/vergleich.csv</code>.</p>
+<p><strong>Referenzen:</strong> <a href="https://www.orfeo-toolbox.org/CookBook/Installation.html">OTB installieren</a> · <a href="https://r-spatial.github.io/link2GI/reference/linkOTB.html">OTB in link2GI einbinden</a>.</p>
+</div>
+</div>
+</div>
 <p>Maskieren Sie in R NoData und die in Worksheet 02 ausgeschlossenen SCL-Klassen. Schreiben Sie für diese Übung nur einen kleinen rechteckigen Ausschnitt, in dem alle Zellen der vier Reflexionsbänder gültig sind, als <code>output/otb/eingabe.tif</code>. So benötigt die folgende Übergabe keine zusätzliche NoData-Konvention. Verwenden Sie dieselbe Zellmenge für alle Bandstatistiken.</p>
 </section>
 <section id="standardisierung-ausführen" class="level4">
 <h4 class="anchored" data-anchor-id="standardisierung-ausführen">Standardisierung ausführen</h4>
 <p>Berechnen Sie pro Band Mittelwert und Stichprobenstandardabweichung. Für jedes Band gilt <code>z = (x - mittelwert) / standardabweichung</code>; konstante Bänder werden vor der Übergabe ausgeschlossen. Erzeugen Sie in R eine Referenzausgabe.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(terra)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(link2GI)</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">rast</span>(<span class="st">"output/otb/eingabe.tif"</span>)</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">nlyr</span>(x) <span class="sc">==</span> <span class="dv">4</span>, <span class="fu">all</span>(<span class="fu">is.finite</span>(<span class="fu">values</span>(x))))</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>mu <span class="ot">&lt;-</span> <span class="fu">global</span>(x, <span class="st">"mean"</span>)[, <span class="dv">1</span>]</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>s <span class="ot">&lt;-</span> <span class="fu">global</span>(x, <span class="st">"sd"</span>)[, <span class="dv">1</span>]</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">all</span>(<span class="fu">is.finite</span>(s) <span class="sc">&amp;</span> s <span class="sc">&gt;</span> <span class="dv">0</span>))</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>z_r <span class="ot">&lt;-</span> (x <span class="sc">-</span> mu) <span class="sc">/</span> s</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">writeRaster</span>(z_r, <span class="st">"output/otb/referenz_r.tif"</span>, <span class="at">overwrite =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># OTB-Ausdrücke verwenden einen Dezimalpunkt unabhängig von R-Ländereinstellungen.</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>zahl <span class="ot">&lt;-</span> <span class="cf">function</span>(v) <span class="fu">format</span>(v, <span class="at">digits =</span> <span class="dv">17</span>, <span class="at">scientific =</span> <span class="cn">TRUE</span>, <span class="at">trim =</span> <span class="cn">TRUE</span>, <span class="at">decimal.mark =</span> <span class="st">"."</span>)</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>terme <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"(im1b"</span>, <span class="fu">seq_len</span>(<span class="fu">nlyr</span>(x)), <span class="st">"-"</span>, <span class="fu">zahl</span>(mu), <span class="st">")/"</span>, <span class="fu">zahl</span>(s))</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>expr <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"{"</span>, <span class="fu">paste</span>(terme, <span class="at">collapse =</span> <span class="st">","</span>), <span class="st">"}"</span>)</span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>gili <span class="ot">&lt;-</span> <span class="fu">linkOTB</span>()</span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">isTRUE</span>(gili<span class="sc">$</span>exist))</span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>cmd <span class="ot">&lt;-</span> <span class="fu">parseOTBFunction</span>(<span class="at">algo =</span> <span class="st">"BandMathX"</span>, <span class="at">gili =</span> gili)</span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>cmd<span class="sc">$</span>help <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>cmd<span class="sc">$</span>il <span class="ot">&lt;-</span> <span class="fu">normalizePath</span>(<span class="st">"output/otb/eingabe.tif"</span>)</span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>cmd<span class="sc">$</span>out <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">file.path</span>(<span class="fu">normalizePath</span>(<span class="st">"output/otb"</span>), <span class="st">"standardisiert.tif"</span>), <span class="st">"float"</span>)</span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>cmd<span class="sc">$</span>exp <span class="ot">&lt;-</span> expr</span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="fu">runOTB</span>(cmd, <span class="at">gili =</span> gili)</span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>z_otb <span class="ot">&lt;-</span> <span class="fu">rast</span>(<span class="st">"output/otb/standardisiert.tif"</span>)</span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">compareGeom</span>(z_r, z_otb))</span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="fu">global</span>(<span class="fu">abs</span>(z_r <span class="sc">-</span> z_otb), <span class="st">"max"</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(terra)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(link2GI)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">rast</span>(<span class="st">"output/otb/eingabe.tif"</span>)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">nlyr</span>(x) <span class="sc">==</span> <span class="dv">4</span>, <span class="fu">all</span>(<span class="fu">is.finite</span>(<span class="fu">values</span>(x))))</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>mu <span class="ot">&lt;-</span> <span class="fu">global</span>(x, <span class="st">"mean"</span>)[, <span class="dv">1</span>]</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>s <span class="ot">&lt;-</span> <span class="fu">global</span>(x, <span class="st">"sd"</span>)[, <span class="dv">1</span>]</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">all</span>(<span class="fu">is.finite</span>(s) <span class="sc">&amp;</span> s <span class="sc">&gt;</span> <span class="dv">0</span>))</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>z_r <span class="ot">&lt;-</span> (x <span class="sc">-</span> mu) <span class="sc">/</span> s</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="fu">writeRaster</span>(z_r, <span class="st">"output/otb/referenz_r.tif"</span>, <span class="at">overwrite =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="co"># OTB-Ausdrücke verwenden einen Dezimalpunkt unabhängig von R-Ländereinstellungen.</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>zahl <span class="ot">&lt;-</span> <span class="cf">function</span>(v) <span class="fu">format</span>(v, <span class="at">digits =</span> <span class="dv">17</span>, <span class="at">scientific =</span> <span class="cn">TRUE</span>, <span class="at">trim =</span> <span class="cn">TRUE</span>, <span class="at">decimal.mark =</span> <span class="st">"."</span>)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>terme <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"(im1b"</span>, <span class="fu">seq_len</span>(<span class="fu">nlyr</span>(x)), <span class="st">"-"</span>, <span class="fu">zahl</span>(mu), <span class="st">")/"</span>, <span class="fu">zahl</span>(s))</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>expr <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"{"</span>, <span class="fu">paste</span>(terme, <span class="at">collapse =</span> <span class="st">","</span>), <span class="st">"}"</span>)</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>otb_root <span class="ot">&lt;-</span> <span class="fu">path.expand</span>(<span class="fu">Sys.getenv</span>(<span class="st">"OTB_ROOT"</span>))</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>gili <span class="ot">&lt;-</span> <span class="cf">if</span> (<span class="fu">nzchar</span>(otb_root)) {</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">linkOTB</span>(<span class="at">bin_OTB =</span> <span class="fu">file.path</span>(otb_root, <span class="st">"bin"</span>), <span class="at">root_OTB =</span> otb_root)</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> {</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">linkOTB</span>()</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">isTRUE</span>(gili<span class="sc">$</span>exist))</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>cmd <span class="ot">&lt;-</span> <span class="fu">parseOTBFunction</span>(<span class="at">algo =</span> <span class="st">"BandMathX"</span>, <span class="at">gili =</span> gili)</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>cmd<span class="sc">$</span>help <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>cmd<span class="sc">$</span>il <span class="ot">&lt;-</span> <span class="fu">shQuote</span>(<span class="fu">normalizePath</span>(<span class="st">"output/otb/eingabe.tif"</span>))</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>cmd<span class="sc">$</span>out <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">shQuote</span>(<span class="fu">file.path</span>(<span class="fu">normalizePath</span>(<span class="st">"output/otb"</span>), <span class="st">"standardisiert.tif"</span>)), <span class="st">"float"</span>)</span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>cmd<span class="sc">$</span>exp <span class="ot">&lt;-</span> <span class="fu">shQuote</span>(expr)</span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>status <span class="ot">&lt;-</span> <span class="fu">runOTB</span>(cmd, <span class="at">gili =</span> gili)</span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">is.numeric</span>(status) <span class="sc">&amp;&amp;</span> <span class="fu">length</span>(status) <span class="sc">==</span> <span class="dv">1</span> <span class="sc">&amp;&amp;</span> status <span class="sc">!=</span> <span class="dv">0</span>) {</span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stop</span>(<span class="st">"BandMathX ist fehlgeschlagen. OTB-Ausgabe prüfen."</span>)</span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>z_otb <span class="ot">&lt;-</span> <span class="fu">rast</span>(<span class="st">"output/otb/standardisiert.tif"</span>)</span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">compareGeom</span>(z_r, z_otb))</span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a><span class="fu">global</span>(<span class="fu">abs</span>(z_r <span class="sc">-</span> z_otb), <span class="st">"max"</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>Werkzeugreferenzen:</strong> <a href="https://www.orfeo-toolbox.org/CookBook/Applications/app_BandMathX.html">BandMathX</a>, <a href="https://r-spatial.github.io/link2GI/">link2GI</a>.</p>
 </section>
 <section id="ergebnis" class="level4">

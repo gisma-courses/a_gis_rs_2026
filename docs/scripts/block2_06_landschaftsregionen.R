@@ -58,7 +58,9 @@ werte[ids, ] <- scale(features)
 values(merkmale) <- werte
 for (variante in c("anteil", "anteil_und_rand")) {
   x <- if (variante == "anteil") merkmale[[1]] else merkmale
-  segmente <- supercells(x, k = segmentzahl, compactness = 0.1)
+  # Leere Rasterränder entfernen, damit Startzentren im Datenbereich liegen.
+  # Rasterweite und Lage der gültigen Zellen bleiben erhalten.
+  segmente <- supercells(trim(x), k = segmentzahl, compactness = 0.1)
   segmente$region_id <- seq_len(nrow(segmente))
   # Auf dem Fenstergitter speichern und genau dort die Abdeckung kontrollieren.
   regionen <- mask(rasterize(vect(segmente), fenster, field = "region_id"), fenster)
