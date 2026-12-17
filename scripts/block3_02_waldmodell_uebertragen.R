@@ -66,6 +66,44 @@ klassenverteilung <- do.call(rbind, lapply(seq_along(klassen), function(i) {
 }))
 write.csv(klassenverteilung, file.path(z, "klassenverteilung.csv"), row.names = FALSE)
 
+# Alle Klassen gemeinsam dokumentieren: Quellgebietsfehler sind keine Zielgebietsgüte.
+quellguete <- read.csv("output/waldmodell/polygone/klassenguete.csv")
+names(quellguete)[-1] <- paste0("uniwald_", names(quellguete)[-1])
+referenzen <- read.csv("output/waldmodell/stichprobe.csv")[, c("klasse", "polygone")]
+names(referenzen)[2] <- "uniwald_referenzpolygone"
+klassenpruefung <- merge(merge(klassenverteilung, quellguete, by = "klasse"),
+                         referenzen, by = "klasse")
+stopifnot(nrow(klassenpruefung) == length(klassen), setequal(klassenpruefung$klasse, klassen))
+write.csv(klassenpruefung, file.path(z, "klassenpruefung_transfer.csv"), row.names = FALSE)
+
+# Ein Beispiel je Ausgabeklasse: Welche Referenzklassen bilden dessen globale LPD?
+# Die ausgewählten Einzelpixel sind keine repräsentative Güteprüfung der Klasse.
+training_skaliert <- scale(as.matrix(td$train[, td$variables, drop = FALSE]),
+                           center = td$scaleparam$`scaled:center`,
+                           scale = td$scaleparam$`scaled:scale`)
+gewichte <- vapply(seq_len(ncol(training_skaliert)), function(j) as.numeric(unlist(td$weight[j])), numeric(1))
+training_skaliert <- sweep(training_skaliert, 2, gewichte, "*")
+nachbarbeispiele <- list()
+for (i in seq_along(klassen)) {
+  ids <- which(klassen_id == i)
+  if (!length(ids)) next
+  zelle <- ids[which.min(abs(lpd[ids] - median(lpd[ids])))]
+  neu <- scale(values(x)[zelle, td$variables, drop = FALSE],
+                center = td$scaleparam$`scaled:center`, scale = td$scaleparam$`scaled:scale`)
+  neu <- sweep(neu, 2, gewichte, "*")
+  abstand <- sqrt(rowSums(sweep(training_skaliert, 2, neu[1, ])^2)) / td$trainDist_avrgmean
+  nachbarn <- which(abstand < td$threshold)
+  stopifnot(length(nachbarn) == lpd[zelle])
+  xy <- xyFromCell(x, zelle)
+  nachbarbeispiele[[i]] <- do.call(rbind, lapply(klassen, function(k) {
+    j <- nachbarn[as.character(punkte$Type[nachbarn]) == k]
+    data.frame(modellklasse = klassen[i], rasterzelle = zelle, x = xy[1], y = xy[2],
+               globale_lpd = length(nachbarn), referenzklasse = k,
+               aehnliche_punkte = length(j), referenzpolygone = length(unique(punkte$poly_id[j])))
+  }))
+}
+write.csv(do.call(rbind, nachbarbeispiele), file.path(z, "trainingsnachbarn_beispiele.csv"), row.names = FALSE)
+
 # Geografische Übertragungsdistanz mit den Distanzen der Modellprüfung vergleichen.
 cv_distanzen <- function(m) {
   unlist(lapply(seq_along(m$control$indexOut), function(i) {

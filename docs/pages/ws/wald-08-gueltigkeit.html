@@ -560,7 +560,7 @@ background-size: cover;
 </section>
 <section id="was-die-modellübernahme-im-burgwald-ergibt" class="level2">
 <h2 class="anchored" data-anchor-id="was-die-modellübernahme-im-burgwald-ergibt">Was die Modellübernahme im Burgwald ergibt</h2>
-<p>Die vorhergesagte Karte wird von <strong>Duglasie und Fichte</strong> dominiert. Zusammen belegen diese beiden Modellklassen 69,0 % der gültigen Kartenfläche. Buche und Eiche erhalten zusammen nur rund 0,8 %, Laerche nur drei Pixel. Das ist zunächst die Zusammensetzung der Modellvorhersage; daraus lassen sich ohne Burgwald-Referenzen keine tatsächlichen Baumartenanteile ableiten.</p>
+<p>Die folgende Übersicht beschreibt zunächst die <strong>Modellausgaben</strong>, deren Genauigkeit im Burgwald noch nicht gemessen wurde. Die Karte wird von Duglasie und Fichte dominiert. Zusammen belegen diese beiden Modellklassen 69,0 % der gültigen Kartenfläche. Buche und Eiche erhalten zusammen nur rund 0,8 %, Laerche nur drei Pixel. Das ist zunächst die Zusammensetzung der Modellvorhersage; daraus lassen sich ohne Burgwald-Referenzen keine tatsächlichen Baumartenanteile ableiten.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 20%">
@@ -608,17 +608,17 @@ background-size: cover;
 <td style="text-align: right;">54,1 %</td>
 </tr>
 <tr class="even">
-<td>Übrige Klassen</td>
+<td>Buche, Eiche, Laerche, Siedlung und Strasse zusammen</td>
 <td style="text-align: right;">1,9 %</td>
 <td style="text-align: right;">31,1 ha</td>
-<td style="text-align: right;">unterschiedlich</td>
+<td style="text-align: right;">im Kasten einzeln aufgeschlüsselt</td>
 </tr>
 </tbody>
 </table>
 <p>Die vollständige Tabelle steht in <code>output/burgwald/klassenverteilung.csv</code>. Besonders die 112,5 ha der Modellklasse Wasser müssen räumlich geprüft werden: Welche dieser Pixel sind tatsächlich Wasserflächen, welche liegen in dunklen Waldbeständen oder an Bestandsrändern? Die Klassifikation selbst beantwortet diese Frage nicht.</p>
 <section id="der-konkrete-konflikt-auf-den-drei-vergleichsflächen" class="level3">
 <h3 class="anchored" data-anchor-id="der-konkrete-konflikt-auf-den-drei-vergleichsflächen">Der konkrete Konflikt auf den drei Vergleichsflächen</h3>
-<p>Die in Block 1 gewählten Flächen erlauben eine gezielte Kontrolle. <code>vergleichsflaechen_klassen.csv</code> enthält ihre Klassenzusammensetzung; <code>vergleichsflaechen_block1.csv</code> enthält DI, AOA und LPD.</p>
+<p>Die drei in Block 1 gewählten Flächen dienen als didaktische Ausschnitte für eine gezielte Kontrolle. Sie bilden keine repräsentative Stichprobe für die Klassengüte oder die Baumartenzusammensetzung des Burgwalds. <code>vergleichsflaechen_klassen.csv</code> enthält ihre Klassenzusammensetzung; <code>vergleichsflaechen_block1.csv</code> enthält DI, AOA und LPD.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 21%">
@@ -655,14 +655,183 @@ background-size: cover;
 </tr>
 </tbody>
 </table>
-<p><strong>Die Wald-Vergleichsfläche ist der wichtigste Prüfhinweis:</strong> Mehr als die Hälfte ihrer Pixel wird als Wasser ausgegeben, obwohl fast die gesamte Fläche innerhalb der AOA liegt. Die Wahl als Waldfläche und die Modellzuordnung passen hier nicht zusammen. Die Flächenbezeichnung ersetzt zwar keine unabhängige Referenzkartierung; der Widerspruch verlangt aber eine Kontrolle der Lage, der Bildwerte und der Referenzbeschriftung. Untersuchen Sie im RGB-Bild insbesondere dunkle Kronen, Schatten und mögliche Mischpixel. Die AOA kann diesen Konflikt nicht entscheiden, weil sie die Ähnlichkeit der Eingangsgrößen prüft und keine tatsächlichen Burgwald-Klassen kennt.</p>
+<p><strong>Ein Plausibilitätskonflikt im gewählten Ausschnitt:</strong> Mehr als die Hälfte ihrer Pixel wird als Wasser ausgegeben, obwohl fast die gesamte Fläche innerhalb der AOA liegt. Die Wahl als Waldfläche und die Modellzuordnung passen hier nicht zusammen. Die Flächenbezeichnung ersetzt zwar keine unabhängige Referenzkartierung; der Widerspruch verlangt aber eine Kontrolle der Lage, der Bildwerte und der Referenzbeschriftung. Untersuchen Sie im RGB-Bild insbesondere dunkle Kronen, Schatten und mögliche Mischpixel. Die AOA kann diesen Konflikt nicht entscheiden, weil sie die Ähnlichkeit der Eingangsgrößen prüft und keine tatsächlichen Burgwald-Klassen kennt.</p>
 <p>Die auffällige Waldfläche wird dagegen überwiegend als Fichte ausgegeben. Ihre vollständige AOA-Abdeckung und die mittlere LPD von 34,8 zeigen, dass ähnliche Bandkombinationen im Training vorkommen. Zur Klassengüte gehört weiterhin der Befund aus Sitzung 7: Das Modell erkannte nur 14 von 51 zurückgehaltenen Fichtenpunkten. Weder Baumart noch Schadursache sind damit an dieser Burgwald-Fläche bestätigt.</p>
-<p>Bei der Offenland-Kontrolle kommen beide Probleme zusammen: wenige ähnliche Trainingspunkte und eine uneinheitliche Klassenzuordnung. Für einen Vergleich von Wald- und Offenlandentwicklung muss diese Kontrollfläche deshalb überprüft, durch zusätzliche Referenzen abgesichert oder durch eine geeignetere Vergleichsfläche ersetzt werden.</p>
+<p>Bei der Offenland-Kontrolle sind wenige ähnliche Trainingspunkte und mehrere Modellklassen vertreten. Das schränkt die Interpretation dieser Klassifikation ein. Daraus folgt noch nicht, dass die Fläche als NDVI-Kontrolle ungeeignet ist: Dafür sind die tatsächliche Landbedeckung, Bildqualität, Phänologie und die zeitliche Vergleichbarkeit zu prüfen. Die AOA dieses Klassifikators ist kein Gütemaß der NDVI-Zeitreihe.</p>
 </section>
 <section id="konsequenz-für-die-übernahme" class="level3">
 <h3 class="anchored" data-anchor-id="konsequenz-für-die-übernahme">Konsequenz für die Übernahme</h3>
-<p>Die Universitätswald-Daten decken einen großen Teil der Burgwald-Bandkombinationen ab. Die daraus übernommene Klassenentscheidung ist trotzdem an konkreten Stellen fragwürdig. Für die Waldfrage haben deshalb die als Wasser zugeordneten Waldpixel sowie die Unterscheidung von Fichte und Duglasie Vorrang bei der Nachkartierung – auch innerhalb der AOA. Dafür sind unabhängig beschriftete Burgwald-Testflächen und gegebenenfalls zusätzliche Trainingsbestände erforderlich.</p>
+<p>Die Universitätswald-Daten enthalten ähnliche Beispiele für einen großen Teil der Burgwald-Bandkombinationen. Damit ist noch nicht geprüft, ob die Klassengrenzen aller zehn Klassen im Burgwald tragen. Große Ausgabeklassen sind kein Gütebeleg; seltene Ausgaben belegen kein tatsächliches Fehlen. Alle fünf Baumarten und alle fünf Landbedeckungsklassen bleiben Gegenstand der Prüfung. Die folgende Vertiefung betrachtet sie einzeln und benennt die noch fehlenden Burgwald-Nachweise.</p>
 <p>Prüfen Sie zuerst Datenlage und Referenzen. Bei korrekten Eingaben ergänzen Sie gezielt Beispiele der verwechselten Klassen; allein mehr benachbarte Pixel derselben bekannten Fläche helfen nicht. Auch die Aufnahmezeitpunkte bleiben unterschiedlich: Das Modell lernt aus Mai 2017 und wird auf Juni 2018 angewandt. Jahreszeit, Witterung und zwischenzeitliche Änderungen sind daher weitere mögliche Ursachen verschobener Bandwerte. Neue Trainingsreferenzen werden von den zur Fehlerprüfung vorgesehenen Testreferenzen getrennt gehalten.</p>
+<div id="burgwald-klassenpruefung" class="callout callout-style-default callout-note callout-titled" title="Vertiefte Analyse · Trägt die Übernahme für jede Klasse?">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Vertiefte Analyse · Trägt die Übernahme für jede Klasse?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<section id="welche-aussagen-die-vorhandenen-daten-erlauben" class="level3">
+<h3 class="anchored" data-anchor-id="welche-aussagen-die-vorhandenen-daten-erlauben">Welche Aussagen die vorhandenen Daten erlauben</h3>
+<p>Drei verschiedene Größen müssen auseinandergehalten werden:</p>
+<ul>
+<li><strong>Die polygonweise Prüfung im Universitätswald</strong> misst die Fehler an dort zurückgehaltenen Referenzen. Sie zeigt bereits vorhandene Verwechslungen des Klassifikators.</li>
+<li><strong>Die Klassenanteile im Burgwald</strong> zählen vorhergesagte Labels. Sie sind weder eine unabhängige Bestandsaufnahme noch ein Maß der Übertragungsgüte.</li>
+<li><strong>AOA und LPD</strong> beschreiben die Abdeckung im gewichteten Merkmalsraum dieses Modells. Sie bestätigen keine Baumart an einem Burgwald-Pixel.</li>
+</ul>
+<p>Für keine der fünf Baumarten liegt bisher eine unabhängig gemessene Burgwald-Güte vor. Daraus folgt keine pauschale Ablehnung der Übernahme: Die Berechnungen machen sie prüfbar. Die vorhandenen Befunde reichen aber nicht für die Aussage, zwei Baumarten funktionierten und die übrigen seien unwichtig oder im Gebiet nicht vorhanden.</p>
+</section>
+<section id="die-fünf-baumarten-vollständig-betrachten" class="level3">
+<h3 class="anchored" data-anchor-id="die-fünf-baumarten-vollständig-betrachten">Die fünf Baumarten vollständig betrachten</h3>
+<p>Die Quellgebietskennwerte stammen aus der polygonweisen Prüfung. Die Burgwald-Anteile beziehen sich auf alle 163.022 gültigen Gebietspixel, einschließlich der als Nichtwald klassifizierten Pixel.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 21%">
+<col style="width: 21%">
+<col style="width: 21%">
+<col style="width: 21%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Baumart</th>
+<th style="text-align: right;">Referenzpolygone / Testpunkte im Universitätswald</th>
+<th style="text-align: right;">Produzentengenauigkeit im Universitätswald</th>
+<th style="text-align: right;">Nutzergenauigkeit im Universitätswald</th>
+<th style="text-align: right;">Ausgabe im Burgwald</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Buche</td>
+<td style="text-align: right;">35 / 163</td>
+<td style="text-align: right;">104/163 = 63,8 %</td>
+<td style="text-align: right;">104/188 = 55,3 %</td>
+<td style="text-align: right;">209 Pixel · 0,13 %</td>
+</tr>
+<tr class="even">
+<td>Duglasie</td>
+<td style="text-align: right;">20 / 83</td>
+<td style="text-align: right;">70/83 = 84,3 %</td>
+<td style="text-align: right;">70/83 = 84,3 %</td>
+<td style="text-align: right;">64.126 Pixel · 39,34 %</td>
+</tr>
+<tr class="odd">
+<td>Eiche</td>
+<td style="text-align: right;">23 / 108</td>
+<td style="text-align: right;">40/108 = 37,0 %</td>
+<td style="text-align: right;">40/99 = 40,4 %</td>
+<td style="text-align: right;">1.079 Pixel · 0,66 %</td>
+</tr>
+<tr class="even">
+<td>Fichte</td>
+<td style="text-align: right;">14 / 51</td>
+<td style="text-align: right;">14/51 = 27,5 %</td>
+<td style="text-align: right;">14/21 = 66,7 %</td>
+<td style="text-align: right;">48.366 Pixel · 29,67 %</td>
+</tr>
+<tr class="odd">
+<td>Laerche</td>
+<td style="text-align: right;">4 / 15</td>
+<td style="text-align: right;">2/15 = 13,3 %</td>
+<td style="text-align: right;">2/5 = 40,0 %</td>
+<td style="text-align: right;">3 Pixel · 0,0018 %</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Buche:</strong> Schon im Universitätswald sind nur 55,3 % der als Buche vorhergesagten Testpunkte tatsächlich Buche. Im Burgwald wird das Label fast nicht ausgegeben. Beides verlangt eine gezielte Kontrolle an unabhängig als Buche bestimmten Burgwald-Beständen: Werden sie als Buche erkannt oder anderen Baumarten beziehungsweise Landbedeckungsklassen zugeordnet? Die kleine Ausgabe belegt kein Fehlen von Buche.</p>
+<p><strong>Duglasie:</strong> Diese Klasse hat in der vorliegenden Universitätswald-Stichprobe die günstigsten Kennwerte der fünf Baumarten. Ihr großer Burgwald-Anteil ist jedoch ein neuer, ungeprüfter Befund. Es muss untersucht werden, ob die Zuordnung auch andere Nadelbestände oder andere spektral ähnliche Flächen einschließt. 84,3 % Quellgebietsgenauigkeit sind keine bestätigten 84,3 % im Burgwald.</p>
+<p><strong>Eiche:</strong> Nur 40 von 108 bekannten Eichenpunkten werden erkannt; 50 werden als Buche ausgegeben. Umgekehrt werden 36 Buchenpunkte als Eiche ausgegeben. Diese bereits im Quellgebiet belegte Verwechslung bleibt Teil der Übertragungsfrage. Der geringe Burgwald-Anteil kann ohne dortige Referenzen weder als korrekte Seltenheit noch als nachgewiesene Untererkennung interpretiert werden. Buche und Eiche müssen getrennt geprüft werden.</p>
+<p><strong>Fichte:</strong> Die Klasse ist bereits im Universitätswald durch viele Auslassungsfehler belastet: 37 von 51 bekannten Fichtenpunkten bekommen ein anderes Label. Gleichzeitig sind 7 von 21 als Fichte vorhergesagten Punkten keine Fichte. Die große Burgwald-Ausgabe macht die Klasse deshalb nicht zu einer gelungenen Übernahme. Für eine Fichten- oder Schadflächenanalyse müssen sowohl übersehene Fichtenbestände als auch fälschlich als Fichte zugeordnete Flächen untersucht werden.</p>
+<p><strong>Laerche:</strong> Vier Referenzpolygone und 15 Testpunkte bilden eine sehr kleine Grundlage; nur zwei Punkte werden erkannt. Drei Burgwald-Pixel liefern damit weder einen belastbaren Nachweis noch einen Nachweis des Fehlens von Lärche. Die Klasse darf nicht aus der Bewertung verschwinden. Vor einer belastbaren Lärchenkartierung braucht es geeignete zusätzliche Referenzbestände und eine erneute klassenweise Prüfung.</p>
+<p>Diese Befunde begründen <strong>keine Reduktion der Waldklassifikation auf Duglasie und Fichte</strong>. Eine Zusammenfassung oder Entfernung von Klassen wäre eine neue fachliche Modellentscheidung. Sie müsste aus der Untersuchungsfrage und der Klassendefinition begründet und anschließend erneut validiert werden. Ein schwacher Klassifikator kann eine solche Entscheidung nicht allein vorgeben.</p>
+</section>
+<section id="auch-die-fünf-landbedeckungsklassen-gehören-zur-prüfung" class="level3">
+<h3 class="anchored" data-anchor-id="auch-die-fünf-landbedeckungsklassen-gehören-zur-prüfung">Auch die fünf Landbedeckungsklassen gehören zur Prüfung</h3>
+<p>Sie bleiben im Modell, weil sonst beispielsweise Waldschatten, Wiesen oder Wege unbemerkt Baumartenlabels erhalten können. Ihre Ergebnisse werden mitgeführt:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 21%">
+<col style="width: 21%">
+<col style="width: 21%">
+<col style="width: 21%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Klasse</th>
+<th style="text-align: right;">Referenzpolygone / Testpunkte im Universitätswald</th>
+<th style="text-align: right;">Produzenten- / Nutzergenauigkeit im Universitätswald</th>
+<th style="text-align: right;">Ausgabe im Burgwald</th>
+<th style="text-align: right;">Davon innerhalb der AOA</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Felder</td>
+<td style="text-align: right;">44 / 216</td>
+<td style="text-align: right;">78,2 % / 83,3 %</td>
+<td style="text-align: right;">25.705 Pixel · 15,77 %</td>
+<td style="text-align: right;">84,1 %</td>
+</tr>
+<tr class="even">
+<td>Siedlung</td>
+<td style="text-align: right;">47 / 90</td>
+<td style="text-align: right;">73,3 % / 69,5 %</td>
+<td style="text-align: right;">833 Pixel · 0,51 %</td>
+<td style="text-align: right;">85,8 %</td>
+</tr>
+<tr class="odd">
+<td>Strasse</td>
+<td style="text-align: right;">38 / 131</td>
+<td style="text-align: right;">58,0 % / 63,3 %</td>
+<td style="text-align: right;">986 Pixel · 0,60 %</td>
+<td style="text-align: right;">81,9 %</td>
+</tr>
+<tr class="even">
+<td>Wasser</td>
+<td style="text-align: right;">55 / 115</td>
+<td style="text-align: right;">71,3 % / 65,6 %</td>
+<td style="text-align: right;">11.252 Pixel · 6,90 %</td>
+<td style="text-align: right;">96,8 %</td>
+</tr>
+<tr class="odd">
+<td>Wiese</td>
+<td style="text-align: right;">85 / 247</td>
+<td style="text-align: right;">79,8 % / 70,4 %</td>
+<td style="text-align: right;">10.463 Pixel · 6,42 %</td>
+<td style="text-align: right;">54,1 %</td>
+</tr>
+</tbody>
+</table>
+<p>Bei Wasser muss die Lage der vorhergesagten Flächen geklärt werden. Die Wald-Vergleichsfläche liefert dafür einen konkreten Anlass, aber noch keine gebietsweite Fehlerquote. Bei Feldern und Wiesen ist zusätzlich die schlechtere Merkmalsabdeckung zu prüfen. Siedlung und Strasse sind ebenfalls fehlerbehaftet; die kleinen Ausgabeflächen rechtfertigen nicht, ihre Verwechslungen mit Wald oder Offenland zu übergehen.</p>
+</section>
+<section id="weshalb-eine-hohe-aoa-oder-lpd-keine-baumart-absichert" class="level3">
+<h3 class="anchored" data-anchor-id="weshalb-eine-hohe-aoa-oder-lpd-keine-baumart-absichert">Weshalb eine hohe AOA oder LPD keine Baumart absichert</h3>
+<p>Für die als Baumarten ausgegebenen Pixel liegen die AOA-Anteile zwischen 95,9 % und 100 %. Das ist eine Aussage des <strong>gemeinsamen Zehnklassenmodells</strong>, keine eigenständige Prüfung jeder Baumart. Ebenso zählt die globale LPD ähnliche Trainingspunkte aus allen Klassen.</p>
+<p>Ein konkretes Beispiel aus den drei als Laerche vorhergesagten Pixeln verdeutlicht das: Für Rasterzelle 142859 beträgt die LPD 51. Dazu gehören <strong>acht Laerche-Punkte</strong>, aber auch 18 Buche-, sieben Eiche-, fünf Fichte-, acht Wasser-, drei Wiese-, ein Felder- und ein Strasse-Punkt. Die 51 Punkte stammen aus 32 verschiedenen Referenzpolygonen. Die LPD bedeutet hier also weder „51 Lärchenbeispiele“ noch eine Wahrscheinlichkeit für Lärche. Die Mischung beweist umgekehrt auch nicht, dass die Vorhersage falsch ist: Über richtig oder falsch entscheidet eine unabhängige Referenzklasse am Zielort.</p>
+<p><code>trainingsnachbarn_beispiele.csv</code> schlüsselt solche Nachbarschaften für einen ausgewählten Pixel jeder Ausgabeklasse auf. Gewählt wird jeweils ein Pixel nahe der medianen LPD dieser Ausgabeklasse. Diese Einzelbeispiele erläutern das Maß; sie sind keine repräsentative Klassenvalidierung.</p>
+</section>
+<section id="was-vor-einem-urteil-über-die-übernahme-fehlt" class="level3">
+<h3 class="anchored" data-anchor-id="was-vor-einem-urteil-über-die-übernahme-fehlt">Was vor einem Urteil über die Übernahme fehlt</h3>
+<p>Für alle fünf Baumarten werden unabhängig bestimmte Burgwald-Referenzen gebraucht. Dabei sind zwei Fragen getrennt zu beantworten: Welche Modelllabels erhalten bekannte Bestände einer Baumart, und welche tatsächlichen Klassen stehen hinter den als diese Baumart ausgegebenen Flächen? Nur auf besonders auffälligen Modellflächen nachzukartieren würde die Fehlerstichprobe verzerren und könnte übersehene Klassen weiter unsichtbar lassen.</p>
+<p>Die Auswahl sollte deshalb sowohl unabhängig bekannte Bestände aller fünf Baumarten als auch relevante Verwechslungen mit den fünf Landbedeckungsklassen berücksichtigen. Besondere Lücken bestehen bei der kleinen Lärchen-Referenzbasis und den bereits im Universitätswald schwachen Klassen Eiche und Fichte. Trainingsreferenzen dürfen gezielt ergänzt werden; eine repräsentative beziehungsweise sauber geschichtete Güteprüfung benötigt davon getrennte Testreferenzen und die Dokumentation ihres Auswahlverfahrens.</p>
+<p>Mit 60 zufällig gewählten Testpunkten können seltene Klassen leicht ganz fehlen. Die im Projekt enthaltene Vorlage ist daher ein Einstieg, keine Garantie einer vollständigen Baumartenprüfung. Ein fehlender Testfall liefert keine klassenspezifische Güte. Bei einer geschichteten Stichprobe sind gegebenenfalls Auswahlgewichte für gebietsweite Kennwerte nötig; die ungewichtete Trefferrate beschreibt zunächst die geprüften Punkte.</p>
+<p><strong>Stand der Analyse:</strong> Die Modellkarte, ihre Ausgabeverteilung und die globale Trainingsabdeckung sind berechnet. Die Quellgebietsfehler sind für alle zehn Klassen dokumentiert. Welche dieser Klassen im Burgwald zuverlässig übertragen werden, ist noch offen. Das Modell wird als vollständiges Zehnklassenmodell geprüft; weder zwei dominante Ausgabeklassen noch 93,7 % AOA-Abdeckung ersetzen diese Prüfung.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Alle Klassen zusammen lesen; Uniwald-Testgüte und Burgwald-Ausgaben bleiben benannt.</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>pruefung <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"output/burgwald/klassenpruefung_transfer.csv"</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>pruefung[, <span class="fu">c</span>(<span class="st">"klasse"</span>, <span class="st">"uniwald_referenzpolygone"</span>, <span class="st">"uniwald_referenzpunkte"</span>,</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>             <span class="st">"uniwald_produzentengenauigkeit"</span>, <span class="st">"uniwald_nutzergenauigkeit"</span>,</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>             <span class="st">"pixel"</span>, <span class="st">"anteil_prozent"</span>, <span class="st">"aoa_prozent"</span>)]</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="fu">read.csv</span>(<span class="st">"output/burgwald/trainingsnachbarn_beispiele.csv"</span>)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</div>
+</div>
+</div>
 </section>
 </section>
 <section id="aoa-und-lpd-mit-derselben-modellprüfung-berechnen" class="level2">
@@ -711,19 +880,19 @@ background-size: cover;
 </figure>
 </div>
 <p>Die drei Diskussionsstellen werden zusätzlich mit einem direkten CAST-Aufruf nachvollzogen:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(CAST)</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(terra)</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>modell <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="st">"output/waldmodell/modell.rds"</span>)</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>train_di <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="st">"output/burgwald/trainDI.rds"</span>)</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>burgwald <span class="ot">&lt;-</span> <span class="fu">rast</span>(<span class="st">"data/burgwald_praediktoren.tif"</span>)</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>stellen <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"output/burgwald/diskussionsflaechen.csv"</span>)</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>punkte <span class="ot">&lt;-</span> <span class="fu">vect</span>(stellen, <span class="at">geom =</span> <span class="fu">c</span>(<span class="st">"x"</span>, <span class="st">"y"</span>), <span class="at">crs =</span> <span class="fu">crs</span>(burgwald))</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>werte <span class="ot">&lt;-</span> <span class="fu">extract</span>(burgwald, punkte)[, <span class="sc">-</span><span class="dv">1</span>, drop <span class="ot">=</span> <span class="cn">FALSE</span>]</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>pruefung <span class="ot">&lt;-</span> CAST<span class="sc">::</span><span class="fu">aoa</span>(</span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  werte, <span class="at">model =</span> modell, <span class="at">trainDI =</span> train_di,</span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">LPD =</span> <span class="cn">TRUE</span>, <span class="at">verbose =</span> <span class="cn">FALSE</span>, <span class="at">algorithm =</span> <span class="st">"kd_tree"</span></span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(stellen<span class="sc">$</span>fall, <span class="at">DI =</span> pruefung<span class="sc">$</span>DI, <span class="at">AOA =</span> pruefung<span class="sc">$</span>AOA, <span class="at">LPD =</span> pruefung<span class="sc">$</span>LPD)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(CAST)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(terra)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>modell <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="st">"output/waldmodell/modell.rds"</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>train_di <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="st">"output/burgwald/trainDI.rds"</span>)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>burgwald <span class="ot">&lt;-</span> <span class="fu">rast</span>(<span class="st">"data/burgwald_praediktoren.tif"</span>)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>stellen <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"output/burgwald/diskussionsflaechen.csv"</span>)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>punkte <span class="ot">&lt;-</span> <span class="fu">vect</span>(stellen, <span class="at">geom =</span> <span class="fu">c</span>(<span class="st">"x"</span>, <span class="st">"y"</span>), <span class="at">crs =</span> <span class="fu">crs</span>(burgwald))</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>werte <span class="ot">&lt;-</span> <span class="fu">extract</span>(burgwald, punkte)[, <span class="sc">-</span><span class="dv">1</span>, drop <span class="ot">=</span> <span class="cn">FALSE</span>]</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>pruefung <span class="ot">&lt;-</span> CAST<span class="sc">::</span><span class="fu">aoa</span>(</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  werte, <span class="at">model =</span> modell, <span class="at">trainDI =</span> train_di,</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">LPD =</span> <span class="cn">TRUE</span>, <span class="at">verbose =</span> <span class="cn">FALSE</span>, <span class="at">algorithm =</span> <span class="st">"kd_tree"</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(stellen<span class="sc">$</span>fall, <span class="at">DI =</span> pruefung<span class="sc">$</span>DI, <span class="at">AOA =</span> pruefung<span class="sc">$</span>AOA, <span class="at">LPD =</span> pruefung<span class="sc">$</span>LPD)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Das vollständige Raster wird im Skript blockweise berechnet. Die LPD zählt alle Trainingspunkte im selben CAST-Ähnlichkeitsbereich; ein Vergleich mit dem direkten CAST-Aufruf prüft die Übereinstimmung. Eine hohe LPD bedeutet viele ähnliche Trainingspunkte, nicht automatisch viele voneinander unabhängige Referenzbestände.</p>
 </section>
 <section id="was-die-räumliche-prüfung-noch-nicht-abdeckt" class="level2">
@@ -797,8 +966,8 @@ background-size: cover;
 <p>Für die Güteprüfung liegt eine getrennte, zufällig gezogene Vorlage mit 60 Testpunkten vor: <code>output/burgwald/testpunkte_vorlage.gpkg</code>. Deren Klassenfelder sind leer. Diese Punkte werden nicht als neue Trainingsbeispiele verwendet.</p>
 <p>Speichern Sie eine bearbeitete Kopie als <code>data/burgwald_referenzen.gpkg</code>. Die erforderlichen Felder sind <code>Type</code>, <code>rolle</code>, <code>referenzquelle</code> und <code>referenzdatum</code>. Unabhängige Testreferenzen tragen <code>rolle = test</code>; gezielt nachdigitalisierte Trainingsvorschläge tragen <code>rolle = training</code>.</p>
 <p><a href="../../scripts/block3_03_burgwald_referenzen_pruefen.R">block3_03_burgwald_referenzen_pruefen.R</a> wertet ausschließlich die Testreferenzen aus. Es erzeugt eine Burgwald-Konfusionsmatrix und klassenspezifische Kennwerte, zusätzlich getrennt nach innerhalb und außerhalb der AOA. Ohne unabhängige Beschriftungen wird keine Burgwald-Genauigkeit ausgegeben.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"scripts/block3_03_burgwald_referenzen_pruefen.R"</span>)</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">read.csv</span>(<span class="st">"output/burgwald/referenzpruefung/gesamt/klassenguete.csv"</span>)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"scripts/block3_03_burgwald_referenzen_pruefen.R"</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">read.csv</span>(<span class="st">"output/burgwald/referenzpruefung/gesamt/klassenguete.csv"</span>)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Eine schwache Klasse innerhalb der AOA verlangt bessere Klassenreferenzen oder andere Eingangsgrößen. Eine unbekannte Bandkombination außerhalb der AOA verlangt zunächst eine Klärung ihrer Ursache und gegebenenfalls zusätzliche Trainingsbestände. Neue Trainingsdaten und neue Testdaten erfüllen verschiedene Aufgaben und bleiben getrennt.</p>
 </section>
 <section id="anschluss-an-die-veränderungsanalyse" class="level2">

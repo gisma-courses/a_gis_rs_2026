@@ -52,7 +52,7 @@ read.csv("output/burgwald/anwendungsbereich.csv")
 
 ## Was die Modellübernahme im Burgwald ergibt
 
-Die vorhergesagte Karte wird von **Duglasie und Fichte** dominiert. Zusammen belegen diese beiden Modellklassen 69,0 % der gültigen Kartenfläche. Buche und Eiche erhalten zusammen nur rund 0,8 %, Laerche nur drei Pixel. Das ist zunächst die Zusammensetzung der Modellvorhersage; daraus lassen sich ohne Burgwald-Referenzen keine tatsächlichen Baumartenanteile ableiten.
+Die folgende Übersicht beschreibt zunächst die **Modellausgaben**, deren Genauigkeit im Burgwald noch nicht gemessen wurde. Die Karte wird von Duglasie und Fichte dominiert. Zusammen belegen diese beiden Modellklassen 69,0 % der gültigen Kartenfläche. Buche und Eiche erhalten zusammen nur rund 0,8 %, Laerche nur drei Pixel. Das ist zunächst die Zusammensetzung der Modellvorhersage; daraus lassen sich ohne Burgwald-Referenzen keine tatsächlichen Baumartenanteile ableiten.
 
 | Modellklasse | Anteil gültiger Kartenpixel | Zugeordnete Fläche | Davon innerhalb der AOA |
 |---|---:|---:|---:|
@@ -61,13 +61,13 @@ Die vorhergesagte Karte wird von **Duglasie und Fichte** dominiert. Zusammen bel
 | Felder | 15,8 % | 257,1 ha | 84,1 % |
 | Wasser | 6,9 % | 112,5 ha | 96,8 % |
 | Wiese | 6,4 % | 104,6 ha | 54,1 % |
-| Übrige Klassen | 1,9 % | 31,1 ha | unterschiedlich |
+| Buche, Eiche, Laerche, Siedlung und Strasse zusammen | 1,9 % | 31,1 ha | im Kasten einzeln aufgeschlüsselt |
 
 Die vollständige Tabelle steht in `output/burgwald/klassenverteilung.csv`. Besonders die 112,5 ha der Modellklasse Wasser müssen räumlich geprüft werden: Welche dieser Pixel sind tatsächlich Wasserflächen, welche liegen in dunklen Waldbeständen oder an Bestandsrändern? Die Klassifikation selbst beantwortet diese Frage nicht.
 
 ### Der konkrete Konflikt auf den drei Vergleichsflächen
 
-Die in Block 1 gewählten Flächen erlauben eine gezielte Kontrolle. `vergleichsflaechen_klassen.csv` enthält ihre Klassenzusammensetzung; `vergleichsflaechen_block1.csv` enthält DI, AOA und LPD.
+Die drei in Block 1 gewählten Flächen dienen als didaktische Ausschnitte für eine gezielte Kontrolle. Sie bilden keine repräsentative Stichprobe für die Klassengüte oder die Baumartenzusammensetzung des Burgwalds. `vergleichsflaechen_klassen.csv` enthält ihre Klassenzusammensetzung; `vergleichsflaechen_block1.csv` enthält DI, AOA und LPD.
 
 | Vergleichsfläche aus Block 1 | Vorherrschende Modellzuordnung | Innerhalb der AOA | Mittlere LPD |
 |---|---|---:|---:|
@@ -75,17 +75,97 @@ Die in Block 1 gewählten Flächen erlauben eine gezielte Kontrolle. `vergleichs
 | Offenland | Felder 52,9 %; Siedlung 20,5 %; Fichte 9,5 % | 38,1 % | 3,3 |
 | Auffällige Waldfläche | Fichte 90,0 %; Duglasie 7,1 % | 100,0 % | 34,8 |
 
-**Die Wald-Vergleichsfläche ist der wichtigste Prüfhinweis:** Mehr als die Hälfte ihrer Pixel wird als Wasser ausgegeben, obwohl fast die gesamte Fläche innerhalb der AOA liegt. Die Wahl als Waldfläche und die Modellzuordnung passen hier nicht zusammen. Die Flächenbezeichnung ersetzt zwar keine unabhängige Referenzkartierung; der Widerspruch verlangt aber eine Kontrolle der Lage, der Bildwerte und der Referenzbeschriftung. Untersuchen Sie im RGB-Bild insbesondere dunkle Kronen, Schatten und mögliche Mischpixel. Die AOA kann diesen Konflikt nicht entscheiden, weil sie die Ähnlichkeit der Eingangsgrößen prüft und keine tatsächlichen Burgwald-Klassen kennt.
+**Ein Plausibilitätskonflikt im gewählten Ausschnitt:** Mehr als die Hälfte ihrer Pixel wird als Wasser ausgegeben, obwohl fast die gesamte Fläche innerhalb der AOA liegt. Die Wahl als Waldfläche und die Modellzuordnung passen hier nicht zusammen. Die Flächenbezeichnung ersetzt zwar keine unabhängige Referenzkartierung; der Widerspruch verlangt aber eine Kontrolle der Lage, der Bildwerte und der Referenzbeschriftung. Untersuchen Sie im RGB-Bild insbesondere dunkle Kronen, Schatten und mögliche Mischpixel. Die AOA kann diesen Konflikt nicht entscheiden, weil sie die Ähnlichkeit der Eingangsgrößen prüft und keine tatsächlichen Burgwald-Klassen kennt.
 
 Die auffällige Waldfläche wird dagegen überwiegend als Fichte ausgegeben. Ihre vollständige AOA-Abdeckung und die mittlere LPD von 34,8 zeigen, dass ähnliche Bandkombinationen im Training vorkommen. Zur Klassengüte gehört weiterhin der Befund aus Sitzung 7: Das Modell erkannte nur 14 von 51 zurückgehaltenen Fichtenpunkten. Weder Baumart noch Schadursache sind damit an dieser Burgwald-Fläche bestätigt.
 
-Bei der Offenland-Kontrolle kommen beide Probleme zusammen: wenige ähnliche Trainingspunkte und eine uneinheitliche Klassenzuordnung. Für einen Vergleich von Wald- und Offenlandentwicklung muss diese Kontrollfläche deshalb überprüft, durch zusätzliche Referenzen abgesichert oder durch eine geeignetere Vergleichsfläche ersetzt werden.
+Bei der Offenland-Kontrolle sind wenige ähnliche Trainingspunkte und mehrere Modellklassen vertreten. Das schränkt die Interpretation dieser Klassifikation ein. Daraus folgt noch nicht, dass die Fläche als NDVI-Kontrolle ungeeignet ist: Dafür sind die tatsächliche Landbedeckung, Bildqualität, Phänologie und die zeitliche Vergleichbarkeit zu prüfen. Die AOA dieses Klassifikators ist kein Gütemaß der NDVI-Zeitreihe.
 
 ### Konsequenz für die Übernahme
 
-Die Universitätswald-Daten decken einen großen Teil der Burgwald-Bandkombinationen ab. Die daraus übernommene Klassenentscheidung ist trotzdem an konkreten Stellen fragwürdig. Für die Waldfrage haben deshalb die als Wasser zugeordneten Waldpixel sowie die Unterscheidung von Fichte und Duglasie Vorrang bei der Nachkartierung – auch innerhalb der AOA. Dafür sind unabhängig beschriftete Burgwald-Testflächen und gegebenenfalls zusätzliche Trainingsbestände erforderlich.
+Die Universitätswald-Daten enthalten ähnliche Beispiele für einen großen Teil der Burgwald-Bandkombinationen. Damit ist noch nicht geprüft, ob die Klassengrenzen aller zehn Klassen im Burgwald tragen. Große Ausgabeklassen sind kein Gütebeleg; seltene Ausgaben belegen kein tatsächliches Fehlen. Alle fünf Baumarten und alle fünf Landbedeckungsklassen bleiben Gegenstand der Prüfung. Die folgende Vertiefung betrachtet sie einzeln und benennt die noch fehlenden Burgwald-Nachweise.
 
 Prüfen Sie zuerst Datenlage und Referenzen. Bei korrekten Eingaben ergänzen Sie gezielt Beispiele der verwechselten Klassen; allein mehr benachbarte Pixel derselben bekannten Fläche helfen nicht. Auch die Aufnahmezeitpunkte bleiben unterschiedlich: Das Modell lernt aus Mai 2017 und wird auf Juni 2018 angewandt. Jahreszeit, Witterung und zwischenzeitliche Änderungen sind daher weitere mögliche Ursachen verschobener Bandwerte. Neue Trainingsreferenzen werden von den zur Fehlerprüfung vorgesehenen Testreferenzen getrennt gehalten.
+
+
+:::: {#burgwald-klassenpruefung .callout-note collapse="true" title="Vertiefte Analyse · Trägt die Übernahme für jede Klasse?"}
+
+### Welche Aussagen die vorhandenen Daten erlauben
+
+Drei verschiedene Größen müssen auseinandergehalten werden:
+
+- **Die polygonweise Prüfung im Universitätswald** misst die Fehler an dort zurückgehaltenen Referenzen. Sie zeigt bereits vorhandene Verwechslungen des Klassifikators.
+- **Die Klassenanteile im Burgwald** zählen vorhergesagte Labels. Sie sind weder eine unabhängige Bestandsaufnahme noch ein Maß der Übertragungsgüte.
+- **AOA und LPD** beschreiben die Abdeckung im gewichteten Merkmalsraum dieses Modells. Sie bestätigen keine Baumart an einem Burgwald-Pixel.
+
+Für keine der fünf Baumarten liegt bisher eine unabhängig gemessene Burgwald-Güte vor. Daraus folgt keine pauschale Ablehnung der Übernahme: Die Berechnungen machen sie prüfbar. Die vorhandenen Befunde reichen aber nicht für die Aussage, zwei Baumarten funktionierten und die übrigen seien unwichtig oder im Gebiet nicht vorhanden.
+
+### Die fünf Baumarten vollständig betrachten
+
+Die Quellgebietskennwerte stammen aus der polygonweisen Prüfung. Die Burgwald-Anteile beziehen sich auf alle 163.022 gültigen Gebietspixel, einschließlich der als Nichtwald klassifizierten Pixel.
+
+| Baumart | Referenzpolygone / Testpunkte im Universitätswald | Produzentengenauigkeit im Universitätswald | Nutzergenauigkeit im Universitätswald | Ausgabe im Burgwald |
+|---|---:|---:|---:|---:|
+| Buche | 35 / 163 | 104/163 = 63,8 % | 104/188 = 55,3 % | 209 Pixel · 0,13 % |
+| Duglasie | 20 / 83 | 70/83 = 84,3 % | 70/83 = 84,3 % | 64.126 Pixel · 39,34 % |
+| Eiche | 23 / 108 | 40/108 = 37,0 % | 40/99 = 40,4 % | 1.079 Pixel · 0,66 % |
+| Fichte | 14 / 51 | 14/51 = 27,5 % | 14/21 = 66,7 % | 48.366 Pixel · 29,67 % |
+| Laerche | 4 / 15 | 2/15 = 13,3 % | 2/5 = 40,0 % | 3 Pixel · 0,0018 % |
+
+**Buche:** Schon im Universitätswald sind nur 55,3 % der als Buche vorhergesagten Testpunkte tatsächlich Buche. Im Burgwald wird das Label fast nicht ausgegeben. Beides verlangt eine gezielte Kontrolle an unabhängig als Buche bestimmten Burgwald-Beständen: Werden sie als Buche erkannt oder anderen Baumarten beziehungsweise Landbedeckungsklassen zugeordnet? Die kleine Ausgabe belegt kein Fehlen von Buche.
+
+**Duglasie:** Diese Klasse hat in der vorliegenden Universitätswald-Stichprobe die günstigsten Kennwerte der fünf Baumarten. Ihr großer Burgwald-Anteil ist jedoch ein neuer, ungeprüfter Befund. Es muss untersucht werden, ob die Zuordnung auch andere Nadelbestände oder andere spektral ähnliche Flächen einschließt. 84,3 % Quellgebietsgenauigkeit sind keine bestätigten 84,3 % im Burgwald.
+
+**Eiche:** Nur 40 von 108 bekannten Eichenpunkten werden erkannt; 50 werden als Buche ausgegeben. Umgekehrt werden 36 Buchenpunkte als Eiche ausgegeben. Diese bereits im Quellgebiet belegte Verwechslung bleibt Teil der Übertragungsfrage. Der geringe Burgwald-Anteil kann ohne dortige Referenzen weder als korrekte Seltenheit noch als nachgewiesene Untererkennung interpretiert werden. Buche und Eiche müssen getrennt geprüft werden.
+
+**Fichte:** Die Klasse ist bereits im Universitätswald durch viele Auslassungsfehler belastet: 37 von 51 bekannten Fichtenpunkten bekommen ein anderes Label. Gleichzeitig sind 7 von 21 als Fichte vorhergesagten Punkten keine Fichte. Die große Burgwald-Ausgabe macht die Klasse deshalb nicht zu einer gelungenen Übernahme. Für eine Fichten- oder Schadflächenanalyse müssen sowohl übersehene Fichtenbestände als auch fälschlich als Fichte zugeordnete Flächen untersucht werden.
+
+**Laerche:** Vier Referenzpolygone und 15 Testpunkte bilden eine sehr kleine Grundlage; nur zwei Punkte werden erkannt. Drei Burgwald-Pixel liefern damit weder einen belastbaren Nachweis noch einen Nachweis des Fehlens von Lärche. Die Klasse darf nicht aus der Bewertung verschwinden. Vor einer belastbaren Lärchenkartierung braucht es geeignete zusätzliche Referenzbestände und eine erneute klassenweise Prüfung.
+
+Diese Befunde begründen **keine Reduktion der Waldklassifikation auf Duglasie und Fichte**. Eine Zusammenfassung oder Entfernung von Klassen wäre eine neue fachliche Modellentscheidung. Sie müsste aus der Untersuchungsfrage und der Klassendefinition begründet und anschließend erneut validiert werden. Ein schwacher Klassifikator kann eine solche Entscheidung nicht allein vorgeben.
+
+### Auch die fünf Landbedeckungsklassen gehören zur Prüfung
+
+Sie bleiben im Modell, weil sonst beispielsweise Waldschatten, Wiesen oder Wege unbemerkt Baumartenlabels erhalten können. Ihre Ergebnisse werden mitgeführt:
+
+| Klasse | Referenzpolygone / Testpunkte im Universitätswald | Produzenten- / Nutzergenauigkeit im Universitätswald | Ausgabe im Burgwald | Davon innerhalb der AOA |
+|---|---:|---:|---:|---:|
+| Felder | 44 / 216 | 78,2 % / 83,3 % | 25.705 Pixel · 15,77 % | 84,1 % |
+| Siedlung | 47 / 90 | 73,3 % / 69,5 % | 833 Pixel · 0,51 % | 85,8 % |
+| Strasse | 38 / 131 | 58,0 % / 63,3 % | 986 Pixel · 0,60 % | 81,9 % |
+| Wasser | 55 / 115 | 71,3 % / 65,6 % | 11.252 Pixel · 6,90 % | 96,8 % |
+| Wiese | 85 / 247 | 79,8 % / 70,4 % | 10.463 Pixel · 6,42 % | 54,1 % |
+
+Bei Wasser muss die Lage der vorhergesagten Flächen geklärt werden. Die Wald-Vergleichsfläche liefert dafür einen konkreten Anlass, aber noch keine gebietsweite Fehlerquote. Bei Feldern und Wiesen ist zusätzlich die schlechtere Merkmalsabdeckung zu prüfen. Siedlung und Strasse sind ebenfalls fehlerbehaftet; die kleinen Ausgabeflächen rechtfertigen nicht, ihre Verwechslungen mit Wald oder Offenland zu übergehen.
+
+### Weshalb eine hohe AOA oder LPD keine Baumart absichert
+
+Für die als Baumarten ausgegebenen Pixel liegen die AOA-Anteile zwischen 95,9 % und 100 %. Das ist eine Aussage des **gemeinsamen Zehnklassenmodells**, keine eigenständige Prüfung jeder Baumart. Ebenso zählt die globale LPD ähnliche Trainingspunkte aus allen Klassen.
+
+Ein konkretes Beispiel aus den drei als Laerche vorhergesagten Pixeln verdeutlicht das: Für Rasterzelle 142859 beträgt die LPD 51. Dazu gehören **acht Laerche-Punkte**, aber auch 18 Buche-, sieben Eiche-, fünf Fichte-, acht Wasser-, drei Wiese-, ein Felder- und ein Strasse-Punkt. Die 51 Punkte stammen aus 32 verschiedenen Referenzpolygonen. Die LPD bedeutet hier also weder „51 Lärchenbeispiele“ noch eine Wahrscheinlichkeit für Lärche. Die Mischung beweist umgekehrt auch nicht, dass die Vorhersage falsch ist: Über richtig oder falsch entscheidet eine unabhängige Referenzklasse am Zielort.
+
+`trainingsnachbarn_beispiele.csv` schlüsselt solche Nachbarschaften für einen ausgewählten Pixel jeder Ausgabeklasse auf. Gewählt wird jeweils ein Pixel nahe der medianen LPD dieser Ausgabeklasse. Diese Einzelbeispiele erläutern das Maß; sie sind keine repräsentative Klassenvalidierung.
+
+### Was vor einem Urteil über die Übernahme fehlt
+
+Für alle fünf Baumarten werden unabhängig bestimmte Burgwald-Referenzen gebraucht. Dabei sind zwei Fragen getrennt zu beantworten: Welche Modelllabels erhalten bekannte Bestände einer Baumart, und welche tatsächlichen Klassen stehen hinter den als diese Baumart ausgegebenen Flächen? Nur auf besonders auffälligen Modellflächen nachzukartieren würde die Fehlerstichprobe verzerren und könnte übersehene Klassen weiter unsichtbar lassen.
+
+Die Auswahl sollte deshalb sowohl unabhängig bekannte Bestände aller fünf Baumarten als auch relevante Verwechslungen mit den fünf Landbedeckungsklassen berücksichtigen. Besondere Lücken bestehen bei der kleinen Lärchen-Referenzbasis und den bereits im Universitätswald schwachen Klassen Eiche und Fichte. Trainingsreferenzen dürfen gezielt ergänzt werden; eine repräsentative beziehungsweise sauber geschichtete Güteprüfung benötigt davon getrennte Testreferenzen und die Dokumentation ihres Auswahlverfahrens.
+
+Mit 60 zufällig gewählten Testpunkten können seltene Klassen leicht ganz fehlen. Die im Projekt enthaltene Vorlage ist daher ein Einstieg, keine Garantie einer vollständigen Baumartenprüfung. Ein fehlender Testfall liefert keine klassenspezifische Güte. Bei einer geschichteten Stichprobe sind gegebenenfalls Auswahlgewichte für gebietsweite Kennwerte nötig; die ungewichtete Trefferrate beschreibt zunächst die geprüften Punkte.
+
+**Stand der Analyse:** Die Modellkarte, ihre Ausgabeverteilung und die globale Trainingsabdeckung sind berechnet. Die Quellgebietsfehler sind für alle zehn Klassen dokumentiert. Welche dieser Klassen im Burgwald zuverlässig übertragen werden, ist noch offen. Das Modell wird als vollständiges Zehnklassenmodell geprüft; weder zwei dominante Ausgabeklassen noch 93,7 % AOA-Abdeckung ersetzen diese Prüfung.
+
+```r
+# Alle Klassen zusammen lesen; Uniwald-Testgüte und Burgwald-Ausgaben bleiben benannt.
+pruefung <- read.csv("output/burgwald/klassenpruefung_transfer.csv")
+pruefung[, c("klasse", "uniwald_referenzpolygone", "uniwald_referenzpunkte",
+             "uniwald_produzentengenauigkeit", "uniwald_nutzergenauigkeit",
+             "pixel", "anteil_prozent", "aoa_prozent")]
+read.csv("output/burgwald/trainingsnachbarn_beispiele.csv")
+```
+
+::::
 
 ## AOA und LPD mit derselben Modellprüfung berechnen
 
